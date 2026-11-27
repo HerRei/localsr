@@ -42,7 +42,7 @@
   </div>
 </div>
 
-  <header class="wrap hdr">
+  <header class="wrap hdr over-film">
     <a class="brand" href="./" aria-label="LocalSR home">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg>
       <span>LocalSR</span>
@@ -63,7 +63,7 @@
       <a class="btn btn-secondary hdr-dl" href="#download">Download</a>
     </div>
   </header>
-  <nav class="sf-tint" aria-label="On this page">
+  <nav class="sf-tint over-film" aria-label="On this page">
     <div class="subnav">
       <a class="nav-a" href="#overview">Meet LocalSR</a>
       <a class="nav-a" href="#examples">Examples</a>
@@ -76,41 +76,48 @@
   </nav>
 
   <main id="main">
-    <div class="wrap meta ty-label">
+    <div class="wrap meta ty-label over-film">
       <span>Open source, MIT licence</span>
       <div class="meta-r"><span class="meta-mid">macOS, Windows and Linux</span><span>Standalone, no account</span></div>
     </div>
 
     <section id="overview" class="hero film-hero">
       <div class="film" data-film>
-        <div class="film-stage" role="img" aria-label="A short silent film of real LocalSR results: a trail-camera frame of a fox loses its noise, gains colour and is enlarged; a small photo is enlarged four times; a noisy photo is cleaned; a folder of trail-camera frames turns to colour.">
+        <div class="film-stage" role="img" aria-label="A short silent film of real LocalSR results: a trail-camera frame of a fox loses its noise, gains colour and is enlarged, and the clip runs on; a small photo is enlarged four times; a night photo loses its noise.">
           <img class="film-l film-a" src="assets/pro/film/fox-camera.webp" width="1600" height="833" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%">
           <img class="film-l film-b" src="assets/pro/film/fox-denoised.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(0 100% 0 0)">
-          <img class="film-l film-c" src="assets/pro/film/fox-colour.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(13% 51.5% 29% 22.5% round 8px)">
+          <img class="film-l film-c" src="assets/pro/film/fox-colour.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(0 100% 0 0)">
           <video class="film-l film-v" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <div class="film-grid" hidden></div>
           <div class="film-veil"></div>
           <div class="film-fade"></div>
           <span class="film-edge"></span>
           <div class="film-mag"><img src="assets/pro/film/fox-face.webp" width="704" height="700" alt="" loading="lazy" decoding="async"></div>
-          <span class="film-lens" style="left: 22.5%; top: 13%; width: 26%; height: 58%"></span>
+          <span class="film-lens out"></span>
         </div>
+        <noscript><style>.film-c{ clip-path:none !important; }</style></noscript>
         <div class="wrap film-over t-dark">
-          <div class="film-txt">
-            <h1 class="film-h1">Upscale and restore photos, on your own computer.</h1>
+          <h1 class="film-h1">Upscale and restore photos, <span>on your own computer.</span></h1>
+          <div class="film-row">
             <div class="film-cta">
               <a class="btn btn-primary btn-lg" href="#download">Download free</a>
               <span>Free. No account. Nothing uploaded.</span>
             </div>
-            <p class="ty-small num film-note">For macOS, Windows and Linux. Version <span data-version>v0.6.2-beta</span>.</p>
-            <div class="hero-links">
-            <a class="tlink" href="#new">New in 0.7 <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="tlink" href="demo/">Try it in your browser <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="film-side">
+              <p class="film-cap num">A fox on the trail camera: noise removed, colour added (the model’s guess), enlarged four times, graded.</p>
+              <button type="button" class="film-pause" aria-pressed="false" hidden>Pause</button>
             </div>
           </div>
-          <div class="film-side">
-            <p class="film-cap num">A fox on the trail camera. Inside the frame: noise removed, colour added (the model’s guess), enlarged four times.</p>
-            <button type="button" class="film-pause" aria-pressed="false" hidden>Pause</button>
+          <div class="film-rail" role="group" aria-label="Parts of the film">
+            <button type="button" aria-current="true">Noise and colour</button>
+            <button type="button" aria-current="false">Four times the size</button>
+            <button type="button" aria-current="false">Night photo</button>
+          </div>
+          <div class="film-note">
+            <p class="ty-small num">For macOS, Windows and Linux. Version <span data-version>v0.6.2-beta</span>.</p>
+            <div class="hero-links">
+              <a class="tlink" href="#new">New in 0.7 <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="tlink" href="demo/">Try it in your browser <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </div>
         </div>
       </div>
