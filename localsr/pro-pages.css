@@ -1,0 +1,83 @@
+/* Sub-pages: the look of the home page (pro.css) for the pages that still take their layout from styles.css.
+   Loaded after styles.css. The header and footer are written by tools/apply_chrome.py. Light and dark follow
+   the system; the header switch sets data-theme on <html>. Page-specific work goes into pages-docs.css and
+   pages-product.css, not here. */
+:root{
+  color-scheme: light dark;
+  --stage:#f4f4f5; --base:#ffffff; --panel:#f4f4f5; --chrome:#ffffff; --raised:#ffffff; --hover:#ececee;
+  --text:#111113; --body:#2b2b30; --secondary:#56565e; --tertiary:#6c6c75;
+  --border:rgba(17,17,19,.10); --border-strong:rgba(17,17,19,.20);
+  --accent:#111113; --accent-hi:#000000; --mark:#111113; --focus:rgba(17,17,19,.72); --warning:#8a5a00;
+  --on-accent:#ffffff; --header-bg:rgba(255,255,255,.92);
+  --radius:10px; --radius-surface:14px;
+  --sans:"Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --link:#111113; --code-bg:#f4f4f5; --shadow:0 1px 2px rgba(17,17,19,.06), 0 8px 24px rgba(17,17,19,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --stage:#000000; --base:#0c0c0e; --panel:#161618; --chrome:#18181b; --raised:#1f1f23; --hover:#27272c;
+    --text:#f4f4f5; --body:#d6d6da; --secondary:#a3a3ab; --tertiary:#8d8d96;
+    --border:rgba(255,255,255,.11); --border-strong:rgba(255,255,255,.22);
+    --accent:#f4f4f5; --accent-hi:#ffffff; --mark:#f4f4f5; --focus:rgba(255,255,255,.72); --warning:#e2a94a;
+    --on-accent:#111113; --header-bg:rgba(12,12,14,.92);
+    --link:#f4f4f5; --code-bg:#18181b; --shadow:0 1px 0 rgba(255,255,255,.04); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --stage:#000000; --base:#0c0c0e; --panel:#161618; --chrome:#18181b; --raised:#1f1f23; --hover:#27272c;
+    --text:#f4f4f5; --body:#d6d6da; --secondary:#a3a3ab; --tertiary:#8d8d96;
+    --border:rgba(255,255,255,.11); --border-strong:rgba(255,255,255,.22);
+    --accent:#f4f4f5; --accent-hi:#ffffff; --mark:#f4f4f5; --focus:rgba(255,255,255,.72); --warning:#e2a94a;
+    --on-accent:#111113; --header-bg:rgba(12,12,14,.92);
+  --link:#f4f4f5; --code-bg:#18181b; --shadow:0 1px 0 rgba(255,255,255,.04); color-scheme:dark;
+}
+:root[data-theme="light"]{ color-scheme:light; }
+html{ scroll-padding-top:76px; }
+body{ background:var(--base); color:var(--body); font-family:var(--sans); }
+h1, h2, h3, h4{ font-weight:550; letter-spacing:-0.012em; color:var(--text); }
+.btn{ border-radius:999px; }
+.btn-primary, .btn-primary:hover{ color:var(--on-accent); }
+
+/* Header */
+.ph{ position:sticky; top:0; z-index:20; background:var(--header-bg); border-bottom:1px solid var(--border); -webkit-backdrop-filter:saturate(140%) blur(10px); backdrop-filter:saturate(140%) blur(10px); }
+.ph-row{ min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.ph-brand{ display:inline-flex; align-items:center; gap:9px; font-size:16px; font-weight:600; color:var(--text); text-decoration:none; white-space:nowrap; }
+.ph-nav{ display:flex; align-items:center; gap:30px; }
+.ph-nav a, .ph-quiet{ font-size:14.5px; color:var(--secondary); text-decoration:none; white-space:nowrap; padding-block:4px; border-bottom:1px solid transparent; transition:color 150ms ease; }
+.ph-nav a:hover, .ph-quiet:hover{ color:var(--text); }
+.ph-nav a[aria-current="page"]{ color:var(--text); border-bottom-color:var(--text); }
+.ph-end{ display:flex; align-items:center; gap:14px; }
+.ph-theme{ width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:999px; background:transparent; color:var(--text); cursor:pointer; }
+.ph-theme:hover{ background:var(--hover); }
+.ph-theme .ic-sun{ display:none; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .ph-theme .ic-sun{ display:block; } :root:not([data-theme="light"]) .ph-theme .ic-moon{ display:none; } }
+:root[data-theme="dark"] .ph-theme .ic-sun{ display:block; } :root[data-theme="dark"] .ph-theme .ic-moon{ display:none; }
+.ph-dl{ display:inline-flex; align-items:center; height:36px; padding-inline:18px; border-radius:999px; background:var(--accent); color:var(--on-accent); font-size:14px; font-weight:500; text-decoration:none; white-space:nowrap; }
+.ph-dl:hover{ background:var(--accent-hi); }
+.ph-menu{ display:none; position:relative; }
+.ph-menu summary{ list-style:none; cursor:pointer; font-size:14.5px; color:var(--text); padding:6px 4px; }
+.ph-menu summary::-webkit-details-marker{ display:none; }
+.ph-menu nav{ position:absolute; right:0; top:calc(100% + 10px); min-width:230px; display:flex; flex-direction:column; padding:8px; border:1px solid var(--border-strong); border-radius:14px; background:var(--chrome); box-shadow:var(--shadow); }
+.ph-menu nav a{ padding:9px 12px; border-radius:8px; color:var(--text); text-decoration:none; font-size:15px; }
+.ph-menu nav a:hover, .ph-menu nav a[aria-current="page"]{ background:var(--hover); }
+.ph :focus-visible, .pf :focus-visible{ outline:2px solid var(--focus); outline-offset:3px; border-radius:6px; }
+@media (max-width:900px){ .ph-nav, .ph-quiet{ display:none; } .ph-menu{ display:block; } }
+
+/* Footer */
+.pf{ margin-top:96px; padding-block:56px 32px; background:var(--panel); border-top:1px solid var(--border); color:var(--secondary); font-size:14.5px; }
+.pf-grid{ display:grid; grid-template-columns:1.4fr repeat(3, minmax(0, 1fr)); gap:40px 32px; }
+.pf-brand{ display:flex; flex-direction:column; gap:10px; }
+.pf-brand p{ margin:0; font-size:14px; color:var(--tertiary); max-width:26ch; }
+.pf-col{ display:flex; flex-direction:column; gap:9px; min-width:0; }
+.pf-h{ font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--tertiary); margin-bottom:4px; }
+.pf-col a{ color:var(--secondary); text-decoration:none; }
+.pf-col a:hover, .pf-col a[aria-current="page"]{ color:var(--text); }
+.pf-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:13.5px; color:var(--tertiary); }
+.pf-bottom a{ color:inherit; }
+@media (max-width:800px){ .pf-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); } .pf-brand{ grid-column:1 / -1; } }
+
+/* Held blocks (not shipped): hidden by default, shown on localhost with ?preview=held */
+[data-state="held"][hidden]{ display:none !important; }
+.held-shown{ position:relative; outline:1.5px dashed var(--border-strong); outline-offset:6px; border-radius:10px; }
+.held-shown::before{ content:"Held · " attr(data-hold); display:block; width:max-content; max-width:100%; margin-bottom:10px; padding:2px 8px; border-radius:999px; background:var(--text); color:var(--base); font-family:var(--mono); font-size:11.5px; }

@@ -6,21 +6,26 @@
   <meta name="description" content="What's new in LocalSR 0.4: more hardware, comparing results and videos, updates on every system, and a reliability and interface pass.">
   <link rel="canonical" href="https://herrei.github.io/localsr/whats-new/">
   <meta property="og:type" content="website"><meta property="og:site_name" content="LocalSR"><meta property="og:title" content="What's new in LocalSR 0.4"><meta property="og:description" content="More hardware, comparing results and videos, updates on every system, and a reliability and interface pass."><meta property="og:url" content="https://herrei.github.io/localsr/whats-new/"><meta property="og:image" content="https://herrei.github.io/localsr/assets/og.png"><meta property="og:image:alt" content="LocalSR. Image and video restoration, on your computer."><meta property="og:image:width" content="1738"><meta property="og:image:height" content="905">
-  <link rel="icon" type="image/png" href="../../assets/favicon.png"><link rel="stylesheet" href="../../styles.css"><!-- fonts:preview:start (localhost preview only; replaced by self-hosted files before publishing) --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap"><!-- fonts:preview:end --><link rel="stylesheet" href="../../pro-bridge.css">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png"><link rel="stylesheet" href="../../styles.css"><!-- fonts:preview:start (localhost preview only; replaced by self-hosted files before publishing) --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap"><!-- fonts:preview:end --><!-- chrome:head:start -->
+<link rel="stylesheet" href="../../pro-pages.css"><link rel="stylesheet" href="../../pages-docs.css"><script src="../../pro-chrome.js" defer></script>
+<!-- chrome:head:end -->
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="logo" href="../../" aria-label="LocalSR home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ece9df" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="#e0603f"/></svg><span>LocalSR</span></a>
-    <nav class="nav" aria-label="Main"><a href="../../">Desktop app</a><a href="../../phone/">Mobile app</a><a href="../../models/">Models</a><a href="../../guide/">Guide</a><a href="../../help/">Help</a></nav>
-    <div class="header-end">
-      <a class="nav-quiet" href="https://github.com/HerRei/local-upscale">GitHub</a>
-      <a class="btn btn-small" href="../../download/">Download</a>
-      <details class="menu"><summary>Menu</summary><nav aria-label="Main, small screens"><a href="../../download/">Download</a><a href="../../">Desktop app</a><a href="../../phone/">Mobile app</a><a href="../../models/">Models</a><a href="../../guide/">Guide</a><a href="../../help/">Help</a><a href="../../demo/">Demo</a><a href="../../compatibility/">Compatibility</a><a href="../../compare/">vs Upscayl</a><a href="../../release-notes/">Release notes</a><a href="https://github.com/HerRei/local-upscale">GitHub</a></nav></details>
+<!-- chrome:header:start -->
+<header class="ph">
+  <div class="wrap ph-row">
+    <a class="ph-brand" href="../../" aria-label="LocalSR home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg><span>LocalSR</span></a>
+    <nav class="ph-nav" aria-label="Main"><a href="../../">Desktop app</a><a href="../../phone/">Mobile app</a><a href="../../models/">Models</a><a href="../../guide/">Guide</a><a href="../../help/">Help</a></nav>
+    <div class="ph-end">
+      <a class="ph-quiet" href="https://github.com/HerRei/local-upscale">GitHub</a>
+      <button type="button" class="ph-theme" data-theme-toggle aria-label="Switch between light and dark" hidden><svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <a class="ph-dl" href="../../download/">Download</a>
+      <details class="ph-menu"><summary>Menu</summary><nav aria-label="Main, small screens"><a href="../../">Desktop app</a><a href="../../phone/">Mobile app</a><a href="../../models/">Models</a><a href="../../guide/">Guide</a><a href="../../help/">Help</a><a href="../../download/">Download</a><a href="../../demo/">Try it in your browser</a><a href="../../compatibility/">Compatibility</a><a href="../../release-notes/">Release notes</a><a href="https://github.com/HerRei/local-upscale">GitHub</a></nav></details>
     </div>
   </div>
 </header>
+<!-- chrome:header:end -->
 <main id="main" class="wrap"><header class="document-hero"><p class="micro">LocalSR / Release notes</p><h1>What's new <em>in 0.4.</em></h1><p>LocalSR 0.4.0-beta is out, the first public release since 0.3.0. It brings support for more hardware, updates on every system, comparison of saved results including videos, and a pass over reliability and the interface.</p></header>
     <div class="document-layout"><aside class="document-aside"><nav aria-label="On this page"><a href="#compare">Compare your results</a><a href="#interface">A calmer interface</a><a href="#hardware">More hardware</a><a href="#video">Video</a><a href="#safety">Safer by default</a><a href="#updates">Updates everywhere</a><a href="#limitations">What to know before updating</a></nav></aside>
       <div class="document-body">
@@ -34,12 +39,15 @@
       </div>
     </div>
   </main>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand"><a class="logo" href="../../" aria-label="LocalSR home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ece9df" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="#e0603f"/></svg><span>LocalSR</span></a><p>Image and video restoration, on your computer. Free and open source for macOS, Windows and Linux.</p><p>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a>.</p></div>
-    <nav aria-label="Get LocalSR"><p class="footer-head">Get LocalSR</p><a href="../../download/">Download</a><a href="../../phone/">Mobile app</a><a href="../../demo/">Try it in your browser</a><a href="../../release-notes/">Release notes</a><a href="../../SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a><a href="../../compare/">LocalSR vs Upscayl</a></nav>
-    <nav aria-label="Docs"><p class="footer-head">Docs</p><a href="../../help/">Help</a><a href="../../guide/">User guide</a><a href="../../models/">Models</a><a href="../../models/which/">Which model for which photo</a><a href="../../compatibility/">Compatibility</a><a href="../../help/#custom-model">Add your own model</a></nav>
-    <nav aria-label="About"><p class="footer-head">About</p><a href="../../support/">Support</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="../../press/">Press</a><a href="../../about-the-image/">About the examples</a></nav>
+<!-- chrome:footer:start -->
+<footer class="pf">
+  <div class="wrap">
+    <div class="pf-grid">
+      <div class="pf-brand"><span class="ph-brand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg><span>LocalSR</span></span><p>Image and video restoration, on your computer.</p></div>
+      <nav class="pf-col" aria-label="Get LocalSR"><span class="pf-h">Get LocalSR</span><a href="../../download/">Download</a><a href="../../phone/">Mobile app</a><a href="../../demo/">Try it in your browser</a><a href="../../release-notes/">Release notes</a><a href="../../SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a></nav><nav class="pf-col" aria-label="Docs"><span class="pf-h">Docs</span><a href="../../help/">Help</a><a href="../../guide/">User guide</a><a href="../../models/">Models</a><a href="../../models/which/">Which model for which photo</a><a href="../../compatibility/">Compatibility</a><a href="../../help/#custom-model">Add your own model</a><a href="../../compare/">LocalSR vs Upscayl</a></nav><nav class="pf-col" aria-label="About"><span class="pf-h">About</span><a href="../../support/">Support</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="../../press/">Press</a><a href="../../about-the-image/">About the examples</a></nav>
+    </div>
+    <div class="pf-bottom"><span>LocalSR · MIT licence</span><span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span></div>
   </div>
 </footer>
+<!-- chrome:footer:end -->
 <script src="../../site.js" defer></script><script src="../../count.js" defer></script></body></html>
