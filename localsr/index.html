@@ -67,8 +67,8 @@
     <div class="subnav">
       <a class="nav-a" href="#overview">Meet LocalSR</a>
       <a class="nav-a" href="#examples">Examples</a>
-      <a class="nav-a" href="#new">New in 0.7</a>
       <a class="nav-a" href="#tools">Tools</a>
+      <a class="nav-a" href="#new">New in 0.7</a>
       <a class="nav-a" href="#models">Models</a>
       <a class="nav-a" href="#price">Price</a>
       <a class="nav-a" href="#download">Download</a>
@@ -87,6 +87,7 @@
           <img class="film-l film-a" src="assets/pro/film/fox-camera.webp" width="1600" height="833" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%">
           <img class="film-l film-b" src="assets/pro/film/fox-denoised.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(0 100% 0 0)">
           <img class="film-l film-c" src="assets/pro/film/fox-colour.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(13% 51.5% 29% 22.5% round 8px)">
+          <video class="film-l film-v" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
           <div class="film-grid" hidden></div>
           <div class="film-veil"></div>
           <span class="film-edge"></span>
@@ -210,171 +211,8 @@
       </div>
     </section>
 
-    <!-- New in 0.7 -->
-    <section id="new" class="sec sf-tint">
-      <div class="wrap">
-        <div class="g12" style="align-items: start; row-gap: 32px">
-          <div class="c1-5 new-text rv">
-            <span class="ty-label faint">New in 0.7</span>
-            <h2 class="ty-h2">Tick what is wrong.<br>LocalSR plans the rest.</h2>
-            <p class="ty-lead">Pick fixes in a list, see the plan and output at a glance, and open settings where you need them.</p>
-            <a class="tlink" href="release-notes/">All changes in the release notes <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-          <div class="c7-12 card-raised new-card rv i1">
-            <span class="ty-label faint rs-title">The Enhance panel</span>
-            <dl class="rs rs-ledger">
-              <div><dt>Fix</dt><dd>Blur · JPEG artifacts · Noise · Colour</dd></div>
-              <div><dt>Fix, on video</dt><dd>De-flicker <span class="tag-labs">Labs</span></dd></div>
-              <div><dt>Size</dt><dd>Same · 2× · 3× · 4×</dd></div>
-              <div><dt>Quality</dt><dd>Quick or Best</dd></div>
-              <div><dt>Plan</dt><dd>Noise → Upscale 4×</dd></div>
-              <div><dt>Output</dt><dd>PNG · Desktop</dd></div>
-            </dl>
-            <p class="ty-small faint new-note">Plan and Output show one example.</p>
-          </div>
-        </div>
-
-        <figure class="slot slot-window" data-feature="panel-capture" data-state="held" data-hold="Held: the 0.7 window captures, light and dark, are not made yet" hidden>
-          <div class="slot-box">
-            <p class="ty-h4">The LocalSR 0.7 window</p>
-            <p class="ty-small muted">Two captures, light and dark, 2760 × 1722. The same photo in both, one fix ticked, the plan line visible.</p>
-          </div>
-          <figcaption class="ty-small muted">Light or dark. On a Mac, buttons take your accent colour, and the colour-blind palette is easier to tell apart.</figcaption>
-        </figure>
-
-        <div class="stats new-stats rv">
-          <div>
-            <div class="ty-h2 num">1.26×</div>
-            <p><strong>Half precision, where it is safe.</strong> Real-ESRGAN runs 1.26× as fast on a MacBook Pro M1 Pro, LocalSR’s own models 1.20×, SPAN 1.18×. A model switches only where its result matches full precision to 45 dB PSNR or better. HAT and PLKSR do not switch.</p>
-          </div>
-          <div data-feature="speed-start" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
-            <div class="ty-h2 num">79 ms</div>
-            <p><strong>Ready sooner.</strong> The engine is ready 79 ms after it starts. In 0.6 it took 1,670 ms.</p>
-          </div>
-          <div data-feature="speed-batch" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
-            <div class="ty-h2 num">8.2 s</div>
-            <p><strong>Batches finish sooner.</strong> Six photos at 2048 px, saved, in 8.2 s. In 0.6 the same batch took 9.5 s. Saving now overlaps with processing.</p>
-          </div>
-        </div>
-
-        <div class="also rv">
-          <div><h3 class="ty-h4">16-bit output</h3><p>PNG and TIFF results in 16 bits per channel, with the colour profile of the source kept.</p></div>
-          <div><h3 class="ty-h4">A closer look</h3><p>Zooming in shows the result at its full resolution. In the video compare view, the original and the result play together.</p></div>
-          <div><h3 class="ty-h4">Stop without losing work</h3><p>Stop a batch, and LocalSR keeps the photos that are already finished.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sweep and Stays on this computer -->
-    <section class="sweep sf-ink">
-      <div class="sweep-stage">
-        <div class="media sweep-frame" data-split>
-          <img class="fill" src="assets/pro/sweep-butterfly.webp" width="2400" height="1350" alt="A phone photo of a butterfly, upscaled four times" loading="lazy" decoding="async">
-          <img class="fill split-before sweep-before" src="assets/pro/sweep-butterfly-input.jpg" width="768" height="432" alt="" loading="lazy" decoding="async">
-          <span class="chip chip-tl">Before</span>
-          <span class="chip chip-tr">After</span>
-          <input class="split-range" type="range" min="0" max="100" step="2" value="50" aria-label="Move the line between before and after">
-          <div class="split-line sweep-line" aria-hidden="true"><span class="split-knob"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="#111113" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        </div>
-        <div class="g12 sweep-row">
-          <p class="ty-display sweep-w">Four times the size.</p>
-          <dl class="rs rs-inline">
-            <div><dt>Task</dt><dd>Upscale ×4, Best</dd></div>
-            <div><dt>Model</dt><dd>RealPLKSR ×4 NomosWebPhoto</dd></div>
-            <div><dt>Size</dt><dd>768 × 1024 → 3072 × 4096</dd></div>
-            <div><dt>Ran on</dt><dd>MacBook Pro M1 Pro, 9.2 s</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sf-ink stays">
-      <div class="wrap"><hr class="rule"></div>
-      <div class="wrap g12" style="align-items: start; row-gap: 32px">
-        <div class="c1-5 rv" style="display: flex; flex-direction: column; gap: 16px">
-          <h2 id="stays" class="ty-h2">Stays on this computer.</h2>
-          <p class="ty-lead">The butterfly above was upscaled twice in October: once as usual, once with all network access denied. Both runs wrote the same file. Models download once, from their pinned source, when a task first needs them.</p>
-          <p class="ty-small muted">LocalSR checks for updates when it starts and sends an anonymous count with that check: app version, platform and channel, no identifiers. You can turn both off. <a href="privacy/">Privacy</a></p>
-        </div>
-        <div class="c7-12 card-raised rv i1" tabindex="0" role="region" aria-label="Offline verification runs" style="padding: 8px 24px; overflow-x: auto">
-          <table class="runs">
-            <thead><tr><th scope="col">Run</th><th scope="col">Network</th><th scope="col" class="r">Time</th><th scope="col">SHA-256 of the result</th></tr></thead>
-            <tbody>
-              <tr><td>First run</td><td>Allowed</td><td class="r">9.2 s</td><td class="h">29e18560…70512008</td></tr>
-              <tr><td>Second run</td><td>All access denied</td><td class="r">10.0 s</td><td class="h">29e18560…70512008</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tools -->
-    <section id="tools" class="sec">
-      <div class="wrap">
-        <div class="g12" style="row-gap: 32px">
-          <div class="c1-4 tools-side rv">
-            <h2 class="ty-h2">Small, noisy, old.<br>Made usable again.</h2>
-            <a class="tlink" href="compare/">LocalSR vs Upscayl <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-          <div class="c6-12 feat">
-            <div class="rv">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M4 4l7 7M20 20l-7-7"/></svg></span>
-              <h3 class="ty-h4">Up to 4×</h3>
-              <p>Enlarge photos and artwork by 2×, 3× or 4×. Quick is a good start; Best spends more time on photo detail.</p>
-            </div>
-            <div class="rv i1">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></span>
-              <h3 class="ty-h4">Fix first <span class="tag-new">New</span></h3>
-              <p>Tick Blur, JPEG artifacts, Noise or Colour. Each one is repaired at the original size, before the photo is enlarged. Or keep the size and only repair.</p>
-            </div>
-            <div class="rv i2">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
-              <h3 class="ty-h4">Video <span class="tag-labs">Labs</span></h3>
-              <p>Frame by frame, with the source timing, rotation and audio kept. Fine detail can flicker, and long clips take hours.</p>
-            </div>
-            <div class="rv i3">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></svg></span>
-              <h3 class="ty-h4">Edit with a prompt <span class="tag-labs">Experimental</span></h3>
-              <p>Describe the change, and FLUX.2 klein or Qwen Image Edit makes a new image. The original stays as it was.</p>
-            </div>
-            <div class="rv i4">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
-              <h3 class="ty-h4">Whole folders</h3>
-              <p>A folder or a queue, saved as a recipe. JPEG, PNG, WebP, TIFF, AVIF, camera RAW, and HEIC on a Mac.</p>
-            </div>
-            <div class="rv i5">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 14v5h14v-5"/></svg></span>
-              <h3 class="ty-h4">Your own models</h3>
-              <p>Load a model file you trust, for example from OpenModelDB, under Your own file. <a href="help/#custom-model">Watch the tutorial</a></p>
-            </div>
-          </div>
-        </div>
-        <ul class="held-list" data-held-container hidden>
-          <li data-feature="downloads-panel" data-state="held" data-hold="In progress, not merged yet" hidden><strong>Downloads in one place</strong><span>Model downloads in the app, with names, size and time left.</span></li>
-          <li data-feature="edit-expert" data-state="held" data-hold="In progress, not merged yet" hidden><strong>Edit expert options</strong><span>Memory budget, fit size and VRAM limit for image editing.</span></li>
-          <li data-feature="video-stabilise" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Stabilisation (#190)</strong><span>OpenCV, classic.</span></li>
-          <li data-feature="video-deinterlace" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Deinterlace</strong><span>FFmpeg bwdif or yadif.</span></li>
-          <li data-feature="video-trim" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Trim, crop, rotate</strong><span>Video.</span></li>
-          <li data-feature="video-ivtc" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Inverse telecine and frame-rate conversion</strong><span>Video.</span></li>
-          <li data-feature="video-pro-export" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Pro export</strong><span>ProRes, DNxHR, 10-bit, TIFF and EXR sequences.</span></li>
-          <li data-feature="video-pause-resume" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Pause and resume</strong><span>Also after a crash.</span></li>
-          <li data-feature="video-grain" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Grain and film look</strong><span>Video.</span></li>
-          <li data-feature="video-temporal-deblur" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Temporal deblur</strong><span>Video.</span></li>
-          <li data-feature="masks" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Masks per fix</strong><span>Wave 3.</span></li>
-          <li data-feature="colour-management" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Colour management</strong><span>ICC, wide gamut, 16-bit end to end.</span></li>
-          <li data-feature="labs-creative" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Creative upscaling</strong><span>Labs. SeedVR2 3B, Apache.</span></li>
-          <li data-feature="labs-hdr" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>SDR to HDR</strong><span>Labs.</span></li>
-          <li data-feature="labs-text" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Text and plate recovery</strong><span>Labs.</span></li>
-          <li data-feature="cli" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>The localsr command line</strong><span>Workflow.</span></li>
-          <li data-feature="presets" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Presets</strong><span>Workflow.</span></li>
-          <li data-feature="lightroom" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Lightroom and Photoshop</strong><span>Workflow.</span></li>
-          <li data-feature="own-domain-models" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Own special-domain models (#192)</strong><span>Training is running.</span></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- Before and after wall -->
-    <section id="wall" class="sec pt0">
+    <section id="wall" class="sec">
       <div class="wrap">
         <div class="wall-head rv">
           <h2 class="ty-h2">Before and after</h2>
@@ -541,6 +379,169 @@
             <div class="slot-box"><p class="ty-h4">Object, scratch and dust removal</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
             <figcaption class="dr-cap"><span class="ty-ui">Object, scratch and dust removal with a mask brush</span><span class="ty-small faint">LaMa licence disputed</span></figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sweep and Stays on this computer -->
+    <section class="sweep sf-ink">
+      <div class="sweep-stage">
+        <div class="media sweep-frame" data-split>
+          <img class="fill" src="assets/pro/sweep-butterfly.webp" width="2400" height="1350" alt="A phone photo of a butterfly, upscaled four times" loading="lazy" decoding="async">
+          <img class="fill split-before sweep-before" src="assets/pro/sweep-butterfly-input.jpg" width="768" height="432" alt="" loading="lazy" decoding="async">
+          <span class="chip chip-tl">Before</span>
+          <span class="chip chip-tr">After</span>
+          <input class="split-range" type="range" min="0" max="100" step="2" value="50" aria-label="Move the line between before and after">
+          <div class="split-line sweep-line" aria-hidden="true"><span class="split-knob"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="#111113" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </div>
+        <div class="g12 sweep-row">
+          <p class="ty-display sweep-w">Four times the size.</p>
+          <dl class="rs rs-inline">
+            <div><dt>Task</dt><dd>Upscale ×4, Best</dd></div>
+            <div><dt>Model</dt><dd>RealPLKSR ×4 NomosWebPhoto</dd></div>
+            <div><dt>Size</dt><dd>768 × 1024 → 3072 × 4096</dd></div>
+            <div><dt>Ran on</dt><dd>MacBook Pro M1 Pro, 9.2 s</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sf-ink stays">
+      <div class="wrap"><hr class="rule"></div>
+      <div class="wrap g12" style="align-items: start; row-gap: 32px">
+        <div class="c1-5 rv" style="display: flex; flex-direction: column; gap: 16px">
+          <h2 id="stays" class="ty-h2">Stays on this computer.</h2>
+          <p class="ty-lead">The butterfly above was upscaled twice in October: once as usual, once with all network access denied. Both runs wrote the same file. Models download once, from their pinned source, when a task first needs them.</p>
+          <p class="ty-small muted">LocalSR checks for updates when it starts and sends an anonymous count with that check: app version, platform and channel, no identifiers. You can turn both off. <a href="privacy/">Privacy</a></p>
+        </div>
+        <div class="c7-12 card-raised rv i1" tabindex="0" role="region" aria-label="Offline verification runs" style="padding: 8px 24px; overflow-x: auto">
+          <table class="runs">
+            <thead><tr><th scope="col">Run</th><th scope="col">Network</th><th scope="col" class="r">Time</th><th scope="col">SHA-256 of the result</th></tr></thead>
+            <tbody>
+              <tr><td>First run</td><td>Allowed</td><td class="r">9.2 s</td><td class="h">29e18560…70512008</td></tr>
+              <tr><td>Second run</td><td>All access denied</td><td class="r">10.0 s</td><td class="h">29e18560…70512008</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section id="tools" class="sec">
+      <div class="wrap">
+        <div class="g12" style="row-gap: 32px">
+          <div class="c1-4 tools-side rv">
+            <h2 class="ty-h2">Small, noisy, old.<br>Made usable again.</h2>
+            <a class="tlink" href="compare/">LocalSR vs Upscayl <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="c6-12 feat">
+            <div class="rv">
+              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M4 4l7 7M20 20l-7-7"/></svg></span>
+              <h3 class="ty-h4">Up to 4×</h3>
+              <p>Enlarge photos and artwork by 2×, 3× or 4×. Quick is a good start; Best spends more time on photo detail.</p>
+            </div>
+            <div class="rv i1">
+              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></span>
+              <h3 class="ty-h4">Fix first <span class="tag-new">New</span></h3>
+              <p>Tick Blur, JPEG artifacts, Noise or Colour. Each one is repaired at the original size, before the photo is enlarged. Or keep the size and only repair.</p>
+            </div>
+            <div class="rv i2">
+              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
+              <h3 class="ty-h4">Video <span class="tag-labs">Labs</span></h3>
+              <p>Frame by frame, with the source timing, rotation and audio kept. Fine detail can flicker, and long clips take hours.</p>
+            </div>
+            <div class="rv i3">
+              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></svg></span>
+              <h3 class="ty-h4">Edit with a prompt <span class="tag-labs">Experimental</span></h3>
+              <p>Describe the change, and FLUX.2 klein or Qwen Image Edit makes a new image. The original stays as it was.</p>
+            </div>
+            <div class="rv i4">
+              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+              <h3 class="ty-h4">Whole folders</h3>
+              <p>A folder or a queue, saved as a recipe. JPEG, PNG, WebP, TIFF, AVIF, camera RAW, and HEIC on a Mac.</p>
+            </div>
+            <div class="rv i5">
+              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 14v5h14v-5"/></svg></span>
+              <h3 class="ty-h4">Your own models</h3>
+              <p>Load a model file you trust, for example from OpenModelDB, under Your own file. <a href="help/#custom-model">Watch the tutorial</a></p>
+            </div>
+          </div>
+        </div>
+        <ul class="held-list" data-held-container hidden>
+          <li data-feature="downloads-panel" data-state="held" data-hold="In progress, not merged yet" hidden><strong>Downloads in one place</strong><span>Model downloads in the app, with names, size and time left.</span></li>
+          <li data-feature="edit-expert" data-state="held" data-hold="In progress, not merged yet" hidden><strong>Edit expert options</strong><span>Memory budget, fit size and VRAM limit for image editing.</span></li>
+          <li data-feature="video-stabilise" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Stabilisation (#190)</strong><span>OpenCV, classic.</span></li>
+          <li data-feature="video-deinterlace" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Deinterlace</strong><span>FFmpeg bwdif or yadif.</span></li>
+          <li data-feature="video-trim" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Trim, crop, rotate</strong><span>Video.</span></li>
+          <li data-feature="video-ivtc" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Inverse telecine and frame-rate conversion</strong><span>Video.</span></li>
+          <li data-feature="video-pro-export" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Pro export</strong><span>ProRes, DNxHR, 10-bit, TIFF and EXR sequences.</span></li>
+          <li data-feature="video-pause-resume" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Pause and resume</strong><span>Also after a crash.</span></li>
+          <li data-feature="video-grain" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Grain and film look</strong><span>Video.</span></li>
+          <li data-feature="video-temporal-deblur" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Temporal deblur</strong><span>Video.</span></li>
+          <li data-feature="masks" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Masks per fix</strong><span>Wave 3.</span></li>
+          <li data-feature="colour-management" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Colour management</strong><span>ICC, wide gamut, 16-bit end to end.</span></li>
+          <li data-feature="labs-creative" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Creative upscaling</strong><span>Labs. SeedVR2 3B, Apache.</span></li>
+          <li data-feature="labs-hdr" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>SDR to HDR</strong><span>Labs.</span></li>
+          <li data-feature="labs-text" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Text and plate recovery</strong><span>Labs.</span></li>
+          <li data-feature="cli" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>The localsr command line</strong><span>Workflow.</span></li>
+          <li data-feature="presets" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Presets</strong><span>Workflow.</span></li>
+          <li data-feature="lightroom" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Lightroom and Photoshop</strong><span>Workflow.</span></li>
+          <li data-feature="own-domain-models" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Own special-domain models (#192)</strong><span>Training is running.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- New in 0.7 -->
+    <section id="new" class="sec sf-tint">
+      <div class="wrap">
+        <div class="g12" style="align-items: start; row-gap: 32px">
+          <div class="c1-5 new-text rv">
+            <span class="ty-label faint">New in 0.7</span>
+            <h2 class="ty-h2">Tick what is wrong.<br>LocalSR plans the rest.</h2>
+            <p class="ty-lead">Pick fixes in a list, see the plan and output at a glance, and open settings where you need them.</p>
+            <a class="tlink" href="release-notes/">All changes in the release notes <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="c7-12 card-raised new-card rv i1">
+            <span class="ty-label faint rs-title">The Enhance panel</span>
+            <dl class="rs rs-ledger">
+              <div><dt>Fix</dt><dd>Blur · JPEG artifacts · Noise · Colour</dd></div>
+              <div><dt>Fix, on video</dt><dd>De-flicker <span class="tag-labs">Labs</span></dd></div>
+              <div><dt>Size</dt><dd>Same · 2× · 3× · 4×</dd></div>
+              <div><dt>Quality</dt><dd>Quick or Best</dd></div>
+              <div><dt>Plan</dt><dd>Noise → Upscale 4×</dd></div>
+              <div><dt>Output</dt><dd>PNG · Desktop</dd></div>
+            </dl>
+            <p class="ty-small faint new-note">Plan and Output show one example.</p>
+          </div>
+        </div>
+
+        <figure class="slot slot-window" data-feature="panel-capture" data-state="held" data-hold="Held: the 0.7 window captures, light and dark, are not made yet" hidden>
+          <div class="slot-box">
+            <p class="ty-h4">The LocalSR 0.7 window</p>
+            <p class="ty-small muted">Two captures, light and dark, 2760 × 1722. The same photo in both, one fix ticked, the plan line visible.</p>
+          </div>
+          <figcaption class="ty-small muted">Light or dark. On a Mac, buttons take your accent colour, and the colour-blind palette is easier to tell apart.</figcaption>
+        </figure>
+
+        <div class="stats new-stats rv">
+          <div>
+            <div class="ty-h2 num">1.26×</div>
+            <p><strong>Half precision, where it is safe.</strong> Real-ESRGAN runs 1.26× as fast on a MacBook Pro M1 Pro, LocalSR’s own models 1.20×, SPAN 1.18×. A model switches only where its result matches full precision to 45 dB PSNR or better. HAT and PLKSR do not switch.</p>
+          </div>
+          <div data-feature="speed-start" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
+            <div class="ty-h2 num">79 ms</div>
+            <p><strong>Ready sooner.</strong> The engine is ready 79 ms after it starts. In 0.6 it took 1,670 ms.</p>
+          </div>
+          <div data-feature="speed-batch" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
+            <div class="ty-h2 num">8.2 s</div>
+            <p><strong>Batches finish sooner.</strong> Six photos at 2048 px, saved, in 8.2 s. In 0.6 the same batch took 9.5 s. Saving now overlaps with processing.</p>
+          </div>
+        </div>
+
+        <div class="also rv">
+          <div><h3 class="ty-h4">16-bit output</h3><p>PNG and TIFF results in 16 bits per channel, with the colour profile of the source kept.</p></div>
+          <div><h3 class="ty-h4">A closer look</h3><p>Zooming in shows the result at its full resolution. In the video compare view, the original and the result play together.</p></div>
+          <div><h3 class="ty-h4">Stop without losing work</h3><p>Stop a batch, and LocalSR keeps the photos that are already finished.</p></div>
         </div>
       </div>
     </section>

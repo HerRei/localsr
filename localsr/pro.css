@@ -188,6 +188,8 @@ body{margin:0}
 .film{ background:#000; color:#f4f4f5; }
 .film-stage{ position:relative; width:min(100%, calc(64svh * 1.92)); aspect-ratio:1600 / 833; margin-inline:auto; overflow:clip; background:#000; }
 .film-l{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; max-width:none; }
+.film-v{ opacity:0; transition:opacity 260ms ease; }
+.film-v.on{ opacity:1; }
 .film-grid{ position:absolute; inset:0; display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(2, 1fr); gap:3px; background:#000; }
 .film-grid span{ position:relative; overflow:hidden; }
 .film-grid img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; max-width:none; }

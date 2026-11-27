@@ -671,6 +671,22 @@
    "task": "Remove noise, colourise",
    "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0)",
    "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/fox-walk.mp4",
+   "role": "result",
+   "sha256": "e94c9eb6af67787f20fca2c10288af68d09a4ece3d209a2517388cd7ae1e4a90",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "A fox at night, walking on",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, the first 3.7 s (111 frames)",
+   "derived": "STAND-IN, not a LocalSR result as a whole. Brightness: every frame denoised by LocalSR (SCUNet). Colour: DDColor on the first frame and on the empty meadow only, then carried from frame to frame with optical flow (OpenCV DIS) outside LocalSR, graded like the still, H.264. Must not be published as a LocalSR feature.",
+   "task": "Remove noise (LocalSR); colour carried along the motion (outside LocalSR)",
+   "model": "SCUNet Color, real-image PSNR (Apache-2.0); DDColor-L (Apache-2.0) on two frames; OpenCV DIS optical flow",
+   "run": "SCUNet in the LocalSR engine on a Linux PC (Radeon VII), DDColor on its CPU, 2026-11-27/28; propagation and grade on the MacBook Pro M1 Pro (hero-loop-070/tests/propagate.py)"
   }
  ]
 }

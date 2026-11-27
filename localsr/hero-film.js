@@ -7,7 +7,7 @@
   if (!root) return;
   const $ = (s) => root.querySelector(s);
   const stage = $('.film-stage');
-  const A = $('.film-a'), B = $('.film-b'), C = $('.film-c');
+  const A = $('.film-a'), B = $('.film-b'), C = $('.film-c'), V = $('.film-v');
   const veil = $('.film-veil'), lens = $('.film-lens'), mag = $('.film-mag'), magImg = mag.querySelector('img');
   const edge = $('.film-edge'), grid = $('.film-grid'), cap = $('.film-cap'), btn = $('.film-pause');
   const BASE = 'assets/pro/film/';
@@ -33,7 +33,7 @@
   function place() {
     const g = geom();
     const x = g.vx < 1 ? (g.ox / (1 - g.vx)) * 100 : 50;
-    for (const el of [A, B, C]) el.style.objectPosition = `${x.toFixed(2)}% 50%`;
+    for (const el of [A, B, C, V]) el.style.objectPosition = `${x.toFixed(2)}% 50%`;
   }
   function pct(R) {
     const g = geom();
@@ -82,7 +82,7 @@
   async function cover() { veil.classList.add('on'); await sleep(360); }
   async function uncover() { await sleep(60); veil.classList.remove('on'); await sleep(380); }
   function reset() {
-    A.style.transform = ''; grid.hidden = true; mag.classList.remove('on'); edge.classList.remove('on');
+    A.style.transform = ''; grid.hidden = true; V.classList.remove('on'); if (!V.paused) V.pause(); mag.classList.remove('on'); edge.classList.remove('on');
     clip(B, FULL, 0); clip(C, FULL, 0);
   }
 
@@ -110,7 +110,30 @@
     lens.classList.add('instant');
     await tween(1300, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
     lens.classList.add('out');
-    await sleep(2400);
+    await sleep(1100);
+    // Stand-in, not a LocalSR feature yet: colour decided on one frame and carried along the motion.
+    const played = await playClip('fox-walk.mp4', 'The clip runs on. Colour carried from one frame along the motion: a stand-in, LocalSR cannot do this yet.');
+    await sleep(played ? 900 : 1300);
+  }
+
+  async function playClip(name, text) {
+    try {
+      if (!V.src.endsWith(name)) { V.src = BASE + name; V.load(); }
+      if (V.readyState < 2) await Promise.race([new Promise((r) => V.addEventListener('loadeddata', r, { once: true })), new Promise((r) => setTimeout(r, 2500))]);
+      if (V.readyState < 2) return false;
+      V.currentTime = 0; say(text); V.classList.add('on');
+      let done = false; V.addEventListener('ended', () => { done = true; }, { once: true });
+      const t0 = performance.now();
+      await new Promise((resolve) => {
+        const tick = () => {
+          if (done || performance.now() - t0 > 20000) return resolve();
+          if (paused()) { if (!V.paused) V.pause(); } else if (V.paused) V.play().catch(() => { done = true; });
+          frame(tick);
+        };
+        tick();
+      });
+      return true;
+    } catch (error) { return false; }
   }
 
   // 2. Too small: a 480 x 250 copy grows to fill the frame, then LocalSR's own model takes over.
