@@ -1,0 +1,213 @@
+{
+  "note": "Images of the redesigned home page. Every result is real model output. See about-the-image/ for the examples that are older than this file.",
+  "verified": "2026-11-27: each file was compared pixel by pixel with its source (mean absolute difference at most 1.6 of 255; sweep-butterfly.webp 7.0 after resampling).",
+  "images": [
+    {
+      "file": "hero-swallowtail.webp",
+      "role": "result",
+      "sha256": "b751545e480c2614f44d16d812e02f5d447609fed7b169568469af43ae4b7162",
+      "pixels": [1536, 2048],
+      "subject": "A swallowtail on zinnias, Zhangjiajie",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/best/163_zhangjiajie_a-swallowtail-on-zinnias_2025-08-25.png",
+      "derived": "WebP copy made on 2026-11-27 for the design board; encoder settings not recorded",
+      "task": "Upscale ×4",
+      "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+      "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)"
+    },
+    {
+      "file": "hero-swallowtail-input.webp",
+      "role": "input",
+      "sha256": "349df186be4cef3d7dbeffba74b8f75e88f8e01f82d35cf4aa954ba41f8d7d78",
+      "pixels": [384, 512],
+      "subject": "A swallowtail on zinnias, Zhangjiajie",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/lr/163_zhangjiajie_a-swallowtail-on-zinnias_2025-08-25.png",
+      "derived": "384 × 512 web copy of the photo (512 px long side, JPEG 85, 4:2:0), saved as WebP"
+    },
+    {
+      "file": "noise-ceiling.webp",
+      "role": "result",
+      "sha256": "23f3365be1416758565d129e76cbaadd21cfcea4cec7c1aee1de31ce0780e0cb",
+      "pixels": [984, 564],
+      "subject": "Painted ceiling beams, Sony a6600 at ISO 6400",
+      "photo": "Hermes Reisner",
+      "source": "The 6000 × 4000 photo and result of the corridor run (assets/examples/provenance.json, entry corridor)",
+      "derived": "984 × 564 crop at 1:1; it contains the 752 × 564 crop of assets/examples/corridor-result.webp (corridor-input.png for the input) from x = 116",
+      "task": "Remove noise, same size",
+      "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
+      "run": "LocalSR 0.2.1 packaged engine, MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 117.5 s for the whole 6000 × 4000 photo"
+    },
+    {
+      "file": "noise-ceiling-input.webp",
+      "role": "input",
+      "sha256": "2b7f813c946ef16a15b9184fd8e82dd8f0d1a3ea0283ceec7945184e4deb8efd",
+      "pixels": [984, 564],
+      "subject": "Painted ceiling beams, Sony a6600 at ISO 6400",
+      "photo": "Hermes Reisner",
+      "source": "The 6000 × 4000 photo and result of the corridor run (assets/examples/provenance.json, entry corridor)",
+      "derived": "984 × 564 crop at 1:1; it contains the 752 × 564 crop of assets/examples/corridor-result.webp (corridor-input.png for the input) from x = 116"
+    },
+    {
+      "file": "night-batllo.webp",
+      "role": "result",
+      "sha256": "33411b1063370f456711f98801442e4881ca96bff5eadc280eb1a893bc751f35",
+      "pixels": [1536, 2048],
+      "subject": "Casa Batlló at night, Barcelona",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/best/83_barcelona_casa-batllo-at-night_2026-01-28.png",
+      "derived": "WebP copy made on 2026-11-27 for the design board; encoder settings not recorded",
+      "task": "Upscale ×4",
+      "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+      "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)"
+    },
+    {
+      "file": "night-batllo-input.webp",
+      "role": "input",
+      "sha256": "928b5558913e1a2e18ec587dfa620dedb055c7bedcae98c8f81337651aea1f84",
+      "pixels": [384, 512],
+      "subject": "Casa Batlló at night, Barcelona",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/lr/83_barcelona_casa-batllo-at-night_2026-01-28.png",
+      "derived": "384 × 512 web copy of the photo (512 px long side, JPEG 85, 4:2:0), saved as WebP"
+    },
+    {
+      "file": "sweep-butterfly.webp",
+      "role": "result",
+      "sha256": "aa9a3fe244280cdf5ca20170d457ed4cd711c1da273abc6018351df013136ff6",
+      "pixels": [2400, 1350],
+      "subject": "Westlicher Scheckenfalter on a scabious flower, phone photo",
+      "photo": "Hermes Reisner",
+      "source": "The 768 × 1024 photo and its 3072 × 4096 result (result SHA-256 29e185608e99fca9be746c833ab4a1dbc15db6018c1930798231b7a570512008; assets/examples/provenance.json, entry butterfly)",
+      "derived": "Crop x 0 to 3072, y 1152 to 2880, downscaled to 2400 × 1350",
+      "task": "Upscale ×4, Best",
+      "model": "RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+      "run": "LocalSR 0.2.1 packaged engine, MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 9.2 s for the whole 768 × 1024 photo; rerun with all network access denied gave a byte-identical file"
+    },
+    {
+      "file": "sweep-butterfly-input.jpg",
+      "role": "input",
+      "sha256": "3a797cf24fdf10ff900f631e3f0b537c62d5443b492dda0a943c6bc8c2b5d527",
+      "pixels": [768, 432],
+      "subject": "Westlicher Scheckenfalter on a scabious flower, phone photo",
+      "photo": "Hermes Reisner",
+      "source": "The 768 × 1024 photo and its 3072 × 4096 result (result SHA-256 29e185608e99fca9be746c833ab4a1dbc15db6018c1930798231b7a570512008; assets/examples/provenance.json, entry butterfly)",
+      "derived": "Crop x 0 to 768, y 288 to 720, saved as JPEG"
+    },
+    {
+      "file": "wall-station.webp",
+      "role": "result",
+      "sha256": "7f9215ceff26c8f27a0a8d723ffe81bf3947c59395f68bdf4ec89a46ddb5ad94",
+      "pixels": [1200, 1600],
+      "subject": "Basel station at blue hour",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/best/80_basel_the-station-at-blue-hour_2024-04-03.png",
+      "derived": "WebP copy made on 2026-11-27 for the design board; encoder settings not recorded; downscaled to 1200 × 1600",
+      "task": "Upscale ×4",
+      "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+      "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)"
+    },
+    {
+      "file": "wall-station-input.webp",
+      "role": "input",
+      "sha256": "990bfe121b88a5824d61e65db5c4002eff19b2ad52dcae5951326c55f782dfed",
+      "pixels": [384, 512],
+      "subject": "Basel station at blue hour",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/lr/80_basel_the-station-at-blue-hour_2024-04-03.png",
+      "derived": "384 × 512 web copy of the photo (512 px long side, JPEG 85, 4:2:0), saved as WebP"
+    },
+    {
+      "file": "wall-pagoda.webp",
+      "role": "result",
+      "sha256": "da18a35e47fea18cab1069de7c7dad2574c3b1cc1e8de8ac1048bc7c10a5abe2",
+      "pixels": [1536, 2048],
+      "subject": "A pagoda against the clouds, Tokyo",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/best/154_tokyo_a-pagoda-against-the-clouds_2025-08-21.png",
+      "derived": "WebP copy made on 2026-11-27 for the design board; encoder settings not recorded; stored sideways in the source set, rotated upright",
+      "task": "Upscale ×4",
+      "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+      "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)"
+    },
+    {
+      "file": "wall-pagoda-input.webp",
+      "role": "input",
+      "sha256": "53764e0199541a740c0274eec11cfb4a1bb7822ad4c9ce7ea69b2176246cd2a6",
+      "pixels": [384, 512],
+      "subject": "A pagoda against the clouds, Tokyo",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/lr/154_tokyo_a-pagoda-against-the-clouds_2025-08-21.png",
+      "derived": "384 × 512 web copy of the photo (512 px long side, JPEG 85, 4:2:0), saved as WebP; stored sideways in the source set, rotated upright"
+    },
+    {
+      "file": "wall-minster.webp",
+      "role": "result",
+      "sha256": "2cf013895448f475ad68705bf37955831c7df4af6d235538c0f85290bbee78e7",
+      "pixels": [1200, 1600],
+      "subject": "Basel Minster at blue hour",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/best/43_basel_the-muenster-at-blue-hour_2025-04-08.png",
+      "derived": "WebP copy made on 2026-11-27 for the design board; encoder settings not recorded; downscaled to 1200 × 1600; stored sideways in the source set, rotated upright",
+      "task": "Upscale ×4",
+      "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+      "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)"
+    },
+    {
+      "file": "wall-minster-input.webp",
+      "role": "input",
+      "sha256": "f19e9ad9846d9e2c0ef881573228922c6a9838df641aefed0dda896a533e996b",
+      "pixels": [384, 512],
+      "subject": "Basel Minster at blue hour",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/lr/43_basel_the-muenster-at-blue-hour_2025-04-08.png",
+      "derived": "384 × 512 web copy of the photo (512 px long side, JPEG 85, 4:2:0), saved as WebP; stored sideways in the source set, rotated upright"
+    },
+    {
+      "file": "wall-acela.webp",
+      "role": "result",
+      "sha256": "a71cf6ed219af0cc09dd12173fce05c18fca99e665fc6d2dd1aa82d424df75db",
+      "pixels": [1536, 2048],
+      "subject": "The Acela at South Station, Boston",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/best/92_boston_the-acela-at-south-station_2026-02-26.png",
+      "derived": "WebP copy made on 2026-11-27 for the design board; encoder settings not recorded",
+      "task": "Upscale ×4",
+      "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+      "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)"
+    },
+    {
+      "file": "wall-acela-input.webp",
+      "role": "input",
+      "sha256": "89817d87cc92c3c8eb6fd46abbe1198417314871d6b517338035bd50fa1341b7",
+      "pixels": [384, 512],
+      "subject": "The Acela at South Station, Boston",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/lr/92_boston_the-acela-at-south-station_2026-02-26.png",
+      "derived": "384 × 512 web copy of the photo (512 px long side, JPEG 85, 4:2:0), saved as WebP"
+    },
+    {
+      "file": "wall-porch.webp",
+      "role": "result",
+      "sha256": "6aa42914186d73f931c4e287c3831885a80e7fe46df75d9b4e555dae8823fab3",
+      "pixels": [1536, 2048],
+      "subject": "A porch under snow, Boston",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/best/91_boston_a-porch-under-snow_2026-02-25.png",
+      "derived": "WebP copy made on 2026-11-27 for the design board; encoder settings not recorded",
+      "task": "Upscale ×4",
+      "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+      "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)"
+    },
+    {
+      "file": "wall-porch-input.webp",
+      "role": "input",
+      "sha256": "51ff311aef8c2b285b5810016df365a038534c92114aab2ee534f1954fc11817",
+      "pixels": [384, 512],
+      "subject": "A porch under snow, Boston",
+      "photo": "Hermes Reisner",
+      "source": "Models film/media/showcase/lr/91_boston_a-porch-under-snow_2026-02-25.png",
+      "derived": "384 × 512 web copy of the photo (512 px long side, JPEG 85, 4:2:0), saved as WebP"
+    }
+  ]
+}

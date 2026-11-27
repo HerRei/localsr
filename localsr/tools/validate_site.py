@@ -41,7 +41,44 @@ class Document(HTMLParser):
             self.buttons.append(attrs)
 
 
+class FeatureScan(HTMLParser):
+    """Blocks marked data-feature, their state, and the pictures inside them."""
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.features = []
+        self.feed(text)
+
+    def owner(self):
+        for _, feature in reversed(self.stack):
+            if feature is not None:
+                return feature
+        return None
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        feature = None
+        if "data-feature" in attrs:
+            feature = {"name": attrs["data-feature"], "state": attrs.get("data-state", ""), "hidden": "hidden" in attrs, "images": []}
+            self.features.append(feature)
+        inside = feature or self.owner()
+        if tag == "img" and inside is not None:
+            inside["images"].append(attrs.get("src", ""))
+        if tag not in self.VOID:
+            self.stack.append((tag, feature))
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+
 def main():
+    publish = "--publish" in sys.argv[1:]
     site = Path(__file__).resolve().parents[1]
     repository = site.parent
     documents = {path.resolve(): Document(path) for path in site.rglob("*.html")}
@@ -95,6 +132,45 @@ def main():
     check(provenance["model_id"] == "span_photo_x4", "Comparison model mismatch")
     check(not re.search(r'filter\s*:\s*blur', css), "Comparison must not add synthetic blur")
     check('@media(prefers-reduced-motion:reduce)' in css, "Missing reduced-motion support")
+
+    pro_css = (site / "pro.css").read_text()
+    for reference in re.findall(r'url\(["\']?([^"\')]+)', pro_css):
+        if reference.startswith("data:"):
+            continue
+        check((site / reference).is_file(), f"Missing stylesheet asset: {reference}")
+    check(not re.search(r'filter\s*:\s*blur', pro_css), "The home page must not add synthetic blur")
+    check("prefers-reduced-motion" in pro_css, "pro.css: missing reduced-motion support")
+
+    pro = json.loads((site / "assets/pro/provenance.json").read_text())
+    pro_images = {entry["file"]: entry for entry in pro["images"]}
+    for filename, entry in pro_images.items():
+        file = site / "assets/pro" / filename
+        check(file.is_file() and hashlib.sha256(file.read_bytes()).hexdigest() == entry["sha256"], f"Home page image changed: {filename}")
+        required = ("role", "source", "derived", "photo") + (("task", "model", "run") if entry.get("role") == "result" else ())
+        check(all(entry.get(key) for key in required), f"Home page image lacks provenance fields: {filename}")
+    for image in documents[(site / "index.html").resolve()].images:
+        source = image.get("src", "")
+        if source.startswith("assets/pro/"):
+            check(source.removeprefix("assets/pro/") in pro_images, f"Home page image without provenance: {source}")
+
+    for path in documents:
+        text = path.read_text()
+        names = []
+        for feature in FeatureScan(text).features:
+            names.append(feature["name"])
+            check(feature["state"] in ("held", "shipped"), f"{path}: feature {feature['name']} needs data-state held or shipped")
+            if feature["state"] == "held":
+                check(feature["hidden"], f"{path}: held feature {feature['name']} must carry the hidden attribute")
+                check(not feature["images"], f"{path}: held feature {feature['name']} must not contain a picture")
+                check(not publish, f"{path}: held feature {feature['name']} must be shipped or removed before publishing")
+            else:
+                check(not feature["hidden"], f"{path}: shipped feature {feature['name']} must not be hidden")
+        check(len(names) == len(set(names)), f"{path}: duplicate data-feature names")
+        if publish:
+            check("fonts.googleapis.com" not in text and "fonts.gstatic.com" not in text, f"{path}: fonts must be self-hosted before publishing")
+            check("data-todo" not in text, f"{path}: placeholder link left in the page")
+            check("data-ribbon" not in text, f"{path}: remove the preview ribbon before publishing")
+            check("data-held-container" not in text, f"{path}: remove the empty held list before publishing")
 
     release = json.loads((site / "release.json").read_text())
     download_host = urlsplit(release["download_host"]).netloc

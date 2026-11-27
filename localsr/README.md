@@ -31,6 +31,20 @@ holds the evidence policy; its paper look was replaced in November 2026.
   and Newsreader belong to the earlier design and are no longer used.
 - `tools/`: release synchronizer and reproducible image preparation.
 
+## The redesigned home page (branch `redesign/pro-070`)
+
+`index.html` uses `pro.css` and `pro.js` and its own images in `assets/pro/` (sources and checksums in
+`assets/pro/provenance.json`). Every other page still uses `styles.css` and `site.js`. `showcase.js`
+is no longer loaded by the home page; it and its test stay until the old design is removed.
+
+A block for something that is planned, unfinished or lacks its proof is marked
+`data-feature="…" data-state="held" data-hold="<reason>" hidden`. A held block contains no picture.
+On localhost, `?preview=held` shows held blocks with their reason as a label. To ship one, set
+`data-state="shipped"`, remove `hidden` and `data-hold`, add the real result and its provenance entry.
+
+Before publishing, `python3 localsr/tools/validate_site.py --publish` must pass. It refuses held
+blocks, fonts loaded from Google, placeholder links and the preview ribbon.
+
 ## Updating the app release
 
 Update `release.json` with verified release asset names, sizes, checksums, platform
