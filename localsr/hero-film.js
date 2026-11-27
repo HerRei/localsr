@@ -8,7 +8,7 @@
   const $ = (s) => root.querySelector(s);
   const stage = $('.film-stage');
   const A = $('.film-a'), B = $('.film-b'), C = $('.film-c'), V = $('.film-v');
-  const veil = $('.film-veil'), lens = $('.film-lens'), mag = $('.film-mag'), magImg = mag.querySelector('img');
+  const cam = $('.film-cam'), veil = $('.film-veil'), lens = $('.film-lens'), mag = $('.film-mag'), magImg = mag.querySelector('img');
   const edge = $('.film-edge'), cap = $('.film-cap'), btn = $('.film-pause');
   const rail = [...root.querySelectorAll('.film-rail button')];
   const BASE = 'assets/pro/film/';
@@ -62,7 +62,9 @@
   const src = (el, name) => { if (!el.src.endsWith(name)) el.src = BASE + name; };
   function tickClock(dt) {
     clock += dt;
-    const on = rail[index]; if (on) on.style.setProperty('--p', Math.min(100, clock / length * 100).toFixed(1) + '%');
+    const k = Math.min(1, clock / length);
+    const on = rail[index]; if (on) on.style.setProperty('--p', (k * 100).toFixed(1) + '%');
+    cam.style.transform = `scale(${(1 + 0.07 * k).toFixed(4)})`;   // a slow push-in through every chapter
   }
 
   // Time that stands still while the film is paused or off screen. A click on a chapter line cancels it.
@@ -88,10 +90,10 @@
     try { await tween(ms, (k) => { clip(el, R, k); edge.style.left = (l + w * k) + '%'; }); }
     finally { edge.classList.remove('on'); }
   }
-  async function cover() { veil.classList.add('on'); await sleep(320); }
-  async function uncover() { await sleep(60); veil.classList.remove('on'); await sleep(340); }
+  async function cover() { veil.classList.add('on'); await sleep(210); }
+  async function uncover() { await sleep(40); veil.classList.remove('on'); await sleep(200); }
   function reset() {
-    A.style.transform = ''; V.classList.remove('on'); if (!V.paused) V.pause();
+    A.style.transform = ''; cam.style.transform = ''; V.playbackRate = 1.2; V.classList.remove('on'); if (!V.paused) V.pause();
     mag.classList.remove('on'); edge.classList.remove('on'); lens.classList.add('out');
     clip(B, FULL, 0); clip(C, FULL, 0);
   }
@@ -125,21 +127,21 @@
     foxSetup(); clip(B, HEAD, 0); clip(C, HEAD, 0);
     say('A fox on the trail camera, 22 October 2021');
     await uncover();
-    lensTo(HEAD); await sleep(1100);
-    say('Noise removed'); await wipe(B, HEAD, 1400); await sleep(500);
-    say('Colour added. The colours are the model’s guess, graded afterwards.'); await wipe(C, HEAD, 1400); await sleep(800);
+    lensTo(HEAD); await sleep(750);
+    say('Noise removed'); await wipe(B, HEAD, 800); await sleep(300);
+    say('Colour added. The colours are the model’s guess, graded afterwards.'); await wipe(C, HEAD, 850); await sleep(450);
     say('Enlarged four times');
     const p = pct(HEAD), w = Math.min(46, p[2] * 1.45), h = Math.min(90, p[3] * 1.45);
     mag.style.width = w + '%'; mag.style.height = h + '%';
     mag.style.left = Math.min(Math.max(p[0] + p[2] / 2 - w / 2, 1), 99 - w) + '%';
     mag.style.top = Math.min(Math.max(p[1] + p[3] / 2 - h / 2, 2), 98 - h) + '%';
-    mag.classList.add('on'); await sleep(2300); mag.classList.remove('on'); await sleep(400);
-    await tween(1200, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
+    mag.classList.add('on'); await sleep(1500); mag.classList.remove('on'); await sleep(260);
+    await tween(750, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
     lens.classList.add('out');
-    await sleep(900);
+    await sleep(450);
     // Stand-in, not a LocalSR feature yet: colour decided on one frame and carried along the motion.
     const played = await playClip('fox-walk.mp4', 'The clip runs on. Colour carried along the motion: a stand-in, LocalSR cannot do this yet.');
-    await sleep(played ? 500 : 1200);
+    await sleep(played ? 250 : 900);
   }
 
   // 2. Too small: a 480-pixel copy grows to fill the frame, then LocalSR's own model takes over.
@@ -148,11 +150,11 @@
     src(A, 'eagle-small.webp'); src(B, 'eagle.webp'); place();
     A.style.transform = 'scale(0.25)';
     say('A small copy of a photo, 480 pixels wide');
-    await uncover(); await sleep(450);
-    await tween(850, (k) => { A.style.transform = `scale(${0.25 + 0.75 * k})`; });
-    A.style.transform = ''; await sleep(250);
+    await uncover(); await sleep(260);
+    await tween(600, (k) => { A.style.transform = `scale(${0.25 + 0.75 * k})`; });
+    A.style.transform = ''; await sleep(180);
     say('Enlarged four times with LocalSR’s own model, graded afterwards');
-    await wipe(B, FULL, 1100); await sleep(2100);
+    await wipe(B, FULL, 800); await sleep(1500);
   }
 
   // 3. Noise: a pavilion at night, ISO 10,000.
@@ -160,12 +162,12 @@
     focus = [0.55, 0.45];
     src(A, 'night-before.webp'); src(B, 'night-after.webp'); place();
     say('A night photo at ISO 10,000');
-    await uncover(); await sleep(1000);
+    await uncover(); await sleep(700);
     say('Noise removed, graded afterwards');
-    await wipe(B, FULL, 1700); await sleep(2400);
+    await wipe(B, FULL, 1000); await sleep(1700);
   }
 
-  const CHAPTERS = [[fox, 16500], [eagle, 5600], [night, 6000]];
+  const CHAPTERS = [[fox, 10400], [eagle, 3900], [night, 4100]];
 
   function mark(i) {
     index = i; clock = 0; length = CHAPTERS[i][1];
