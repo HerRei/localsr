@@ -1,0 +1,29 @@
+/* Bridge for the pages that still use styles.css: the colours, type and corners of the new
+   home page (pro.css), in light and dark. Loaded after styles.css. Layouts are unchanged. */
+:root{
+  color-scheme: light dark;
+  --stage:#f4f4f5; --base:#ffffff; --panel:#f4f4f5; --chrome:#ffffff; --raised:#ffffff; --hover:#ececee;
+  --text:#111113; --body:#2b2b30; --secondary:#56565e; --tertiary:#6c6c75;
+  --border:rgba(17,17,19,.10); --border-strong:rgba(17,17,19,.20);
+  --accent:#111113; --accent-hi:#000000; --mark:#111113; --focus:rgba(17,17,19,.72); --warning:#8a5a00;
+  --on-accent:#ffffff; --header-bg:rgba(255,255,255,.92);
+  --radius:10px; --radius-surface:14px;
+  --sans:"Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --stage:#000000; --base:#0c0c0e; --panel:#161618; --chrome:#18181b; --raised:#1f1f23; --hover:#27272c;
+    --text:#f4f4f5; --body:#d6d6da; --secondary:#a3a3ab; --tertiary:#8d8d96;
+    --border:rgba(255,255,255,.11); --border-strong:rgba(255,255,255,.22);
+    --accent:#f4f4f5; --accent-hi:#ffffff; --mark:#f4f4f5; --focus:rgba(255,255,255,.72); --warning:#e2a94a;
+    --on-accent:#111113; --header-bg:rgba(12,12,14,.92);
+  }
+}
+h1, h2, h3, h4{ font-weight:550; letter-spacing:-0.012em; }
+.site-header{ background:var(--header-bg); }
+.logo svg path{ stroke:currentColor; } .logo svg rect{ fill:currentColor; }
+.btn{ border-radius:999px; }
+.btn-primary, .btn-primary:hover{ color:var(--on-accent); }
+.site-header .btn-small{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.site-header .btn-small:hover{ background:var(--accent-hi); }
