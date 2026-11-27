@@ -378,6 +378,299 @@
    "photo": "Hermes Reisner (trail camera)",
    "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, 3776 × 2124, infrared (black and white)",
    "derived": "1520 × 760 crop (x 600, y 808) of the camera's JPEG, untouched apart from the crop, saved as WebP 92"
+  },
+  {
+   "file": "film/fox-camera.webp",
+   "role": "input",
+   "sha256": "851aa5c07bf087d7bd93adfb4c67e652b9029b652513c18eef6b58406477dafe",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP"
+  },
+  {
+   "file": "film/fox-denoised.webp",
+   "role": "result",
+   "sha256": "de0e1ab54ee8e6786390b85d8e6aa5dca6975751771798780ec339f9b3b426e6",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "camera bars cropped off, resized for the page, WebP",
+   "task": "Remove noise",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/fox-colour.webp",
+   "role": "result",
+   "sha256": "9797e0bf848abd9becf43b4d3b5ddf8b5be16b9c5180e727c7bcebf0d17db5bc",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "camera bars cropped off, resized for the page, WebP. The colours are invented by DDColor.",
+   "task": "Remove noise, colourise, upscale ×4",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/fox-face.webp",
+   "role": "result",
+   "sha256": "5bb9e21d91f88ad0565ae09cfe0b3773e6b9dc5cc842e6496ec4e5cfa7dfcd31",
+   "pixels": [
+    704,
+    700
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "704 × 700 crop of the graded ×4 result at 3200 × 1666. The colours are invented by DDColor.",
+   "task": "Remove noise, colourise, upscale ×4",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/eagle-small.webp",
+   "role": "input",
+   "sha256": "69105e242b9d62c8becaa9c202189c41d3843456481d932ce30a23ecf822d171",
+   "pixels": [
+    480,
+    250
+   ],
+   "subject": "A bird of prey, close up",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset cfa56d43-ef07-4a14-81a8-4231ba2fe4d2 (IMG_0763.JPG, 5184 × 3888, Canon Canon PowerShot SX710 HS, 2019-07-16); Immich preview copy 1920 × 1440",
+   "derived": "480 × 250 crop (from y 38) of hero-eagle-input.jpg, WebP"
+  },
+  {
+   "file": "film/eagle.webp",
+   "role": "result",
+   "sha256": "55baa0e16ddd9faa1035c56864658e640943aa9f48a72c205eb087a926c516f5",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A bird of prey, close up",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset cfa56d43-ef07-4a14-81a8-4231ba2fe4d2 (IMG_0763.JPG, 5184 × 3888, Canon Canon PowerShot SX710 HS, 2019-07-16); Immich preview copy 1920 × 1440",
+   "derived": "1920 × 1000 crop (from y 152) of hero-eagle.webp, resized to 1600 × 833",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "Output of the model in the localsr-train scorer code on a Linux PC (AMD Radeon VII, ROCm), whole image in one pass; not run in the LocalSR app (2026-11-27)"
+  },
+  {
+   "file": "film/noise-before.webp",
+   "role": "input",
+   "sha256": "f4a48752e43b89e62ba360313249266ef24f326db2e1fa7cd2131c1df7634035",
+   "pixels": [
+    984,
+    512
+   ],
+   "subject": "Painted ceiling beams, Sony a6600 at ISO 6400",
+   "photo": "Hermes Reisner",
+   "source": "The 6000 × 4000 photo and result of the corridor run (assets/examples/provenance.json, entry corridor)",
+   "derived": "984 × 512 centre crop of noise-ceiling-input.webp"
+  },
+  {
+   "file": "film/noise-after.webp",
+   "role": "result",
+   "sha256": "212f06534f87ce3b0a8cfb1ec06c12efa1e62327ca762a56beabe22c6ee2e970",
+   "pixels": [
+    984,
+    512
+   ],
+   "subject": "Painted ceiling beams, Sony a6600 at ISO 6400",
+   "photo": "Hermes Reisner",
+   "source": "The 6000 × 4000 photo and result of the corridor run (assets/examples/provenance.json, entry corridor)",
+   "derived": "984 × 512 centre crop of noise-ceiling.webp",
+   "task": "Remove noise, same size",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
+   "run": "LocalSR 0.2.1 packaged engine, MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 117.5 s for the whole 6000 × 4000 photo"
+  },
+  {
+   "file": "film/t-fox-b.webp",
+   "role": "input",
+   "sha256": "7ba9e5074911fe9b1291397e8400e6f806defcbe1dc3098fee930d0ea1397552",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP, 640 × 333"
+  },
+  {
+   "file": "film/t-fox-c.webp",
+   "role": "result",
+   "sha256": "c45e645a00621e5a85b180cf8d93e6c264f664ccfb4f5b2d155f74064be43c3b",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "camera bars cropped off, resized for the page, WebP, 640 × 333. The colours are invented by DDColor.",
+   "task": "Remove noise, colourise, upscale ×4",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/t-foxwalk-b.webp",
+   "role": "input",
+   "sha256": "1a7e2f4355c3ed53790d58f9526fed7c9adef8323602bb0edba54c9fbdd53b9e",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "The fox walking on",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 26",
+   "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP, 640 × 333"
+  },
+  {
+   "file": "film/t-foxwalk-c.webp",
+   "role": "result",
+   "sha256": "67da6d4642f902248d064f41cc781570ddab72734d159ef246f67f0fb876d91c",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "The fox walking on",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 26",
+   "derived": "camera bars cropped off, resized for the page, WebP, 640 × 333. The colours are invented by DDColor.",
+   "task": "Remove noise, colourise",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/t-deer-b.webp",
+   "role": "input",
+   "sha256": "17cd76a3a26c4dad8165efbcb8865db8ddb91c93d1c1228a6d83db2b13e4e48c",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A roe deer at night",
+   "photo": "Hermes Reisner",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, infrared",
+   "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP, 640 × 333"
+  },
+  {
+   "file": "film/t-deer-c.webp",
+   "role": "result",
+   "sha256": "4fe51f77d3c57f2e44a19f7df19936642f3dbb7ba95e0833f850be6da9d8813f",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A roe deer at night",
+   "photo": "Hermes Reisner",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, infrared",
+   "derived": "camera bars cropped off, resized for the page, WebP, 640 × 333. The colours are invented by DDColor.",
+   "task": "Remove noise, colourise",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/t-head-b.webp",
+   "role": "input",
+   "sha256": "8d3e00fd16298bc2d8349e826a3a92f380185716fc62a8038e470be34332a55d",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A roe deer at night, head",
+   "photo": "Hermes Reisner",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, infrared",
+   "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP, 640 × 333"
+  },
+  {
+   "file": "film/t-head-c.webp",
+   "role": "result",
+   "sha256": "5d6cf41cae4004d0b5a7ca705d2c671c75433ac58f2fe88d2a39df7cb017b268",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A roe deer at night, head",
+   "photo": "Hermes Reisner",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, infrared",
+   "derived": "camera bars cropped off, resized for the page, WebP, 640 × 333. The colours are invented by DDColor.",
+   "task": "Remove noise, colourise, upscale ×4",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/t-badger-b.webp",
+   "role": "input",
+   "sha256": "3344896d7fbe443613953a41a97f2ec92314a6401b0317106d5630d14c7f9ce2",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A badger at night",
+   "photo": "Hermes Reisner",
+   "source": "Dachs Hagnau 05Feb2019_01_40.mov, trail camera, 2019-02-05 01:39, infrared video",
+   "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP, 640 × 333"
+  },
+  {
+   "file": "film/t-badger-c.webp",
+   "role": "result",
+   "sha256": "120e60dab7aadb59dcae76c8ecb7b5b233c438c30428473f0a1e7ddb3a771cff",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A badger at night",
+   "photo": "Hermes Reisner",
+   "source": "Dachs Hagnau 05Feb2019_01_40.mov, trail camera, 2019-02-05 01:39, infrared video",
+   "derived": "camera bars cropped off, resized for the page, WebP, 640 × 333. The colours are invented by DDColor.",
+   "task": "Remove noise, colourise",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/t-marten-b.webp",
+   "role": "input",
+   "sha256": "5ed6c1780f64d8f4a301035db299ef992ff24d22a00126c04e45933102fe2fb3",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A marten at night",
+   "photo": "Hermes Reisner",
+   "source": "RCNX0096 (2022_11_06 08_45_43 UTC).mp4, RECONYX UltraFire XP9 trail camera, 2021-12-14 20:16, infrared video",
+   "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP, 640 × 333"
+  },
+  {
+   "file": "film/t-marten-c.webp",
+   "role": "result",
+   "sha256": "c6c86499a8c814b3402fa4087955897065163fd81bbdd9c888466d92045ca9d2",
+   "pixels": [
+    640,
+    333
+   ],
+   "subject": "A marten at night",
+   "photo": "Hermes Reisner",
+   "source": "RCNX0096 (2022_11_06 08_45_43 UTC).mp4, RECONYX UltraFire XP9 trail camera, 2021-12-14 20:16, infrared video",
+   "derived": "camera bars cropped off, resized for the page, WebP, 640 × 333. The colours are invented by DDColor.",
+   "task": "Remove noise, colourise",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
   }
  ]
 }

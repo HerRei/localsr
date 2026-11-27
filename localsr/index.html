@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="pro.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LocalSR","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 14 or later, Windows 10 or 11, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","url":"https://herrei.github.io/localsr/","author":{"@type":"Person","name":"Hermes Reisner","url":"https://hermesreisner.com/"}}</script>
   <script src="pro.js" defer></script>
+  <script src="hero-film.js" defer></script>
 </head>
 <body>
 <div id="top" class="site t-light a-ink m-static no-js">
@@ -80,40 +81,35 @@
       <div class="meta-r"><span class="meta-mid">macOS, Windows and Linux</span><span>Standalone, no account</span></div>
     </div>
 
-    <section id="overview" class="wrap g12 hero">
-      <div class="hero-text">
-        <div class="rise d1" style="display: flex; align-items: center; gap: 12px">
-          <span class="app-tile"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg></span>
-          <span style="font-size: 16px; font-weight: 500">LocalSR</span>
+    <section id="overview" class="hero film-hero">
+      <div class="film" data-film>
+        <div class="film-stage" role="img" aria-label="A short silent film of real LocalSR results: a trail-camera frame of a fox loses its noise, gains colour and is enlarged; a small photo is enlarged four times; a noisy photo is cleaned; a folder of trail-camera frames turns to colour.">
+          <img class="film-l film-a" src="assets/pro/film/fox-camera.webp" width="1600" height="833" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%">
+          <img class="film-l film-b" src="assets/pro/film/fox-denoised.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(0 100% 0 0)">
+          <img class="film-l film-c" src="assets/pro/film/fox-colour.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(13% 51.5% 29% 22.5% round 8px)">
+          <div class="film-grid" hidden></div>
+          <div class="film-veil"></div>
+          <span class="film-edge"></span>
+          <div class="film-mag"><img src="assets/pro/film/fox-face.webp" width="704" height="700" alt="" loading="lazy" decoding="async"></div>
+          <span class="film-lens" style="left: 22.5%; top: 13%; width: 26%; height: 58%"></span>
         </div>
-        <h1 class="ty-h1 rise d2">Upscale and restore photos, on your own computer.</h1>
-        <div class="rise d3 hero-cta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
-          <span class="muted" style="font-size: 16px">Free. No account. Nothing uploaded.</span>
-          <a class="btn btn-primary btn-lg" href="#download">Download free</a>
-        </div>
-        <div class="hero-more rise d3">
-          <p class="ty-small faint num">For macOS, Windows and Linux. Version <span data-version>v0.6.2-beta</span>.</p>
-          <div class="hero-links">
-            <a class="tlink" href="#new">New in 0.7 <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="tlink" href="demo/">Try it in your browser <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
+        <div class="film-bar">
+          <p class="film-cap num">A fox on the trail camera. Inside the frame: noise removed, colour added (the model’s guess), enlarged four times.</p>
+          <button type="button" class="film-pause" aria-pressed="false" hidden>Pause</button>
         </div>
       </div>
-      <div class="hero-media">
-        <div class="media hero-frame" style="--lx:40%; --ly:12%; --lw:50%; --lh:62%">
-          <div class="hero-imgs">
-            <img class="fill" src="assets/pro/hero-eagle.webp" width="1920" height="1440" alt="A bird of prey close up, upscaled four times by LocalSR Photo M" fetchpriority="high" decoding="async">
-            <img class="fill hero-before" src="assets/pro/hero-eagle-input.jpg" width="480" height="360" alt="" decoding="async">
+      <div class="film-field t-light">
+        <div class="wrap film-field-in">
+          <h1 class="film-h1">Upscale and restore photos, on your own computer.</h1>
+          <div class="film-act">
+            <a class="btn btn-primary btn-lg" href="#download">Download free</a>
+            <p class="ty-small num">Free. No account. Nothing uploaded.<br>For macOS, Windows and Linux. Version <span data-version>v0.6.2-beta</span>.</p>
+            <div class="hero-links">
+            <a class="tlink" href="#new">New in 0.7 <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="tlink" href="demo/">Try it in your browser <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </div>
-          <button type="button" class="loupe" aria-pressed="false" aria-label="Press and hold to see the original inside the frame">
-            <span class="lc lc-tl"></span><span class="lc lc-tr"></span><span class="lc lc-bl"></span><span class="lc lc-br"></span>
-            <span class="chip"><span class="chip-sq"></span><span class="lab"><span class="lab-rest">Press and hold</span><span class="lab-held">Before</span></span></span>
-          </button>
-          <button type="button" class="loupe-handle" aria-label="Move the frame. Drag, or use the arrow keys">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
-          </button>
         </div>
-        <p class="hero-cap ty-small faint num">480 × 360 web copy → 1920 × 1440 · LocalSR Photo M</p>
       </div>
     </section>
 
