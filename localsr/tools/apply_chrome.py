@@ -20,7 +20,7 @@ NAV = [("", "Overview"), ("models/", "Models"), ("guide/", "Docs"), ("help/", "H
 MORE = [("download/", "Download"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes"), ("demo/", "Try it in your browser"), ("privacy/", "Privacy")]
 FOOT = [
     ("Product", [("", "Overview"), ("download/", "Download"), ("phone/", "Mobile app"), ("demo/", "Try it in your browser"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes")]),
-    ("Docs", [("guide/", "User guide"), ("models/", "Models"), ("models/which/", "Choose a model"), ("help/#custom-model", "Add your own model"), ("about-the-image/", "About the examples")]),
+    ("Docs", [("guide/", "User guide"), ("guide/edit/", "Edit with a prompt"), ("guide/video/", "Video"), ("models/", "Models"), ("models/which/", "Choose a model"), ("models/localsr/", "LocalSR’s own models"), ("help/#custom-model", "Add your own model"), ("about-the-image/", "About the examples")]),
     ("Help", [("help/#troubleshooting", "Troubleshooting"), ("help/#support", "Report a problem"), ("download/#verify", "Verify a download"), ("compare/", "LocalSR vs Upscayl")]),
     ("Project", [(GITHUB, "Source on GitHub"), ("privacy/", "Privacy"), ("terms/", "Terms and licence"), ("press/", "Press")]),
 ]
@@ -32,7 +32,10 @@ GROUP = {"download": "product", "models": "product", "compare": "product", "phon
 # Where a page sends the reader next, for pages that do not end with their own "Next" row.
 NEXT = {
     "download/": [("guide/#first-image", "Your first image", "The user guide, from the first photo on."), ("compatibility/", "System requirements", "Graphics cards, engines and fixes."), ("release-notes/", "Release notes", "What changed in each version.")],
-    "models/": [("models/which/", "Choose a model", "Measured results by kind of damage."), ("help/#custom-model", "Add your own model", "Load a model file from disk."), ("guide/", "User guide", "How to use the app.")],
+    "models/": [("models/which/", "Choose a model", "Measured results by kind of damage."), ("models/localsr/", "LocalSR’s own models", "How Photo S and Photo M were trained and tested."), ("help/#custom-model", "Add your own model", "Load a model file from disk.")],
+    "models/localsr/": [("models/", "Models", "Everything LocalSR can run."), ("models/which/", "Choose a model", "Measured results by kind of damage."), ("download/", "Download", "Get LocalSR.")],
+    "guide/edit/": [("guide/", "User guide", "From the first photo on."), ("models/", "Models", "The edit models and their licences."), ("help/#troubleshooting", "Troubleshooting", "When something goes wrong.")],
+    "guide/video/": [("guide/", "User guide", "From the first photo on."), ("compatibility/", "System requirements", "Graphics cards, engines and memory."), ("help/#troubleshooting", "Troubleshooting", "When something goes wrong.")],
     "models/which/": [("models/", "Models", "What each model does, and its licence."), ("help/#custom-model", "Add your own model", "Load a model file from disk."), ("download/", "Download", "Get LocalSR.")],
     "compare/": [("download/", "Download", "Get LocalSR."), ("models/which/", "Choose a model", "Measured results by kind of damage."), ("about-the-image/", "About the examples", "Where every picture comes from.")],
     "phone/": [("", "LocalSR for desktop", "The full app for macOS, Windows and Linux."), ("privacy/", "Privacy", "What leaves your device."), ("help/", "Help", "Problems and bug reports.")],
