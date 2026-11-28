@@ -118,151 +118,142 @@
     }
   }
 
-  function setSplitValue(frame, range, value) {
-    const position = clamp(value, 0, 100);
-    range.value = String(position);
-    frame.style.setProperty('--split', `${position}%`);
-    range.setAttribute('aria-valuetext', splitText(position));
-  }
-
-  function initTabs() {
-    const tabs = [...site.querySelectorAll('#examples [role="tab"]')];
-    if (!tabs.length) return;
-    const viewer = site.querySelector('#viewer');
-    const pairs = [...site.querySelectorAll('#examples [data-pair]')];
-    const sheets = [...site.querySelectorAll('#examples [data-sheet]')];
-    const splitFrame = viewer ? viewer.querySelector('[data-split]') : null;
-    const splitRange = splitFrame ? splitFrame.querySelector('.split-range') : null;
-
-    const activate = (tab) => {
-      const key = tab.dataset.tab;
-      tabs.forEach((item) => {
-        const selected = item === tab;
-        item.setAttribute('aria-selected', selected ? 'true' : 'false');
-        item.setAttribute('tabindex', selected ? '0' : '-1');
-      });
-      pairs.forEach((pair) => {
-        const active = pair.dataset.pair === key;
-        pair.classList.toggle('on', active);
-        pair.setAttribute('aria-hidden', active ? 'false' : 'true');
-      });
-      sheets.forEach((sheet) => {
-        sheet.classList.toggle('on', sheet.dataset.sheet === key);
-      });
-      if (viewer && tab.id) {
-        viewer.setAttribute('aria-labelledby', tab.id);
-      }
-      if (splitFrame && splitRange) {
-        setSplitValue(splitFrame, splitRange, 50);
-      }
+  // The app window: nothing ticked, Noise, Noise and Colour, hold, and again, for as long as it is on screen.
+  // Without this the page shows the last step.
+  function initSteps() {
+    const group = site.querySelector('[data-steps]');
+    if (!group || !('IntersectionObserver' in window)) return;
+    const still = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || modeParam === 'static';
+    if (still) return;
+    const order = [0, 1, 2, 2, 2];
+    let at = 0;
+    let timer = 0;
+    const show = () => {
+      group.dataset.step = String(order[at]);
+      at = (at + 1) % order.length;
     };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activate(tab));
-      tab.addEventListener('keydown', (event) => {
-        const nextIndex = nextTab(index, event.key, tabs.length);
-        if (nextIndex === -1) return;
-        event.preventDefault();
-        const target = tabs[nextIndex];
-        target.focus();
-        activate(target);
-      });
-    });
-  }
-
-  function initSplits() {
-    site.querySelectorAll('[data-split]').forEach((frame) => {
-      const range = frame.querySelector('.split-range');
-      if (!range) return;
-      const sync = () => setSplitValue(frame, range, range.value);
-      sync();
-      range.addEventListener('input', sync);
-      range.addEventListener('change', sync);
-    });
-  }
-
-  function initLoupeHold() {
-    const frame = site.querySelector('.hero-frame');
-    const loupe = frame && frame.querySelector('.loupe');
-    if (!frame || !loupe) return;
-
-    const setHeld = (held) => {
-      frame.classList.toggle('is-held', held);
-      loupe.setAttribute('aria-pressed', held ? 'true' : 'false');
-    };
-
-    loupe.addEventListener('pointerdown', () => setHeld(true));
-    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((name) => {
-      loupe.addEventListener(name, () => setHeld(false));
-    });
-    loupe.addEventListener('keydown', (event) => {
-      if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
-        event.preventDefault();
-        setHeld(true);
+    new IntersectionObserver((entries) => {
+      const on = entries[entries.length - 1].isIntersecting;
+      clearInterval(timer);
+      timer = 0;
+      group.classList.toggle('is-stepping', on);
+      if (on) {
+        at = 0;
+        show();
+        timer = setInterval(show, 1500);
+      } else {
+        group.dataset.step = '2';
       }
-    });
-    loupe.addEventListener('keyup', (event) => {
-      if (event.key === ' ' || event.key === 'Enter') {
-        setHeld(false);
-      }
-    });
+    }, { threshold: 0.25 }).observe(group);
   }
 
-  function initLoupeMove() {
-    const frame = site.querySelector('.hero-frame');
-    const handle = frame && frame.querySelector('.loupe-handle');
-    if (!frame || !handle) return;
-
-    let lx = 22;
-    let ly = 16;
-    const lw = 58;
-    const lh = 68;
-    let drag = null;
-
-    const applyPos = (x, y) => {
-      lx = x;
-      ly = y;
-      frame.style.setProperty('--lx', `${x}%`);
-      frame.style.setProperty('--ly', `${y}%`);
-    };
-
-    handle.addEventListener('pointerdown', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const rect = frame.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      drag = { x: event.clientX, y: event.clientY, lx, ly, w: rect.width, h: rect.height };
-      try { handle.setPointerCapture(event.pointerId); } catch {}
-    });
-
-    handle.addEventListener('pointermove', (event) => {
-      if (!drag) return;
-      const dx = ((event.clientX - drag.x) / drag.w) * 100;
-      const dy = ((event.clientY - drag.y) / drag.h) * 100;
-      const [nx, ny] = loupeMove(drag.lx, drag.ly, dx, dy, lw, lh);
-      applyPos(nx, ny);
-    });
-
-    const endDrag = () => { drag = null; };
-    handle.addEventListener('pointerup', endDrag);
-    handle.addEventListener('pointercancel', endDrag);
-
-    handle.addEventListener('keydown', (event) => {
-      const step = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const [nx, ny] = loupeMove(lx, ly, step[0], step[1], lw, lh);
-      applyPos(nx, ny);
-    });
-  }
-
-  function initWallPins() {
-    site.querySelectorAll('.dr-tile').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        const pressed = tile.getAttribute('aria-pressed') === 'true';
-        tile.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+  // The wall. A tile shows one whole picture, LocalSR's result. The first time it comes into view it changes once
+  // from what went in to the result. Pointing at it, focusing it or tapping it shows what went in.
+  // The rows drift against each other with the scroll, and a little by themselves.
+  function initWall() {
+    const tiles = Array.from(site.querySelectorAll('.wt'));
+    if (!tiles.length) return;
+    const still = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || modeParam === 'static';
+    const buttons = tiles.map((tile) => tile.querySelector('.wt-pic'));
+    const release = (except) => {
+      buttons.forEach((button) => {
+        if (button !== except) button.setAttribute('aria-pressed', 'false');
       });
+    };
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const on = button.getAttribute('aria-pressed') !== 'true';
+        release(button);
+        button.setAttribute('aria-pressed', String(on));
+      });
+      button.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse') button.setAttribute('aria-pressed', 'false');
+      });
+      button.addEventListener('blur', () => button.setAttribute('aria-pressed', 'false'));
     });
+    document.addEventListener('pointerdown', (event) => {
+      if (!(event.target instanceof Element) || !event.target.closest('.wt-pic')) release(null);
+    });
+    if (still || !('IntersectionObserver' in window)) return;
+
+    tiles.forEach((tile) => tile.classList.add('is-wait'));
+    const play = (tile) => {
+      const before = tile.querySelector('.wt-in');
+      const done = () => tile.classList.remove('is-wait', 'is-play');
+      tile.classList.replace('is-wait', 'is-play');
+      before.addEventListener('animationend', done, { once: true });
+      setTimeout(done, 1700);
+    };
+    const seen = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.3) continue;
+        const tile = entry.target;
+        seen.unobserve(tile);
+        const result = tile.querySelector('.wt-out');
+        const go = () => setTimeout(() => play(tile), 380);
+        if (result.complete) go();
+        else {
+          result.addEventListener('load', go, { once: true });
+          result.addEventListener('error', go, { once: true });
+        }
+      }
+    }, { threshold: [0.3] });
+    tiles.forEach((tile) => seen.observe(tile));
+
+    // Each row is a sideways scroller. While the page scrolls, the row is moved along with it (odd and even rows
+    // in opposite directions) and drifts a little by itself. A row the visitor scrolls or tabs into is left alone.
+    const rows = Array.from(site.querySelectorAll('[data-row]')).map((row, index) => ({
+      row, direction: Number(row.dataset.dir) || -1, phase: index * 1.7, near: false, free: false, hover: false, calm: 1, last: -1,
+    }));
+    rows.forEach((item) => {
+      item.row.addEventListener('scroll', () => {
+        if (item.last >= 0 && Math.abs(item.row.scrollLeft - item.last) > 4) item.free = true;
+      }, { passive: true });
+      item.row.addEventListener('focusin', (event) => {
+        if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return;
+        item.free = true;
+        const tile = event.target.closest('.wt');
+        if (tile) tile.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+      item.row.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') item.hover = true; });
+      item.row.addEventListener('pointerleave', () => { item.hover = false; });
+    });
+    let running = false;
+    const frame = (now) => {
+      const live = site.classList.contains('m-live');
+      const viewHeight = window.innerHeight;
+      const viewWidth = document.documentElement.clientWidth;
+      let any = false;
+      for (const item of rows) {
+        if (!live || !item.near) continue;
+        any = true;
+        if (item.free) continue;
+        const over = item.row.scrollWidth - item.row.clientWidth;
+        if (over <= 0) continue;
+        const box = item.row.getBoundingClientRect();
+        const travel = Math.min(over, viewWidth * 1.25);
+        // The row travels while it is well inside the window, so the pictures at its ends are seen too.
+        const progress = clamp(((viewHeight - box.top) / (viewHeight + box.height) - 0.15) / 0.7, 0, 1);
+        const held = item.hover || !!item.row.querySelector('.wt-pic[aria-pressed="true"]');
+        item.calm += ((held ? 0 : 1) - item.calm) * 0.06;
+        const position = clamp((item.direction < 0 ? progress : 1 - progress) + 0.03 * item.calm * Math.sin(now / 3600 + item.phase), 0, 1);
+        item.row.scrollLeft = item.direction < 0 ? position * travel : over - (1 - position) * travel;
+        item.last = item.row.scrollLeft;
+      }
+      running = any;
+      if (any) requestAnimationFrame(frame);
+    };
+    const near = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const item = rows.find((candidate) => candidate.row === entry.target);
+        if (item) item.near = entry.isIntersecting;
+      }
+      if (!running && rows.some((item) => item.near)) {
+        running = true;
+        requestAnimationFrame(frame);
+      }
+    }, { rootMargin: '200px 0px' });
+    rows.forEach((item) => near.observe(item.row));
   }
 
   function copyFallback(text) {
@@ -339,11 +330,8 @@
   for (const init of [
     initTheme,
     initMode,
-    initTabs,
-    initSplits,
-    initLoupeHold,
-    initLoupeMove,
-    initWallPins,
+    initSteps,
+    initWall,
     initCopy,
     initPlatform,
     initPreview,

@@ -104,60 +104,332 @@
       </div>
     </section>
 
-    <!-- Why LocalSR -->
-    <section id="why" class="sec pt0 why-sec">
-      <div class="wrap">
-        <h2 class="ty-h4 why-h rv">What makes it different</h2>
-        <div class="why rv">
-          <div><h3 class="ty-h3">Free. All of it.</h3><p>No trial, no credits, no watermark and no paid tier. The licence is MIT.</p><a class="tlink" href="#price">The price <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-          <div><h3 class="ty-h3">Nothing is uploaded.</h3><p>Your photos are processed on your own computer. We ran it with all network access denied and got the same file.</p><a class="tlink" href="#stays">The offline test <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-          <div><h3 class="ty-h3">Open source.</h3><p>The whole app is on GitHub. Read the code, build it yourself, or change it.</p><a class="tlink" href="https://github.com/HerRei/local-upscale">Source on GitHub <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-          <div><h3 class="ty-h3">Mac, Windows, Linux.</h3><p>The same app on all three, and a phone app for iPhone and Android.</p><a class="tlink" href="#download">Downloads <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <!-- after-film:start -->
+    <!-- How you use it: the app window, three steps -->
+    <section id="use" class="sec seam sf-ink" data-steps data-step="2">
+      <div class="wrap seam-in">
+        <div class="seam-text rv">
+          <span class="ty-label faint">How you use it · new in 0.7</span>
+          <h2 class="ty-h2">Tick what is wrong. LocalSR plans the rest.</h2>
+          <ol class="steps ty-body">
+            <li data-s="0">Nothing ticked. The plan line reads <strong>Upscale 4×</strong>.</li>
+            <li data-s="1">Tick Noise. The plan becomes <strong>Noise → Upscale 4×</strong>.</li>
+            <li data-s="2">Tick Colour as well: <strong>Noise → Colour → Upscale 4×</strong>. One button runs the plan.</li>
+          </ol>
+          <p class="ty-body muted">Pick fixes in a list, see the plan and output at a glance, and open settings where you need them. Each fix is repaired at the original size, before the photo is enlarged. Or keep the size and only repair.</p>
+          <a class="tlink" href="release-notes/">All changes in the release notes <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="seam-win rv i1" data-feature="panel-capture" data-state="shipped">
+          <div class="steps-pic">
+            <img class="st-0" src="assets/pro/app-070-dark-0.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async">
+            <img class="st-1" src="assets/pro/app-070-dark-1.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async">
+            <img class="st-2" src="assets/pro/app-070-dark.webp" width="2880" height="1800" alt="The LocalSR 0.7 window: a trail-camera photo of a roe deer in the viewer. In the Enhance panel on the right, Noise and Colour are ticked, the size is 4×, and the plan line reads Noise, Colour, Upscale 4×." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="ty-small faint">The window of the 0.7.0 candidate. The pictures were taken from the interface on its own, with the engine behind it simulated.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap seam-out">
+        <figure class="wt rv" style="--ar:2/1" data-feature="wall-deer" data-state="shipped">
+          <button type="button" class="wt-pic" aria-pressed="false" aria-label="A roe deer at night, trail camera. Show what went in">
+            <img class="wt-out" src="assets/pro/wall-deer.webp" width="3040" height="1520" alt="A roe deer in a wood at night, with the noise removed, colour added by a model, and enlarged four times" loading="lazy" decoding="async">
+            <img class="wt-in" src="assets/pro/wall-deer-input.webp" width="1520" height="760" alt="" loading="lazy" decoding="async">
+            <span class="chip wt-a">After · noise, colour, 4×</span><span class="chip wt-b">Before · the camera’s frame</span>
+          </button>
+          <figcaption class="wt-cap sr"><span class="ty-ui">A roe deer at night, trail camera</span><span class="ty-small muted">Remove noise, add colour, upscale ×4 · SCUNet, DDColor, RealPLKSR · The camera recorded infrared, so the colours are the model’s guess</span></figcaption>
+        </figure>
+        <div class="seam-text rv i1">
+          <span class="ty-label faint">The result of that plan</span>
+          <h3 class="ty-h3">A roe deer at night, on a trail camera.</h3>
+          <p class="ty-body muted">Noise removed with SCUNet Color, colour added with DDColor, then enlarged four times with RealPLKSR: the three steps of the plan line. The camera recorded infrared, so the colours are the model’s guess.</p>
+          <p class="ty-small faint">Point at the picture, or tap it, to see the camera’s frame.</p>
         </div>
       </div>
     </section>
 
-    <!-- Tools -->
-    <section id="features" class="sec">
+    <!-- Results you can check: the wall -->
+    <section id="examples" class="sec wall-sec">
       <div class="wrap">
         <div class="sec-head sec-head-row rv">
           <div>
-            <span class="ty-label faint eyebrow">Features</span>
-            <h2 class="ty-h2">Small, noisy, old. Made usable again.</h2>
+            <span class="ty-label faint eyebrow">Results you can check</span>
+            <h2 class="ty-h2">Real results, nothing sharpened afterwards.</h2>
+            <p class="ty-lead">Upscaling reconstructs detail, so faces, text and fine patterns can look sharp and still differ from the real scene. Every picture shows LocalSR’s result. Point at one, or tap it, to see what went in.</p>
           </div>
-          <a class="tlink" href="guide/">User guide <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="tlink" href="about-the-image/">How these examples were made <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="feat">
-            <div class="rv">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M4 4l7 7M20 20l-7-7"/></svg></span>
-              <h3 class="ty-h4">Up to 4×</h3>
-              <p>Enlarge photos and artwork by 2×, 3× or 4×. Quick is a good start; Best spends more time on photo detail.</p>
+      </div>
+      <div class="wrow" id="viewer" data-row data-dir="-1"><div class="wrow-in">
+          <div class="wn"><p class="wn-n num">0.1 s</p><p class="wn-p">for a 256 × 192 picture, four times the size, on a Linux PC with a Radeon RX 9060 XT.</p></div>
+          <figure class="wt" style="--ar:4/3" data-feature="example-tiny" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="A long-haired cat. Show what went in">
+              <img class="wt-out" src="compare/assets/longhair/localsr-best.webp" width="1024" height="768" alt="A long-haired cat, enlarged four times from a 256 by 192 pixel picture" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/examples/cat-input.png" width="256" height="192" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 256 × 192</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">A long-haired cat</span><span class="ty-small muted">Upscale ×4, Best · RealPLKSR ×4 NomosWebPhoto · 256 × 192 → 1024 × 768 · Linux PC, Radeon RX 9060 XT, 0.1 s</span></figcaption>
+          </figure>
+          <div class="wn"><p class="wn-n num">117.5 s</p><p class="wn-p">for a whole 6000 × 4000 photo at ISO 6400, noise removed, on a MacBook Pro M1 Pro.</p></div>
+          <figure class="wt" style="--ar:984/564" data-feature="example-iso" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="Painted ceiling beams, ISO 6400. Show what went in">
+              <img class="wt-out" src="assets/pro/noise-ceiling.webp" width="984" height="564" alt="Painted ceiling beams photographed at ISO 6400, with the noise removed" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/noise-ceiling-input.webp" width="984" height="564" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · noise removed</span><span class="chip wt-b">Before · ISO 6400</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">Painted ceiling beams, ISO 6400</span><span class="ty-small muted">Remove noise, same size · SCUNet Color · 6000 × 4000, unchanged · MacBook Pro M1 Pro, 117.5 s</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/4" data-feature="example-night" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="Casa Batlló at night. Show what went in">
+              <img class="wt-out" src="assets/pro/night-batllo.webp" width="1536" height="2048" alt="Casa Batlló in Barcelona at night, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/night-batllo-input.webp" width="384" height="512" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 384 × 512</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">Casa Batlló at night</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M · 384 × 512 → 1536 × 2048 · a web copy of the photo</span></figcaption>
+          </figure>
+      </div></div>
+      <div class="wrow" data-row data-dir="1"><div class="wrow-in">
+          <figure class="wt" style="--ar:3/2" data-feature="wall-waterfall" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The waterfall from the meadow, Foroglio. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-waterfall.webp" width="2160" height="1440" alt="The waterfall from the meadow, Foroglio, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-waterfall-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 540 × 360</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">The waterfall from the meadow, Foroglio</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-sagrada" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The Sagrada Família at night, Barcelona. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-sagrada.webp" width="1440" height="1920" alt="The Sagrada Família at night, Barcelona, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-sagrada-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">The Sagrada Família at night, Barcelona</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/2" data-feature="wall-cliffs" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The cliffs to the cape, Sagres. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-cliffs.webp" width="2160" height="1440" alt="The cliffs to the cape, Sagres, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-cliffs-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 540 × 360</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">The cliffs to the cape, Sagres</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-palau" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The Palau de les Arts, Valencia. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-palau.webp" width="1440" height="1920" alt="The Palau de les Arts, Valencia, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-palau-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">The Palau de les Arts, Valencia</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/2" data-feature="wall-turbines" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="Turbines at sunset, Costa de la Luz. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-turbines.webp" width="2160" height="1440" alt="Turbines at sunset, Costa de la Luz, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-turbines-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 540 × 360</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">Turbines at sunset, Costa de la Luz</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+      </div></div>
+      <div class="wrap"><p class="ty-small muted wall-note">The first row holds the three measured examples, as they came out. The other photos are web copies at a quarter of the photo’s size, enlarged four times with LocalSR Photo M; input and result carry the same colour grade, so the change you see is LocalSR’s.</p></div>
+      <div class="wrap held-tiles">
+          <figure class="held-tile" data-feature="bg-removal" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
+            <div class="slot-box"><p class="ty-h4">Background removal</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
+            <figcaption class="wt-cap"><span class="ty-ui">Background removal (#189)</span><span class="ty-small muted">BiRefNet or BEN2 · MIT · licence cleared</span></figcaption>
+          </figure>
+          <figure class="held-tile" data-feature="denoise-raw" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
+            <div class="slot-box"><p class="ty-h4">Denoise and RAW denoise</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
+            <figcaption class="wt-cap"><span class="ty-ui">Denoise as its own tool, and RAW denoise</span><span class="ty-small muted">NAFNet (MIT) or SCUNet (Apache) · licence cleared</span></figcaption>
+          </figure>
+          <figure class="held-tile" data-feature="deblur" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
+            <div class="slot-box"><p class="ty-h4">Stronger deblur</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
+            <figcaption class="wt-cap"><span class="ty-ui">Stronger deblur, motion and defocus (#191)</span><span class="ty-small muted">No model named yet</span></figcaption>
+          </figure>
+          <figure class="held-tile" data-feature="faces" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
+            <div class="slot-box"><p class="ty-h4">Face restoration</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
+            <figcaption class="wt-cap"><span class="ty-ui">Face restoration (#193)</span><span class="ty-small muted">Blocked: no licence-clean model. CodeFormer, DifFace and DiffBIR are non-commercial</span></figcaption>
+          </figure>
+          <figure class="held-tile" data-feature="low-light" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
+            <div class="slot-box"><p class="ty-h4">Low light and exposure</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
+            <figcaption class="wt-cap"><span class="ty-ui">Low light and exposure</span><span class="ty-small muted">Licences unclear</span></figcaption>
+          </figure>
+          <figure class="held-tile" data-feature="object-removal" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
+            <div class="slot-box"><p class="ty-h4">Object, scratch and dust removal</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
+            <figcaption class="wt-cap"><span class="ty-ui">Object, scratch and dust removal with a mask brush</span><span class="ty-small muted">LaMa licence disputed</span></figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <!-- The offline test -->
+    <section id="privacy" class="sec sf-tint">
+      <div class="wrap g12" style="align-items: start; row-gap: 32px">
+        <div class="c1-5 rv" style="display: flex; flex-direction: column; gap: 16px">
+          <span class="ty-label faint">The offline test</span>
+          <h2 id="stays" class="ty-h2">Two runs wrote the same file.</h2>
+          <p class="ty-lead">One photo was upscaled twice in October: once as usual, once with all network access denied.</p>
+        </div>
+        <div class="c7-12 rv i1">
+          <div class="card-raised" tabindex="0" role="region" aria-label="Offline verification runs" style="padding: 8px 24px; overflow-x: auto">
+          <table class="runs">
+            <thead><tr><th scope="col">Run</th><th scope="col">Network</th><th scope="col" class="r">Time</th><th scope="col">SHA-256 of the result</th></tr></thead>
+            <tbody>
+              <tr><td>First run</td><td>Allowed</td><td class="r">9.2 s</td><td class="h">29e18560…70512008</td></tr>
+              <tr><td>Second run</td><td>All access denied</td><td class="r">10.0 s</td><td class="h">29e18560…70512008</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <ul class="sends">
+            <li><strong>Updates</strong><span>LocalSR checks for updates when it starts.</span></li>
+            <li><strong>An anonymous count</strong><span>Sent with that check: app version, platform and channel, no identifiers.</span></li>
+            <li><strong>Models</strong><span>Download once, from their pinned source, when a task first needs them.</span></li>
+            <li><strong>Your choice</strong><span>You can turn the update check and the count off. <a href="privacy/">Privacy</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrows">
+      <div class="wrow" data-row data-dir="-1"><div class="wrow-in">
+          <figure class="wt" style="--ar:3/4" data-feature="wall-danxia" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The Danxia hills at sunset, Zhangye. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-danxia.webp" width="1440" height="1920" alt="The Danxia hills at sunset, Zhangye, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-danxia-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">The Danxia hills at sunset, Zhangye</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <div class="wn"><p class="wn-n num">2.5 MB</p><p class="wn-p">is the download of Photo S, LocalSR’s own Quick model.</p></div>
+          <figure class="wt" style="--ar:3/2" data-feature="wall-malaga" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="Málaga at night. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-malaga.webp" width="2160" height="1440" alt="Málaga at night, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-malaga-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 540 × 360</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">Málaga at night</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-balloon" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="A balloon at sunset, Zhangye. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-balloon.webp" width="1440" height="1920" alt="A balloon at sunset, Zhangye, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-balloon-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">A balloon at sunset, Zhangye</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <div class="wn"><p class="wn-n num">8 MB</p><p class="wn-p">is the download of Photo M, LocalSR’s own detailed model.</p></div>
+          <figure class="wt" style="--ar:3/2" data-feature="wall-ridge" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The ridge path above the lake, Stoos. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-ridge.webp" width="2160" height="1440" alt="The ridge path above the lake, Stoos, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-ridge-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 540 × 360</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">The ridge path above the lake, Stoos</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+      </div></div>
+      <div class="wrow" data-row data-dir="1"><div class="wrow-in">
+          <figure class="wt" style="--ar:3/4" data-feature="wall-pavilion" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="A pavilion over the city, Chongqing. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-pavilion.webp" width="1440" height="1920" alt="A pavilion over the city, Chongqing, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-pavilion-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">A pavilion over the city, Chongqing</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/2" data-feature="wall-oeschinensee" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="Oeschinensee from above, Kandersteg. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-oeschinensee.webp" width="2160" height="1440" alt="Oeschinensee from above, Kandersteg, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-oeschinensee-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 540 × 360</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">Oeschinensee from above, Kandersteg</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-lanterns" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="Lanterns overhead, Chongqing. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-lanterns.webp" width="1440" height="1920" alt="Lanterns overhead, Chongqing, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-lanterns-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">Lanterns overhead, Chongqing</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/2" data-feature="wall-bridge" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="Woljeonggyo bridge at night, Gyeongju. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-bridge.webp" width="2160" height="1440" alt="Woljeonggyo bridge at night, Gyeongju, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-bridge-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 540 × 360</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">Woljeonggyo bridge at night, Gyeongju</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-parliament" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The Parliament at night, Budapest. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-parliament.webp" width="1440" height="1920" alt="The Parliament at night, Budapest, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-parliament-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">The Parliament at night, Budapest</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+          <figure class="wt" style="--ar:3/2" data-feature="wall-jungfrau" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The Jungfrau from Interlaken. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-jungfrau.webp" width="2160" height="1440" alt="The Jungfrau from Interlaken, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-jungfrau-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 540 × 360</span>
+            </button>
+            <figcaption class="wt-cap"><span class="ty-ui">The Jungfrau from Interlaken</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+          </figure>
+      </div></div>
+    </div>
+
+    <!-- Models, and what is around them -->
+    <section id="models" class="sec">
+      <div class="wrap">
+        <div class="g12" style="align-items: start; row-gap: 32px">
+          <div class="c1-5 rv">
+            <span class="ty-label faint eyebrow">Models</span>
+            <h2 class="ty-h2">LocalSR’s own models.</h2>
+            <p class="ty-lead" style="margin-top: 12px">Trained by Hermes Reisner, only on CC0 photos. Weights under CC BY 4.0.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 16px">
+              <a class="tlink" href="https://github.com/HerRei/localsr-models">The models on GitHub <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="tlink" href="models/which/">Choose a model <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="tlink" href="models/">All models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
-            <div class="rv i1">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></span>
-              <h3 class="ty-h4">Fix first <span class="tag-new">New</span></h3>
-              <p>Tick Blur, JPEG artifacts, Noise or Colour. Each one is repaired at the original size, before the photo is enlarged. Or keep the size and only repair.</p>
-            </div>
-            <div class="rv i2">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
-              <h3 class="ty-h4">Video <span class="tag-labs">Labs</span></h3>
-              <p>Frame by frame, with the source timing, rotation and audio kept. Fine detail can flicker, and long clips take hours.</p>
-            </div>
-            <div class="rv i3">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></svg></span>
-              <h3 class="ty-h4">Edit with a prompt <span class="tag-labs">Experimental</span></h3>
-              <p>Describe the change, and FLUX.2 klein or Qwen Image Edit makes a new image. The original stays as it was.</p>
-            </div>
-            <div class="rv i4">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
-              <h3 class="ty-h4">Whole folders</h3>
-              <p>A folder or a queue, saved as a recipe. JPEG, PNG, WebP, TIFF, AVIF, camera RAW, and HEIC on a Mac.</p>
-            </div>
-            <div class="rv i5">
-              <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 14v5h14v-5"/></svg></span>
-              <h3 class="ty-h4">Your own models</h3>
-              <p>Load a model file you trust, for example from OpenModelDB, under Your own file. <a href="help/#custom-model">Watch the tutorial</a></p>
-            </div>
+          </div>
+          <div class="c7-12 mcards">
+            <article class="card-raised mcard rv i1">
+              <div class="mcard-top"><h3 class="ty-h3">Photo S</h3><span class="ty-small muted">Quick upscale</span></div>
+              <p class="mcard-note num">The Quick preset. Runs on the Neural Engine of a Mac.</p>
+            </article>
+            <article class="card-raised mcard rv i2">
+              <div class="mcard-top"><h3 class="ty-h3">Photo M</h3><span class="ty-small muted">Fast, detailed upscale</span></div>
+              <p class="mcard-note num">A 12 MP photo in 27 s on an M1 Pro. Best takes 99 s.</p>
+            </article>
+          </div>
+        </div>
+        <div class="rv lib-block">
+          <span class="ty-label faint eyebrow">Also in the library</span>
+          <div class="lib">
+            <div><strong>RealPLKSR ×4 NomosWebPhoto</strong><span class="ty-small muted">Best upscale · Philip Hofmann</span></div>
+            <div><strong>HAT-L ×4</strong><span class="ty-small muted">Slow, careful upscale · XPixel Group</span></div>
+            <div><strong>Real-ESRGAN ×4</strong><span class="ty-small muted">Upscale · Xintao Wang et al.</span></div>
+            <div><strong>SCUNet Color</strong><span class="ty-small muted">Noise · Kai Zhang et al.</span></div>
+            <div><strong>NAFNet GoPro</strong><span class="ty-small muted">Motion blur · Liangyu Chen et al.</span></div>
+            <div><strong>FBCNN Color</strong><span class="ty-small muted">JPEG artifacts · Jiaxi Jiang et al.</span></div>
+          </div>
+        </div>
+        <div class="also also-5 rv">
+          <div><h3 class="ty-h4">Whole folders</h3><p>A folder or a queue, saved as a recipe. JPEG, PNG, WebP, TIFF, AVIF, camera RAW, and HEIC on a Mac.</p></div>
+          <div><h3 class="ty-h4">Your own model files</h3><p>Load a model file you trust, for example from OpenModelDB, under Your own file. <a href="help/#custom-model">Watch the tutorial</a></p></div>
+          <div><h3 class="ty-h4">16-bit output <span class="tag-labs">New in 0.7</span></h3><p>PNG and TIFF results in 16 bits per channel, with the colour profile of the source kept.</p></div>
+          <div><h3 class="ty-h4">A closer look <span class="tag-labs">New in 0.7</span></h3><p>Zooming in shows the result at its full resolution. In the video compare view, the original and the result play together.</p></div>
+          <div><h3 class="ty-h4">Stop without losing work <span class="tag-labs">New in 0.7</span></h3><p>Stop a batch, and LocalSR keeps the photos that are already finished.</p></div>
+        </div>
+        <div class="stats new-stats rv">
+          <div>
+            <div class="ty-h2 num">1.26×</div>
+            <p><strong>Half precision, where it is safe.</strong> Real-ESRGAN runs 1.26× as fast on a MacBook Pro M1 Pro, LocalSR’s own models 1.20×, SPAN 1.18×. A model switches only where its result matches full precision to 45 dB PSNR or better. HAT and PLKSR do not switch.</p>
+          </div>
+          <div data-feature="speed-start" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
+            <div class="ty-h2 num">79 ms</div>
+            <p><strong>Ready sooner.</strong> The engine is ready 79 ms after it starts. In 0.6 it took 1,670 ms.</p>
+          </div>
+          <div data-feature="speed-batch" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
+            <div class="ty-h2 num">8.2 s</div>
+            <p><strong>Batches finish sooner.</strong> Six photos at 2048 px, saved, in 8.2 s. In 0.6 the same batch took 9.5 s. Saving now overlaps with processing.</p>
+          </div>
         </div>
         <ul class="held-list" data-held-container hidden>
           <li data-feature="downloads-panel" data-state="held" data-hold="In progress, not merged yet" hidden><strong>Downloads in one place</strong><span>Model downloads in the app, with names, size and time left.</span></li>
@@ -183,396 +455,76 @@
       </div>
     </section>
 
-    <!-- Examples -->
-    <section id="examples" class="sec">
-      <div class="wrap">
-        <div class="sec-head sec-head-row ex-head rv">
-          <div>
-            <span class="ty-label faint eyebrow">Examples</span>
-            <h2 class="ty-h2">Real results, nothing sharpened afterwards.</h2>
-            <p class="ty-lead">Upscaling reconstructs detail, so faces, text and fine patterns can look sharp and still differ from the real scene.</p>
-          </div>
-          <div class="pills" role="tablist" aria-label="Examples">
-            <button type="button" class="pill" role="tab" data-tab="tiny" id="tab-tiny" aria-controls="viewer" aria-selected="true" tabindex="0">Tiny image</button>
-            <button type="button" class="pill" role="tab" data-tab="noise" id="tab-noise" aria-controls="viewer" aria-selected="false" tabindex="-1">High ISO</button>
-            <button type="button" class="pill" role="tab" data-tab="night" id="tab-night" aria-controls="viewer" aria-selected="false" tabindex="-1">Night photo</button>
-          </div>
-        </div>
-        <div id="viewer" class="ex-card sf-tint rv i1" role="tabpanel" aria-labelledby="tab-tiny">
-          <div class="ex-side">
-            <div class="rs-stack">
-              <div class="on" data-sheet="tiny">
-                <span class="ty-label faint rs-title">What you are looking at</span>
-                <dl class="rs rs-stacked">
-                  <div><dt>Task</dt><dd>Upscale ×4, Best</dd></div>
-                  <div><dt>Model</dt><dd>RealPLKSR ×4 NomosWebPhoto</dd></div>
-                  <div><dt>Size</dt><dd>256 × 192 → 1024 × 768</dd></div>
-                  <div><dt>Ran on</dt><dd>Linux PC, Radeon RX 9060 XT, 0.1 s</dd></div>
-                </dl>
-              </div>
-              <div data-sheet="noise">
-                <span class="ty-label faint rs-title">What you are looking at</span>
-                <dl class="rs rs-stacked">
-                  <div><dt>Task</dt><dd>Remove noise, same size</dd></div>
-                  <div><dt>Model</dt><dd>SCUNet Color</dd></div>
-                  <div><dt>Size</dt><dd>6000 × 4000, unchanged</dd></div>
-                  <div><dt>Ran on</dt><dd>MacBook Pro M1 Pro, 117.5 s</dd></div>
-                </dl>
-              </div>
-              <div data-sheet="night">
-                <span class="ty-label faint rs-title">What you are looking at</span>
-                <dl class="rs rs-stacked">
-                  <div><dt>Task</dt><dd>Upscale ×4</dd></div>
-                  <div><dt>Model</dt><dd>LocalSR Photo M</dd></div>
-                  <div><dt>Size</dt><dd>384 × 512 → 1536 × 2048</dd></div>
-                  <div><dt>Source</dt><dd>A web copy of the photo</dd></div>
-                </dl>
-              </div>
-            </div>
-            <div class="ex-foot ty-small">
-              <p class="faint ex-hint">Drag the line, or use the arrow keys.</p>
-              <p class="muted"><a href="about-the-image/">How these examples were made</a></p>
-            </div>
-          </div>
-          <div class="ex-media">
-            <div class="ex-frame" data-split>
-              <div class="pair on" data-pair="tiny" aria-hidden="false">
-                <img class="fill" src="compare/assets/longhair/localsr-best.webp" width="1024" height="768" alt="A long-haired cat upscaled four times by LocalSR" loading="lazy" decoding="async" style="object-position: 50% 45%">
-                <img class="fill split-before" src="assets/examples/cat-input.png" width="256" height="192" alt="The tiny original, enlarged by the browser" loading="lazy" decoding="async" style="object-position: 50% 45%">
-                <span class="chip chip-tl">Before · 256 × 192</span>
-                <span class="chip chip-tr">After · 4× larger</span>
-              </div>
-              <div class="pair" data-pair="noise" aria-hidden="true">
-                <img class="fill" src="assets/pro/noise-ceiling.webp" width="984" height="564" alt="A painted ceiling after noise removal" loading="lazy" decoding="async" style="object-position: 50% 50%">
-                <img class="fill split-before" src="assets/pro/noise-ceiling-input.webp" width="984" height="564" alt="The same detail at ISO 6400, with visible noise" loading="lazy" decoding="async" style="object-position: 50% 50%">
-                <span class="chip chip-tl">Before · ISO 6400</span>
-                <span class="chip chip-tr">After · noise removed</span>
-              </div>
-              <div class="pair" data-pair="night" aria-hidden="true">
-                <img class="fill" src="assets/pro/night-batllo.webp" width="1536" height="2048" alt="Casa Batlló at night, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async" style="object-position: 50% 57%">
-                <img class="fill split-before" src="assets/pro/night-batllo-input.webp" width="384" height="512" alt="The small web copy, enlarged by the browser" loading="lazy" decoding="async" style="object-position: 50% 57%">
-                <span class="chip chip-tl">Before · 384 × 512</span>
-                <span class="chip chip-tr">After · 4× larger</span>
-              </div>
-              <input class="split-range" type="range" min="0" max="100" step="2" value="50" aria-label="Move the line between before and after">
-              <div class="split-line" aria-hidden="true"><span class="split-knob"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="#111113" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Before and after wall -->
-    <section id="wall" class="sec pt0">
-      <div class="wrap">
-        <div class="wall-head rv">
-          <h3 class="ty-h3">More before and after</h3>
-          <p class="ty-body muted">The left half of each photo is what went in, the right half is LocalSR’s result. Point at a photo, or tap it, to see the whole result. The roe deer is the trail camera’s own frame; the others are web copies at a quarter of the photo’s size, enlarged four times.</p>
-        </div>
-        <div class="dr-grid">
-          <figure class="dr-fig big rv" data-feature="wall-deer" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="A roe deer at night, trail camera. Show the LocalSR result">
-              <img class="w-deer" src="assets/pro/wall-deer-input.webp" width="1520" height="760" alt="" loading="lazy" decoding="async">
-              <img class="w-deer dr-after" src="assets/pro/wall-deer.webp" width="3040" height="1520" alt="A roe deer in a wood at night, with the noise removed, colour added by a model, and enlarged four times" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
+    <div class="wrows">
+      <div class="wrow" data-row data-dir="-1"><div class="wrow-in">
+          <figure class="wt" style="--ar:3/4" data-feature="wall-pillars" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="Clouds over the pillars, Zhangjiajie. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-pillars.webp" width="1440" height="1920" alt="Clouds over the pillars, Zhangjiajie, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-pillars-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
             </button>
-            <figcaption class="dr-cap"><span class="ty-ui">A roe deer at night, trail camera</span><span class="ty-small muted">Remove noise, add colour, upscale ×4 · SCUNet, DDColor, RealPLKSR · The camera recorded infrared, so the colours are the model’s guess</span></figcaption>
+            <figcaption class="wt-cap"><span class="ty-ui">Clouds over the pillars, Zhangjiajie</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
           </figure>
-
-          <figure class="dr-fig rv i1" data-feature="wall-board" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="A departure board and station clock. Show the LocalSR result">
-              <img class="w-board" src="assets/pro/wall-board-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
-              <img class="w-board dr-after" src="assets/pro/wall-board.webp" width="1440" height="1920" alt="A departure board and station clock, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
+          <div class="wn"><p class="wn-n num">3,500+</p><p class="wn-p">downloads since the first beta in September.</p></div>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-bonsai-cat" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="A cat asleep by the bonsai. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-bonsai-cat.webp" width="1440" height="1920" alt="A cat asleep by the bonsai, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-bonsai-cat-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
             </button>
-            <figcaption class="dr-cap"><span class="ty-ui">A departure board and station clock</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+            <figcaption class="wt-cap"><span class="ty-ui">A cat asleep by the bonsai</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
           </figure>
-
-          <figure class="dr-fig rv i2" data-feature="wall-cat" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="A grey tabby in the leaves. Show the LocalSR result">
-              <img class="w-cat" src="assets/pro/wall-cat-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
-              <img class="w-cat dr-after" src="assets/pro/wall-cat.webp" width="1440" height="1920" alt="A grey tabby in the leaves, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-chamois" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="A chamois, Beatenberg. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-chamois.webp" width="1440" height="1920" alt="A chamois, Beatenberg, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-chamois-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
             </button>
-            <figcaption class="dr-cap"><span class="ty-ui">A grey tabby in the leaves</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+            <figcaption class="wt-cap"><span class="ty-ui">A chamois, Beatenberg</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
           </figure>
-
-          <figure class="dr-fig rv" data-feature="wall-seville" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="Plaza de España, Seville. Show the LocalSR result">
-              <img class="w-seville" src="assets/pro/wall-seville-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
-              <img class="w-seville dr-after" src="assets/pro/wall-seville.webp" width="1440" height="1920" alt="Plaza de España, Seville, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-pagoda" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="A pagoda against the clouds, Tokyo. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-pagoda.webp" width="1440" height="1920" alt="A pagoda against the clouds, Tokyo, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-pagoda-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
             </button>
-            <figcaption class="dr-cap"><span class="ty-ui">Plaza de España, Seville</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+            <figcaption class="wt-cap"><span class="ty-ui">A pagoda against the clouds, Tokyo</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
           </figure>
-
-          <figure class="dr-fig big rv i1" data-feature="wall-puffin" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="A puffin on a cliff ledge. Show the LocalSR result">
-              <img class="w-puffin" src="assets/pro/wall-puffin-input.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
-              <img class="w-puffin dr-after" src="assets/pro/wall-puffin.webp" width="1920" height="1440" alt="A puffin on a cliff ledge, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
+          <div class="wn"><p class="wn-n num">200+</p><p class="wn-p">stars on GitHub. The source is open, under the MIT licence.</p></div>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-dome" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The castle dome, Budapest. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-dome.webp" width="1440" height="1920" alt="The castle dome, Budapest, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-dome-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
             </button>
-            <figcaption class="dr-cap"><span class="ty-ui">A puffin on a cliff ledge</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+            <figcaption class="wt-cap"><span class="ty-ui">The castle dome, Budapest</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
           </figure>
-
-          <figure class="dr-fig rv i2" data-feature="wall-station" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="Basel station, blue hour. Show the LocalSR result">
-              <img class="w-station" src="assets/pro/wall-station-input.webp" width="384" height="512" alt="" loading="lazy" decoding="async">
-              <img class="w-station dr-after" src="assets/pro/wall-station.webp" width="1200" height="1600" alt="Basel station at blue hour, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
+          <figure class="wt" style="--ar:3/4" data-feature="wall-eiffel" data-state="shipped">
+            <button type="button" class="wt-pic" aria-pressed="false" aria-label="The Eiffel Tower from the Trocadéro, Paris. Show what went in">
+              <img class="wt-out" src="assets/pro/wall-eiffel.webp" width="1440" height="1920" alt="The Eiffel Tower from the Trocadéro, Paris, enlarged four times by LocalSR Photo M" loading="lazy" decoding="async">
+              <img class="wt-in" src="assets/pro/wall-eiffel-input.jpg" width="360" height="480" alt="" loading="lazy" decoding="async">
+              <span class="chip wt-a">After · 4× larger</span><span class="chip wt-b">Before · 360 × 480</span>
             </button>
-            <figcaption class="dr-cap"><span class="ty-ui">Basel station, blue hour</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
+            <figcaption class="wt-cap"><span class="ty-ui">The Eiffel Tower from the Trocadéro, Paris</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
           </figure>
+      </div></div>
+    </div>
 
-          <figure class="dr-fig rv" data-feature="wall-fox" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="A fox on the rocks in the first snow. Show the LocalSR result">
-              <img class="w-fox" src="assets/pro/wall-fox-input.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
-              <img class="w-fox dr-after" src="assets/pro/wall-fox.webp" width="1920" height="1440" alt="A fox on the rocks in the first snow, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
-            </button>
-            <figcaption class="dr-cap"><span class="ty-ui">A fox on the rocks in the first snow</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
-          </figure>
-
-          <figure class="dr-fig rv i1" data-feature="wall-minster" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="Basel Minster, blue hour. Show the LocalSR result">
-              <img class="w-muenster" src="assets/pro/wall-minster-input.webp" width="384" height="512" alt="" loading="lazy" decoding="async">
-              <img class="w-muenster dr-after" src="assets/pro/wall-minster.webp" width="1200" height="1600" alt="Basel Minster at blue hour, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
-            </button>
-            <figcaption class="dr-cap"><span class="ty-ui">Basel Minster, blue hour</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
-          </figure>
-
-          <figure class="dr-fig big rv i2" data-feature="wall-bridge" data-state="shipped">
-            <button type="button" class="dr-tile" aria-pressed="false" aria-label="Woljeonggyo bridge at night, Gyeongju. Show the LocalSR result">
-              <img class="w-bridge" src="assets/pro/wall-bridge-input.jpg" width="540" height="360" alt="" loading="lazy" decoding="async">
-              <img class="w-bridge dr-after" src="assets/pro/wall-bridge.webp" width="2160" height="1440" alt="Woljeonggyo bridge at night, Gyeongju, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async">
-              <span class="dr-line"></span>
-              <span class="chip chip-tl dr-cb">Before</span>
-              <span class="chip chip-tr dr-ca">After</span>
-              <span class="dr-eye" aria-hidden="true">
-                <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
-              </span>
-            </button>
-            <figcaption class="dr-cap"><span class="ty-ui">Woljeonggyo bridge at night, Gyeongju</span><span class="ty-small muted">Upscale ×4 · LocalSR Photo M</span></figcaption>
-          </figure>
-
-          <figure class="dr-fig slot" data-feature="bg-removal" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Background removal</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="dr-cap"><span class="ty-ui">Background removal (#189)</span><span class="ty-small muted">BiRefNet or BEN2 · MIT · licence cleared</span></figcaption>
-          </figure>
-          <figure class="dr-fig slot" data-feature="denoise-raw" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Denoise and RAW denoise</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="dr-cap"><span class="ty-ui">Denoise as its own tool, and RAW denoise</span><span class="ty-small muted">NAFNet (MIT) or SCUNet (Apache) · licence cleared</span></figcaption>
-          </figure>
-          <figure class="dr-fig slot" data-feature="deblur" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Stronger deblur</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="dr-cap"><span class="ty-ui">Stronger deblur, motion and defocus (#191)</span><span class="ty-small muted">No model named yet</span></figcaption>
-          </figure>
-          <figure class="dr-fig slot" data-feature="faces" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Face restoration</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="dr-cap"><span class="ty-ui">Face restoration (#193)</span><span class="ty-small muted">Blocked: no licence-clean model. CodeFormer, DifFace and DiffBIR are non-commercial</span></figcaption>
-          </figure>
-          <figure class="dr-fig slot" data-feature="low-light" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Low light and exposure</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="dr-cap"><span class="ty-ui">Low light and exposure</span><span class="ty-small muted">Licences unclear</span></figcaption>
-          </figure>
-          <figure class="dr-fig slot" data-feature="object-removal" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Object, scratch and dust removal</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="dr-cap"><span class="ty-ui">Object, scratch and dust removal with a mask brush</span><span class="ty-small muted">LaMa licence disputed</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Private by design -->
-    <section id="privacy" class="sec sf-ink stays">
-      <div class="wrap g12" style="align-items: start; row-gap: 32px">
-        <div class="c1-5 rv" style="display: flex; flex-direction: column; gap: 16px">
-          <span class="ty-label faint">Privacy</span>
-          <h2 id="stays" class="ty-h2">Stays on this computer.</h2>
-          <p class="ty-lead">A butterfly photo was upscaled twice in October: once as usual, once with all network access denied. Both runs wrote the same file. Models download once, from their pinned source, when a task first needs them.</p>
-          <p class="ty-small muted">LocalSR checks for updates when it starts and sends an anonymous count with that check: app version, platform and channel, no identifiers. You can turn both off. <a href="privacy/">Privacy</a></p>
-        </div>
-        <div class="c7-12 card-raised rv i1" tabindex="0" role="region" aria-label="Offline verification runs" style="padding: 8px 24px; overflow-x: auto">
-          <table class="runs">
-            <thead><tr><th scope="col">Run</th><th scope="col">Network</th><th scope="col" class="r">Time</th><th scope="col">SHA-256 of the result</th></tr></thead>
-            <tbody>
-              <tr><td>First run</td><td>Allowed</td><td class="r">9.2 s</td><td class="h">29e18560…70512008</td></tr>
-              <tr><td>Second run</td><td>All access denied</td><td class="r">10.0 s</td><td class="h">29e18560…70512008</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Models -->
-    <section id="models" class="sec sf-tint">
-      <div class="wrap">
-        <div class="g12" style="align-items: end; row-gap: 32px">
-          <div class="c1-5 rv">
-            <span class="ty-label faint eyebrow">Models</span>
-            <h2 class="ty-h2">LocalSR’s own models.</h2>
-            <p class="ty-lead" style="margin-top: 12px">Trained by Hermes Reisner, only on CC0 photos. Weights under CC BY 4.0.</p>
-            <a class="tlink" href="https://github.com/HerRei/localsr-models" style="margin-top: 16px">The models on GitHub <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-          <div class="c7-12 mcards">
-            <article class="card-raised mcard rv i1">
-              <div class="mcard-top"><h3 class="ty-h3">Photo S</h3><span class="ty-small muted">Quick upscale</span></div>
-              <div>
-                <div class="ty-h2 num">2.5 MB <span class="mcard-unit">download</span></div>
-                <p class="mcard-note num">The Quick preset. Runs on the Neural Engine of a Mac.</p>
-              </div>
-            </article>
-            <article class="card-raised mcard rv i2">
-              <div class="mcard-top"><h3 class="ty-h3">Photo M</h3><span class="ty-small muted">Fast, detailed upscale</span></div>
-              <div>
-                <div class="ty-h2 num">8 MB <span class="mcard-unit">download</span></div>
-                <p class="mcard-note num">A 12 MP photo in 27 s on an M1 Pro. Best takes 99 s.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="rv lib-block">
-          <span class="ty-label faint eyebrow">Also in the library</span>
-          <div class="lib">
-            <div><strong>RealPLKSR ×4 NomosWebPhoto</strong><span class="ty-small muted">Best upscale · Philip Hofmann</span></div>
-            <div><strong>HAT-L ×4</strong><span class="ty-small muted">Slow, careful upscale · XPixel Group</span></div>
-            <div><strong>Real-ESRGAN ×4</strong><span class="ty-small muted">Upscale · Xintao Wang et al.</span></div>
-            <div><strong>SCUNet Color</strong><span class="ty-small muted">Noise · Kai Zhang et al.</span></div>
-            <div><strong>NAFNet GoPro</strong><span class="ty-small muted">Motion blur · Liangyu Chen et al.</span></div>
-            <div><strong>FBCNN Color</strong><span class="ty-small muted">JPEG artifacts · Jiaxi Jiang et al.</span></div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px">
-            <a class="tlink" href="models/which/">Choose a model <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="tlink" href="models/">All models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- New in 0.7 -->
-    <section id="new" class="sec sf-tint">
-      <div class="wrap">
-        <div class="sec-head sec-head-row rv">
-          <div>
-            <span class="ty-label faint eyebrow">New in 0.7</span>
-            <h2 class="ty-h2">Tick what is wrong. LocalSR plans the rest.</h2>
-            <p class="ty-lead">Pick fixes in a list, see the plan and output at a glance, and open settings where you need them.</p>
-          </div>
-          <a class="tlink" href="release-notes/">All changes in the release notes <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-
-        <figure class="win rv" data-feature="panel-capture" data-state="shipped">
-          <img class="win-shot win-dark" src="assets/pro/app-070-dark.webp" width="2880" height="1800" alt="The LocalSR 0.7 window: a trail-camera photo of a roe deer in the viewer. In the Enhance panel on the right, Noise and Colour are ticked, the size is 4×, and the plan line reads Noise, Colour, Upscale 4×." loading="lazy" decoding="async">
-          <img class="win-shot win-light" src="assets/pro/app-070-light.webp" width="2880" height="1800" alt="The LocalSR 0.7 window: a trail-camera photo of a roe deer in the viewer. In the Enhance panel on the right, Noise and Colour are ticked, the size is 4×, and the plan line reads Noise, Colour, Upscale 4×." loading="lazy" decoding="async">
-          <figcaption class="ty-small muted">The window of the 0.7.0 candidate, in the appearance this page is set to. The picture was taken from the interface on its own, with the engine behind it simulated.</figcaption>
-        </figure>
-
-        <div class="stats new-stats rv">
-          <div>
-            <div class="ty-h2 num">1.26×</div>
-            <p><strong>Half precision, where it is safe.</strong> Real-ESRGAN runs 1.26× as fast on a MacBook Pro M1 Pro, LocalSR’s own models 1.20×, SPAN 1.18×. A model switches only where its result matches full precision to 45 dB PSNR or better. HAT and PLKSR do not switch.</p>
-          </div>
-          <div data-feature="speed-start" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
-            <div class="ty-h2 num">79 ms</div>
-            <p><strong>Ready sooner.</strong> The engine is ready 79 ms after it starts. In 0.6 it took 1,670 ms.</p>
-          </div>
-          <div data-feature="speed-batch" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
-            <div class="ty-h2 num">8.2 s</div>
-            <p><strong>Batches finish sooner.</strong> Six photos at 2048 px, saved, in 8.2 s. In 0.6 the same batch took 9.5 s. Saving now overlaps with processing.</p>
-          </div>
-        </div>
-
-        <div class="also rv">
-          <div><h3 class="ty-h4">16-bit output</h3><p>PNG and TIFF results in 16 bits per channel, with the colour profile of the source kept.</p></div>
-          <div><h3 class="ty-h4">A closer look</h3><p>Zooming in shows the result at its full resolution. In the video compare view, the original and the result play together.</p></div>
-          <div><h3 class="ty-h4">Stop without losing work</h3><p>Stop a batch, and LocalSR keeps the photos that are already finished.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Price -->
+    <!-- Who made it, and what it costs -->
     <section id="price" class="sec sf-tint">
-      <div class="wrap">
-        <div class="price-grid">
-          <div class="price-why rv">
-            <span class="ty-label faint">Price</span>
-            <h2 class="ty-h2">Free and open source.</h2>
-            <p class="ty-lead">LocalSR is open source under the MIT licence. The models you download keep their own licences, and the app shows each one before it downloads.</p>
-            <figure class="maker">
-              <blockquote>“For a long time I upscaled pictures with the HAT-L models, but only through the terminal. At some point I wanted a proper app for it, and most of what I found was subscription-based, really complicated or outdated.”</blockquote>
-              <figcaption><span class="avatar">H</span><span class="ty-small muted"><a href="https://hermesreisner.com/">Hermes Reisner</a>, made LocalSR</span></figcaption>
-            </figure>
-          </div>
-          <article class="card-raised price-card rv i1">
-            <div class="price-top"><h3 class="ty-h3">LocalSR</h3><span class="ty-small faint">For everyone</span></div>
-            <div class="ty-display price-free">Free</div>
-            <ul class="ticks ty-body">
-              <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span>Every model, every task</li>
-              <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span>Unlimited, on your own hardware</li>
-              <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span>Photos and videos, nothing uploaded</li>
-              <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span>No account, no sign-up</li>
-            </ul>
-            <a class="btn btn-primary btn-lg btn-full" href="#download">Download free</a>
-          </article>
-        </div>
-        <div class="stats rv i1">
-          <div><div class="ty-h2 num">3,500+</div><p>downloads since the first beta in September.</p></div>
-          <div><div class="ty-h2 num">200+</div><p>stars on GitHub. The source is open, under the MIT licence.</p></div>
-          <div><div class="ty-h2 num">0</div><p>photos uploaded. Every model runs on your computer.</p></div>
+      <div class="wrap g12" style="align-items: start; row-gap: 28px">
+        <figure class="c1-7 maker-big rv">
+          <span class="ty-label faint eyebrow">Who made it, and what it costs</span>
+          <blockquote class="ty-quote">“For a long time I upscaled pictures with the HAT-L models, but only through the terminal. At some point I wanted a proper app for it, and most of what I found was subscription-based, really complicated or outdated.”</blockquote>
+          <figcaption><span class="avatar">H</span><span class="ty-small muted"><a href="https://hermesreisner.com/">Hermes Reisner</a>, made LocalSR</span></figcaption>
+        </figure>
+        <div class="c8-12 rv i1" style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+          <p class="ty-lead">No trial, no credits, no watermark and no paid tier. LocalSR is open source under the MIT licence. The models you download keep their own licences, and the app shows each one before it downloads.</p>
+          <a class="tlink" href="https://github.com/HerRei/local-upscale">Source on GitHub <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
+    <!-- after-film:end -->
 
     <section id="download" class="sec">
       <div class="wrap">
