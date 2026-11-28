@@ -8,15 +8,29 @@
   if (!root) return;
   const $ = (s) => root.querySelector(s);
   const stage = $('.film-stage');
-  const A = $('.film-a'), B = $('.film-b'), C = $('.film-c'), V = $('.film-v'), W = $('.film-w');
-  const cam = $('.film-cam'), veil = $('.film-veil'), lens = $('.film-lens');
-  const edge = $('.film-edge'), edge2 = $('.film-edge2'), hedge = $('.film-hedge');
+  // Two identical stacks of layers. One is on screen; the next chapter is built in the other and fades in over it,
+  // so a chapter change never passes through black.
+  const stackOf = (cam) => {
+    const q = (s) => cam.querySelector(s);
+    return { cam, A: q('.film-a'), B: q('.film-b'), C: q('.film-c'), V: q('.film-v'), W: q('.film-w'), edge: q('.film-edge'), edge2: q('.film-edge2'), hedge: q('.film-hedge'), lens: q('.film-lens') };
+  };
+  const stacks = (() => {
+    const one = $('.film-cam'), two = one.cloneNode(true);
+    for (const im of two.querySelectorAll('img')) { im.removeAttribute('src'); im.removeAttribute('fetchpriority'); }
+    two.style.opacity = '0'; one.after(two);
+    return [stackOf(one), stackOf(two)];
+  })();
+  let S = stacks[0], shown = stacks[0];    // S: where the current chapter is drawn; shown: the stack the viewer sees
+  let A, B, C, V, W, cam, edge, edge2, hedge, lens;
+  const use = (st) => { S = st; ({ A, B, C, V, W, cam, edge, edge2, hedge, lens } = st); };
+  use(S);
   const prompt = $('.film-prompt'), promptText = $('.film-prompt-t');
   const title = $('.film-title'), cap = $('.film-cap'), btn = $('.film-pause');
   const rail = [...root.querySelectorAll('.film-rail button')];
   const BASE = 'assets/pro/film/';
   const IA = 1600 / 833;                 // every film picture has this shape
   const FULL = [0, 0, 1, 1];
+  const FADE = 520;                      // one chapter fading into the next
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
   const TEST = /[?&]filmtest\b/.test(location.search);   // lets a headless browser step through the film
   const frame = TEST ? (f) => setTimeout(() => f(performance.now()), 16) : (f) => requestAnimationFrame(f);
@@ -70,7 +84,12 @@
     lens.classList.remove('out');
   }
   const lensTo = (R, instant) => lensPct(pct(R), instant);
-  const say = (text) => { cap.textContent = text; };
+  let capTimer = 0;
+  function say(text) {
+    if (cap.textContent === text) return;
+    cap.classList.add('swap'); clearTimeout(capTimer);
+    capTimer = setTimeout(() => { cap.textContent = text; cap.classList.remove('swap'); }, 150);
+  }
   // A caption change while a clip plays; dropped if the film has moved on to another chapter by then.
   const later = (ms, chapter, text) => setTimeout(() => { if (jump === null && CHAPTERS[index] && CHAPTERS[index].run === chapter) say(text); }, ms);
   let titleTimer = 0;
@@ -82,7 +101,7 @@
   function tickClock(dt) {
     clock += dt;
     const k = Math.min(1, clock / length);
-    const on = rail[index]; if (on) on.style.setProperty('--p', (k * 100).toFixed(1) + '%');
+    const on = rail[index]; if (on) on.style.setProperty('--p', k.toFixed(4));
     cam.style.transform = `scale(${(push[0] + (push[1] - push[0]) * k).toFixed(4)})`;   // a slow move through every chapter
   }
 
@@ -136,38 +155,67 @@
     try { await tween(ms, (k) => { clip(el, R, k); edge.style.left = (l + w * k) + '%'; }); }
     finally { edge.classList.remove('on'); }
   }
-  async function reveal(el, dir, ms) {     // the whole frame
+  // The whole frame, or only from `from` to `to` of the way: a line that stops short stays where it is.
+  async function reveal(el, dir, ms, from = 0, to = 1) {
     edge.style.top = '0'; edge.style.height = '100%'; edge2.style.top = '0'; edge2.style.height = '100%';
     const lines = dir === 'd' ? [hedge] : dir === 'c' ? [edge, edge2] : [edge];
     lines.forEach((e) => e.classList.add('on'));
+    let rests = false;
     try {
-      await tween(ms, (k) => {
+      await tween(ms, (t) => {
+        const k = from + (to - from) * t;
         el.style.clipPath = INSET[dir](k);
         if (dir === 'r') edge.style.left = (100 * k) + '%';
         else if (dir === 'l') edge.style.left = (100 - 100 * k) + '%';
         else if (dir === 'd') hedge.style.top = (100 * k) + '%';
         else { edge.style.left = (50 - 50 * k) + '%'; edge2.style.left = (50 + 50 * k) + '%'; }
       });
-    } finally { lines.forEach((e) => e.classList.remove('on')); }
-    el.style.clipPath = 'none';
+      rests = to < 1;
+    } finally { if (!rests) lines.forEach((e) => e.classList.remove('on')); }
+    if (to >= 1) el.style.clipPath = 'none';
   }
-  async function cover() { veil.classList.add('on'); await sleep(150); }
-  async function uncover() { await sleep(30); veil.classList.remove('on'); await sleep(170); }
-  function reset() {
-    A.style.transform = ''; cam.style.transform = '';
-    for (const v of [V, W]) { v.classList.remove('on'); if (!v.paused) v.pause(); v.style.clipPath = ''; }
-    for (const e of [edge, edge2, hedge]) e.classList.remove('on');
-    lens.classList.add('out'); prompt.classList.remove('on'); promptText.textContent = '';
-    hide(B); hide(C);
+
+  // Chapter changes. The stack on screen is left as it stands; the other one is emptied, the chapter draws its first
+  // picture there, and enter() fades it in on top.
+  function still(st) {                     // stop what moves in a stack and take its lines away
+    for (const v of [st.V, st.W]) if (!v.paused) v.pause();
+    for (const e of [st.edge, st.edge2, st.hedge]) e.classList.remove('on');
+    st.lens.classList.add('out');
+  }
+  function empty(st) {
+    still(st);
+    st.cam.style.transform = ''; st.A.style.visibility = '';
+    for (const v of [st.V, st.W]) { v.classList.remove('on'); v.style.clipPath = ''; v.style.transition = ''; }
+    hide(st.B); hide(st.C);
+  }
+  function settle() {                      // the stack that was fading in is the one on screen from here on
+    cam.style.opacity = '1';
+    if (shown !== S) { shown.cam.style.opacity = '0'; empty(shown); shown = S; }
+  }
+  function begin() {
+    if (S !== shown && parseFloat(S.cam.style.opacity) > 0) settle();     // a change was cut short by a click: finish it
+    if (S === shown) { use(stacks[1 - stacks.indexOf(shown)]); cam.style.zIndex = '2'; shown.cam.style.zIndex = '1'; }
+    still(shown); empty(S); cam.style.opacity = '0';
+    prompt.classList.remove('on');
+  }
+  async function enter() {
+    head(CHAPTERS[index].title);
+    if (S === shown) { await sleep(FADE); return; }                       // the first picture is already there
+    await tween(FADE, (k) => { cam.style.opacity = k.toFixed(3); });
+    settle();
+  }
+  function clipFirst() {                   // a chapter that opens on a clip: nothing of the last picture underneath
+    A.style.visibility = 'hidden'; V.style.transition = 'none'; V.currentTime = 0; V.classList.add('on');
   }
 
   // One clip, or two that run together: the copy that went in underneath, LocalSR's result above it behind a moving line.
-  async function play(under, over, rate, sweep) {
+  async function play(under, over, rate, sweep, tail = 0) {
     V.playbackRate = rate; V.currentTime = 0; V.classList.add('on');
     if (over) { W.playbackRate = rate; W.currentTime = 0; W.style.clipPath = INSET.r(0); W.classList.add('on'); }
     let done = false; V.addEventListener('ended', () => { done = true; }, { once: true });
     const t0 = performance.now(); let last = t0, shown = 0;
     const total = (V.duration || 3) * 1000 / rate;
+    length = clock + total + tail;         // the progress line ends with the clip
     await new Promise((resolve, reject) => {
       const tick = (now) => {
         if (jump !== null) return reject(CANCEL);
@@ -202,7 +250,7 @@
     if (!await pictures(FOX)) return;
     place(); clip(B, HEAD, 0); clip(C, HEAD, 0);
     say('A fox on a trail camera, October 2021');
-    await uncover();
+    await enter();
     lensTo(HEAD); await sleep(520);
     await wipe(B, HEAD, 520); await sleep(140);
     say('Noise removed, then colour. The colours are the model’s guess.');
@@ -211,21 +259,22 @@
     lens.classList.add('out');
     await sleep(260);
     // LocalSR's own video colour: the model colours key frames, and the colour is held through the shot.
-    if (await clipReady(V, 'fox-walk.mp4')) { say('The clip runs on, and the colour holds from frame to frame.'); await play(V, null, 1.15); await sleep(120); }
+    if (await clipReady(V, 'fox-walk.mp4')) { say('The clip runs on, and the colour holds from frame to frame.'); await play(V, null, 1.15, null, 120); await sleep(120); }
     else await sleep(900);
   }
 
-  // 2. Upscale: a 480-pixel copy grows to fill the frame, then LocalSR's own model takes over.
+  // 2. Upscale: a 480-pixel copy fills the frame. The line stops on the butterfly, the copy on one side and the result
+  // of LocalSR's own model on the other, then goes on.
+  const BODY = 0.545;                      // where the butterfly's body is in the picture
   async function upscale() {
-    focus = [0.5, 0.45]; push = [1.06, 1];
+    focus = [0.5, 0.45]; push = [1, 1.06];
     if (!await pictures([[A, 'butterfly-small.webp'], [B, 'butterfly.webp']])) return;
-    place(); A.style.transform = 'scale(0.25)';
-    say('A copy of a photo, 480 pixels wide');
-    await uncover(); await sleep(180);
-    await tween(520, (k) => { A.style.transform = `scale(${0.25 + 0.75 * k})`; });
-    A.style.transform = ''; await sleep(140);
+    place(); say('A copy of a photo, 480 pixels wide');
+    await enter(); await sleep(380);
+    const g = geom(), rest = Math.min(0.72, Math.max(0.28, (BODY - g.ox) / g.vx));
     say('Four times the size with LocalSR’s own model');
-    await reveal(B, 'r', 700); await sleep(1500);
+    await reveal(B, 'r', 560, 0, rest); await sleep(700);
+    await reveal(B, 'r', 560, rest, 1); await sleep(1250);
   }
 
   // 3. Anime: a small copy of a clip and the result, running together.
@@ -233,8 +282,8 @@
     focus = [0.5, 0.45]; push = [1, 1.04];
     if (!(await clipReady(V, 'anime-small.mp4') && await clipReady(W, 'anime.mp4'))) return;
     place(); say('A 412-pixel copy of a scene from Hero (Blender Studio, CC BY 4.0)');
-    V.currentTime = 0; V.classList.add('on');
-    await uncover();
+    clipFirst();
+    await enter();
     later(1500, anime, 'Four times the size, frame by frame');
     await play(V, W, 1, [0.24, 0.52]);
   }
@@ -244,7 +293,7 @@
     focus = [0.42, 0.4]; push = [1.05, 1];
     if (!await pictures([[A, 'pub-blurred.webp'], [B, 'pub.webp']])) return;
     place(); say('A blurred copy of a photo: The Temple Bar, Dublin');
-    await uncover(); await sleep(620);
+    await enter(); await sleep(620);
     say('Blur repaired');
     await reveal(B, 'c', 760); await sleep(1650);
   }
@@ -254,7 +303,7 @@
     focus = [0.5, 0.5]; push = [1, 1.06];
     if (!await pictures([[A, 'scan.webp'], [B, 'scan-clean.webp'], [C, 'scan-colour.webp']])) return;
     place(); say('Basel in 1913: a small JPEG copy of a scan from the Swiss National Library');
-    await uncover(); await sleep(560);
+    await enter(); await sleep(560);
     await reveal(B, 'd', 620); await sleep(260);
     say('JPEG damage removed, enlarged, then coloured. The colours are the model’s guess.');
     await reveal(C, 'd', 900); await sleep(1700);
@@ -265,8 +314,8 @@
   async function edit() {
     focus = [0.5, 0.55]; push = [1.05, 1];
     if (!await pictures([[A, 'edit-before.webp'], [B, 'edit-after.webp']])) return;
-    place(); say('Beatenberg above Lake Thun, in May');
-    await uncover(); await sleep(420);
+    place(); say('Beatenberg above Lake Thun, in May'); promptText.textContent = '';
+    await enter(); await sleep(420);
     prompt.classList.add('on');
     await tween(900, (k) => { promptText.textContent = ASK.slice(0, Math.round(ASK.length * k)); });
     promptText.textContent = ASK; await sleep(380);
@@ -281,7 +330,7 @@
     focus = [0.45, 0.5]; push = [1, 1.06];
     if (!await pictures([[A, 'night-before.webp'], [B, 'night-after.webp']])) return;
     place(); say('A phone photo at ISO 10,000');
-    await uncover(); await sleep(620);
+    await enter(); await sleep(620);
     say('Noise removed');
     await reveal(B, 'l', 820); await sleep(1600);
   }
@@ -291,28 +340,29 @@
     focus = [0.5, 0.5]; push = [1.04, 1];
     if (!(await clipReady(V, 'street-small.mp4') && await clipReady(W, 'street.mp4'))) return;
     place(); say('A 640-pixel copy of a clip, Seoul at dusk');
-    V.currentTime = 0; V.classList.add('on');
-    await uncover();
+    clipFirst();
+    await enter();
     later(1300, video, 'Four times the size, frame by frame');
     await play(V, W, 0.9, [0.26, 0.56]);
   }
 
   // What each chapter is called in large type, how long it runs (for its progress line) and what it needs loaded.
+  // The lengths are the sums of the steps above. A chapter with a clip corrects its own when the clip starts, and
+  // every chapter is timed as it plays, so from the second round on the line is exact on any computer.
   const CHAPTERS = [
-    { run: fox, title: 'Add colour', ms: 7300, files: ['fox-walk.mp4'] },
-    { run: upscale, title: 'Enlarge four times', ms: 3500, files: ['butterfly-small.webp', 'butterfly.webp'] },
-    { run: anime, title: 'Anime and line art', ms: 4200, files: ['anime-small.mp4', 'anime.mp4'] },
-    { run: blur, title: 'Fix blur', ms: 3500, files: ['pub-blurred.webp', 'pub.webp'] },
-    { run: scan, title: 'Restore old scans', ms: 4500, files: ['scan.webp', 'scan-clean.webp', 'scan-colour.webp'] },
-    { run: edit, title: 'Edit with a prompt', ms: 4900, files: ['edit-before.webp', 'edit-after.webp'] },
-    { run: night, title: 'Remove noise', ms: 3500, files: ['night-before.webp', 'night-after.webp'] },
-    { run: video, title: 'Upscale video', ms: 3900, files: ['street-small.mp4', 'street.mp4'] },
+    { run: fox, title: 'Add colour', ms: 7260, files: ['fox-walk.mp4'] },
+    { run: upscale, title: 'Enlarge four times', ms: 3970, files: ['butterfly-small.webp', 'butterfly.webp'] },
+    { run: anime, title: 'Anime and line art', ms: 4360, files: ['anime-small.mp4', 'anime.mp4'] },
+    { run: blur, title: 'Fix blur', ms: 3550, files: ['pub-blurred.webp', 'pub.webp'] },
+    { run: scan, title: 'Restore old scans', ms: 4560, files: ['scan.webp', 'scan-clean.webp', 'scan-colour.webp'] },
+    { run: edit, title: 'Edit with a prompt', ms: 4940, files: ['edit-before.webp', 'edit-after.webp'] },
+    { run: night, title: 'Remove noise', ms: 3560, files: ['night-before.webp', 'night-after.webp'] },
+    { run: video, title: 'Upscale video', ms: 4300, files: ['street-small.mp4', 'street.mp4'] },
   ].slice(0, rail.length || 8);
 
   function mark(i) {
     index = i; clock = 0; length = CHAPTERS[i].ms;
-    rail.forEach((b, n) => { b.setAttribute('aria-current', String(n === i)); b.classList.toggle('done', n < i); b.style.setProperty('--p', n < i ? '100%' : '0%'); });
-    head(CHAPTERS[i].title);
+    rail.forEach((b, n) => { b.setAttribute('aria-current', String(n === i)); b.classList.toggle('done', n < i); b.style.setProperty('--p', '0'); });
     warm(CHAPTERS[i].files); warm(CHAPTERS[(i + 1) % CHAPTERS.length].files);
   }
   async function run() {
@@ -320,9 +370,10 @@
     let first = true;
     for (;;) {
       try {
-        if (!first) await cover();
-        first = false; reset(); mark(index);
+        if (first) empty(S); else begin();
+        first = false; mark(index);
         await CHAPTERS[index].run();
+        if (clock > 1000) CHAPTERS[index].ms = clock;      // as long as it really took here
         index = (index + 1) % CHAPTERS.length;
       } catch (error) {
         if (error !== CANCEL) throw error;
@@ -352,7 +403,7 @@
     focus = [0.36, 0.3]; pictures(FOX).then(() => { place(); hide(B); C.style.clipPath = 'none'; });
     lens.classList.add('out'); index = 0; rail.forEach((b, n) => b.setAttribute('aria-current', String(n === 0)));
     title.textContent = CHAPTERS[0].title;
-    say('A fox on a trail camera: noise removed, colour added (the model’s guess).');
+    cap.textContent = 'A fox on a trail camera: noise removed, colour added (the model’s guess).';
     btn.classList.add('is-paused'); btn.setAttribute('aria-label', 'Play the film');
   } else {
     run();
