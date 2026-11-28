@@ -1,0 +1,157 @@
+{
+ "note": "Pictures of the Models pages (models/ and models/localsr/). Every result is real model output; nothing is graded.",
+ "verified": "2026-11-28",
+ "images": [
+  {
+   "file": "bridge-input.jpg",
+   "role": "input",
+   "sha256": "aab80c448921f04407b00a989d4ee3df0f1299eefe6683107291cb1e909d4435",
+   "pixels": [
+    512,
+    288
+   ],
+   "subject": "A bridge and its reflection, Nuremberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a bridge and its reflection, Nuremberg, 2024-06-20 (hermesreisner.com wall photo 15_nuremberg_bridge-reflection_2024-06-20.jpg, 1600 × 1200 copy)",
+   "derived": "A 16:9 band of the copy (1600 × 900) reduced to 512 × 288 (PIL bicubic), JPEG 85, 4:2:0. This file is what every model read."
+  },
+  {
+   "file": "bridge-copy.webp",
+   "role": "input",
+   "sha256": "71839aac124504a9f99cbbebc6a25ad52df2f0d3de251f6d32fba8d5c1c33e29",
+   "pixels": [
+    2048,
+    1152
+   ],
+   "subject": "A bridge and its reflection, Nuremberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a bridge and its reflection, Nuremberg, 2024-06-20 (hermesreisner.com wall photo 15_nuremberg_bridge-reflection_2024-06-20.jpg, 1600 × 1200 copy)",
+   "derived": "The 512 × 288 input enlarged to 2048 × 1152 with bicubic interpolation, as a picture viewer would show it. WebP 80."
+  },
+  {
+   "file": "bridge-photo-s.webp",
+   "role": "result",
+   "sha256": "499930b35664b2e2f233e6d2e7f7f75da2004f60819d96151861dcdb0c18f499",
+   "pixels": [
+    2048,
+    1152
+   ],
+   "subject": "A bridge and its reflection, Nuremberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a bridge and its reflection, Nuremberg, 2024-06-20 (hermesreisner.com wall photo 15_nuremberg_bridge-reflection_2024-06-20.jpg, 1600 × 1200 copy)",
+   "derived": "The model output, 2048 × 1152, WebP 80.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo S (4xLocalSRPhoto_PULSE-64x8), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at e6c8c283: the processing code of the app called from a script (AutomationRunner.process, 4×, 512-pixel tiles, full precision), MacBook Pro M1 Pro 16 GB, Apple GPU and Neural Engine, 2026-11-28. Not graded, not retouched. Model id localsr_quick_x4_v1."
+  },
+  {
+   "file": "bridge-photo-m.webp",
+   "role": "result",
+   "sha256": "8917d23f8cd02e8cdffac05c83f40812e107db1dd55dd9c0ac0b5c9b9a567c61",
+   "pixels": [
+    2048,
+    1152
+   ],
+   "subject": "A bridge and its reflection, Nuremberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a bridge and its reflection, Nuremberg, 2024-06-20 (hermesreisner.com wall photo 15_nuremberg_bridge-reflection_2024-06-20.jpg, 1600 × 1200 copy)",
+   "derived": "The model output, 2048 × 1152, WebP 80.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at e6c8c283: the processing code of the app called from a script (AutomationRunner.process, 4×, 512-pixel tiles, full precision), MacBook Pro M1 Pro 16 GB, Apple GPU and Neural Engine, 2026-11-28. Not graded, not retouched. Model id localsr_best_x4_v1."
+  },
+  {
+   "file": "bridge-hat-s.webp",
+   "role": "result",
+   "sha256": "b5c7de9cc773f96d1fa7c5be8e1e907987c948fc7d2cce6f70fc60323b793203",
+   "pixels": [
+    2048,
+    1152
+   ],
+   "subject": "A bridge and its reflection, Nuremberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a bridge and its reflection, Nuremberg, 2024-06-20 (hermesreisner.com wall photo 15_nuremberg_bridge-reflection_2024-06-20.jpg, 1600 × 1200 copy)",
+   "derived": "The model output, 2048 × 1152, WebP 80.",
+   "task": "Upscale ×4",
+   "model": "HAT-S ×4 (XPixel Group, Apache-2.0)",
+   "run": "LocalSR rc/0.7.0 at e6c8c283: the processing code of the app called from a script (AutomationRunner.process, 4×, 512-pixel tiles, full precision), MacBook Pro M1 Pro 16 GB, Apple GPU and Neural Engine, 2026-11-28. Not graded, not retouched. Model id hat_s_x4."
+  },
+  {
+   "file": "bridge-best.webp",
+   "role": "result",
+   "sha256": "57ca907f89617f3eca80e46fe2cc2fbb02836355ae3dc3f8a711ad8dc0544f54",
+   "pixels": [
+    2048,
+    1152
+   ],
+   "subject": "A bridge and its reflection, Nuremberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a bridge and its reflection, Nuremberg, 2024-06-20 (hermesreisner.com wall photo 15_nuremberg_bridge-reflection_2024-06-20.jpg, 1600 × 1200 copy)",
+   "derived": "The model output, 2048 × 1152, WebP 80.",
+   "task": "Upscale ×4",
+   "model": "RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR rc/0.7.0 at e6c8c283: the processing code of the app called from a script (AutomationRunner.process, 4×, 512-pixel tiles, full precision), MacBook Pro M1 Pro 16 GB, Apple GPU and Neural Engine, 2026-11-28. Not graded, not retouched. Model id realplksr_nomoswebphoto_x4."
+  },
+  {
+   "file": "bridge-strip.webp",
+   "role": "result",
+   "sha256": "35aa21e804629ebeeab719ab25e57c97da2b2c523b037c5f8c3f5aed337f2b8b",
+   "pixels": [
+    2048,
+    1152
+   ],
+   "subject": "A bridge and its reflection, Nuremberg, in five vertical bands",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a bridge and its reflection, Nuremberg, 2024-06-20 (hermesreisner.com wall photo 15_nuremberg_bridge-reflection_2024-06-20.jpg, 1600 × 1200 copy)",
+   "derived": "Five equal vertical bands cut from the five pictures above, left to right: Photo S, Photo M, the enlarged 512-pixel copy, HAT-S, RealPLKSR ×4 NomosWebPhoto. WebP 82.",
+   "task": "Upscale ×4, four models side by side",
+   "model": "LocalSR Photo S (4xLocalSRPhoto_PULSE-64x8), Hermes Reisner, CC BY 4.0; LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0; HAT-S ×4 (XPixel Group, Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR rc/0.7.0 at e6c8c283: the processing code of the app called from a script (AutomationRunner.process, 4×, 512-pixel tiles, full precision), MacBook Pro M1 Pro 16 GB, Apple GPU and Neural Engine, 2026-11-28. Not graded, not retouched."
+  },
+  {
+   "file": "river-input.jpg",
+   "role": "input",
+   "sha256": "d209d662421543f7183afcb865f995a30b874500e2e0a81b41acc4b750447250",
+   "pixels": [
+    512,
+    288
+   ],
+   "subject": "A glacier river, Kandersteg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a glacier river, Kandersteg, 2018-07-16 (hermesreisner.com wall photo 09_kandersteg_glacier-river_2018-07-16.jpg, 1600 × 1200 copy)",
+   "derived": "A 16:9 band of the copy (1600 × 900) reduced to 512 × 288 (PIL bicubic), JPEG 85, 4:2:0. This file is the model input."
+  },
+  {
+   "file": "river-photo-m.webp",
+   "role": "result",
+   "sha256": "0a237dd93d440deb8d7d880e0687ee8310112d072d8b5b25ef7d9e06e2f18f05",
+   "pixels": [
+    2048,
+    1152
+   ],
+   "subject": "A glacier river, Kandersteg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a glacier river, Kandersteg, 2018-07-16 (hermesreisner.com wall photo 09_kandersteg_glacier-river_2018-07-16.jpg, 1600 × 1200 copy)",
+   "derived": "The model output, 2048 × 1152, WebP 82.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at e6c8c283: the processing code of the app called from a script (AutomationRunner.process, 4×, 512-pixel tiles, full precision), MacBook Pro M1 Pro 16 GB, Apple GPU and Neural Engine, 2026-11-28. Not graded, not retouched. Model id localsr_best_x4_v1."
+  },
+  {
+   "file": "river-photo-s.webp",
+   "role": "result",
+   "sha256": "5fa91159fc299a6722404943012171cc4233d5ae7e4064c9776d7ab0a70c80d3",
+   "pixels": [
+    2048,
+    1152
+   ],
+   "subject": "A glacier river, Kandersteg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a glacier river, Kandersteg, 2018-07-16 (hermesreisner.com wall photo 09_kandersteg_glacier-river_2018-07-16.jpg, 1600 × 1200 copy)",
+   "derived": "The model output, 2048 × 1152, WebP 82.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo S (4xLocalSRPhoto_PULSE-64x8), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at e6c8c283: the processing code of the app called from a script (AutomationRunner.process, 4×, 512-pixel tiles, full precision), MacBook Pro M1 Pro 16 GB, Apple GPU and Neural Engine, 2026-11-28. Not graded, not retouched. Model id localsr_quick_x4_v1."
+  }
+ ]
+}

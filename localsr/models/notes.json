@@ -1,0 +1,401 @@
+{
+ "note": "What the Models page says about each catalogue entry beyond the catalogue's own facts. Every sentence has a source in the app (catalogue description, CHANGELOG, KNOWN_LIMITATIONS, docs/models, docs/platforms) or in the model repository. Read by tools/build_models.py. \"sum\" is the one-line use shown in the closed row.",
+ "groups": [
+  {
+   "id": "upscale",
+   "title": "Photos",
+   "sub": "Enlarge a photo two to four times.",
+   "models": [
+    {
+     "id": "localsr_quick_x4_v1",
+     "slug": "photo-s",
+     "tags": [
+      "Quick"
+     ],
+     "for": "The first choice for photos, and what the Quick preset uses. A compact network trained only on public-domain (CC0) photos.",
+     "not": "Photos only: not trained for illustration, anime or pixel art. On soft, noisy camera photos Real-ESRGAN restores more.",
+     "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.",
+     "speed": "188 ms per input megapixel on an M1 Pro’s Neural Engine.",
+     "more": [
+      "localsr/",
+      "How it was trained and tested"
+     ],
+     "sum": "Fast everyday photos"
+    },
+    {
+     "id": "realplksr_nomoswebphoto_x4",
+     "slug": "best",
+     "tags": [
+      "Best",
+      "Labs"
+     ],
+     "for": "What the Best preset uses for photos. Trained on real-world JPEG damage; it brings out more detail than Quick and takes longer.",
+     "runs": "Mac: Apple GPU, through Core ML.",
+     "sum": "More photo detail than Quick, and slower"
+    },
+    {
+     "id": "localsr_best_x4_v1",
+     "slug": "photo-m",
+     "tags": [],
+     "for": "Detailed photos and soft camera shots. Trained on CC0 photos with an added lens-blur regime. It is in the library; no preset picks it.",
+     "not": "Photos only: not trained for illustration, anime or pixel art.",
+     "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.",
+     "speed": "485 ms per input megapixel on an M1 Pro’s Neural Engine.",
+     "more": [
+      "localsr/",
+      "How it was trained and tested"
+     ],
+     "sum": "Detailed photos and soft camera shots"
+    },
+    {
+     "id": "span_photo_x4",
+     "slug": "span",
+     "tags": [],
+     "for": "A very light photo upscaler: seconds even on a CPU. It was the Quick preset until 0.5.2.",
+     "runs": "Mac: Neural Engine. Runs on the Intel NPU too.",
+     "sum": "Fast photos, seconds even on a CPU"
+    },
+    {
+     "id": "realesrgan_x4plus",
+     "slug": "real-esrgan-x4",
+     "tags": [],
+     "for": "The classic real-world photo upscaler. Robust on photos with unknown blur, noise and compression; smoother than the Best model on fine texture.",
+     "runs": "Mac: Neural Engine. Runs on the Intel NPU too.",
+     "sum": "The classic photo upscaler, robust on unknown damage"
+    },
+    {
+     "id": "realesrgan_x2plus",
+     "slug": "real-esrgan-x2",
+     "tags": [],
+     "for": "A native 2× model for modest enlargements. It avoids the extra downscaling a 4× model needs when a true 2× result is wanted.",
+     "runs": "Mac: can run on the Neural Engine. Runs on the Intel NPU too.",
+     "sum": "Native 2× for modest enlargements"
+    },
+    {
+     "id": "swinir_m_real_x4_gan",
+     "slug": "swinir",
+     "tags": [],
+     "for": "A transformer upscaler trained on real-world degradation: sharp, and slower. Strong on real photographs with mixed blur and compression.",
+     "runs": "Mac: Apple GPU.",
+     "sum": "Transformer upscaler, sharp and slower"
+    },
+    {
+     "id": "hat_s_x4",
+     "slug": "hat-s",
+     "tags": [],
+     "for": "The lightest official HAT variant, for laptops and smaller graphics cards.",
+     "runs": "Mac: Apple GPU.",
+     "sum": "Lighter HAT for laptops and small graphics cards"
+    },
+    {
+     "id": "hat_l_x4_imagenet",
+     "slug": "hat-l",
+     "tags": [],
+     "for": "The largest official HAT variant: the highest fidelity on clean sources, at the highest cost. For capable hardware.",
+     "runs": "Mac: Apple GPU.",
+     "sum": "Highest fidelity on clean sources, slow"
+    },
+    {
+     "id": "bhi_dat2_real_x4",
+     "slug": "dat2-bhi",
+     "tags": [],
+     "for": "Sharpest on lettering, masonry and clean photos. No preset picks it: choose it in the library.",
+     "not": "Foliage and fur can come out soft. On an M1 Pro it takes about ten times as long as Best: around 73 seconds per megapixel of input.",
+     "runs": "Mac: Apple GPU.",
+     "sum": "Lettering, buildings and clean photos, very slow"
+    },
+    {
+     "id": "realwebphoto_v4_dat2_x4",
+     "slug": "dat2-realwebphoto",
+     "tags": [],
+     "for": "For photos that were resized, compressed and noisy before upscaling, such as web and phone copies. No preset picks it: choose it in the library.",
+     "not": "On an M1 Pro it takes about ten times as long as Best: around 73 seconds per megapixel of input.",
+     "runs": "Mac: Apple GPU.",
+     "sum": "Noisy, compressed web and phone photos, very slow"
+    }
+   ]
+  },
+  {
+   "id": "anime",
+   "title": "Illustration, anime and manga",
+   "sub": "Set Content to Illustration, and the presets pick these.",
+   "models": [
+    {
+     "id": "realesrgan_x4plus_anime_6b",
+     "slug": "real-esrgan-anime",
+     "tags": [
+      "Quick"
+     ],
+     "for": "What Quick uses for illustrations. A compact network for anime and drawings: crisp lines and flat colour, in a fraction of the time of the photo models.",
+     "runs": "Mac: Neural Engine. Runs on the Intel NPU too.",
+     "sum": "Fast anime and illustration, clean lines and flat colour"
+    },
+    {
+     "id": "esrgan_hfa2k_x4",
+     "slug": "esrgan-hfa2k",
+     "tags": [
+      "Best"
+     ],
+     "for": "What Best uses for illustrations since 0.6.0. It keeps flat colours, white paper, QR codes and fine line art.",
+     "runs": "Mac: can run on the Neural Engine. Runs on the Intel NPU too.",
+     "sum": "Anime and illustration, keeps colours and fine lines"
+    },
+    {
+     "id": "realplksr_hfa2k_anime_x4",
+     "slug": "realplksr-hfa2k",
+     "tags": [
+      "Labs"
+     ],
+     "for": "An experimental upscaler for anime frames.",
+     "not": "It can soften fine lines and screentones, darken white paper and reduce colour saturation on manga and comic scans. That is why Best no longer uses it.",
+     "runs": "Mac: Apple GPU, through Core ML.",
+     "sum": "Anime frames; can wash out colour on scans"
+    }
+   ]
+  },
+  {
+   "id": "denoise",
+   "title": "Noise",
+   "sub": "Tick Noise. These keep the size of the picture.",
+   "models": [
+    {
+     "id": "denoise_realplksr_1x",
+     "slug": "realplksr-denoise",
+     "tags": [],
+     "for": "Fast, light denoising for photos.",
+     "runs": "Mac: Apple GPU, through Core ML.",
+     "sum": "Fast photo denoising"
+    },
+    {
+     "id": "scunet_color_real_psnr",
+     "slug": "scunet",
+     "tags": [],
+     "for": "Denoising for real photos with unknown noise and mild compression. It has no strength setting and keeps texture rather than inventing it.",
+     "runs": "Mac: Apple GPU.",
+     "sum": "Photos with unknown noise and mild compression"
+    },
+    {
+     "id": "nafnet_sidd_width64",
+     "slug": "nafnet-sidd",
+     "tags": [],
+     "for": "The strongest removal of real camera noise in the library, and a large download.",
+     "not": "On some scanned documents its output turns unstable. LocalSR detects that and does not write the result. With DirectML on Windows its results can differ from the CPU’s.",
+     "runs": "Mac: Apple GPU. Runs on the Intel NPU too.",
+     "sum": "Strongest camera-noise removal, large download"
+    }
+   ]
+  },
+  {
+   "id": "deblur-jpeg",
+   "title": "Blur and JPEG damage",
+   "sub": "Tick Blur or JPEG artifacts. Each is repaired before the picture is enlarged.",
+   "models": [
+    {
+     "id": "nafnet_gopro_deblur",
+     "slug": "nafnet-deblur",
+     "tags": [],
+     "for": "Removes camera-motion blur from a single photo. The Blur fix uses it.",
+     "not": "It breaks on line art, screentone, QR codes and pictures that are already sharp. LocalSR never keeps such a result: it enlarges the picture without the fix and says so.",
+     "runs": "Mac: Apple GPU. Runs on the Intel NPU too.",
+     "sum": "Camera-shake blur"
+    },
+    {
+     "id": "fbcnn_color",
+     "slug": "fbcnn",
+     "tags": [],
+     "for": "Removes JPEG blocking before upscaling. The JPEG artifacts fix uses it.",
+     "runs": "Mac: Neural Engine. Runs on the Intel NPU too.",
+     "sum": "JPEG blocks, before upscaling"
+    }
+   ]
+  },
+  {
+   "id": "colour",
+   "title": "Colour",
+   "sub": "Tick Colour for a black-and-white photo or clip.",
+   "models": [
+    {
+     "id": "ddcolor_modelscope",
+     "slug": "ddcolor",
+     "tags": [],
+     "for": "Adds colour to black-and-white photos and to black-and-white video. It works on the brightness of the picture and keeps the original detail.",
+     "not": "The colours are a guess.",
+     "runs": "Mac: Apple GPU. On DirectML, OpenVINO and NPU devices it runs on the CPU.",
+     "sum": "Colour for black-and-white photos and video"
+    }
+   ]
+  },
+  {
+   "id": "background",
+   "title": "Background",
+   "sub": "Cut the subject out of a photo.",
+   "held": true,
+   "models": [
+    {
+     "id": "birefnet_general",
+     "slug": "birefnet",
+     "tags": [],
+     "for": "Removes the background of a photo and writes a transparent PNG, TIFF or WebP.",
+     "runs": "On DirectML, OpenVINO and NPU devices it runs on the CPU.",
+     "memory": "–",
+     "sum": "Background removal"
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "title": "Video",
+   "sub": "Ordinary video runs frame by frame with the photo models. These work on the clip itself.",
+   "models": [
+    {
+     "id": "flashvsr_v11",
+     "slug": "flashvsr",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "4×",
+     "for": "Video upscaling that looks at several frames at once, so detail stays steadier in motion.",
+     "not": "Large frames are tiled, so a job can take hours. SDR output only.",
+     "runs": "Apple silicon (MLX) and AMD graphics on Linux (ROCm). A CUDA engine for NVIDIA is available. Not on DirectML, OpenVINO or the CPU.",
+     "sum": "Video upscaling over several frames at once"
+    },
+    {
+     "id": "seedvr2_3b",
+     "slug": "seedvr2",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "4×",
+     "for": "Video restoration for powerful hardware.",
+     "not": "A job can take hours or days, and 16 GB does not guarantee that a clip fits. SDR output only.",
+     "runs": "Apple silicon (Metal) and AMD graphics (ROCm). A CUDA engine for NVIDIA is available. Not on DirectML.",
+     "sum": "Video restoration for powerful hardware"
+    },
+    {
+     "id": "seedvr2_3b_fp8",
+     "slug": "seedvr2-fp8",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "4×",
+     "for": "The same model in a smaller file.",
+     "not": "A job can still take hours or days. SDR output only.",
+     "runs": "Only on AMD graphics with ROCm, or on the CUDA engine for NVIDIA.",
+     "memory": "A 12 GB graphics card",
+     "sum": "The same model in a smaller file"
+    },
+    {
+     "id": "rife_4_26",
+     "slug": "rife",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "–",
+     "for": "Makes in-between frames for smoother motion: twice or four times the frame rate, or 60 or 120 frames per second.",
+     "not": "Very fast motion can smear. Scene cuts are kept as cuts.",
+     "runs": "Apple, NVIDIA and AMD graphics, and the CPU.",
+     "sum": "In-between frames for smoother motion"
+    },
+    {
+     "id": "deepfilternet3",
+     "slug": "deepfilternet",
+     "tags": [],
+     "scale": "–",
+     "task": "Clean up audio",
+     "for": "Removes background noise such as hum, wind and hiss from speech in a video’s sound.",
+     "not": "Music may sound worse.",
+     "runs": "The CPU, through ONNX Runtime.",
+     "memory": "–",
+     "sum": "Background noise out of speech"
+    },
+    {
+     "id": "dpdfnet8_48khz_hr",
+     "slug": "dpdfnet",
+     "tags": [],
+     "scale": "–",
+     "task": "Clean up audio",
+     "for": "Stronger removal of noise from speech.",
+     "not": "Music may sound worse.",
+     "runs": "The CPU, through ONNX Runtime.",
+     "memory": "–",
+     "sum": "Stronger noise removal from speech"
+    }
+   ]
+  },
+  {
+   "id": "editing",
+   "title": "Edit with a prompt",
+   "sub": "Describe the change, and a new picture is made. Each bundle includes a language model that reads your words, also on your computer.",
+   "models": [
+    {
+     "family": "flux2-klein-4b",
+     "slug": "flux2-klein",
+     "name": "FLUX.2 klein 4B",
+     "tags": [
+      "Experimental"
+     ],
+     "scale": "Same size",
+     "for": "The default edit bundle for a 16 GB Mac. Four steps per edit.",
+     "sum": "The default edit bundle for a 16 GB Mac"
+    },
+    {
+     "family": "qwen-image-edit-2511",
+     "slug": "qwen-image-edit",
+     "name": "Qwen Image Edit 2511",
+     "tags": [
+      "Experimental"
+     ],
+     "scale": "Same size",
+     "for": "The larger edit model, in six sizes for different amounts of memory.",
+     "sum": "The larger edit model, in six sizes"
+    },
+    {
+     "family": "mage-flow-edit-turbo",
+     "slug": "mage-flow",
+     "name": "Mage-Flow-Edit-Turbo",
+     "tags": [
+      "Experimental"
+     ],
+     "scale": "Same size",
+     "for": "A fast edit model, four steps per edit. Optional: LocalSR never picks it by itself.",
+     "runs_extra": "On a Mac it runs on the CPU, about 1.5 minutes at 512 pixels; on NVIDIA and AMD graphics it uses the graphics card.",
+     "sum": "A fast edit model, optional",
+     "licence_note": "Its text encoder is Apache-2.0."
+    }
+   ]
+  },
+  {
+   "id": "faces",
+   "title": "Face companions",
+   "sub": "Two fine-tunes that LocalSR lists and does not download.",
+   "models": [
+    {
+     "id": "hat_s_x4_face",
+     "slug": "hat-s-face",
+     "tags": [
+      "Labs"
+     ],
+     "for": "A face companion for HAT-S, fine-tuned for this project.",
+     "not": "LocalSR does not download it: the rights to its training data and weights are unresolved. It can verify a copy you supply. The Faces option left the fix list in 0.6.0.",
+     "runs": "Mac: Apple GPU.",
+     "sum": "Face companion for HAT-S; bring your own file",
+     "licence_label": "Rights unresolved",
+     "no_source": true
+    },
+    {
+     "id": "hat_l_x4_face",
+     "slug": "hat-l-face",
+     "tags": [
+      "Labs"
+     ],
+     "for": "A face companion for HAT-L, fine-tuned for this project.",
+     "not": "LocalSR does not download it: the rights to its training data and weights are unresolved. It can verify a copy you supply. The Faces option left the fix list in 0.6.0.",
+     "runs": "Mac: Apple GPU.",
+     "sum": "Face companion for HAT-L; bring your own file",
+     "licence_label": "Rights unresolved",
+     "no_source": true
+    }
+   ]
+  }
+ ]
+}
