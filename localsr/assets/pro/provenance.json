@@ -393,7 +393,7 @@
    "derived": "Frame 1 of the clip result (film/fox-walk.mp4), the key frame DDColor coloured, reduced to 1600 × 833, WebP 85. The colours are invented by DDColor. In this shot the grade lowers the exposure and strengthens the colour more than elsewhere (×1.9). Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
    "task": "Remove noise, colourise",
    "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0)",
-   "run": "SCUNet: LocalSR 0.7.0 development build (commit ce4539e7) on a Linux PC (Radeon VII), 2026-11-27. Colour: the video colour of the 0.7.0 candidate from branch w/070-video-colour-anchor at fb4b2fe9 (not merged into rc/0.7.0 yet), the app’s own functions called from a script (video_colour.colour_frames with DDColor on 10 key frames), MacBook Pro M1 Pro, CPU, 2026-11-28"
+   "run": "SCUNet: LocalSR 0.7.0 development build (commit ce4539e7) on a Linux PC (Radeon VII), 2026-11-27. Colour: the video colour of the 0.7.0 candidate (branch w/070-video-colour-anchor at fb4b2fe9, merged into rc/0.7.0 as 1826f170), the app’s own functions called from a script (video_colour.colour_frames with DDColor on 10 key frames), MacBook Pro M1 Pro, CPU, 2026-11-28"
   },
   {
    "file": "film/fox-walk.mp4",
@@ -409,7 +409,7 @@
    "derived": "Every frame denoised by LocalSR, then coloured by LocalSR’s video colour: DDColor on a key frame every 12 frames, the colour held through the shot and carried between key frames along the motion. Reduced to 1600 × 832, H.264 CRF 21. The colours are invented by DDColor. In this shot the grade lowers the exposure and strengthens the colour more than elsewhere (×1.9). Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
    "task": "Remove noise, colourise (video)",
    "model": "SCUNet Color, real-image PSNR (Apache-2.0); DDColor-L (Apache-2.0)",
-   "run": "SCUNet: LocalSR 0.7.0 development build (commit ce4539e7) on a Linux PC (Radeon VII), 2026-11-27. Colour: the video colour of the 0.7.0 candidate from branch w/070-video-colour-anchor at fb4b2fe9 (not merged into rc/0.7.0 yet), the app’s own functions called from a script (video_colour.colour_frames with DDColor on 10 key frames), MacBook Pro M1 Pro, CPU, 2026-11-28"
+   "run": "SCUNet: LocalSR 0.7.0 development build (commit ce4539e7) on a Linux PC (Radeon VII), 2026-11-27. Colour: the video colour of the 0.7.0 candidate (branch w/070-video-colour-anchor at fb4b2fe9, merged into rc/0.7.0 as 1826f170), the app’s own functions called from a script (video_colour.colour_frames with DDColor on 10 key frames), MacBook Pro M1 Pro, CPU, 2026-11-28"
   },
   {
    "file": "film/butterfly-small.webp",
