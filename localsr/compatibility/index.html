@@ -77,7 +77,7 @@
         <h2>Engines, and how LocalSR chooses</h2>
         <p>An engine is the part that does the arithmetic. LocalSR names the one it uses in the status bar and under <strong>Settings → Performance</strong>.</p>
         <dl class="k-ledger">
-          <div><dt>Neural Engine</dt><dd>The default on a Mac where Core ML is available<small>SPAN, Real-ESRGAN, FBCNN and the LocalSR models run through Core ML on the Neural Engine. RealPLKSR runs on the Apple GPU through Core ML.</small></dd></div>
+          <div><dt>Neural Engine</dt><dd>The default on a Mac where Core ML is available<small>SPAN, Real-ESRGAN, FBCNN and the LocalSR models run through Core ML on the Neural Engine. RealPLKSR runs on the Apple GPU through Core ML. <a href="../models/#neural-engine">Time and energy, measured</a></small></dd></div>
           <div><dt>Apple GPU (Metal, MPS)</dt><dd>PyTorch on the Apple GPU<small>HAT, SwinIR, NAFNet and SCUNet stay here. Choosing “Apple GPU (Metal)” keeps every model on it.</small></dd></div>
           <div><dt>CUDA</dt><dd>NVIDIA RTX 20 series and newer, driver 580 or newer<small>Windows and Linux. Downloaded inside the app, or in an offline edition.</small></dd></div>
           <div><dt>ROCm</dt><dd>AMD, Linux only<small>Downloaded inside the app, or in the offline ROCm AppImage.</small></dd></div>
