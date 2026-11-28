@@ -227,7 +227,7 @@ body{margin:0}
 .film-edge2{ left:auto; }
 .film-hedge{ position:absolute; left:0; top:0; width:100%; height:2px; margin-top:-1px; background:#fff; opacity:0; pointer-events:none; }
 .film-hedge.on{ opacity:.95; }
-.film-prompt{ position:absolute; left:50%; bottom:27%; transform:translate(-50%, 8px); display:flex; align-items:center; gap:10px; min-width:min(360px, 70%); padding:11px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.22); background:rgba(12,12,14,.72); -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%); color:#f4f4f5; font:450 16px/1.2 'Host Grotesk', system-ui, sans-serif; white-space:nowrap; opacity:0; transition:opacity 200ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); pointer-events:none; z-index:2; }
+.film-prompt{ position:absolute; left:50%; bottom:27%; transform:translate(-50%, 8px); display:flex; align-items:center; gap:10px; min-width:min(360px, 70%); padding:11px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.22); background:rgba(12,12,14,.72); -webkit-backdrop-filter:saturate(140%) blur(14px); backdrop-filter:saturate(140%) blur(14px); color:#f4f4f5; font:450 16px/1.2 'Host Grotesk', system-ui, sans-serif; white-space:nowrap; opacity:0; transition:opacity 200ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); pointer-events:none; z-index:2; }
 .film-prompt.on{ opacity:1; transform:translate(-50%, 0); }
 .film-prompt svg{ flex:none; color:#b9b9be; }
 .film-prompt i{ width:1.5px; height:17px; margin-left:-7px; background:#f4f4f5; animation:film-caret 900ms steps(1) infinite; }

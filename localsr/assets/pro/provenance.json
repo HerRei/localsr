@@ -409,38 +409,6 @@
    "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
   },
   {
-   "file": "film/fox-colour.webp",
-   "role": "result",
-   "sha256": "5ebc0e8d2cc348a4faf43f34d98f833e86cda9237bb017ba6a46b615be6b3644",
-   "pixels": [
-    1600,
-    833
-   ],
-   "subject": "A fox at night",
-   "photo": "Hermes Reisner",
-   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
-   "derived": "camera bars cropped off, resized for the page, WebP. The colours are invented by DDColor. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette; ffmpeg eq, colorbalance, curves, vignette). No retouching.",
-   "task": "Remove noise, colourise, upscale ×4",
-   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
-   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
-  },
-  {
-   "file": "film/fox-face.webp",
-   "role": "result",
-   "sha256": "52a9b2cb98a53a9cd048c5a46b75be7c3b3c199826cece7ebd6c9a1ee15c81c4",
-   "pixels": [
-    704,
-    700
-   ],
-   "subject": "A fox at night",
-   "photo": "Hermes Reisner",
-   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
-   "derived": "704 × 700 crop of the graded ×4 result at 3200 × 1666. The colours are invented by DDColor. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette; ffmpeg eq, colorbalance, curves, vignette). No retouching.",
-   "task": "Remove noise, colourise, upscale ×4",
-   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
-   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
-  },
-  {
    "file": "film/eagle-small.webp",
    "role": "input",
    "sha256": "69105e242b9d62c8becaa9c202189c41d3843456481d932ce30a23ecf822d171",
@@ -470,22 +438,6 @@
    "run": "Output of the model in the localsr-train scorer code on a Linux PC (AMD Radeon VII, ROCm), whole image in one pass; not run in the LocalSR app (2026-11-27)"
   },
   {
-   "file": "film/fox-walk.mp4",
-   "role": "result",
-   "sha256": "a77989b2da7d7a16eaef20cc158b4f8243d5728006ed891d67ef771dc1319e4c",
-   "pixels": [
-    1600,
-    832
-   ],
-   "subject": "A fox at night, walking on",
-   "photo": "Hermes Reisner",
-   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, the first 3.7 s (111 frames)",
-   "derived": "STAND-IN, not a LocalSR result as a whole. Brightness: every frame denoised by LocalSR (SCUNet). Colour: DDColor on the first frame and on the empty meadow only, then carried from frame to frame with optical flow (OpenCV DIS) outside LocalSR, graded like the still, H.264. Must not be published as a LocalSR feature. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette; ffmpeg eq, colorbalance, curves, vignette). No retouching.",
-   "task": "Remove noise (LocalSR); colour carried along the motion (outside LocalSR)",
-   "model": "SCUNet Color, real-image PSNR (Apache-2.0); DDColor-L (Apache-2.0) on two frames; OpenCV DIS optical flow",
-   "run": "SCUNet in the LocalSR engine on a Linux PC (Radeon VII), DDColor on its CPU, 2026-11-27/28; propagation and grade on the MacBook Pro M1 Pro (hero-loop-070/tests/propagate.py)"
-  },
-  {
    "file": "film/night-before.webp",
    "role": "input",
    "sha256": "0e539cb0b25effc83bacfeeff838cf4519536ea2ae52072cc84717bfde991f2d",
@@ -513,6 +465,199 @@
    "task": "Remove noise, same size",
    "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
    "run": "LocalSR 0.7.0 development build (localsr process --tile-size 512 --halo 64, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 22 s for the 2400 × 1250 crop, 2026-11-28"
+  },
+  {
+   "file": "film/fox-colour.webp",
+   "role": "result",
+   "sha256": "720a8fc6af3014052ee38f7004ec023abbaa1c16ecd3542cd8a3e332002d2ce6",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "STAND-IN colour, not a LocalSR result as a whole. Brightness and detail: the frame denoised by LocalSR (SCUNet). Colour: taken from the first frame of an LTX-2.5 video-model run with the colourisation add-on (992 × 512), purple cast on pale areas removed, enlarged and laid over the LocalSR frame; so the still matches the clip that follows. Must not be published as a LocalSR feature. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette). No retouching.",
+   "task": "Remove noise (LocalSR); colour from a stand-in video model (outside LocalSR)",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); LTX-2.5 22B distilled, 4-bit weights, with the colourisation IC-LoRA (Lightricks, LTX-2 Community License) for the colour",
+   "run": "SCUNet: LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. LTX-2.5 in ComfyUI on a Linux PC (Radeon RX 9060 XT), 2026-11-28. Merge and grade: hero-loop-070 ltx_merge.py, 2026-11-28"
+  },
+  {
+   "file": "film/fox-walk.mp4",
+   "role": "result",
+   "sha256": "349b158c3b1e33787da8c5ac4e55a31a2d623ebc83c06775b106e4f38736d961",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "A fox at night, walking on",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, the first 3.5 s (105 frames)",
+   "derived": "STAND-IN, not a LocalSR result as a whole. Brightness and detail: every frame denoised by LocalSR (SCUNet). Colour: every frame of an LTX-2.5 video-model run with the colourisation add-on (992 × 512, 105 frames), purple cast on pale areas removed, enlarged and laid over the LocalSR frames outside LocalSR; H.264. Must not be published as a LocalSR feature. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette). No retouching.",
+   "task": "Remove noise (LocalSR); colour from a stand-in video model (outside LocalSR)",
+   "model": "SCUNet Color, real-image PSNR (Apache-2.0); LTX-2.5 22B distilled, 4-bit weights, with the colourisation IC-LoRA (Lightricks, LTX-2 Community License)",
+   "run": "SCUNet in the LocalSR engine on a Linux PC (Radeon VII), 2026-11-27; LTX-2.5 in ComfyUI on the same PC (Radeon RX 9060 XT, 196 s for 105 frames), 2026-11-28; merge and grade on the MacBook Pro (ltx_merge.py)"
+  },
+  {
+   "file": "film/train-blurred.webp",
+   "role": "input",
+   "sha256": "fe5256b743db4d7f459e05326d39491b638de7b2ff38d445288e5a17dba11629",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A KTX train at the platform, Korea",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset 2e9e7f24-51cc-42d3-8b59-f0a1141fd9e2 (a KTX train at the platform, Korea); Immich preview copy 2160 × 1440",
+   "derived": "1600 × 833 crop of the preview copy, then blurred for this example: a 19-pixel curved camera-shake kernel applied in linear light, slight noise, JPEG 92; shown as WebP 84. A made copy, not a photo that was taken blurred."
+  },
+  {
+   "file": "film/train.webp",
+   "role": "result",
+   "sha256": "fbce5304bc76a940a385b17856380b62757dec175d92a537403932bb2f26ac6b",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A KTX train at the platform, Korea",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset 2e9e7f24-51cc-42d3-8b59-f0a1141fd9e2 (a KTX train at the platform, Korea); Immich preview copy 2160 × 1440",
+   "derived": "The blurred copy after LocalSR, same size, WebP 86. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette). No retouching.",
+   "task": "Fix blur, same size",
+   "model": "NAFNet GoPro, width 64 (Liangyu Chen et al., MIT)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, on the CPU, 2026-11-28"
+  },
+  {
+   "file": "film/street-small.mp4",
+   "role": "input",
+   "sha256": "5a8bcc92841efd5f221818d7e3200283ed5156c20e7ad89556f44b13f4d1e89e",
+   "pixels": [
+    640,
+    334
+   ],
+   "subject": "A street in Seoul at dusk",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset 7d5a22c4-b268-4245-9e10-ab4095fca16e (DJI_20000212203132_0007_D_POC.MP4, 3840 × 2160, 29.97 fps, 2026-08-26, a street in Seoul at dusk), seconds 5.4 to 8.8",
+   "derived": "Cropped to 3840 × 2000 and reduced to 640 × 334 (area filter), 102 frames, H.264. The model read this clip at CRF 12; the page shows it re-encoded once at CRF 20."
+  },
+  {
+   "file": "film/street.mp4",
+   "role": "result",
+   "sha256": "e15d97ee5b9b101cd76754ac2f3d88225aa0dbd475f83514de9dcd156d30cac1",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "A street in Seoul at dusk",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset 7d5a22c4-b268-4245-9e10-ab4095fca16e (DJI_20000212203132_0007_D_POC.MP4, 3840 × 2160, 29.97 fps, 2026-08-26, a street in Seoul at dusk), seconds 5.4 to 8.8",
+   "derived": "The 2560 × 1336 result reduced to 1600 × 832, H.264 CRF 26. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette). No retouching.",
+   "task": "Upscale ×4, video, frame by frame",
+   "model": "RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 5 min 27 s for 102 frames, 2026-11-28"
+  },
+  {
+   "file": "film/anime-small.mp4",
+   "role": "input",
+   "sha256": "9af5c18e6d9d8fa74467423b80a78f2d3705192364ef608c49cdd6116ed4d10e",
+   "pixels": [
+    412,
+    214
+   ],
+   "subject": "A scene from the animated film Hero",
+   "photo": "Blender Foundation (CC BY 4.0)",
+   "source": "Hero, Blender Studio, 2018, CC BY 4.0, (CC) Blender Foundation | studio.blender.org; file hero.mp4 (2048 × 858) from https://archive.org/details/hero_20260106, seconds 120.2 to 124.0",
+   "derived": "Cropped to 1648 × 858 and reduced to 412 × 214 (area filter), 92 frames; the model read these frames as PNG, the page shows them as H.264 (CRF 17)."
+  },
+  {
+   "file": "film/anime.mp4",
+   "role": "result",
+   "sha256": "dbc4c8974f93d7c9b81140be5ad068eafb774e5e169ae1576d9896082d4e97b4",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "A scene from the animated film Hero",
+   "photo": "Blender Foundation (CC BY 4.0)",
+   "source": "Hero, Blender Studio, 2018, CC BY 4.0, (CC) Blender Foundation | studio.blender.org; file hero.mp4 (2048 × 858) from https://archive.org/details/hero_20260106, seconds 120.2 to 124.0",
+   "derived": "The 1648 × 856 result frames reduced to 1600 × 832, H.264 CRF 23. Not graded.",
+   "task": "Upscale ×4, video, frame by frame",
+   "model": "Real-ESRGAN ×4 Anime 6B (Xintao Wang et al., BSD-3-Clause)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 69 s for 92 frames, 2026-11-28"
+  },
+  {
+   "file": "film/scan.webp",
+   "role": "input",
+   "sha256": "6da52b4264a798385a3f69f7414df74d79a698ea6f21087cd7b8085b09b19d97",
+   "pixels": [
+    1164,
+    606
+   ],
+   "subject": "Basel, the Mittlere Brücke with a steamboat, 1913",
+   "photo": "Arthur Wehrli (Photoglob-Wehrli), Swiss National Library, public domain",
+   "source": "Basel, Bei der neuen Rheinbrücke (the Mittlere Brücke with a steamboat), May 1913, Photoglob-Wehrli (Arthur Wehrli), Swiss National Library, EAD-WEHR-11476-B, public domain; 1920 px copy of the scan from Wikimedia Commons (File:CH-NB_Photoglob-Wehrli_EAD-WEHR-11476-B.tif)",
+   "derived": "Cropped to 1790 × 932 (plate border and caption cut off), then made small for this example: reduced to 1200 × 625 and saved as JPEG quality 40, which is the model input. Shown without its right edge (1164 × 606) as WebP."
+  },
+  {
+   "file": "film/scan-clean.webp",
+   "role": "result",
+   "sha256": "667756d65d038a0b612e0d066c43fa869a9229470f558252ffebc362cf718878",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Basel, the Mittlere Brücke with a steamboat, 1913",
+   "photo": "Arthur Wehrli (Photoglob-Wehrli), Swiss National Library, public domain",
+   "source": "Basel, Bei der neuen Rheinbrücke (the Mittlere Brücke with a steamboat), May 1913, Photoglob-Wehrli (Arthur Wehrli), Swiss National Library, EAD-WEHR-11476-B, public domain; 1920 px copy of the scan from Wikimedia Commons (File:CH-NB_Photoglob-Wehrli_EAD-WEHR-11476-B.tif)",
+   "derived": "The 2400 × 1250 result without its right edge, reduced to 1600 × 833, WebP. Not graded.",
+   "task": "Remove JPEG artifacts, upscale ×2",
+   "model": "FBCNN Color (Jiaxi Jiang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto at ×2 (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "film/scan-colour.webp",
+   "role": "result",
+   "sha256": "816b7dc14a4359a598dfad71fde8884c06b0ae822346d0cb0115b7e1f39520a2",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Basel, the Mittlere Brücke with a steamboat, 1913",
+   "photo": "Arthur Wehrli (Photoglob-Wehrli), Swiss National Library, public domain",
+   "source": "Basel, Bei der neuen Rheinbrücke (the Mittlere Brücke with a steamboat), May 1913, Photoglob-Wehrli (Arthur Wehrli), Swiss National Library, EAD-WEHR-11476-B, public domain; 1920 px copy of the scan from Wikimedia Commons (File:CH-NB_Photoglob-Wehrli_EAD-WEHR-11476-B.tif)",
+   "derived": "The 2400 × 1250 result without its right edge, reduced to 1600 × 833, WebP. The colours are invented by DDColor. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette). No retouching.",
+   "task": "Remove JPEG artifacts, colourise, upscale ×2",
+   "model": "FBCNN Color (Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto at ×2 (CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28. The grey frame had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/edit-before.webp",
+   "role": "input",
+   "sha256": "ebc187f784f77c4701027b1e102b354875af60930e6f646f48a09b1f59dfa480",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Beatenberg above Lake Thun, with Eiger, Mönch and Jungfrau",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Beatenberg with Eiger, Mönch and Jungfrau above Lake Thun, 2025-05-01 (hermesreisner.com wall photo 02_beatenberg_eiger-moench-jungfrau_2025-05-01.jpg)",
+   "derived": "A 2:1 band of the photo reduced to 1024 × 512, the reference the edit model read; shown enlarged to 1600 × 800 (Lanczos), WebP."
+  },
+  {
+   "file": "film/edit-after.webp",
+   "role": "result",
+   "sha256": "ae65b471668c2bd46f3403be9d2d1211c1b1c4f93407a80fffb623607a8b2cf1",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Beatenberg above Lake Thun, edited into winter",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Beatenberg with Eiger, Mönch and Jungfrau above Lake Thun, 2025-05-01 (hermesreisner.com wall photo 02_beatenberg_eiger-moench-jungfrau_2025-05-01.jpg)",
+   "derived": "The 1024 × 512 edit enlarged ×2 by LocalSR and reduced to 1600 × 800, WebP. Not graded. The prompt was: “Make it a snowy winter day. Fresh snow on the meadow and the trees. Keep the mountains and the composition the same.” Seed 42.",
+   "task": "Edit with a prompt, then upscale ×2",
+   "model": "Qwen-Image-Edit-2511, Q4_K_M (Qwen, Apache-2.0; LocalSR catalogue bundle for 16 GB graphics cards); RealPLKSR ×4 NomosWebPhoto at ×2 (CC BY 4.0)",
+   "run": "LocalSR 0.5.0's Linux edit runtime (stable-diffusion.cpp, Vulkan) with LocalSR's own arguments, 40 steps, on a Linux PC (AMD Radeon VII), 2026-11-28; upscale: LocalSR 0.7.0 development build (localsr process) on a Linux PC, AMD Radeon VII (ROCm), 2026-11-28"
   }
  ]
 }

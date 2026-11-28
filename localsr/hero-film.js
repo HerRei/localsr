@@ -71,6 +71,8 @@
   }
   const lensTo = (R, instant) => lensPct(pct(R), instant);
   const say = (text) => { cap.textContent = text; };
+  // A caption change while a clip plays; dropped if the film has moved on to another chapter by then.
+  const later = (ms, chapter, text) => setTimeout(() => { if (jump === null && CHAPTERS[index] && CHAPTERS[index].run === chapter) say(text); }, ms);
   let titleTimer = 0;
   function head(text) {
     if (title.textContent === text) return;
@@ -230,10 +232,11 @@
   async function anime() {
     focus = [0.5, 0.45]; push = [1, 1.04];
     if (!(await clipReady(V, 'anime-small.mp4') && await clipReady(W, 'anime.mp4'))) return;
-    place(); say(root.dataset.animeCredit || 'A small copy of an animated film');
+    place(); say('A 412-pixel copy of a scene from Hero (Blender Studio, CC BY 4.0)');
     V.currentTime = 0; V.classList.add('on');
     await uncover();
-    await play(V, W, 1, [0.22, 0.5]);
+    later(1500, anime, 'Four times the size, frame by frame');
+    await play(V, W, 1, [0.24, 0.52]);
   }
 
   // 4. Blur: a blurred copy of a photo, repaired from the middle outwards.
@@ -250,24 +253,24 @@
   async function scan() {
     focus = [0.5, 0.5]; push = [1, 1.06];
     if (!await pictures([[A, 'scan.webp'], [B, 'scan-clean.webp'], [C, 'scan-colour.webp']])) return;
-    place(); say(root.dataset.scanCredit || 'A scan of an old photograph');
+    place(); say('Basel in 1913: a small JPEG copy of a scan from the Swiss National Library');
     await uncover(); await sleep(560);
     await reveal(B, 'd', 620); await sleep(260);
-    say('Repaired and enlarged, then coloured. The colours are the model’s guess, graded.');
+    say('JPEG damage removed, enlarged, then coloured. The colours are the model’s guess, graded.');
     await reveal(C, 'd', 900); await sleep(1700);
   }
 
   // 6. Edit with a prompt: the words are typed, the picture changes.
-  const ASK = 'Turn this into deep winter';
+  const ASK = 'Make it a snowy winter day';
   async function edit() {
     focus = [0.5, 0.55]; push = [1.05, 1];
     if (!await pictures([[A, 'edit-before.webp'], [B, 'edit-after.webp']])) return;
-    place(); say('A mountain pass in summer');
+    place(); say('Beatenberg above Lake Thun, in May');
     await uncover(); await sleep(420);
     prompt.classList.add('on');
     await tween(900, (k) => { promptText.textContent = ASK.slice(0, Math.round(ASK.length * k)); });
     promptText.textContent = ASK; await sleep(380);
-    say('Edited with FLUX.2 klein inside LocalSR, then enlarged. The original stays as it was.');
+    say('Edited with Qwen Image Edit in LocalSR’s edit runtime, then enlarged. The original stays as it was.');
     B.style.clipPath = 'none'; B.style.opacity = '0';
     await tween(1000, (k) => { B.style.opacity = String(k); });
     await sleep(1500); prompt.classList.remove('on'); await sleep(220);
@@ -290,8 +293,8 @@
     place(); say('A 640-pixel copy of a clip, Seoul at dusk');
     V.currentTime = 0; V.classList.add('on');
     await uncover();
-    setTimeout(() => { if (CHAPTERS[index] && CHAPTERS[index].run === video) say('Four times the size, frame by frame, graded'); }, 1300);
-    await play(V, W, 1, [0.26, 0.56]);
+    later(1300, video, 'Four times the size, frame by frame, graded');
+    await play(V, W, 0.9, [0.26, 0.56]);
   }
 
   // What each chapter is called in large type, how long it runs (for its progress line) and what it needs loaded.

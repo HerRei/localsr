@@ -45,6 +45,7 @@
           <a href="#marseille">Balconies</a>
           <a href="#trail-camera">Trail camera</a>
           <a href="#night-dune">Dune at night</a>
+          <a href="#hero-film">Hero film</a>
           <a href="#photo-m-wall">Photo M wall</a>
           <a href="#reading">Reading the results</a>
         </nav>
@@ -105,15 +106,24 @@
       <section id="trail-camera" class="pd-section">
         <h2>Trail camera: fox and roe deer</h2>
         <p>The roe deer on the home page wall and the fox at the start of the hero film come from Hermes Reisner’s RECONYX UltraFire XP9 infrared trail camera (roe deer photo 3776 × 2124, 2020-10-31; fox video 1920 × 1080, 2021-10-22).</p>
-        <p>Both still sequences were processed with a LocalSR 0.7.0 development build (<span class="pd-mono">commit ce4539e7</span>) on a MacBook Pro M1 Pro (16 GB, Apple GPU): <strong>SCUNet Color</strong> (Apache-2.0) to remove noise, <strong>DDColor-L</strong> (Apache-2.0) to colourise, and <strong>RealPLKSR ×4 NomosWebPhoto</strong> (CC BY 4.0) to upscale ×4. Because the camera recorded infrared in black and white, all colours are invented by DDColor. The fox stills were colour-graded afterwards for the hero film.</p>
-        <p>In the walking fox clip (<span class="pd-mono">film/fox-walk.mp4</span>), every frame was denoised by SCUNet in the LocalSR engine on Linux (Radeon VII), while colour was generated on two frames with DDColor and propagated with OpenCV DIS optical flow outside LocalSR as a stand-in for the film.</p>
+        <p>The roe deer was processed with a LocalSR 0.7.0 development build (<span class="pd-mono">commit ce4539e7</span>) on a MacBook Pro M1 Pro (16 GB, Apple GPU): <strong>SCUNet Color</strong> (Apache-2.0) to remove noise, <strong>DDColor-L</strong> (Apache-2.0) to colourise, and <strong>RealPLKSR ×4 NomosWebPhoto</strong> (CC BY 4.0) to upscale ×4. Because the camera recorded infrared in black and white, all colours are invented by DDColor.</p>
+        <p>The fox in the hero film is a stand-in where colour is concerned. Its brightness and detail are LocalSR’s own frames, denoised by SCUNet. Its colour comes from a video model that LocalSR does not ship (LTX-2.5 with Lightricks’ colourisation add-on), because colouring a clip frame by frame with DDColor changes hue from frame to frame. The colour of that run was laid over LocalSR’s frames, for the still and for the clip (<span class="pd-mono">film/fox-walk.mp4</span>), and graded afterwards.</p>
       </section>
 
       <section id="night-dune" class="pd-section">
 <h2>Dune at night</h2>
 <p>A 2400 × 1250 crop of an iPhone 15 Pro night photo of a sand dune under the stars (ISO 10000, 2025-08-27, from Hermes Reisner’s library), denoised at the same size with <strong>SCUNet Color</strong> in the LocalSR 0.7.0 development build (<code>commit ce4539e7</code>, MacBook Pro M1 Pro, Apple GPU, 22 s for the crop), reduced to 1600 × 833 and colour-graded for the hero film. The input shown before it is the same crop, not graded.</p>
-<p>All result pictures in the hero film (the fox, the bird of prey and the dune) were colour-graded after LocalSR ran: more contrast and colour strength, cooler shadows, warmer lights and a soft vignette. Nothing was retouched. The measured examples further down the home page are not graded.</p>
+<p>The result pictures in the hero film (the fox, the bird of prey, the train, the old scan in colour, the street and the dune) were colour-graded after LocalSR ran: more contrast and colour strength, cooler shadows, warmer lights and a soft vignette. Nothing was retouched. The measured examples further down the home page are not graded.</p>
 </section>
+
+      <section id="hero-film" class="pd-section">
+        <h2>The other parts of the hero film</h2>
+        <p><strong>Blur.</strong> A KTX train at a platform in Korea, from Hermes Reisner’s library. The blurred picture is a made copy: a 19-pixel camera-shake blur was applied to the sharp photo for this example. LocalSR repaired it at the same size with <strong>NAFNet GoPro</strong> (Liangyu Chen et al., MIT) in the 0.7.0 development build on the MacBook Pro.</p>
+        <p><strong>Anime and line art.</strong> A scene from <a href="https://studio.blender.org/projects/hero/">Hero</a> (Blender Studio, 2018), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, (CC) Blender Foundation | studio.blender.org. A 412 × 214 copy of the scene was enlarged four times, frame by frame, with <strong>Real-ESRGAN ×4 Anime</strong> (Xintao Wang et al., BSD-3-Clause) in the 0.7.0 development build on the MacBook Pro (69 seconds for 92 frames).</p>
+        <p><strong>Old scan.</strong> Basel, the Mittlere Brücke with a steamboat, May 1913, by Arthur Wehrli (Photoglob-Wehrli), from the <a href="https://commons.wikimedia.org/wiki/File:CH-NB_Photoglob-Wehrli_EAD-WEHR-11476-B.tif">Swiss National Library</a>, public domain. For this example the scan was made small and saved as a strongly compressed JPEG (1200 × 625, quality 40). LocalSR removed the JPEG artifacts with <strong>FBCNN Color</strong> (Apache-2.0), coloured it with <strong>DDColor-L</strong> (Apache-2.0) and enlarged it twice with <strong>RealPLKSR ×4 NomosWebPhoto</strong> (CC BY 4.0), in the 0.7.0 development build on the MacBook Pro. The colours are invented by DDColor.</p>
+        <p><strong>Edit with a prompt.</strong> Beatenberg above Lake Thun, with Eiger, Mönch and Jungfrau, photographed by Hermes Reisner on 1 May 2025. The prompt was “Make it a snowy winter day. Fresh snow on the meadow and the trees. Keep the mountains and the composition the same.” It ran with <strong>Qwen-Image-Edit-2511</strong> (Apache-2.0) in LocalSR’s own edit runtime on a Linux PC with an AMD Radeon VII, at 1024 × 512, and LocalSR enlarged the result twice.</p>
+        <p><strong>Video.</strong> A street in Seoul at dusk, filmed by Hermes Reisner in August 2026. A 640 × 334 copy of 3.4 seconds was enlarged four times, frame by frame, with <strong>RealPLKSR ×4 NomosWebPhoto</strong> in the 0.7.0 development build on the MacBook Pro (5 minutes 27 seconds for 102 frames).</p>
+      </section>
 
       <section id="photo-m-wall" class="pd-section">
         <h2>Casa Batlló and the Photo M wall</h2>
