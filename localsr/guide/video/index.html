@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#161616"><meta name="color-scheme" content="light dark">
-<title>Video · LocalSR</title><meta name="description" content="Video in LocalSR: formats, codecs, frame interpolation, and what to do when a clip fails.">
+<title>Video · LocalSR</title><meta name="description" content="Video in LocalSR: formats and codecs, why H.264 and HEVC need FFmpeg on Windows and Linux, the timestamps error, frame interpolation, de-flicker, colour, HDR and measured times.">
 <link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../styles.css"><!-- chrome:head:start -->
 <link rel="stylesheet" href="../../pro-pages.css"><link rel="stylesheet" href="../../pages-docs.css"><script src="../../pro-chrome.js" defer></script>
 <!-- chrome:head:end -->
+<link rel="stylesheet" href="../../pages-guide.css">
 </head><body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- chrome:header:start -->
@@ -23,9 +24,237 @@
 <!-- chrome:header:end -->
 <main id="main" class="wrap pd-main">
   <header class="pd-head">
+    <p class="pd-eyebrow">Docs · User guide</p>
     <h1>Video</h1>
-    <p class="pd-lead">What goes in, what comes out, and what to do when a clip fails.</p>
+    <p class="pd-lead">Which files open, why H.264 and HEVC need FFmpeg on Windows and Linux, what to do when a clip fails, and how long video takes.</p>
   </header>
+  <div class="pd-layout">
+    <aside class="pd-aside">
+      <details class="pd-toc" open>
+        <summary class="pd-toc-summary">On this page<span class="pd-toc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <nav aria-label="On this page">
+          <span class="gd-toc-h">Files</span>
+          <a href="#formats">Which video files open</a>
+          <a href="#ffmpeg">Why H.264 and HEVC need FFmpeg</a>
+          <a href="#output">What LocalSR saves</a>
+          <span class="gd-toc-h">Fix a failure</span>
+          <a href="#timestamps">“Presentation timestamps must increase”</a>
+          <a href="#audio">An MP3 or other audio file</a>
+          <span class="gd-toc-h">Options</span>
+          <a href="#frame-rate">Smoother motion, without upscaling</a>
+          <a href="#flicker">Reduce flicker</a>
+          <a href="#colour">Colour for black-and-white clips</a>
+          <a href="#hdr">HDR clips</a>
+          <a href="#models">Video models</a>
+          <span class="gd-toc-h">Speed</span>
+          <a href="#speed">How long video takes</a>
+          <a href="#problems">Other problems</a>
+        </nav>
+      </details>
+    </aside>
+
+    <div class="pd-body">
+      <section id="new-in-07" class="pd-section pd-held-block" data-feature="video-070" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+        <h2>New in 0.7: stabilise, deinterlace and slow motion</h2>
+        <h3>Stabilise shaky video <span class="k-tag">Labs</span></h3>
+        <p>A video on the frame-by-frame engine gets a <strong>Stabilise</strong> row, first in the Fix list. It follows how the camera moves from frame to frame, evens that path out and enlarges the picture just enough to hide the edges that move in and out. The choice is the smoothing: <strong>Light</strong> averages the path over 0.5 s and cuts 3 % off every edge, <strong>Medium</strong> over 1 s and 5 %, <strong>Strong</strong> over 2 s and 8 %. The video keeps its size, length, frame times and sound. On a 1080p test clip with a random shake of up to 24 px, Medium brought the frame-to-frame jitter from 29.8 px to 0.6 px.</p>
+        <p>Because the picture is enlarged, that part of every frame is cut off. Stabilise does not remove the wobble of a rolling shutter or blur that the shake left in single frames, it cannot be used while HDR is kept, a scene cut starts a new path, and it holds back a second or two of frames while it looks ahead. It is not saved in recipes.</p>
+        <h3>Slow motion</h3>
+        <p>Under Result, the Frames select has a group <strong>Slow motion (no sound)</strong> with <strong>2× slower</strong> and <strong>4× slower</strong>. It makes the same added frames as 2× and 4× after upscaling, but plays them at the clip’s own rate, so the video becomes two or four times as long. The file has no sound track and no subtitles, Clean up audio is switched off while slow motion is chosen, and the file name ends in <code>_slow</code>. The viewer opens a slow-motion result in Enhanced only, because it cannot play on one clock with the original. A player that ignores frame times and trusts the header plays it right; an editor that assumes a constant rate on a variable-rate source may not. It is refused with a frame-rate override, with HDR kept, and with a target other than 2× or 4×.</p>
+        <h3>Deinterlace old camcorder, TV and DVD video</h3>
+        <p>A video whose file says it is interlaced, or does not say, gets a <strong>Scan</strong> row. <strong>Automatic</strong> keeps the frame rate; <strong>Double rate</strong> makes a frame from every half-picture, so 25 fps becomes 50 and motion is as smooth as on a TV, at twice the frames to process. When stripes remain, or motion jumps back and forth, set the field order by hand. On a Mac, a clip the system decoder opens carries no field flags, so Double rate there assumes top field first. Untagged interlacing and inverse telecine are not detected on their own. Scan is not saved in recipes.</p>
+        <p>The preview on your photo also works on the first frame of a video, without de-flicker, added frames or audio.</p>
+      </section>
+
+      <section id="formats" class="pd-section">
+        <h2>Which video files open</h2>
+        <p>LocalSR opens MP4, MOV and M4V, MKV and WebM, AVI and DivX, MPEG and VOB, camcorder transport streams, WMV and ASF, FLV and F4V, 3GP and 3G2, and OGV. Whether a file plays in LocalSR depends on its codec, not its extension, and on your system:</p>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>Codec</th><th>Mac</th><th>Windows and Linux</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">H.264, HEVC video; AAC audio<small>most phone and camera videos</small></th><td>Opens, through the system codecs</td><td>Needs an FFmpeg you install</td></tr>
+            <tr><th scope="row">AV1, VP9, VP8, Theora, MPEG-1, MPEG-2, Motion JPEG, FFV1</th><td>Opens, built in</td><td>Opens, built in</td></tr>
+            <tr><th scope="row">Opus, Vorbis, FLAC, ALAC, MP3, MP2, AC-3, PCM audio</th><td>Opens, built in</td><td>Opens, built in</td></tr>
+            <tr><th scope="row">WMV (VC-1), DivX and Xvid (MPEG-4 Part 2), FLV, H.263</th><td>Needs an FFmpeg you install</td><td>Needs an FFmpeg you install</td></tr>
+          </tbody>
+        </table></div>
+        <p class="k-meta">Source: the app’s documents on media formats and licensing, and video support.</p>
+        <ul>
+          <li>Rotation (90°, 180°, 270°) and mirroring are applied before processing, previews and export. Other transforms, such as perspective, are refused with a message.</li>
+          <li>Interlacing is deinterlaced only when the file says it is interlaced; untagged interlacing and inverse telecine are not detected.</li>
+          <li>DVD menus, disc images and encrypted media are not supported. The built-in decoder opens local files only, not network playlists.</li>
+          <li>A video frame can have at most 178,956,970 pixels (about 179 megapixels).</li>
+          <li>A <code>.mov</code> extension says little: the codec, colour information, transforms and audio tracks all matter. Spatial audio and unsupported tracks are dropped with a warning.</li>
+        </ul>
+      </section>
+
+      <section id="ffmpeg" class="pd-section">
+        <h2>Why H.264 and HEVC need FFmpeg on Windows and Linux</h2>
+        <p>LocalSR contains only media code for royalty-free or patent-expired formats: AV1, VP9, FFV1 and the others in the table above, built from LGPL or permissive sources. H.264, HEVC and AAC are patent-licensed, and LocalSR does not ship a decoder or encoder for them. The author’s own assessment, written for a free, non-commercial project, is that this avoids patent and copyleft conflicts; it is not legal advice.</p>
+        <p>On a Mac the operating system already holds licences for those formats, and LocalSR uses the system codecs through Apple’s public APIs. On Windows and Linux, LocalSR runs <strong>an FFmpeg that you install</strong>, as a separate program:</p>
+        <ul>
+          <li>LocalSR never downloads, bundles or links FFmpeg. It runs the executable you chose.</li>
+          <li>It first converts a source it cannot decode into a temporary lossless file (FFV1 for video, FLAC for audio), which needs extra disk space. H.264 and HEVC exports are encoded by FFmpeg from a lossless master written by LocalSR.</li>
+          <li>Without FFmpeg, such a video shows a message instead of a preview, and an H.264 or HEVC export cannot be started. The app then opens a notice with the install command for your system and a link to ffmpeg.org; finding or choosing the program from that notice re-checks your videos.</li>
+        </ul>
+        <div class="pd-code">
+          <div class="pd-code-head"><span>Install FFmpeg</span><button type="button" class="pd-copy" data-copy-target="video-ffmpeg">Copy</button></div>
+          <pre><code id="video-ffmpeg">winget install Gyan.FFmpeg      # Windows
+brew install ffmpeg             # macOS with Homebrew
+# Linux: use your package manager</code></pre>
+        </div>
+        <p>An FFmpeg on your PATH or in the usual locations is used automatically. To pick a specific build, use <strong>Settings → Storage → External FFmpeg</strong>. On a Mac you need FFmpeg only for WMV, DivX, FLV and H.263 files.</p>
+      </section>
+
+      <section id="output" class="pd-section">
+        <h2>What LocalSR saves</h2>
+        <p>The video format is under <strong>Advanced → Video format</strong>. It is <strong>Automatic</strong> by default.</p>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>Choice</th><th>Container</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Automatic (default)</th><td>MP4</td><td>On a Mac, HEVC written by the Mac’s hardware encoder for SDR video, while the next frames are processed. Everywhere else, and for MKV, HDR preservation and trimmed clips, AV1.</td></tr>
+            <tr><th scope="row">AV1 or VP9</th><td>MP4 or MKV</td><td>Every system. Some older players and editors cannot open AV1.</td></tr>
+            <tr><th scope="row">FFV1, lossless</th><td>MKV</td><td>Every system.</td></tr>
+            <tr><th scope="row">H.264 or HEVC</th><td>MP4</td><td>On a Mac with the system encoders; on Windows and Linux through your FFmpeg.</td></tr>
+            <tr><th scope="row">HEVC or Apple ProRes 422</th><td>MOV</td><td>Mac only. ProRes files are several times larger than HEVC, the quality setting does not apply, and HDR cannot be kept with it.</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li><strong>Audio</strong> is copied unchanged when the container accepts it (MP4: MP3, Opus, FLAC, ALAC, AC-3; MKV: any decodable track). Other audio is converted to 48 kHz Opus, and MOV gets AAC. Audio that can be neither copied nor decoded, and unsupported subtitles, are left out with a warning unless an installed FFmpeg converts them.</li>
+          <li><strong>Timing</strong> is kept: each frame’s time and length, including variable frame rate, and the rotation.</li>
+          <li><strong>Stopping a job</strong> asks whether to keep the finished part. A kept AV1, VP9, FFV1 or Mac system-encoder video is a playable file marked Unfinished, with its duration in the name; audio is cut to the kept length. An H.264 or HEVC export that goes through a lossless master discards the unfinished output.</li>
+          <li><strong>Existing files</strong> are never replaced. If a file appeared under the result’s name while the job ran, that item fails and the file is untouched.</li>
+        </ul>
+      </section>
+
+      <section id="timestamps" class="pd-section">
+        <h2>Fails with “Video presentation timestamps must increase”</h2>
+        <p class="gd-status"><span class="k-tag">Fixed in 0.6.1</span>Issue #177</p>
+        <dl class="k-ledger">
+          <div><dt>You see</dt><dd>The job ends with “Could not finish” and “Video encode stage failed: Video presentation timestamps must increase.”</dd></div>
+          <div><dt>Why</dt><dd>Some videos contain frames with the same timestamp as the frame before, or an earlier one: cuts made without re-encoding, screen recordings and some phone videos. Before 0.6.1 LocalSR stopped at the first such frame.</dd></div>
+          <div><dt>What to do</dt><dd>Update to 0.6.1 or newer (<strong>Check for Updates…</strong>). Such a frame now gets the previous frame’s timestamp plus one tick of the source time base. Later frames keep their source times, the audio stays in sync, and no frame is dropped.</dd></div>
+        </dl>
+        <p>A frame that has no timestamp at all is a different case: LocalSR stops and asks you to remux the source first.</p>
+      </section>
+
+      <section id="audio" class="pd-section">
+        <h2>An MP3 or other audio-only file is not accepted</h2>
+        <p class="gd-status"><span class="k-tag">Not available</span>Issue #137</p>
+        <p>LocalSR takes images and videos. If you drop an MP3 or another audio-only file, it shows a message and does nothing; that message is expected.</p>
+        <p>What exists is <strong>Clean up audio</strong> for the sound inside a video. Tick it, and LocalSR removes background noise such as hum, wind and hiss from speech with <strong>DeepFilterNet3</strong> (MIT or Apache-2.0) or the stronger <strong>DPDFNet</strong> (Apache-2.0). Both work at 48 kHz and run on the CPU through ONNX Runtime, and music may sound worse. The chosen model downloads the first time you use it. With Restore and nothing picked under What to fix, Clean up audio can be the only step.</p>
+      </section>
+
+      <section id="frame-rate" class="pd-section">
+        <h2>Make motion smoother, with or without upscaling</h2>
+        <p class="gd-status"><span class="k-tag">Labs</span>Issue #127, answered in 0.5.0</p>
+        <p><strong>Frame interpolation</strong> adds in-between frames with RIFE 4.26 (MIT licence, about 25 MB, downloaded and verified on the first job). It is off by default.</p>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div>Add the clip and choose <strong>Restore</strong> instead of Upscale, if you want to keep the original size. With nothing picked under <strong>What to fix</strong>, no restoration model runs, and only the frame-by-frame options and Clean up audio do. If nothing is turned on there either, Start stays disabled.</div></li>
+          <li><span class="pd-step-num">2</span><div>Under <strong>Advanced → Video → Frame rate</strong>, choose <strong>2×</strong>, <strong>4×</strong>, <strong>60 fps</strong> or <strong>120 fps</strong>.</div></li>
+          <li><span class="pd-step-num">3</span><div><strong>Interpolate</strong> sets whether RIFE runs after upscaling (the default, which upscales fewer frames) or before it (smaller frames to interpolate, but more upscaling).</div></li>
+        </ol>
+        <ul>
+          <li>2× and 4× divide each source interval and keep variable timing and the source frame times. 60 fps and 120 fps sample a regular grid from the first frame; a target at or below about the source rate is skipped with a warning.</li>
+          <li>The clip’s start and end stay the same, compatible audio is kept, and the last frame is held, not extrapolated.</li>
+          <li>Scene cuts hold the preceding image, and short runs of repeated frames can be bridged for animation. These are heuristics: check motion, cuts and fine detail for artefacts. Very fast motion can smear.</li>
+          <li>It is not available with SeedVR2 or HDR preservation. It uses the CPU when the chosen upscaler’s backend cannot run the PyTorch model.</li>
+          <li>It adds time and memory, and the higher the resolution the more. RIFE 4.26 took 1.41 s per 1080p frame on a CPU with four threads (a comparison on 9 November 2026, with PyTorch 2.13 and without decoding).</li>
+        </ul>
+      </section>
+
+      <section id="flicker" class="pd-section">
+        <h2>Reduce flicker in a video</h2>
+        <p class="gd-status"><span class="k-tag">Labs</span>Off by default</p>
+        <p><strong>De-flicker</strong> (under Advanced) evens out brightness flicker in the original and the shimmer that upscaling adds in still areas. It works with every frame-by-frame model and decides from the original video, so motion, cuts and real light changes pass through.</p>
+        <ul>
+          <li>Each frame is compared with its three neighbours on each side. Per block of a 16 × 12 grid the median brightness ratio gives a smooth gain map, kept between 0.8 and 1.25. Where the original does not change, the output is blended with the previous output frame. Scene cuts reset both.</li>
+          <li>Cost, measured on an M1 Pro: about 37 ms per frame at 1080p output and 45 ms at 4K.</li>
+          <li>On test clips it removed about 40 % of the shimmer in still areas and most of an injected exposure flicker (PSNR against the clean clip 31.2 to 35.3 dB), and it left a 35 % light step and hard cuts unchanged.</li>
+          <li>It does not work with HDR preservation or SeedVR2.</li>
+        </ul>
+      </section>
+
+      <section id="colour" class="pd-section">
+        <h2>Colour a black-and-white clip</h2>
+        <p>The <strong>Colour</strong> fix colours black-and-white videos with DDColor, at any size. The colours are carried from frame to frame, so they stay steady. A video that already has colour skips the step, and a Colour choice made for photos is not carried over to videos (issues #153 and #164). Colour is refused on a video whose HDR is kept.</p>
+        <p>It needs a 912 MB model download, and the colours are a guess: skies can come out pink. On DirectML and OpenVINO devices DDColor runs on the CPU, and on Apple Silicon with the Neural Engine on it runs on the Apple GPU through PyTorch.</p>
+      </section>
+
+      <section id="hdr" class="pd-section">
+        <h2>HDR clips</h2>
+        <p>The upscaling models were trained on SDR pictures. Before Start, the HDR control chooses between two ways of handling an HLG or PQ clip:</p>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>Choice</th><th>Result</th><th>What to know</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Convert to SDR · 8-bit</th><td>An SDR video.</td><td>Colour is converted with a fixed highlight-compression curve that does not depend on the frames, so brightness does not change from frame to frame. It is an SDR conversion, not a promise to match every player’s tone mapping. A Dolby Vision file with an HLG or PQ base layer uses that layer; its dynamic metadata is dropped. Other colour primaries need a conversion outside LocalSR.</td></tr>
+            <tr><th scope="row">Preserve HLG/PQ · 10-bit <span class="k-tag">Labs</span></th><td>10-bit AV1, VP9 or FFV1, or HEVC Main 10 through the Mac encoder or an installed FFmpeg.</td><td>Only with the HAT models. Experimental: the models were trained on SDR, so how good the HDR looks and how steady it is over time is unverified. It needs much more memory than SDR. It is not available with SeedVR2, FlashVSR, de-flicker, frame interpolation or Colour, or with ProRes.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Thumbnails and live tiles in the app are SDR previews, so they do not show how the HDR looks on a display.</p>
+      </section>
+
+      <section id="models" class="pd-section">
+        <h2>Video models</h2>
+        <p>By default every frame goes through an image model, and the original timing, rotation and audio are kept. Two models look at several frames at once instead. Both are Labs, give SDR output only, and can take hours or days for a clip.</p>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>Model</th><th>Runs on</th><th>Minimum memory</th><th>Licence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FlashVSR v1.1</th><td>Apple Silicon (MLX), NVIDIA CUDA, AMD ROCm on Linux</td><td>16 GB unified or 12 GB GPU memory</td><td>Apache-2.0</td></tr>
+            <tr><th scope="row">SeedVR2-3B, FP16</th><td>NVIDIA CUDA, AMD ROCm, Apple Metal</td><td>16 GB</td><td>Apache-2.0</td></tr>
+            <tr><th scope="row">SeedVR2-3B, FP8</th><td>NVIDIA CUDA, AMD ROCm</td><td>12 GB GPU memory</td><td>Apache-2.0</td></tr>
+          </tbody>
+        </table></div>
+        <p>16 GB does not guarantee that a SeedVR2 job fits: the FP8 download is smaller, but the working memory is not. Try a short clip at a modest output size first. The <a href="../../models/">Models page</a> lists every model.</p>
+      </section>
+
+      <section id="speed" class="pd-section">
+        <h2>How long video takes</h2>
+        <p>Video is not real time. High-resolution video can take hours or days, and the status bar shows an estimate only after the first tile or frame is done.</p>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>Machine</th><th>Clip</th><th>Model</th><th class="k-n">Time</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MacBook Pro, M1 Pro<small>24 October 2026</small></th><td>15 s iPhone clip, 720 × 1280, 4× (461 frames)</td><td>SPAN, Neural Engine</td><td class="k-n">2 min 8 s</td></tr>
+            <tr><th scope="row">Radeon RX 9060 XT</th><td>5 min, 480p, 2×</td><td>SPAN</td><td class="k-n">about 100 min</td></tr>
+            <tr><th scope="row">Apple-silicon Mac, 16 GB</th><td>10 frames of a rotated 4K HLG clip, output 256 × 454 SDR</td><td>SeedVR2, three streamed clips</td><td class="k-n">about 4½ min</td></tr>
+          </tbody>
+        </table></div>
+        <p class="k-meta">First row: 3.6 frames per second, against 1.58 before video frames went through the Neural Engine in one call per frame. Last row: a small-output run; it does not show that a full 4K or 8K job is practical.</p>
+        <ul>
+          <li>Start with a few seconds, check the result, then run the whole clip.</li>
+          <li>On a Mac, <strong>Run at low priority</strong> makes jobs take about twice as long.</li>
+          <li>Interpolation, de-flicker and Colour add time. See their sections above.</li>
+        </ul>
+      </section>
+
+      <section id="problems" class="pd-section">
+        <h2>Other problems</h2>
+        <div class="gd-case">
+          <h3>On Linux the app freezes when I add a video</h3>
+          <p class="gd-status"><span class="k-tag">Fixed in 0.6.1</span>Issue #185</p>
+          <dl class="k-ledger">
+            <div><dt>Why</dt><dd>The AppImage contained GStreamer, which plays video in the app window, but none of its plugins. On distributions that keep their plugins elsewhere (Arch, CachyOS, Fedora) or ship a newer GStreamer, adding a video froze LocalSR.</dd></div>
+            <div><dt>What to do</dt><dd>Update to 0.6.1 or newer. The AppImage now brings its own royalty-free plugins and uses only those.</dd></div>
+          </dl>
+        </div>
+        <div class="gd-case">
+          <h3>The result does not open in my player or editor</h3>
+          <dl class="k-ledger">
+            <div><dt>Why</dt><dd>The default format writes AV1 on Windows and Linux, and some older players and editors cannot open AV1.</dd></div>
+            <div><dt>What to do</dt><dd>Under Advanced → Video format choose VP9 or lossless FFV1 (MKV). On a Mac choose HEVC or H.264 in MP4, which play almost everywhere. On Windows and Linux H.264 and HEVC need your FFmpeg.</dd></div>
+          </dl>
+        </div>
+        <div class="gd-case">
+          <h3>I stopped a job and want what was finished</h3>
+          <p class="gd-status"><span class="k-tag">Added in 0.5.2</span>Issue #147</p>
+          <dl class="k-ledger">
+            <div><dt>What to do</dt><dd>Choose <strong>Keep finished part</strong> when Cancel asks. The video is playable, with audio and subtitles cut to match, and listed in Outputs as Unfinished. Settings can make it always keep or always discard.</dd></div>
+          </dl>
+        </div>
+        <p>More problems are on <a href="../../help/#troubleshooting">Help</a>.</p>
+      </section>
+    </div>
+  </div>
 <!-- chrome:next:start -->
 <nav class="pn" aria-label="Next"><span class="pn-label">Next</span><div class="pn-grid"><a class="pn-card" href="../../guide/"><span class="pn-title">User guide</span><span class="pn-desc">From the first photo on.</span></a><a class="pn-card" href="../../compatibility/"><span class="pn-title">System requirements</span><span class="pn-desc">Graphics cards, engines and memory.</span></a><a class="pn-card" href="../../help/#troubleshooting"><span class="pn-title">Troubleshooting</span><span class="pn-desc">When something goes wrong.</span></a></div></nav>
 <!-- chrome:next:end -->

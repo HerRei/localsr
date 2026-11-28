@@ -1,0 +1,309 @@
+/* User guide, Edit with a prompt and Video.
+   What these three reading pages add to the pd- layout (pages-docs.css) and the kit
+   (pro-pages.css): a numbered first-steps path, link cards to the two sub-pages, problem
+   entries (what you see, why, what to do) and the spacing kit pieces need inside the
+   reading column. Colour, type and corners come from the kit's variables only. */
+
+/* ===== Table of contents: group labels ===== */
+.pd-toc nav .gd-toc-h{
+  display:block;
+  margin:18px 0 6px 14px;
+  font-size:11px;
+  line-height:1.3;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--tertiary);
+}
+
+.pd-toc nav .gd-toc-h:first-child{
+  margin-top:4px;
+}
+
+/* ===== Kit pieces inside the reading column ===== */
+.pd-body .k-table-wrap{
+  margin:20px 0 10px;
+}
+
+.pd-body .k-table{
+  min-width:600px;
+}
+
+.pd-body .k-table.gd-narrow{
+  min-width:0;
+}
+
+.pd-body .k-table tbody th{
+  white-space:nowrap;
+}
+
+.pd-body .k-table.gd-wrap tbody th{
+  white-space:normal;
+}
+
+.pd-body .k-table td small,
+.pd-body .k-table th small{
+  display:block;
+  margin-top:2px;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.45;
+  color:var(--secondary);
+  white-space:normal;
+}
+
+.pd-body .k-table code{
+  font-size:12.5px;
+  white-space:nowrap;
+}
+
+.pd-body p.k-meta{
+  max-width:650px;
+  margin:0 0 4px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--tertiary);
+}
+
+.pd-body .k-note{
+  max-width:650px;
+  margin:22px 0;
+}
+
+.pd-body .k-note p{
+  margin:0;
+  font-size:15px;
+  line-height:1.55;
+}
+
+.pd-body .k-note p.k-label,
+.pd-body p.k-label{
+  font-size:11px;
+  line-height:1.3;
+  color:var(--tertiary);
+}
+
+.pd-body .k-ledger{
+  max-width:650px;
+  margin:20px 0;
+}
+
+.pd-body .k-ledger dd code{
+  font-size:13px;
+}
+
+.pd-body :is(h2, h3) .k-tag{
+  margin-left:8px;
+  vertical-align:.2em;
+}
+
+.pd-body :is(h2, h3) code{
+  font-size:.84em;
+  overflow-wrap:anywhere;
+}
+
+/* ===== At a glance: the few facts a reader checks first ===== */
+.gd-glance{
+  margin:0 0 clamp(36px, 4vw, 52px) !important;
+}
+
+.gd-glance > div{
+  grid-template-columns:minmax(110px, 24%) minmax(0, 1fr);
+}
+
+/* ===== First steps: a numbered path ===== */
+.pd-section > .gd-path{
+  max-width:none;
+}
+
+.gd-path{
+  list-style:none;
+  margin:26px 0 0 !important;
+  padding:0 !important;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:0 clamp(28px, 4vw, 56px);
+  counter-reset:gd-step;
+  border-bottom:1px solid var(--border);
+}
+
+.gd-path > li{
+  counter-increment:gd-step;
+  display:grid;
+  grid-template-columns:46px minmax(0, 1fr);
+  align-content:start;
+  margin:0 !important;
+  padding:20px 0 24px;
+  border-top:1px solid var(--border);
+}
+
+.gd-path > li::before{
+  content:counter(gd-step);
+  grid-row:1 / span 3;
+  font-size:36px;
+  line-height:.9;
+  font-weight:300;
+  letter-spacing:-0.045em;
+  font-variant-numeric:tabular-nums;
+  color:var(--tertiary);
+}
+
+.gd-path > li > *{
+  grid-column:2;
+}
+
+.gd-path h3{
+  margin:0 0 6px;
+  font-size:17.5px;
+  line-height:1.3;
+}
+
+.pd-body .gd-path p{
+  margin:0;
+  font-size:15px;
+  line-height:1.55;
+  color:var(--secondary);
+}
+
+.pd-body .gd-path p + p{
+  margin-top:8px;
+}
+
+@media (max-width:720px){
+  .gd-path{
+    grid-template-columns:minmax(0, 1fr);
+  }
+}
+
+/* ===== Link card to a sub-page ===== */
+.pd-body .pd-section a.gd-pointer{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  gap:4px 20px;
+  align-items:center;
+  max-width:650px;
+  margin:20px 0 0;
+  padding:18px 20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--chrome);
+  color:var(--text);
+  text-decoration:none;
+  transition:border-color 150ms ease, background-color 150ms ease;
+}
+
+.pd-body .pd-section a.gd-pointer:hover{
+  border-color:var(--border-strong);
+  background:var(--hover);
+}
+
+.gd-pointer b{
+  grid-column:1;
+  font-size:17px;
+  line-height:1.3;
+  font-weight:550;
+  letter-spacing:-0.01em;
+  color:var(--text);
+}
+
+.gd-pointer span{
+  grid-column:1;
+  font-size:14.5px;
+  line-height:1.45;
+  color:var(--secondary);
+}
+
+.gd-pointer svg{
+  grid-column:2;
+  grid-row:1 / span 2;
+  color:var(--tertiary);
+}
+
+/* ===== Problem entries: what you see, why, what to do ===== */
+.gd-case{
+  max-width:650px;
+  margin-top:30px;
+}
+
+.gd-case > h3{
+  margin:0 0 4px;
+}
+
+.pd-body .gd-status{
+  max-width:650px;
+  margin:6px 0 0;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--secondary);
+}
+
+.gd-status .k-tag{
+  margin-right:6px;
+}
+
+.pd-body .gd-case .k-ledger{
+  margin:12px 0 0;
+}
+
+.pd-body .k-ledger > div{
+  grid-template-columns:minmax(104px, 20%) minmax(0, 1fr);
+}
+
+.pd-body .gd-status + .k-ledger{
+  margin-top:14px;
+}
+
+.pd-body .k-ledger dd{
+  color:var(--body);
+}
+
+.pd-body .k-ledger dd > .pd-code{
+  margin:10px 0 2px;
+}
+
+/* ===== Held notes inside a section (0.7.0) ===== */
+.gd-held.held-shown{
+  max-width:650px;
+  margin:26px 0 8px;
+  padding:16px 18px;
+  background:var(--panel);
+  border-radius:10px;
+}
+
+.pd-body .gd-held p{
+  font-size:15px;
+  line-height:1.55;
+}
+
+.pd-body .gd-held ul{
+  margin:10px 0 0;
+}
+
+.pd-body .gd-held li{
+  font-size:15px;
+  line-height:1.55;
+}
+
+.pd-held-block.held-shown li + li{
+  margin-top:8px;
+}
+
+/* The Next row follows the two-column layout on the sub-pages. */
+.pd-main > .pn{
+  margin-top:clamp(56px, 6vw, 80px);
+}
+
+@media (max-width:560px){
+  .gd-glance > div,
+  .pd-body .k-ledger > div{
+    grid-template-columns:minmax(0, 1fr);
+  }
+
+  .gd-path > li{
+    grid-template-columns:38px minmax(0, 1fr);
+  }
+
+  .gd-path > li::before{
+    font-size:30px;
+  }
+}
