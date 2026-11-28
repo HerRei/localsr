@@ -228,32 +228,6 @@
           </figure>
       </div></div>
       <div class="wrap"><p class="ty-small muted wall-note">The first row holds the three measured examples, as they came out. The other photos are small web copies, 360 pixels on the long side, enlarged four times with LocalSR Photo M; input and result carry the same colour grade, so the change you see is LocalSR’s.</p></div>
-      <div class="wrap held-tiles">
-          <figure class="held-tile" data-feature="bg-removal" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Background removal</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="wt-cap"><span class="ty-ui">Background removal (#189)</span><span class="ty-small muted">BiRefNet or BEN2 · MIT · licence cleared</span></figcaption>
-          </figure>
-          <figure class="held-tile" data-feature="denoise-raw" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Denoise and RAW denoise</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="wt-cap"><span class="ty-ui">Denoise as its own tool, and RAW denoise</span><span class="ty-small muted">NAFNet (MIT) or SCUNet (Apache) · licence cleared</span></figcaption>
-          </figure>
-          <figure class="held-tile" data-feature="deblur" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Stronger deblur</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="wt-cap"><span class="ty-ui">Stronger deblur, motion and defocus (#191)</span><span class="ty-small muted">No model named yet</span></figcaption>
-          </figure>
-          <figure class="held-tile" data-feature="faces" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Face restoration</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="wt-cap"><span class="ty-ui">Face restoration (#193)</span><span class="ty-small muted">Blocked: no licence-clean model. CodeFormer, DifFace and DiffBIR are non-commercial</span></figcaption>
-          </figure>
-          <figure class="held-tile" data-feature="low-light" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Low light and exposure</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="wt-cap"><span class="ty-ui">Low light and exposure</span><span class="ty-small muted">Licences unclear</span></figcaption>
-          </figure>
-          <figure class="held-tile" data-feature="object-removal" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden>
-            <div class="slot-box"><p class="ty-h4">Object, scratch and dust removal</p><p class="ty-small muted">No result yet. A real before and after goes here.</p></div>
-            <figcaption class="wt-cap"><span class="ty-ui">Object, scratch and dust removal with a mask brush</span><span class="ty-small muted">LaMa licence disputed</span></figcaption>
-          </figure>
-      </div>
     </section>
 
     <!-- The offline test -->
@@ -429,32 +403,7 @@
             <div class="ty-h2 num">1.26×</div>
             <p><strong>Half precision, where it is safe.</strong> On the Apple GPU setting, Real-ESRGAN runs 1.26× as fast on a MacBook Pro M1 Pro, LocalSR’s own models 1.20×, SPAN 1.18×. A model switches only where its result matches full precision to 45 dB PSNR or better. HAT and PLKSR do not switch.</p>
           </div>
-          <div data-feature="speed-start" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
-            <div class="ty-h2 num">79 ms</div>
-            <p><strong>Ready sooner.</strong> The engine is ready 79 ms after it starts. In 0.6 it took 1,670 ms.</p>
-          </div>
-          <div data-feature="speed-batch" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
-            <div class="ty-h2 num">8.2 s</div>
-            <p><strong>Batches finish sooner.</strong> Six photos at 2048 px, saved, in 8.2 s. In 0.6 the same batch took 9.5 s. Saving now overlaps with processing.</p>
-          </div>
         </div>
-        <ul class="held-list" data-held-container hidden>
-          <li data-feature="video-trim" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Trim, crop, rotate</strong><span>Video.</span></li>
-          <li data-feature="video-ivtc" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Inverse telecine and frame-rate conversion</strong><span>Video.</span></li>
-          <li data-feature="video-pro-export" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Pro export</strong><span>ProRes, DNxHR, 10-bit, TIFF and EXR sequences.</span></li>
-          <li data-feature="video-pause-resume" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Pause and resume</strong><span>Also after a crash.</span></li>
-          <li data-feature="video-grain" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Grain and film look</strong><span>Video.</span></li>
-          <li data-feature="video-temporal-deblur" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Temporal deblur</strong><span>Video.</span></li>
-          <li data-feature="masks" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Masks per fix</strong><span>Wave 3.</span></li>
-          <li data-feature="colour-management" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Colour management</strong><span>ICC, wide gamut, 16-bit end to end.</span></li>
-          <li data-feature="labs-creative" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Creative upscaling</strong><span>Labs. SeedVR2 3B, Apache.</span></li>
-          <li data-feature="labs-hdr" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>SDR to HDR</strong><span>Labs.</span></li>
-          <li data-feature="labs-text" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Text and plate recovery</strong><span>Labs.</span></li>
-          <li data-feature="cli" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>The localsr command line</strong><span>Workflow.</span></li>
-          <li data-feature="presets" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Presets</strong><span>Workflow.</span></li>
-          <li data-feature="lightroom" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Lightroom and Photoshop</strong><span>Workflow.</span></li>
-          <li data-feature="own-domain-models" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Own special-domain models (#192)</strong><span>Training is running.</span></li>
-        </ul>
       </div>
     </section>
 

@@ -383,10 +383,6 @@ body{margin:0}
 
 /* ===== features / tools ===== */
 
-.held-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px 32px; }
-.preview-held .held-list{ margin-top:var(--s-64); padding-top:28px; border-top:1px dashed var(--line-strong); }
-.held-list strong{ display:block; font-size:15px; font-weight:500; }
-.held-list span{ font-size:13px; color:var(--text-muted); }
 
 /* ===== wall and models ===== */
 
@@ -542,9 +538,6 @@ body{margin:0}
 .wn{ flex:none; width:min(calc(var(--rh) * 1.05), 100%); min-height:var(--rh); align-self:flex-start; padding:22px; border:1px solid var(--line); border-radius:var(--r-md); background:color-mix(in srgb, var(--text) 4%, transparent); display:flex; flex-direction:column; justify-content:flex-end; }
 .wn-n{ font-size:clamp(44px, 4.6vw, 72px); line-height:.92; font-weight:300; letter-spacing:-0.05em; white-space:nowrap; }
 .wn-p{ margin-top:12px; font-size:14px; line-height:1.5; color:var(--text-muted); }
-.held-tiles{ display:none; }
-.preview-held .held-tiles{ display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:24px; margin-top:var(--s-40); }
-.held-tile{ margin:0; min-width:0; }
 
 .sends{ list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 32px; }
 .sends strong{ display:block; font-size:15px; font-weight:500; }
@@ -594,7 +587,7 @@ body{margin:0}
 
   .sweep{ padding:12px 12px 0; } .sweep-frame{ aspect-ratio:4 / 5; } .sweep-row{ padding:24px 8px 32px; }
 
-  .also, .held-list, .platforms, .os-notes{ grid-template-columns:1fr; }
+  .also, .platforms, .os-notes{ grid-template-columns:1fr; }
   .os-notes > div{ padding-inline:0; }
 
 
