@@ -33,16 +33,15 @@
   color:var(--tertiary);
 }
 
+/* The page name in the light display type of the home hero (the kit's k-title, smaller). */
 .pd-head h1{
   margin:0;
-  max-width:20ch;
   font-family:var(--sans);
-  font-size:clamp(32px, 4.2vw, 52px);
-  line-height:1.06;
-  font-weight:550;
-  letter-spacing:-0.03em;
+  font-size:clamp(40px, 5.6vw, 80px);
+  line-height:.98;
+  font-weight:300;
+  letter-spacing:-0.045em;
   color:var(--text);
-  text-wrap:balance;
 }
 
 .pd-lead{
