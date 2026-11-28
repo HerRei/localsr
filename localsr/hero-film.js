@@ -200,7 +200,7 @@
   }
   async function enter() {
     head(CHAPTERS[index].title);
-    if (S === shown) { await sleep(FADE); return; }                       // the first picture is already there
+    if (S === shown) { length -= FADE - 180; await sleep(180); return; }  // the first picture is already there: no wait
     await tween(FADE, (k) => { cam.style.opacity = k.toFixed(3); });
     settle();
   }
@@ -251,13 +251,13 @@
     place(); clip(B, HEAD, 0); clip(C, HEAD, 0);
     say('A fox on a trail camera, October 2021');
     await enter();
-    lensTo(HEAD); await sleep(520);
-    await wipe(B, HEAD, 520); await sleep(140);
+    lensTo(HEAD, true); await sleep(260);               // the lens is there at once, and the work starts
+    await wipe(B, HEAD, 400); await sleep(100);
     say('Noise removed, then colour. The colours are the model’s guess.');
-    await wipe(C, HEAD, 760); await sleep(520);
-    await tween(680, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
+    await wipe(C, HEAD, 560); await sleep(300);
+    await tween(600, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
     lens.classList.add('out');
-    await sleep(260);
+    await sleep(160);
     // LocalSR's own video colour: the model colours key frames, and the colour is held through the shot.
     if (await clipReady(V, 'fox-walk.mp4')) { say('The clip runs on, and the colour holds from frame to frame.'); await play(V, null, 1.15, null, 120); await sleep(120); }
     else await sleep(900);
@@ -350,7 +350,7 @@
   // The lengths are the sums of the steps above. A chapter with a clip corrects its own when the clip starts, and
   // every chapter is timed as it plays, so from the second round on the line is exact on any computer.
   const CHAPTERS = [
-    { run: fox, title: 'Add colour', ms: 7260, files: ['fox-walk.mp4'] },
+    { run: fox, title: 'Add colour', ms: 6240, files: ['fox-walk.mp4'] },
     { run: upscale, title: 'Enlarge four times', ms: 3970, files: ['butterfly-small.webp', 'butterfly.webp'] },
     { run: anime, title: 'Anime and line art', ms: 4360, files: ['anime-small.mp4', 'anime.mp4'] },
     { run: blur, title: 'Fix blur', ms: 3550, files: ['pub-blurred.webp', 'pub.webp'] },
