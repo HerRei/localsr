@@ -6,12 +6,13 @@
   <meta name="theme-color" content="#161616">
   <meta name="color-scheme" content="light dark">
   <title>Help · LocalSR</title>
-  <meta name="description" content="Everything you need to run LocalSR: load your own checkpoint model (with walkthrough video), pick built-in models, configure hardware, troubleshoot issues and report bugs.">
+  <meta name="description" content="LocalSR help: troubleshooting for installing, hardware, models, video and Edit, adding your own model, the known limits and how to report a problem.">
   <link rel="canonical" href="https://herrei.github.io/localsr/help/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="stylesheet" href="../styles.css"><!-- chrome:head:start -->
 <link rel="stylesheet" href="../pro-pages.css"><link rel="stylesheet" href="../pages-docs.css"><script src="../pro-chrome.js" defer></script>
 <!-- chrome:head:end -->
+<link rel="stylesheet" href="../pages-help.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +35,7 @@
   <header class="pd-head">
     <p class="pd-eyebrow">Help · LocalSR</p>
     <h1>Help</h1>
-    <p class="pd-lead">Walkthroughs, models, compatibility, troubleshooting and support.</p>
+    <p class="pd-lead">What to do when something goes wrong: what you see, why it happens and how to get on. Plus your own model files, the known limits and where to report a problem.</p>
   </header>
 
   <div class="pd-layout">
@@ -42,31 +43,196 @@
       <details class="pd-toc" open>
         <summary class="pd-toc-summary">On this page<span class="pd-toc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <nav aria-label="On this page">
-          <a href="#custom-model">Add your own model</a>
           <a href="#troubleshooting">Troubleshooting</a>
-          <a href="#support">Report a problem</a><a href="#short-clip">Start with a short clip</a><a href="#limits">Known limits</a><a href="#availability">Project availability</a>
+          <a class="pd-toc-sub" href="#trouble-install">Installing and updating</a>
+          <a class="pd-toc-sub" href="#trouble-hardware">Hardware and speed</a>
+          <a class="pd-toc-sub" href="#trouble-models">Models and results</a>
+          <a class="pd-toc-sub" href="#trouble-video">Video</a>
+          <a class="pd-toc-sub" href="#trouble-edit">Edit with a prompt</a>
+          <a href="#custom-model">Add your own model</a>
+          <a href="#short-clip">Start with a short clip</a>
+          <a href="#limits">Known limits</a>
+          <a href="#support">Report a problem</a>
+          <a href="#availability">Project availability</a>
         </nav>
       </details>
     </aside>
 
     <div class="pd-body">
-      <section class="pd-section" aria-label="Help topics">
-        <div class="pd-hub">
-          <div class="pd-hub-item"><h2><a href="../guide/">User guide</a></h2><p>Learn to install and use LocalSR.</p></div>
-          <div class="pd-hub-item"><h2><a href="../models/">Models</a></h2><p>Explore the built-in models and their licences.</p></div>
-          <div class="pd-hub-item"><h2><a href="../models/which/">Choose a model</a></h2><p>Compare models on real photos.</p></div>
-          <div class="pd-hub-item"><h2><a href="../compatibility/">System requirements</a></h2><p>Check graphics cards, engines and setup.</p></div>
-          <div class="pd-hub-item"><h2><a href="#custom-model">Add your own model</a></h2><p>Load a compatible checkpoint from disk.</p></div>
-          <div class="pd-hub-item"><h2><a href="#troubleshooting">Troubleshooting</a></h2><p>Find fixes for common problems.</p></div>
-          <div class="pd-hub-item"><h2><a href="../release-notes/">Release notes</a></h2><p>Read what changed in each release.</p></div>
-          <div class="pd-hub-item"><h2><a href="#support">Report a problem</a></h2><p>Where to report a bug and what to include.</p></div>
-          <div class="pd-hub-item"><h2><a href="../privacy/">Privacy</a></h2><p>See how LocalSR handles your data.</p></div>
+      <section class="pd-section hp-ways" aria-label="Other places to look">
+        <p class="hp-label">Looking for how to do something?</p>
+        <ul>
+          <li><a href="../guide/">User guide</a><span>From the first photo on.</span></li>
+          <li><a href="../guide/edit/">Edit with a prompt</a><span>Models, memory and speed.</span></li>
+          <li><a href="../guide/video/">Video</a><span>Formats, codecs and frame rates.</span></li>
+          <li><a href="../compatibility/">System requirements</a><span>Graphics cards, engines and memory.</span></li>
+          <li><a href="../models/which/">Choose a model</a><span>Measured results by kind of damage.</span></li>
+        </ul>
+      </section>
+
+      <section id="troubleshooting" class="pd-section">
+        <h2>Troubleshooting</h2>
+        <p>Each entry says what you see, why it happens and what to do. Where a version fixed the cause, the entry names it; the current version is <span data-version>v0.6.3-beta</span>.</p>
+        <div class="hp-group" id="trouble-install">
+          <h3>Installing and updating</h3>
+          <div class="pd-faq">
+            <details id="t-smartscreen">
+            <summary><span class="hp-see">Windows warns that the installer comes from an unknown publisher</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The Windows installers are not code-signed yet, so SmartScreen warns before the first start.</dd></div><div><dt>What to do</dt><dd>Choose <strong>More info</strong>, then <strong>Run anyway</strong>. To be sure the file is the published one, <a href="../download/#verify">compare its checksum</a> first.</dd></div></dl></div>
+            </details>
+            <details id="t-cpu-only">
+            <summary><span class="hp-see">LocalSR shows only the CPU, or does not use my graphics card</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>Since 0.5.2 there is one main download per system, and it starts on the CPU. The engine for your graphics card is a second download that LocalSR offers inside the app (<a href="https://github.com/HerRei/local-upscale/issues/148">#148</a>, <a href="https://github.com/HerRei/local-upscale/issues/150">#150</a>).</dd></div><div><dt>What to do</dt><dd>After the first-launch setup, LocalSR offers the engine for the graphics card it finds: accept it. Later, <strong>Settings → Performance → Engine → Change…</strong> downloads, switches, removes or imports an engine. On Windows the engines are CPU, DirectML and CUDA; on Linux CPU, CUDA and ROCm. A Mac has one engine and nothing to choose. The CPU engine stays installed as a fallback. <a href="../compatibility/">System requirements</a> lists which engine fits which card.</dd></div></dl></div>
+            </details>
+            <details id="t-nvidia">
+            <summary><span class="hp-see">The NVIDIA (CUDA) engine does not start</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The CUDA engine needs an NVIDIA RTX 20 series card or newer and driver 580 or newer. RTX 50 cards are supported since 0.5.2 (<a href="https://github.com/HerRei/local-upscale/issues/149">#149</a>).</dd></div><div><dt>What to do</dt><dd>Update the NVIDIA driver to 580 or newer. With a GTX 10 or older card, use DirectML on Windows or the CPU on Linux. If an engine fails to start, LocalSR goes back to its CPU engine; after fixing the cause, choose <strong>Use</strong> or import the engine again.</dd></div></dl></div>
+            </details>
+            <details id="t-engine-ended">
+            <summary><span class="hp-see">The app stops at start with “The inference engine ended unexpectedly” (Mac) <span class="k-tag hp-fixed">Fixed in 0.6.1</span></span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>Version 0.6.0 contained a part of MLX, the library behind FlashVSR, that only macOS 26 can load. On macOS 14 and 15 the engine stopped right at start (<a href="https://github.com/HerRei/local-upscale/issues/183">#183</a>).</dd></div><div><dt>What to do</dt><dd><a href="../download/">Install 0.6.1 or later</a>. If MLX ever fails to start again, only FlashVSR is turned off and the rest of LocalSR keeps working.</dd></div></dl></div>
+            </details>
+            <details id="t-update-size">
+            <summary><span class="hp-see">An update is as large as the whole app</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>An update downloads the package and its inference engine. A Linux CUDA or ROCm update is about twice the size of the AppImage.</dd></div><div><dt>What to do</dt><dd>Let it finish. The update dialog shows the total size before you start, the files are checked against LocalSR’s signature before anything is replaced, and settings, recipes and the queue are backed up first.</dd></div></dl></div>
+            </details>
+            <details id="t-no-self-update">
+            <summary><span class="hp-see">LocalSR reports a new version but does not install it (Linux)</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The Debian package only reports a new version and opens the download page, because the app never replaces files that apt manages. An AppImage replaces itself only when it runs from a folder you can write to; one under <code>/opt</code> that belongs to root does not.</dd></div><div><dt>What to do</dt><dd>Install the new <code>.deb</code> with apt, as you did the first time. Replace an AppImage under <code>/opt</code> by hand.</dd></div></dl></div>
+            </details>
+            <details id="t-update-failed">
+            <summary><span class="hp-see">A Windows update failed halfway</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The Windows installer cannot roll back an update that fails halfway, for example on a full disk.</dd></div><div><dt>What to do</dt><dd>Run the full installer from the <a href="../download/">download page</a>. Settings, recipes, the queue and models are kept.</dd></div></dl></div>
+            </details>
+          </div>
+        </div>
+        <div class="hp-group" id="trouble-hardware">
+          <h3>Hardware and speed</h3>
+          <div class="pd-faq">
+            <details id="t-slow">
+            <summary><span class="hp-see">Processing is very slow</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>LocalSR may be running on the CPU. The main Windows and Linux downloads start there until the engine for your graphics card is installed.</dd></div><div><dt>What to do</dt><dd>Look at <strong>Advanced → Hardware</strong>: it should name the Neural Engine or a GPU, not the CPU. On Windows and Linux, <a href="#t-cpu-only">install the engine for your card</a>. Try <strong>Quick</strong> or a smaller size. <strong>View → Performance and Diagnostics…</strong> measures your devices against each other.</dd></div></dl><p class="hp-held" data-feature="help-plan-sheet" data-state="held" data-hold="In 0.7.0, not released yet" hidden>In 0.7.0 the hardware choice, priority, tiles and memory open from the plan line under the Enhance panel instead of Advanced.</p></div>
+            </details>
+            <details id="t-first-job">
+            <summary><span class="hp-see">The first job with a model waits up to a minute before it starts (Mac)</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>On Apple Silicon, the first job with a Neural Engine model (Quick photo, Real-ESRGAN, JPEG cleanup, Best photo) at a given tile size prepares that model for the chip. This takes up to about a minute and up to about 4 GB of memory. The prepared model is kept on the Mac.</dd></div><div><dt>What to do</dt><dd>Wait this one time; later jobs start at once. Clearing the caches under <strong>Settings → Storage</strong> means the next run prepares the model again.</dd></div></dl></div>
+            </details>
+            <details id="t-oom">
+            <summary><span class="hp-see">A job stops because memory ran out</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The model, the size of the result and your other open apps share the same memory.</dd></div><div><dt>What to do</dt><dd>Turn on <strong>Safe memory mode</strong> under <strong>Advanced</strong>, choose a lighter model (Quick, which is LocalSR Photo S, instead of HAT-L), choose a smaller size, or close other apps. After a failure on the graphics card, <strong>Retry on CPU</strong> runs that job on the CPU without changing your default.</dd></div></dl></div>
+            </details>
+            <details id="t-fit">
+            <summary><span class="hp-see">The app says the model does not fit</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>LocalSR compares what the model needs with the memory that is free right now.</dd></div><div><dt>What to do</dt><dd>Pick a smaller model or close other apps. <a href="../compatibility/">System requirements</a> has the memory each kind of work needs.</dd></div></dl></div>
+            </details>
+            <details id="t-gpu-check">
+            <summary><span class="hp-see">The graphics card is found, but LocalSR says to use the CPU (DirectML, OpenVINO)</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The first time a model runs on such a card, LocalSR compares the card’s result with the CPU’s on a test pattern and on the real tile, and uses the card only when they match (50 dB or better). When no configuration of the card matches, it stops with a message to use the CPU. The result is stored per model, tile shape, device and driver.</dd></div><div><dt>What to do</dt><dd>Run that model on the CPU. The check repeats by itself after a driver or app update.</dd></div></dl></div>
+            </details>
+            <details id="t-stuck-cpu">
+            <summary><span class="hp-see">LocalSR stays on the CPU although the computer has a GPU <span class="k-tag hp-fixed">Fixed in 0.6.1</span></span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>In 0.6.0, when the engine once started without the GPU (for example while the disk was full), LocalSR saved the CPU as the device and kept every later run there.</dd></div><div><dt>What to do</dt><dd>Install 0.6.1 or later, then choose the GPU again under <strong>Settings</strong>.</dd></div></dl></div>
+            </details>
+            <details id="t-npu">
+            <summary><span class="hp-see">An Intel NPU is not used for my model</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The Intel NPU runs SPAN, Real-ESRGAN, FBCNN and NAFNet, 2 to 9 times as fast as the CPU on a Core Ultra 200. Every other model, LocalSR Photo S and Photo M among them, runs on the CPU. AMD NPUs are not supported.</dd></div><div><dt>What to do</dt><dd>Choose one of the four models to use the NPU, or leave the model as it is and accept the CPU. <a href="../compatibility/">System requirements</a> explains the engines.</dd></div></dl></div>
+            </details>
+          </div>
+        </div>
+        <div class="hp-group" id="trouble-models">
+          <h3>Models and results</h3>
+          <div class="pd-faq">
+            <details id="t-plastic">
+            <summary><span class="hp-see">The result looks plastic or invents wrong detail</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>Upscaling reconstructs detail that looks plausible. It cannot bring back what the picture does not hold, and small text and faces suffer first.</dd></div><div><dt>What to do</dt><dd>Switch <strong>Content</strong> between <strong>Photo</strong> and <strong>Illustration</strong>, untick fixes you do not need, or compare models under <a href="../models/which/">Choose a model</a>. Keep your originals; LocalSR never overwrites them.</dd></div></dl></div>
+            </details>
+            <details id="t-fix-skipped">
+            <summary><span class="hp-see">The finished job says a fix was skipped</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The Blur fix (NAFNet) breaks down on line art, screentone, QR codes and pictures that are already sharp. LocalSR never keeps such a result: it upscales the picture without that fix and says so (<a href="https://github.com/HerRei/local-upscale/issues/95">#95</a>).</dd></div><div><dt>What to do</dt><dd>Leave <strong>Blur</strong> unticked for drawings, scans of print and sharp pictures.</dd></div></dl></div>
+            </details>
+            <details id="t-unstable">
+            <summary><span class="hp-see">A job stops and saves nothing</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>NAFNet can give unstable results on some scanned documents, and SPAN on some repeating high-contrast patterns. LocalSR notices this and writes no file rather than a broken one. In the test set, two of eleven difficult scans were refused.</dd></div><div><dt>What to do</dt><dd>Untick the fix for that picture, or change between <strong>Quick</strong> and <strong>Best</strong>, which use different models.</dd></div></dl></div>
+            </details>
+            <details id="t-illustration-colour">
+            <summary><span class="hp-see">A comic or manga page loses colour, or its paper turns darker</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>RealPLKSR HFA2k softens fine tones, darkens paper and washes out colour on manga and comic scans (<a href="https://github.com/HerRei/local-upscale/issues/97">#97</a>, <a href="https://github.com/HerRei/local-upscale/issues/122">#122</a>). It is a Labs model in the library.</dd></div><div><dt>What to do</dt><dd>Set <strong>Content</strong> to <strong>Illustration</strong> and <strong>Quality</strong> to <strong>Best</strong>. Since 0.6.0 that uses ESRGAN ×4 HFA2k, which keeps flat colours, white backgrounds, QR codes and fine lines.</dd></div></dl></div>
+            </details>
+            <details id="t-grey-tint">
+            <summary><span class="hp-see">A grey scan or manga page comes out with a colour tint <span class="k-tag hp-fixed">Fixed in 0.4.0</span></span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>Before 0.4.0, upscaling models could add a warm cast to grey pictures (<a href="https://github.com/HerRei/local-upscale/issues/97">#97</a>).</dd></div><div><dt>What to do</dt><dd>Install the current version. Grey sources (greyscale, 1-bit, 16-bit grey or neutral RGB) now keep only their brightness, so no colour can appear.</dd></div></dl></div>
+            </details>
+            <details id="t-own-model">
+            <summary><span class="hp-see">My own model file stops with “Could not finish”</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The file is of an architecture LocalSR cannot load, is damaged, or needs its author’s own scripts. LocalSR stops before it writes anything. The message names the likely architecture; MoSR and MoESR models are recognised but cannot be loaded yet (<a href="https://github.com/HerRei/local-upscale/issues/154">#154</a>).</dd></div><div><dt>What to do</dt><dd>Check the architecture on the author’s page against <a href="#custom-model">what LocalSR loads</a>, and prefer a <code>.safetensors</code> release.</dd></div></dl></div>
+            </details>
+          </div>
+        </div>
+        <div class="hp-group" id="trouble-video">
+          <h3>Video</h3>
+          <div class="pd-faq">
+            <details id="t-video-open">
+            <summary><span class="hp-see">A video file will not open</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>LocalSR itself includes only royalty-free or patent-expired formats. On a Mac, H.264, HEVC and AAC open through the system’s own codecs. WMV, DivX, FLV and H.263 need an FFmpeg you install yourself, and on Windows and Linux so does every patent-licensed format, H.264 and HEVC among them.</dd></div><div><dt>What to do</dt><dd>Install FFmpeg. LocalSR shows the install command when a file needs it and uses an FFmpeg on your PATH or in Homebrew by itself. If it does not find yours, choose the program under <strong>Settings → Storage → External FFmpeg</strong>.</dd></div></dl></div>
+            </details>
+            <details id="t-timestamps">
+            <summary><span class="hp-see">A video stops with “Video presentation timestamps must increase” <span class="k-tag hp-fixed">Fixed in 0.6.1</span></span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>Some videos have frames with the same or an earlier time than the frame before: cuts made without re-encoding, screen recordings and some phone videos. Up to 0.6.0 LocalSR stopped on them (<a href="https://github.com/HerRei/local-upscale/issues/177">#177</a>).</dd></div><div><dt>What to do</dt><dd>Install 0.6.1 or later, which processes these videos.</dd></div></dl></div>
+            </details>
+            <details id="t-linux-freeze">
+            <summary><span class="hp-see">Adding a video freezes the app (Linux AppImage) <span class="k-tag hp-fixed">Fixed in 0.6.1</span></span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The AppImage contained GStreamer, which plays video in the window, but none of its plugins. On distributions that keep their plugins elsewhere (Arch, CachyOS, Fedora) or ship a newer GStreamer, adding a video froze LocalSR (<a href="https://github.com/HerRei/local-upscale/issues/185">#185</a>).</dd></div><div><dt>What to do</dt><dd>Install 0.6.1 or later. The AppImage now brings its own royalty-free plugins and uses only those.</dd></div></dl></div>
+            </details>
+            <details id="t-audio">
+            <summary><span class="hp-see">An MP3 or another audio file cannot be added</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>LocalSR takes photos and videos, not audio files on their own (<a href="https://github.com/HerRei/local-upscale/issues/137">#137</a>).</dd></div><div><dt>What to do</dt><dd>To remove background noise from speech, add the video and tick <strong>Clean up audio</strong>. It uses DeepFilterNet3 or the stronger DPDFNet, which download the first time you use them.</dd></div></dl></div>
+            </details>
+            <details id="t-av1">
+            <summary><span class="hp-see">The exported video does not open in an older player or editor</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The default video format, Automatic, writes HEVC with the Mac’s hardware encoder for SDR MP4 exports and AV1 everywhere else. Some older players and editors cannot open AV1.</dd></div><div><dt>What to do</dt><dd>Choose another codec for the export. VP9 and lossless FFV1 are built in; H.264 and HEVC use macOS’s encoders (MP4 only) or your FFmpeg.</dd></div></dl></div>
+            </details>
+            <details id="t-stop-export">
+            <summary><span class="hp-see">Stopping an export threw away the unfinished video</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>Stopping normally keeps the finished part as a playable video, with audio and subtitles cut to match. An H.264 or HEVC export that goes through a lossless temporary copy cannot do that and discards the unfinished file.</dd></div><div><dt>What to do</dt><dd>For a long clip you may want to stop early, use the Automatic format. On a Mac it streams into the system encoder, which can keep a partial file.</dd></div></dl></div>
+            </details>
+            <details id="t-long">
+            <summary><span class="hp-see">A video takes hours</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>Video is not processed in real time, and every frame is a picture of its own.</dd></div><div><dt>What to do</dt><dd>Start with a short clip at a modest size: see <a href="#short-clip">Start with a short clip</a> for one measured example.</dd></div></dl></div>
+            </details>
+            <details id="t-heic-mov">
+            <summary><span class="hp-see">HEIC photos or MOV videos are missing from the output formats</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>HEIC export is offered on the Mac only. MOV with HEVC or ProRes 422, and H.264 or HEVC in MP4 through the system encoders, are Mac options as well. On Windows and Linux the video formats are AV1 or VP9 in MP4 or MKV, and FFV1 in MKV, plus H.264 or HEVC through your FFmpeg.</dd></div><div><dt>What to do</dt><dd>Pick PNG, JPEG, TIFF or WebP for photos, and one of the built-in video formats. The format list under Output shows what this computer offers.</dd></div></dl></div>
+            </details>
+          </div>
+          <p class="hp-more">What goes in, what comes out and how the codecs are chosen: <a href="../guide/video/">Video</a>.</p>
+        </div>
+        <div class="hp-group" id="trouble-edit">
+          <h3>Edit with a prompt</h3>
+          <div class="pd-faq">
+            <details id="t-edit-memory">
+            <summary><span class="hp-see">An edit stops with “Editing stopped to protect system memory”</span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The edit models are large. A guard watches memory while an edit runs and stops it before the computer stalls. The message names the reason, for example that only 3.0 GiB of memory was left.</dd></div><div><dt>What to do</dt><dd>Close other apps, choose the smallest edit size (512 px), or a smaller model. A 16 GB Mac can use FLUX.2 klein 4B or Mage-Flow-Edit-Turbo; Qwen Image Edit 2511 needs 24 GB or more.</dd></div></dl><p class="hp-held" data-feature="help-edit-swap" data-state="held" data-hold="In 0.7.0, not released yet" hidden>On Linux and Windows, 0.7.0 no longer stops an edit with “the system swapped 0.5 GiB” while plenty of memory is free. It stops when memory really runs short, and a stopped edit says why.</p></div>
+            </details>
+            <details id="t-edit-slow">
+            <summary><span class="hp-see">Edit is slow on an NVIDIA or other graphics card <span class="k-tag hp-fixed">Faster since 0.6.2</span></span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>Up to 0.6.1, LocalSR started the editing engine with only 2 CPU threads, a setting meant for Macs with little memory (<a href="https://github.com/HerRei/local-upscale/issues/194">#194</a>).</dd></div><div><dt>What to do</dt><dd>Install 0.6.2 or later, which uses all threads. A user measured about twice the speed on a CUDA PC. Edits also start sooner, because the model files are checked once per session and not before every edit.</dd></div></dl><p class="hp-held" data-feature="help-edit-gpu" data-state="held" data-hold="In 0.7.0, not released yet" hidden>In 0.7.0, Edit also places the text encoder and the VAE on the graphics card when they fit, and an Expert section lets you override the placement or set a memory limit.</p></div>
+            </details>
+            <details id="t-edit-vulkan">
+            <summary><span class="hp-see">An edit stops with “The Vulkan runtime cannot uniquely identify the selected GPU” <span class="k-tag hp-fixed">Fixed in 0.6.1</span></span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>PyTorch and the graphics driver named the same GPU differently, for example “AMD Radeon Graphics” and “AMD Radeon 780M” (<a href="https://github.com/HerRei/local-upscale/issues/131">#131</a>).</dd></div><div><dt>What to do</dt><dd>Install 0.6.1 or later. LocalSR then uses the only GPU of the same make, and follows <code>GGML_VK_VISIBLE_DEVICES</code> as the message advises. It still refuses a different card.</dd></div></dl></div>
+            </details>
+            <details id="t-edit-timeout">
+            <summary><span class="hp-see">Every edit fails after 10 seconds (Windows) <span class="k-tag hp-fixed">Fixed in 0.5.2</span></span><span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><dl class="hp-entry"><div><dt>Why</dt><dd>The check of the editing program got stuck, because it inherited the connection between the app and its engine, which Windows blocks while the engine waits on it (<a href="https://github.com/HerRei/local-upscale/issues/160">#160</a>).</dd></div><div><dt>What to do</dt><dd>Install 0.5.2 or later.</dd></div></dl></div>
+            </details>
+          </div>
+          <p class="hp-more">Models, memory and measured times: <a href="../guide/edit/">Edit with a prompt</a>.</p>
         </div>
       </section>
 
       <section id="custom-model" class="pd-section">
         <h2>Add your own model</h2>
-        <p>LocalSR can run any compatible model file directly from disk without waiting for a catalog release or copying files into Application Support.</p>
+        <p>LocalSR can run a compatible model file straight from your disk, without waiting for the library to list it and without copying the file anywhere.</p>
         <figure class="pd-figure">
           <video controls playsinline preload="metadata" width="1920" height="1080" poster="../assets/tutorials/add-own-model-poster.jpg">
             <source src="../assets/tutorials/add-own-model.mp4" type="video/mp4">
@@ -80,50 +246,42 @@
         <ol class="pd-steps">
           <li><span class="pd-step-num">1</span><div><strong>Check the licence and format first.</strong><p>Pick checkpoints whose licence covers what you need (for example <code>MIT</code>, <code>BSD-3-Clause</code> or <code>CC BY</code>), and prefer <code>.safetensors</code> files whenever offered.</p></div></li>
           <li><span class="pd-step-num">2</span><div><strong>Open Your own file in LocalSR.</strong><p>Under <strong>Enhance → Model</strong>, press <strong>Change…</strong> (or <kbd>⇧⌘M</kbd> / <kbd>Ctrl+Shift+M</kbd>), choose <strong>Your own file</strong> in the left sidebar, then click <strong>Choose checkpoint…</strong> to select the file anywhere on disk.</p></div></li>
-          <li><span class="pd-step-num">3</span><div><strong>Confirm pickle files explicitly if needed.</strong><p><code>.safetensors</code> files run directly. PyTorch pickle checkpoints (<code>.pth</code>, <code>.pt</code>, <code>.ckpt</code>) can execute code inside the worker, so LocalSR keeps <strong>Upscale selected</strong> disabled until you tick <em>Allow this pickle-based checkpoint</em>.</p></div></li>
-          <li><span class="pd-step-num">4</span><div><strong>Run locally or stop cleanly.</strong><p>LocalSR supports 42 super-resolution architectures through Spandrel. Unsupported checkpoints stop immediately with <em>Could not finish</em> before changing any files.</p></div></li>
+          <li><span class="pd-step-num">3</span><div><strong>Allow a pickle file once.</strong><p><code>.safetensors</code> files run directly. PyTorch pickle checkpoints (<code>.pth</code>, <code>.pt</code>, <code>.ckpt</code>) can run code when they are loaded, so LocalSR refuses one until you tick <em>Allow this pickle-based checkpoint</em>. Since 0.6.0 you confirm once per file, not per job; a file that changes needs your tick again. On the command line, set <code>LOCALSR_ALLOW_UNVERIFIED_CHECKPOINTS=1</code> instead. Do this only for files whose publisher you trust.</p></div></li>
+          <li><span class="pd-step-num">4</span><div><strong>Name it.</strong><p>Since 0.6.0 your checkpoints have their own group, <strong>Your own file</strong>, in the model library, where you can rename and select them.</p></div></li>
         </ol>
+        <h3 id="custom-loads">What loads</h3>
+        <p>Any architecture that Spandrel 0.4.2 loads, among them ESRGAN, SPAN, RealPLKSR, SwinIR, HAT, DAT, SCUNet and NAFNet, plus NERVE and HEART since 0.6.0. A checkpoint LocalSR cannot recognise stops with <em>Could not finish</em> before any file is changed. When its contents point to a MoSR or MoESR model, the message says that this version cannot load it yet.</p>
+        <h3 id="custom-fails">What fails to load</h3>
+        <ul class="hp-limits"><li><strong>MoSR and MoESR.</strong> LocalSR recognises them from the keys in the file and says that this version cannot load them yet (<a href="https://github.com/HerRei/local-upscale/issues/154">#154</a>).</li><li><strong>Any other architecture Spandrel 0.4.2 does not load.</strong> The message says the architecture is unsupported, and names the likely one when it can tell. No output is written.</li><li><strong>NERVE and HEART</strong> do load, because LocalSR includes its own loaders for them. On a Mac they run through PyTorch on the Apple GPU, not on the Neural Engine, and on an Intel NPU they run on the CPU.</li></ul>
+        <h3 id="custom-folder">Where models are stored</h3>
+        <p>Downloaded models live in <code>LocalSR/models</code>. <strong>Settings → Storage</strong> moves that folder to another drive; if the folder goes missing, choose it again or return to the default. A file you pick under <strong>Your own file</strong> stays where it is.</p>
+        <h3 id="custom-edit">Your own edit model</h3>
+        <p>At the end of the <strong>Edit with a prompt</strong> list in the model library, <strong>Use your own edit model…</strong> takes local GGUF files for Qwen Image Edit 2511, Qwen Image 2.1, FLUX.2 klein or Mage-Flow-Edit-Turbo. LocalSR checks the files before it saves the choice and leaves them in place. More on <a href="../guide/edit/">Edit with a prompt</a>.</p>
       </section>
-
-      <section id="troubleshooting" class="pd-section">
-        <h2>Troubleshooting</h2>
-        <div class="pd-faq">
-          <details>
-            <summary>Open or Reveal buttons are missing<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="pd-faq-body"><p>Select a finished item in the <strong>Media</strong> or <strong>Outputs</strong> list. The buttons operate on the selected finished file.</p></div>
-          </details>
-          <details>
-            <summary>Processing is very slow<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="pd-faq-body"><p>Check under <strong>Advanced → Hardware</strong> that a GPU or Neural Engine is active instead of CPU. The standard Windows and Linux installers run on CPU unless you install a GPU edition. Try <strong>Quick</strong>, a smaller output scale, or run <strong>View → Performance and Diagnostics…</strong> to compare backends.</p></div>
-          </details>
-          <details>
-            <summary>Stopped with an out-of-memory error<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="pd-faq-body"><p>Enable <strong>Safe memory mode</strong> under <strong>Advanced</strong>, choose a lighter model such as SPAN instead of HAT-L, or close other memory-heavy applications.</p></div>
-          </details>
-          <details>
-            <summary>A video file will not open<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="pd-faq-body"><p>Legacy formats (and H.264/HEVC on Windows and Linux) use FFmpeg. Follow the install prompt LocalSR displays or choose FFmpeg via the app’s own file dialog.</p></div>
-          </details>
-          <details>
-            <summary>The result looks plastic or invents wrong detail<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="pd-faq-body"><p>Switch between <strong>Photo</strong> and <strong>Illustration</strong>, turn off <em>Fix</em> chips you do not need, or compare models under <a href="../models/which/">choose a model</a>. Super-resolution reconstructs plausible detail and cannot recover lost information reliably on tiny text or faces.</p></div>
-          </details>
-          <details>
-            <summary>The app says the model does not fit<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="pd-faq-body"><p>LocalSR compares the model with your free memory. Pick a smaller model or close other apps.</p></div>
-          </details>
-          <details>
-            <summary>My own model file stopped with “Could not finish”<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="pd-faq-body"><p>LocalSR uses Spandrel (42 supported super-resolution architectures). If a file is an unsupported architecture, damaged, or requires custom external scripts, LocalSR stops safely before writing anything. Check the author’s architecture notes and try a Spandrel-compatible release.</p></div>
-          </details>
-        </div>
-      </section>
-
-      <section id="support" class="pd-section"><h2>Report a problem</h2><p>Report bugs and ideas on <a href="https://github.com/HerRei/local-upscale/issues">GitHub Issues</a>. For anything private, email <a href="mailto:hermes.reisner@gmail.com">hermes.reisner@gmail.com</a>.</p><p>Include your app version, operating system, CPU/GPU, model, input dimensions and exact steps. For video, include format, duration, HDR/SDR mode and output size. Copy diagnostics can help; review it first. A short sample you are allowed to share is useful but optional.</p><p>Public reports are visible to everyone. Remove private paths, images and unrelated screen content. Do not post settings files, full queue databases, passwords or signing certificates. Send security reports privately to the contact address.</p></section>
 
       <section id="short-clip" class="pd-section"><h2>Start with a short clip</h2><p>LocalSR is intended for capable hardware. AI processing is not real-time. A short video can take hours; long or high-resolution work can take days. In one completed Linux ROCm test, a five-minute 480×854 video took about 100 minutes to upscale to 960×1708. That result is one workload on one machine, not a speed promise.</p><p>CPU and GPU scores are measured separately. An integrated GPU may be slower than the CPU. Free working memory, scene content, output dimensions and model choice all matter. A 16 GB GPU does not guarantee SeedVR2 will fit. Start small and inspect the result.</p></section>
 
-      <section id="limits" class="pd-section"><h2>Known limits</h2><ul><li>LocalSR is a beta: features can still change. The Windows installer is not code-signed yet, so SmartScreen warns before the first start.</li><li>Models reconstruct detail. Text, faces and fine patterns can change. Keep your originals and look at the result.</li><li>The denoiser refuses a picture when its result would be unstable, and saves nothing in that case. Two of eleven difficult scanned documents were refused in testing; nine completed.</li><li>SeedVR2 video restoration is a Labs feature, exports SDR and needs a lot of memory. Its small tiles can leave seams.</li><li>HDR preservation with HAT is experimental and exports 10-bit HLG or PQ with colour tags. The models were trained on SDR pictures, so judge HDR results by eye. Live previews are SDR conversions.</li><li>MOV support depends on the codec, colour metadata, orientation and audio tracks, not on the file extension.</li><li>The full list is in <a href="https://github.com/HerRei/local-upscale/blob/main/KNOWN_LIMITATIONS.md">KNOWN_LIMITATIONS.md</a>.</li></ul></section>
+      <section id="limits" class="pd-section">
+        <h2>Known limits</h2>
+        <p>These apply to <span data-version>v0.6.3-beta</span>. Read them before you start a long job.</p>
+        <h3>Platforms and engines</h3>
+        <ul class="hp-limits"><li>LocalSR is a beta, and features can still change. Packages exist for macOS on Apple Silicon, for Windows with CPU, DirectML and NVIDIA CUDA engines, and for Linux with CPU, AMD ROCm and NVIDIA CUDA engines. Intel XPU packages are held back.</li><li>The CUDA engine needs an NVIDIA RTX 20 series card or newer and driver 580 or newer; the app labels it Labs. On Windows, older NVIDIA cards can use DirectML.</li><li>The CUDA and ROCm offline editions are several gigabytes and come in parts that must be downloaded into one folder.</li><li>On DirectML, the NAFNet denoiser does not reach LocalSR’s accuracy tolerance yet.</li><li>A working start does not prove that a graphics card runs every model. Some operations fall back to the CPU (for example on DirectML), and drivers vary.</li><li>The Windows installers are not code-signed, so SmartScreen warns before one runs.</li><li>On Apple Silicon, the first job with a Neural Engine model and tile size spends up to about a minute preparing it, using up to about 4 GB of memory. Its results differ from the GPU’s by half-precision rounding. The Neural Engine was measured on an M1 Pro; newer Macs choose between the Neural Engine and the GPU on their first tile.</li></ul>
+        <h3>Media formats</h3>
+        <ul class="hp-limits"><li>On macOS, H.264, HEVC and AAC open through the system’s own codecs. WMV, DivX, FLV and H.263 need an FFmpeg you install yourself, and on Windows and Linux so does every patent-licensed format.</li><li>HEIC, HEIF and JPEG XL photos open on macOS only, where the system decodes them.</li><li>Animated GIFs and HEIC bursts use their first image. Camera RAW files other than DNG lose their EXIF date and author.</li><li>The default video format, Automatic, writes HEVC with the Mac’s hardware encoder for SDR MP4 exports and AV1 everywhere else. Some older players and editors cannot open AV1; VP9 and lossless FFV1 are built in. Choosing H.264 or HEVC yourself uses macOS’s encoders (MP4 only) or your FFmpeg, from a temporary lossless copy that needs extra disk space.</li><li>The built-in video decoder opens local files only.</li><li>Interlaced video is deinterlaced only when the file is tagged as interlaced. Untagged interlacing and inverse telecine are not detected. DVD menus, disc images and encrypted media are out of scope.</li><li>A <code>.mov</code> ending says little: the codec, colour metadata, orientation and audio tracks all matter. Spatial audio and unsupported tracks are dropped with a warning.</li><li>Audio files on their own are not accepted.</li><li data-feature="limit-scan-row" data-state="held" data-hold="In 0.7.0, not released yet" hidden>In 0.7.0 a field order can be set by hand in the Scan row. On macOS, a clip the system decoder opens carries no field flags, so Double rate assumes top field first.</li><li data-feature="limit-linux-compare" data-state="held" data-hold="In 0.7.0, not released yet" hidden>On Linux, comparing videos with different frame rates can show one side a frame early after a frame step or seek; playback and same-rate comparisons stay in step.</li></ul>
+        <h3>Time and memory</h3>
+        <ul class="hp-limits"><li>Video is not real time. A five-minute 480p clip upscaled 2× with SPAN took about 100 minutes on a Radeon RX 9060 XT. High-resolution video can take hours or days.</li><li>Memory use depends on the model, the output size and the clip. 16 GB of graphics memory does not guarantee that a SeedVR2 job fits; its FP8 download is smaller, but its working memory is not.</li><li>A source image, RAW photo or video frame may have at most 178,956,970 pixels (about 179 megapixels); larger inputs are refused. A 4× result has 16 times as many pixels, so a source far below that limit can already be too large for the computer’s memory.</li><li>Frame interpolation costs time and memory. Before the upscale it means more frames to upscale; after the upscale it works at the larger size.</li><li>Time estimates are measured from finished tiles and frames, so they appear only after the first results and change with the scene.</li><li data-feature="limit-slow-motion" data-state="held" data-hold="In 0.7.0, not released yet" hidden>Slow motion is saved without sound and subtitles, and its result opens in Enhanced only.</li><li data-feature="limit-stabilise" data-state="held" data-hold="In 0.7.0, not released yet" hidden>Stabilise corrects the camera’s shift and turn and cuts 3, 5 or 8 % off each edge (Light, Medium, Strong). It does not remove rolling-shutter wobble or blur inside single frames, cannot be used while HDR is kept, and a scene cut starts a new path.</li></ul>
+        <h3>Restoration quality</h3>
+        <ul class="hp-limits"><li>Models reconstruct detail. Text, faces and fine patterns can change. Keep your originals and look at the result; LocalSR never overwrites a source file.</li><li>Interpolated motion can show artifacts, especially where things cover each other, in fine detail and at cuts. Cut and repeated-frame detection can miss. Interpolation is unavailable with SeedVR2 and with HDR preservation.</li><li>HDR preservation with HAT is experimental and exports 10-bit HLG or PQ with colour tags. The models were trained on SDR pictures, so judge HDR results by eye. Live previews are SDR conversions.</li><li>SeedVR2 video restoration is a Labs feature, exports SDR and needs a lot of memory. Its small tiles can leave seams.</li><li>NAFNet can produce unstable results on some scanned documents, and SPAN on some repeating high-contrast patterns. LocalSR refuses to write such a result; two of eleven difficult scans were refused in testing.</li><li>The two HAT face companions must be imported by hand, because the rights to their checkpoints are unresolved. Video face processing reuses masks across frames and does not track motion.</li><li>Colour (DDColor) works on photos and black-and-white videos; a video that already has colour skips it, and it is refused while HDR is preserved. It needs a 912 MB download. The colours are a guess; skies can come out pink. On DirectML and OpenVINO devices Colour runs on the CPU, and on Apple Silicon with the Neural Engine enabled it runs on the Apple GPU.</li><li data-feature="limit-dust" data-state="held" data-hold="In 0.7.0, not released yet" hidden>Dust &amp; scratches repairs only the places you paint, and only small marks on even areas such as sky, walls and skin. It fills them from the pixels around them, so a large area or a mark across fine detail comes out smeared. Videos cannot be repaired.</li></ul>
+        <h3>Edit with a prompt</h3>
+        <ul class="hp-limits"><li>Edit is experimental. Two set-ups were measured at 512 px on a 16 GB M1 Pro: FLUX.2 klein 4B Q4_0 at about two minutes per edit with other apps open, and Mage-Flow-Edit-Turbo Q6_K at about 96 s on the CPU. The memory needs of the other bundles are estimates.</li><li>A 16 GB Mac can use FLUX.2 klein 4B or Mage-Flow-Edit-Turbo; Qwen Image Edit 2511 needs 24 GB or more.</li><li>Edits are limited to 512, 768 or 1024 px on the longest side, one image at a time, and the result is a new PNG.</li><li>The edit models are separate downloads of 5 to 26 GB. Qwen Image 2.1 is not offered for download, because its licence allows research and evaluation only; you can point LocalSR at your own files for it.</li></ul>
+        <h3>Models</h3>
+        <ul class="hp-limits"><li>The desktop app bundles no model. Each model downloads from its author when you choose it, so the first use of a model needs a network connection.</li><li>Models are stored in <code>LocalSR/models</code>; <strong>Settings → Storage</strong> moves the folder to another drive. The engine and temporary files stay in the app folder.</li><li>Your own <code>.safetensors</code> checkpoints are accepted. Pickle-based <code>.pth</code>, <code>.pt</code> and <code>.ckpt</code> files can run code when loaded and are refused until you allow that file.</li></ul>
+        <h3>Installing and updating</h3>
+        <ul class="hp-limits"><li>Updates are downloaded and verified in the app on macOS, Windows and Linux. The Debian package only reports a new version.</li><li>An AppImage replaces itself only when it runs from a folder you can write to.</li><li>The Windows installer cannot roll back an update that fails halfway.</li><li>Stopping an H.264 or HEVC export that uses a lossless temporary copy discards the unfinished output.</li></ul>
+        <p class="hp-more">The same list is kept with the code, in <a href="https://github.com/HerRei/local-upscale/blob/main/KNOWN_LIMITATIONS.md">KNOWN_LIMITATIONS.md</a>.</p>
+      </section>
+
+      <section id="support" class="pd-section"><h2>Report a problem</h2><p>Report bugs and ideas on <a href="https://github.com/HerRei/local-upscale/issues">GitHub Issues</a>. For anything private, email <a href="mailto:hermes.reisner@gmail.com">hermes.reisner@gmail.com</a>.</p><p>Include your app version, operating system, CPU/GPU, model, input dimensions and exact steps. For video, include format, duration, HDR/SDR mode and output size. In the app, <strong>Report a problem…</strong> in the Help menu, and in <strong>Performance and Diagnostics</strong>, opens a prefilled GitHub issue in your browser with redacted diagnostics that you see first; the app itself sends nothing. Copy diagnostics can help too; review it first. A short sample you are allowed to share is useful but optional.</p><p>Public reports are visible to everyone. Remove private paths, images and unrelated screen content. Do not post settings files, full queue databases, passwords or signing certificates. Send security reports privately to the contact address.</p></section>
 
       <section id="availability" class="pd-section"><h2>Project availability</h2><p>LocalSR is a personal project for volunteer testers. The maintainer has limited time alongside university; responses and fixes may take time.</p></section>
 
@@ -134,19 +292,20 @@
             <span class="pd-next-title">User guide <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             <span class="pd-next-desc">Step-by-step guide from installation to batches, video and settings.</span>
           </a>
-          <a class="pd-next-card" href="../models/">
-            <span class="pd-next-title">Models <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            <span class="pd-next-desc">Built-in models, file sizes, licences and when to use each one.</span>
-          </a>
           <a class="pd-next-card" href="../compatibility/">
             <span class="pd-next-title">System requirements <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             <span class="pd-next-desc">Supported graphics cards, engines and setup fixes.</span>
+          </a>
+          <a class="pd-next-card" href="../release-notes/">
+            <span class="pd-next-title">Release notes <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Which version fixed what.</span>
           </a>
         </div>
       </nav>
     </div>
   </div>
   <script>(function(){var d=document.querySelector('.pd-toc');if(!d||!window.matchMedia)return;var s=d.querySelector('summary'),m=matchMedia('(max-width:900px)');function sync(){d.open=!m.matches;if(s)s.tabIndex=m.matches?0:-1;}sync();m.addEventListener('change',sync);})();</script>
+  <script>(function(){function open(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView();}}open();addEventListener('hashchange',open);})();</script>
 </main>
 
 <!-- chrome:footer:start -->

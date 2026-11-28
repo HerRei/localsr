@@ -53,29 +53,44 @@
     <div class="pd-body">
       <section id="release-v0.7.0-beta" class="pd-section pd-held-block" data-feature="release-070" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
         <h2>In v0.7.0-beta</h2>
-        <p>A clearer Enhance panel, faster start and batches, 16-bit PNG and TIFF output, and precision Auto where proven safe.</p>
-        <h3>Enhance panel and appearance</h3>
+        <p>Photo repair tools, video tools, a clearer Enhance panel, a recipes library with four workflows, and faster photos and starts.</p>
+        <h3>Photo tools</h3>
         <ul>
-          <li><strong>A clearer Enhance panel.</strong> Fixed rows with a Fix list of checkboxes (Blur, JPEG artifacts, Noise, Colour; De-flicker for video), Quality (Quick or Best) on one row, and saved recipes in a menu.</li>
-          <li><strong>Plan and output at a glance.</strong> A foot shows the plan line, output line and download cost. Advanced moves to Settings.</li>
-          <li><strong>Appearance and colour-blind palette.</strong> Light and dark appearance, with the system accent on macOS and a blue accent (<code>#3a6ea5</code>) on Windows and Linux. The colour-blind palette is easier to distinguish.</li>
+          <li><strong>Dust &amp; scratches.</strong> Paint over specks and scratches and LocalSR fills the painted places from the picture around them, with OpenCV and no model. It works for small marks on even areas; a large area or a mark across fine detail comes out smeared.</li>
+          <li><strong>Remove background.</strong> The new Backgr. row under Result makes everything behind the main subject transparent, using BiRefNet (a 444 MB download on first use). The result is a PNG; TIFF and WebP keep transparency too, and a JPEG or HEIC choice is saved as PNG.</li>
+          <li><strong>Fix strength.</strong> A ticked Blur, JPEG artifacts or Noise fix can be applied at Full, Medium or Light. Full is the default and changes nothing for existing recipes.</li>
+          <li><strong>Preview on your photo.</strong> A square of the open photo shows what the ticked fixes and the upscale will do before you start. In the model library, Try on this photo compares a second model on the same square (A and B).</li>
+          <li><strong>Every step visible.</strong> The viewer keeps the sharp photo between steps and names the running step, and after a job chips show the picture after each step.</li>
         </ul>
-        <h3>Compare and zoom</h3>
+        <h3>Video tools</h3>
         <ul>
-          <li><strong>Video compare in sync (#176).</strong> Original and result play together in the compare view (known limitation: Linux WebKit shows one frame early with mixed frame rates).</li>
-          <li><strong>Full-resolution zoom detail.</strong> The main preview shows full-resolution crops when zoomed instead of capping at 2048 px.</li>
+          <li><strong>Stabilise shaky video (Labs).</strong> Evens out the camera path and cuts 3, 5 or 8 % off each edge (Light, Medium, Strong).</li>
+          <li><strong>Slow motion.</strong> 2× or 4× slower, saved without sound and subtitles.</li>
+          <li><strong>Deinterlace.</strong> Old camcorder, TV and DVD video gets a Scan row. Automatic keeps the frame rate; Double rate makes a frame from every half-picture.</li>
+          <li><strong>Video compare in sync (#176).</strong> Both sides stay on the same frame.</li>
         </ul>
-        <h3>Speed, output and reliability</h3>
+        <h3>Enhance panel, recipes and models</h3>
         <ul>
-          <li><strong>Faster start.</strong> Worker ready time improved from 1,670 ms to 79 ms and engine info from 1,778 ms to 333 ms using lazy imports and background warm-up.</li>
-          <li><strong>Faster photo batches on every device.</strong> Saving overlaps with processing (6 photos at 2048 px: 9.5 s to 8.2 s measured).</li>
-          <li><strong>Precision Auto (half precision where proven safe).</strong> On a MacBook Pro M1 Pro, Real-ESRGAN runs 1.26× faster, LocalSR PULSE models 1.20× faster and SPAN 1.18× faster, gated on PSNR ≥ 45 dB and max error ≤ 16/255 against full precision. HAT, PLKSR and CUDA stay at full precision.</li>
-          <li><strong>16-bit output.</strong> PNG and TIFF results save in 16 bits per channel and keep the source ICC profile.</li>
-          <li><strong>Stop keeps finished work.</strong> Stopping a batch saves the photos that are already done and one still saving.</li>
-          <li><strong>Stays awake during long jobs</strong> on macOS, Windows and Linux.</li>
-          <li><strong>Editing placement by graphics memory (#194).</strong> Text encoder and VAE run on the GPU when VRAM allows.</li>
-          <li><strong>Warm models and engine hash cache.</strong> Repeat jobs start faster.</li>
-          <li><strong>Smaller app.</strong> Rust host binary reduced from 29.7 MB to 19.7 MB.</li>
+          <li><strong>A clearer Enhance panel.</strong> A Fix list of rows, the plan line and the output line at a glance, a time estimate once the same kind of job has run twice, and the system accent colour. Advanced leaves the panel: export settings open from the Output line, and hardware, priority, tiles and memory open from the plan line. Edit keeps its own Advanced section.</li>
+          <li><strong>Recipes library and four workflows.</strong> Browse recipes… opens a library with search, My recipes, Recommended, Photo and Video. Recommended holds four workflows: Old scan, Low-light phone photo, Drawing or anime, and Web image (JPEG).</li>
+          <li><strong>Example pictures in the model library.</strong> The fix models and the photo and illustration upscalers show a before and after picture made with the model itself. They are bundled with the app, not downloaded.</li>
+          <li><strong>Downloads in one place</strong>, in the status bar, with size and time left. An interrupted download resumes with only the rest to fetch.</li>
+        </ul>
+        <h3>Edit</h3>
+        <ul>
+          <li><strong>Expert controls and GPU placement (#194).</strong> On graphics cards with their own memory, Edit places the text encoder and the VAE on the GPU when they fit. An Expert section under Advanced overrides the placement, sets a GPU memory limit or allows larger sizes.</li>
+          <li><strong>Prompt examples</strong> for FLUX.2 klein 4B and Qwen Image Edit 2511; today one example, Colour.</li>
+          <li><strong>No false memory stop on Linux and Windows.</strong> Edit no longer stops with &ldquo;the system swapped 0.5 GiB&rdquo; while plenty of memory is free.</li>
+        </ul>
+        <h3>Speed and reliability</h3>
+        <ul>
+          <li><strong>Faster photos and starts.</strong> The engine is ready about 0.1 s after launch instead of 1.7 s. A 24 MP JPEG preview opens about four times as fast, and HEIC export takes 0.3 s instead of 1.6 s for a 24 MP photo.</li>
+          <li><strong>Half precision on the Apple GPU.</strong> With Precision on Auto and the hardware set to Apple GPU (Metal), ESRGAN, PULSE and SPAN models run in half precision after a measured check. On a MacBook Pro M1 Pro the check measured 1.26×, 1.20× and 1.18× for the ESRGAN, PULSE and SPAN models. HAT and RealPLKSR failed the check and stay at full precision, and so does the CPU. The default Neural Engine route is not affected.</li>
+          <li><strong>Stop keeps finished work.</strong> Stopping a batch saves the photos that are already done and keeps the finished part of every photo in it.</li>
+          <li><strong>Time left per step</strong>, learned from how long each step takes on your computer.</li>
+          <li><strong>Zoom shows real pixels.</strong> Zoomed in, the viewer fetches the visible area at full resolution.</li>
+          <li><strong>The computer stays awake while jobs run</strong> (Settings, on by default); the display can still sleep.</li>
+          <li><strong>Fixes.</strong> On Windows the engine no longer waits on a blocked input pipe when it loads a library for the first time, and <code>localsr process</code> with DDColor keeps its colour on a black-and-white picture.</li>
         </ul>
       </section>
 
