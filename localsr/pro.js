@@ -210,7 +210,10 @@
         if (item.last >= 0 && Math.abs(item.row.scrollLeft - item.last) > 4) item.free = true;
       }, { passive: true });
       item.row.addEventListener('focusin', (event) => {
-        if (event.target instanceof Element && event.target.matches(':focus-visible')) item.free = true;
+        if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return;
+        item.free = true;
+        const tile = event.target.closest('.wt');
+        if (tile) tile.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       });
       item.row.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') item.hover = true; });
       item.row.addEventListener('pointerleave', () => { item.hover = false; });
