@@ -30,70 +30,92 @@
 </header>
 <!-- chrome:header:end -->
 
-<main id="main" class="wrap">
-  <header class="document-hero"><h1>Help</h1><p>Walkthroughs, models, compatibility, troubleshooting and support.</p></header>
+<main id="main" class="wrap pd-main">
+  <header class="pd-head">
+    <p class="pd-eyebrow">Help · LocalSR</p>
+    <h1>Help</h1>
+    <p class="pd-lead">Walkthroughs, models, compatibility, troubleshooting and support.</p>
+  </header>
 
-  <div class="document-layout">
-    <aside class="document-aside">
-      <nav aria-label="On this page">
-        <a href="#custom-model">Add your own model</a>
-        <a href="#troubleshooting">Troubleshooting</a>
-        <a href="#support">Support &amp; bug reports</a>
-      </nav>
+  <div class="pd-layout">
+    <aside class="pd-aside">
+      <details class="pd-toc" open>
+        <summary class="pd-toc-summary">On this page<span class="pd-toc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <nav aria-label="On this page">
+          <a href="#custom-model">Add your own model</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+          <a href="#support">Support &amp; bug reports</a>
+        </nav>
+      </details>
     </aside>
 
-    <div class="document-body">
-      <section class="help-hub"><div class="grid-3"><div class="ruled"><h3><a href="../guide/">User guide</a></h3><p>Learn to install and use LocalSR.</p></div><div class="ruled"><h3><a href="../models/">Models</a></h3><p>Explore the built-in models and their licences.</p></div><div class="ruled"><h3><a href="../models/which/">Which model for which photo</a></h3><p>Compare models on real photos.</p></div><div class="ruled"><h3><a href="../compatibility/">Compatibility</a></h3><p>Check graphics cards, engines and setup.</p></div><div class="ruled"><h3><a href="#custom-model">Add your own model</a></h3><p>Load a compatible checkpoint from disk.</p></div><div class="ruled"><h3><a href="#troubleshooting">Troubleshooting</a></h3><p>Find fixes for common problems.</p></div><div class="ruled"><h3><a href="../release-notes/">Release notes</a></h3><p>Read what changed in each release.</p></div><div class="ruled"><h3><a href="../support/">Support and bug reports</a></h3><p>Get help or report a problem.</p></div><div class="ruled"><h3><a href="../privacy/">Privacy</a></h3><p>See how LocalSR handles your data.</p></div></div></section>
-      <section id="custom-model">
+    <div class="pd-body">
+      <section class="pd-section" aria-label="Help topics">
+        <div class="pd-hub">
+          <div class="pd-hub-item"><h2><a href="../guide/">User guide</a></h2><p>Learn to install and use LocalSR.</p></div>
+          <div class="pd-hub-item"><h2><a href="../models/">Models</a></h2><p>Explore the built-in models and their licences.</p></div>
+          <div class="pd-hub-item"><h2><a href="../models/which/">Which model for which photo</a></h2><p>Compare models on real photos.</p></div>
+          <div class="pd-hub-item"><h2><a href="../compatibility/">Compatibility</a></h2><p>Check graphics cards, engines and setup.</p></div>
+          <div class="pd-hub-item"><h2><a href="#custom-model">Add your own model</a></h2><p>Load a compatible checkpoint from disk.</p></div>
+          <div class="pd-hub-item"><h2><a href="#troubleshooting">Troubleshooting</a></h2><p>Find fixes for common problems.</p></div>
+          <div class="pd-hub-item"><h2><a href="../release-notes/">Release notes</a></h2><p>Read what changed in each release.</p></div>
+          <div class="pd-hub-item"><h2><a href="../support/">Support and bug reports</a></h2><p>Get help or report a problem.</p></div>
+          <div class="pd-hub-item"><h2><a href="../privacy/">Privacy</a></h2><p>See how LocalSR handles your data.</p></div>
+        </div>
+      </section>
+
+      <section id="custom-model" class="pd-section">
         <h2>Add your own model</h2>
         <p>LocalSR v0.4 lets you run any compatible checkpoint directly from disk without waiting for a catalog release or copying files into Application Support.</p>
-        <figure class="tutorial-figure">
-          <video class="tutorial-video" controls playsinline preload="metadata" width="1920" height="1080" poster="../assets/tutorials/add-own-model-poster.jpg">
+        <figure class="pd-figure">
+          <video controls playsinline preload="metadata" width="1920" height="1080" poster="../assets/tutorials/add-own-model-poster.jpg">
             <source src="../assets/tutorials/add-own-model.mp4" type="video/mp4">
             Your browser cannot play MP4 video inline. <a href="../assets/tutorials/add-own-model.mp4">Download the tutorial video (4.5 MB)</a>.
           </video>
           <figcaption>Walkthrough (0:38, works muted): checking a checkpoint’s MIT licence on OpenModelDB, picking it via <strong>Your own file</strong>, opting in for <code>.pth</code>, and inspecting a real 2× split output.</figcaption>
         </figure>
-        <p class="document-callout"><strong>Your file, your responsibility.</strong> LocalSR is MIT-licensed, but external model checkpoints carry their own licences and code-execution risks. Check a model’s rights on OpenModelDB or the author’s release page before downloading or publishing results.</p>
-        <ol class="steps">
-          <li><span>1</span><div><strong>Check the licence and format first.</strong><p>Pick checkpoints whose licence covers what you need (for example <code>MIT</code>, <code>BSD-3-Clause</code> or <code>CC BY</code>), and prefer <code>.safetensors</code> files whenever offered.</p></div></li>
-          <li><span>2</span><div><strong>Open Your own file in LocalSR.</strong><p>Under <strong>Enhance → Model</strong>, press <strong>Change…</strong> (or <kbd>⇧⌘M</kbd> / <kbd>Ctrl+Shift+M</kbd>), choose <strong>Your own file</strong> in the left sidebar, then click <strong>Choose checkpoint…</strong> to select the file anywhere on disk.</p></div></li>
-          <li><span>3</span><div><strong>Confirm pickle files explicitly if needed.</strong><p><code>.safetensors</code> files run directly. PyTorch pickle checkpoints (<code>.pth</code>, <code>.pt</code>, <code>.ckpt</code>) can execute code inside the worker, so LocalSR keeps <strong>Upscale selected</strong> disabled until you tick <em>Allow this pickle-based checkpoint</em>.</p></div></li>
-          <li><span>4</span><div><strong>Run locally or stop cleanly.</strong><p>LocalSR supports 42 super-resolution architectures through Spandrel. Unsupported checkpoints stop immediately with <em>Could not finish</em> before changing any files.</p></div></li>
+        <div class="pd-callout">
+          <p><strong>Your file, your responsibility.</strong> LocalSR is MIT-licensed, but external model checkpoints carry their own licences and code-execution risks. Check a model’s rights on OpenModelDB or the author’s release page before downloading or publishing results.</p>
+        </div>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div><strong>Check the licence and format first.</strong><p>Pick checkpoints whose licence covers what you need (for example <code>MIT</code>, <code>BSD-3-Clause</code> or <code>CC BY</code>), and prefer <code>.safetensors</code> files whenever offered.</p></div></li>
+          <li><span class="pd-step-num">2</span><div><strong>Open Your own file in LocalSR.</strong><p>Under <strong>Enhance → Model</strong>, press <strong>Change…</strong> (or <kbd>⇧⌘M</kbd> / <kbd>Ctrl+Shift+M</kbd>), choose <strong>Your own file</strong> in the left sidebar, then click <strong>Choose checkpoint…</strong> to select the file anywhere on disk.</p></div></li>
+          <li><span class="pd-step-num">3</span><div><strong>Confirm pickle files explicitly if needed.</strong><p><code>.safetensors</code> files run directly. PyTorch pickle checkpoints (<code>.pth</code>, <code>.pt</code>, <code>.ckpt</code>) can execute code inside the worker, so LocalSR keeps <strong>Upscale selected</strong> disabled until you tick <em>Allow this pickle-based checkpoint</em>.</p></div></li>
+          <li><span class="pd-step-num">4</span><div><strong>Run locally or stop cleanly.</strong><p>LocalSR supports 42 super-resolution architectures through Spandrel. Unsupported checkpoints stop immediately with <em>Could not finish</em> before changing any files.</p></div></li>
         </ol>
       </section>
 
-      <section id="troubleshooting">
+      <section id="troubleshooting" class="pd-section">
         <h2>Troubleshooting</h2>
-        <div class="questions">
+        <div class="pd-faq">
           <details>
-            <summary>Open or Reveal buttons are missing</summary>
-            <p>Select a finished item in the <strong>Media</strong> or <strong>Outputs</strong> list. The buttons operate on the selected finished file.</p>
+            <summary>Open or Reveal buttons are missing<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><p>Select a finished item in the <strong>Media</strong> or <strong>Outputs</strong> list. The buttons operate on the selected finished file.</p></div>
           </details>
           <details>
-            <summary>Processing is very slow</summary>
-            <p>Check under <strong>Advanced → Hardware</strong> that a GPU or Neural Engine is active instead of CPU. The standard Windows and Linux installers run on CPU unless you install a GPU edition. Try <strong>Quick</strong>, a smaller output scale, or run <strong>View → Performance and Diagnostics…</strong> to compare backends.</p>
+            <summary>Processing is very slow<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><p>Check under <strong>Advanced → Hardware</strong> that a GPU or Neural Engine is active instead of CPU. The standard Windows and Linux installers run on CPU unless you install a GPU edition. Try <strong>Quick</strong>, a smaller output scale, or run <strong>View → Performance and Diagnostics…</strong> to compare backends.</p></div>
           </details>
           <details>
-            <summary>Stopped with an out-of-memory error</summary>
-            <p>Enable <strong>Safe memory mode</strong> under <strong>Advanced</strong>, choose a lighter model such as SPAN instead of HAT-L, or close other memory-heavy applications.</p>
+            <summary>Stopped with an out-of-memory error<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><p>Enable <strong>Safe memory mode</strong> under <strong>Advanced</strong>, choose a lighter model such as SPAN instead of HAT-L, or close other memory-heavy applications.</p></div>
           </details>
           <details>
-            <summary>A video file will not open</summary>
-            <p>Legacy formats (and H.264/HEVC on Windows and Linux) use FFmpeg. Follow the install prompt LocalSR displays or choose FFmpeg via the app’s own file dialog.</p>
+            <summary>A video file will not open<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><p>Legacy formats (and H.264/HEVC on Windows and Linux) use FFmpeg. Follow the install prompt LocalSR displays or choose FFmpeg via the app’s own file dialog.</p></div>
           </details>
           <details>
-            <summary>The result looks plastic or invents wrong detail</summary>
-            <p>Switch between <strong>Photo</strong> and <strong>Illustration</strong>, turn off <em>Fix</em> chips you do not need, or compare models under <a href="../models/which/">which model for which photo</a>. Super-resolution reconstructs plausible detail and cannot recover lost information reliably on tiny text or faces.</p>
+            <summary>The result looks plastic or invents wrong detail<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><p>Switch between <strong>Photo</strong> and <strong>Illustration</strong>, turn off <em>Fix</em> chips you do not need, or compare models under <a href="../models/which/">which model for which photo</a>. Super-resolution reconstructs plausible detail and cannot recover lost information reliably on tiny text or faces.</p></div>
           </details>
           <details>
-            <summary>My custom checkpoint stopped with “Could not finish”</summary>
-            <p>LocalSR uses Spandrel (42 supported super-resolution architectures). If a file is an unsupported architecture, damaged, or requires custom external scripts, LocalSR stops safely before writing anything. Check the author’s architecture notes and try a Spandrel-compatible release.</p>
+            <summary>My custom checkpoint stopped with “Could not finish”<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body"><p>LocalSR uses Spandrel (42 supported super-resolution architectures). If a file is an unsupported architecture, damaged, or requires custom external scripts, LocalSR stops safely before writing anything. Check the author’s architecture notes and try a Spandrel-compatible release.</p></div>
           </details>
         </div>
       </section>
 
-      <section id="support">
+      <section id="support" class="pd-section">
         <h2>Support &amp; bug reports</h2>
         <p>Report reproducible problems on <a href="https://github.com/HerRei/local-upscale/issues">GitHub Issues</a>, or email <a href="mailto:hermes.reisner@gmail.com">hermes.reisner@gmail.com</a> for anything private or security-related.</p>
         <ul>
@@ -103,8 +125,27 @@
         </ul>
         <p>More context on volunteer project availability and full beta caveats lives on the <a href="../support/">support &amp; limitations page</a> and in <a href="https://github.com/HerRei/local-upscale/blob/main/KNOWN_LIMITATIONS.md">KNOWN_LIMITATIONS.md</a>.</p>
       </section>
+
+      <nav class="pd-next" aria-label="Next pages">
+        <span class="pd-next-label">Next</span>
+        <div class="pd-next-grid">
+          <a class="pd-next-card" href="../guide/">
+            <span class="pd-next-title">User guide <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Step-by-step guide from installation to batches, video and settings.</span>
+          </a>
+          <a class="pd-next-card" href="../models/">
+            <span class="pd-next-title">Model guide <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Built-in models, file sizes, licences and when to use each one.</span>
+          </a>
+          <a class="pd-next-card" href="../compatibility/">
+            <span class="pd-next-title">Compatibility <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Supported graphics cards, engines and setup fixes.</span>
+          </a>
+        </div>
+      </nav>
     </div>
   </div>
+  <script>(function(){var d=document.querySelector('.pd-toc');if(!d||!window.matchMedia)return;var s=d.querySelector('summary'),m=matchMedia('(max-width:900px)');function sync(){d.open=!m.matches;if(s)s.tabIndex=m.matches?0:-1;}sync();m.addEventListener('change',sync);})();</script>
 </main>
 
 <!-- chrome:footer:start -->
