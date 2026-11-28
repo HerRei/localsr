@@ -22,122 +22,197 @@
   </div>
 </header>
 <!-- chrome:header:end -->
-<main id="main" class="wrap"><header class="document-hero"><p class="micro">User guide · LocalSR 0.6 for macOS, Windows and Linux · 24 November 2026</p><h1>From first photo<br><em>to finished result.</em></h1><p>Everything you need to get good results from LocalSR, in the order you will need it. Reading the first three sections takes about five minutes.</p></header>
-<div class="document-layout"><aside class="document-aside"><nav aria-label="On this page"><a href="#install">Install</a><a href="#window">The window</a><a href="#first-image">Your first image</a><a href="#edit">Edit with a prompt</a><a href="#results">Where results go</a><a href="#compare">Compare before and after</a><a href="#batch">Many files at once</a><a href="#models">Models, presets and recipes</a><a href="#video">Video</a><a href="#settings">Output and hardware settings</a><a href="#updates">Updates and privacy</a><a href="#finder">Finder (Mac) and the command line</a><a href="#troubleshooting">Troubleshooting</a></nav></aside><div class="document-body">
+<main id="main" class="wrap pd-main">
+  <header class="pd-head">
+    <p class="pd-eyebrow">User guide · LocalSR 0.6 · 24 November 2026</p>
+    <h1>From first photo to finished result</h1>
+    <p class="pd-lead">Everything you need to get good results from LocalSR, in the order you will need it. Reading the first three sections takes about five minutes.</p>
+  </header>
 
-<section id="install"><h2>Install</h2>
-<ol>
-<li><strong>Mac:</strong> Apple Silicon (M1 or newer) with macOS 14 or later. Download the DMG from the <a href="../download/">download page</a>, open it and drag <strong>LocalSR</strong> along the arrow onto the <strong>Applications</strong> folder beside it, then open it from Applications. You can also install it with <code>brew install --cask herrei/tap/localsr</code>. The app is signed and notarized by Apple, so macOS only asks you to confirm that you want to open something downloaded from the internet.</li>
-<li><strong>Windows 10 or 11:</strong> run the installer. It is not code-signed yet, so SmartScreen warns first: choose <em>More info</em>, then <em>Run anyway</em>.</li>
-<li><strong>Linux:</strong> make the AppImage executable (<code>chmod +x LocalSR-*.AppImage</code>) and run it, or on Ubuntu 22.04+ and Debian 12+ install the <code>.deb</code> with <code>sudo apt install ./LocalSR-*.deb</code>.</li>
-</ol>
-<p>More memory lets you use the larger models and bigger outputs. The standard Windows and Linux downloads start on the CPU. After setup, LocalSR recommends and downloads the faster engine for your graphics card (NVIDIA CUDA, DirectML for AMD and Intel on Windows, AMD ROCm on Linux); <strong>Advanced → Engine</strong> changes or removes it. For an offline install, the <a href="../download/#parts">download page</a> has the complete editions. LocalSR updates itself on all three systems; the Linux <code>.deb</code> reports a new version and you install it with <code>apt</code>.</p>
-<p>On the first launch a two-page setup appears. The first page is about privacy: automatic update checks, the anonymous count and crash reports, each with an explanation and a link to <a href="../privacy/">what LocalSR sends and why</a>. The second page sets the look of the app, the menu bar or tray icon and a sound when a file finishes. Nothing goes over the network before you choose <strong>Done</strong>, and every choice can be changed later in <strong>Settings</strong>.</p>
-</section>
+  <div class="pd-layout">
+    <aside class="pd-aside">
+      <details class="pd-toc" open>
+        <summary class="pd-toc-summary">On this page<span class="pd-toc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <nav aria-label="On this page">
+          <a href="#install">Install</a>
+          <a href="#window">The window</a>
+          <a href="#first-image">Your first image</a>
+          <a href="#edit">Edit with a prompt</a>
+          <a href="#results">Where results go</a>
+          <a href="#compare">Compare before and after</a>
+          <a href="#batch">Many files at once</a>
+          <a href="#models">Models, presets and recipes</a>
+          <a href="#video">Video</a>
+          <a href="#settings">Output and hardware settings</a>
+          <a href="#updates">Updates and privacy</a>
+          <a href="#finder">Finder (Mac) and the command line</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+      </details>
+    </aside>
 
-<section id="window"><h2>The window</h2>
-<ul>
-<li><strong>Media</strong> on the left: everything you added, with its status. The <strong>+</strong> button adds files. With two or more items, switch between <strong>Single</strong> and <strong>Batch</strong> at the top.</li>
-<li><strong>The preview</strong> in the middle: drop files here. Videos play here before they are upscaled. After processing it shows the before-and-after comparison.</li>
-<li><strong>Enhance</strong> on the right: the task, the quality, what the image is, what to fix, the size and the models, and under <strong>Advanced</strong> the output format and the settings for this session.</li>
-<li><strong>The status bar</strong> at the bottom: what the next job will make (for example <em>600 × 400 → 2400 × 1600 · 4× · Neural Engine</em>), progress and time estimates, the start button, and <strong>Reveal</strong> and <strong>Open</strong> for the selected item’s result.</li>
-<li><strong>The menu bar</strong> has the rest: <strong>View → Models…</strong> (⇧⌘M, or Ctrl+Shift+M on Windows and Linux) opens the model library, <strong>View → Performance and Diagnostics…</strong> runs a benchmark, <strong>LocalSR → Check for Updates…</strong> handles updates, <strong>LocalSR → Settings…</strong> (⌘, on a Mac; <strong>File → Settings…</strong> on Windows and Linux) holds every app-wide choice, and <strong>Help → LocalSR User Guide</strong> opens this page.</li>
-</ul>
-<p>There is no toolbar: the window buttons sit beside <strong>Media</strong>, and the pane headings form the top of the window. In a narrow window a slim bar switches between <strong>Media</strong>, <strong>Preview</strong> and <strong>Enhance</strong>.</p>
-</section>
+    <div class="pd-body">
+      <section id="new-in-07" class="pd-section pd-held-block" data-feature="enhance-panel-07" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+        <h2>New in 0.7: tick what is wrong</h2>
+        <p>The Enhance panel now uses fixed rows so every control stays in the same place. Tick what needs fixing in a Fix list (Blur, JPEG artifacts, Noise, Colour, and De-flicker for video), choose Size, and pick Quick or Best quality on one row, with saved recipes in a menu. At the bottom, the panel shows the plan line, the output line, and any model download cost at a glance. Advanced options move to Settings, and on macOS buttons follow your Mac’s accent colour alongside an updated colour-blind palette.</p>
+      </section>
 
-<section id="first-image"><h2>Your first image</h2>
-<ol>
-<li><strong>Add a photo.</strong> Drop it onto the preview, or click the preview to choose files. JPEG, PNG, WebP, TIFF, AVIF, GIF and camera RAW (DNG, Canon, Nikon, Sony, Fujifilm and more) work, and on a Mac also HEIC and JPEG XL, which macOS decodes.</li>
-<li><strong>Choose a task</strong> under Enhance: <strong>Upscale &amp; restore</strong> enlarges photos and artwork, cleans them up, or both; <strong>Edit</strong> changes an image from a written instruction (see <a href="#edit">below</a>). Upscale &amp; restore also handles videos: select a clip and it switches to video.</li>
-<li><strong>Choose the quality.</strong> <strong>Quick</strong> is fast and good for most photos. <strong>Best</strong> is slower and keeps finer texture. Models are not included in the installer; each card says how big its download is until it is on your computer.</li>
-<li><strong>Say what the image is and what it needs.</strong> Pick <strong>Photo</strong> or <strong>Illustration</strong>. Under <strong>Fix</strong>, the chips <strong>Noise</strong>, <strong>Blur</strong>, <strong>JPEG artifacts</strong> and <strong>Colour</strong> clean up the picture first. <strong>Size</strong> sets the result: <strong>Same size</strong> only fixes, <strong>2×</strong>, <strong>3×</strong> or <strong>4×</strong> also enlarges. <strong>Model</strong> underneath shows which model runs at each step; <strong>Change…</strong> opens the library.</li>
-<li><strong>Start</strong> with the button at the bottom right. It says <strong>Upscale selected</strong>, or <strong>Restore selected</strong> at Same size. The first time, it says <strong>Download 2 MB, then upscale</strong>: it fetches the model, checks it, and starts. While it downloads, the same button cancels.</li>
-<li><strong>Check the result</strong> in the comparison, then press <strong>Open</strong> to view the file or <strong>Reveal</strong> to show it in its folder.</li>
-</ol>
-<p class="document-callout">Upscaling models invent plausible detail. Text, faces, eyes and fine patterns can look convincing and still be wrong, so look closely before you rely on a result. LocalSR never overwrites your original.</p>
-</section>
+      <section id="install" class="pd-section">
+        <h2>Install</h2>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div><strong>Mac:</strong> Apple Silicon (M1 or newer) with macOS 14 or later. Download the DMG from the <a href="../download/">download page</a>, open it and drag <strong>LocalSR</strong> along the arrow onto the <strong>Applications</strong> folder beside it, then open it from Applications. The app is signed and notarized by Apple, so macOS only asks you to confirm that you want to open something downloaded from the internet.</div></li>
+          <li><span class="pd-step-num">2</span><div><strong>Windows 10 or 11:</strong> run the installer. It is not code-signed yet, so SmartScreen warns first: choose <em>More info</em>, then <em>Run anyway</em>.</div></li>
+          <li><span class="pd-step-num">3</span><div><strong>Linux:</strong> make the AppImage executable (<code>chmod +x LocalSR-*.AppImage</code>) and run it, or on Ubuntu 22.04+ and Debian 12+ install the <code>.deb</code> with <code>sudo apt install ./LocalSR-*.deb</code>.</div></li>
+        </ol>
+        <div class="pd-code">
+          <div class="pd-code-head"><span>Homebrew (macOS)</span><button type="button" class="pd-copy" data-copy-target="guide-brew">Copy</button></div>
+          <pre><code id="guide-brew">brew install --cask herrei/tap/localsr</code></pre>
+        </div>
+        <p>More memory lets you use the larger models and bigger outputs. The standard Windows and Linux downloads start on the CPU. After setup, LocalSR recommends and downloads the faster engine for your graphics card (NVIDIA CUDA, DirectML for AMD and Intel on Windows, AMD ROCm on Linux); <strong>Advanced → Engine</strong> changes or removes it. For an offline install, the <a href="../download/#parts">download page</a> has the complete editions. LocalSR updates itself on all three systems; the Linux <code>.deb</code> reports a new version and you install it with <code>apt</code>.</p>
+        <p>On the first launch a two-page setup appears. The first page is about privacy: automatic update checks, the anonymous count and crash reports, each with an explanation and a link to <a href="../privacy/">what LocalSR sends and why</a>. The second page sets the look of the app, the menu bar or tray icon and a sound when a file finishes. Nothing goes over the network before you choose <strong>Done</strong>, and every choice can be changed later in <strong>Settings</strong>.</p>
+      </section>
 
-<section id="edit"><h2>Edit with a prompt</h2>
-<p><strong>Edit</strong> (new in 0.1.4, experimental, Mac only) changes a photo from a sentence you write. It uses a local image-editing model, so nothing is uploaded.</p>
-<ol>
-<li><strong>Select one image</strong> and choose <strong>Edit</strong> under Enhance.</li>
-<li><strong>Write what should change</strong> in the text field, for example “make it a snowy winter day” or “remove the person on the left”.</li>
-<li><strong>Check the model</strong> under <strong>Model</strong>. The first time, LocalSR suggests the largest model that fits your Mac; <strong>Change…</strong> opens the <em>Edit with a prompt</em> group of the model library. FLUX.2 klein 4B (about 5 or 8&nbsp;GB) is the one for 16&nbsp;GB Macs; Qwen Image Edit 2511 (11 to 26&nbsp;GB) needs 24&nbsp;GB or more. Each download is checked before use.</li>
-<li><strong>Press Edit selected.</strong> The result is a new PNG named like <code>photo_localsr_edit_1a2b3c4d.png</code>, shown in the comparison.</li>
-</ol>
-<p><strong>Edit size</strong> (512, 768 or 1024&nbsp;px on the longest side) and, under Advanced, the step count and seed are optional. Larger sizes need more memory. Before an edit starts, LocalSR checks that enough memory is free, and it stops the edit if the Mac runs short. If an edit is refused or stopped, quit other apps and try again.</p>
-</section>
+      <section id="window" class="pd-section">
+        <h2>The window</h2>
+        <dl class="pd-facts pd-facts-wide">
+          <div><dt>Media</dt><dd>On the left: everything you added, with its status. The <strong>+</strong> button adds files. With two or more items, switch between <strong>Single</strong> and <strong>Batch</strong> at the top.</dd></div>
+          <div><dt>Preview</dt><dd>In the middle: drop files here. Videos play here before they are upscaled. After processing it shows the before-and-after comparison.</dd></div>
+          <div><dt>Enhance</dt><dd>On the right: the task, the quality, what the image is, what to fix, the size and the models, and under <strong>Advanced</strong> the output format and the settings for this session.</dd></div>
+          <div><dt>Status bar</dt><dd>At the bottom: what the next job will make (for example <span class="pd-mono">600 × 400 → 2400 × 1600 · 4× · Neural Engine</span>), progress and time estimates, the start button, and <strong>Reveal</strong> and <strong>Open</strong> for the selected item’s result.</dd></div>
+          <div><dt>Menu bar</dt><dd><strong>View → Models…</strong> (<kbd>⇧⌘M</kbd>, or <kbd>Ctrl+Shift+M</kbd> on Windows and Linux) opens the model library, <strong>View → Performance and Diagnostics…</strong> runs a benchmark, <strong>LocalSR → Check for Updates…</strong> handles updates, <strong>LocalSR → Settings…</strong> (<kbd>⌘,</kbd> on a Mac; <strong>File → Settings…</strong> on Windows and Linux) holds every app-wide choice, and <strong>Help → LocalSR User Guide</strong> opens this page.</dd></div>
+        </dl>
+        <p>There is no toolbar: the window buttons sit beside <strong>Media</strong>, and the pane headings form the top of the window. In a narrow window a slim bar switches between <strong>Media</strong>, <strong>Preview</strong> and <strong>Enhance</strong>.</p>
+      </section>
 
-<section id="results"><h2>Where results go</h2>
-<p>Results are always saved as new files. By default they go to your <strong>Desktop</strong>; change the folder under <strong>Advanced → Save to</strong>. <strong>File → Open Output Folder</strong> opens it.</p>
-<p>The name tells you what happened: <code>photo_upscaled_4x.png</code>, <code>scan_denoised.png</code> or <code>clip_video_2x.mp4</code>. If a file with that name exists, a number is added instead of replacing it.</p>
-<p><strong>Open</strong> and <strong>Reveal</strong> always act on the item selected in the Media list. Select a different finished item to open its result; the buttons are hidden while the selected item has no result yet.</p>
-</section>
+      <section id="first-image" class="pd-section">
+        <h2>Your first image</h2>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div><strong>Add a photo.</strong> Drop it onto the preview, or click the preview to choose files. JPEG, PNG, WebP, TIFF, AVIF, GIF and camera RAW (DNG, Canon, Nikon, Sony, Fujifilm and more) work, and on a Mac also HEIC and JPEG XL, which macOS decodes.</div></li>
+          <li><span class="pd-step-num">2</span><div><strong>Choose a task</strong> under Enhance: <strong>Upscale &amp; restore</strong> enlarges photos and artwork, cleans them up, or both; <strong>Edit</strong> changes an image from a written instruction (see <a href="#edit">below</a>). Upscale &amp; restore also handles videos: select a clip and it switches to video.</div></li>
+          <li><span class="pd-step-num">3</span><div><strong>Choose the quality.</strong> <strong>Quick</strong> is fast and good for most photos. <strong>Best</strong> is slower and keeps finer texture. Models are not included in the installer; each card says how big its download is until it is on your computer.</div></li>
+          <li><span class="pd-step-num">4</span><div><strong>Say what the image is and what it needs.</strong> Pick <strong>Photo</strong> or <strong>Illustration</strong>. Under <strong>Fix</strong>, the chips <strong>Noise</strong>, <strong>Blur</strong>, <strong>JPEG artifacts</strong> and <strong>Colour</strong> clean up the picture first. <strong>Size</strong> sets the result: <strong>Same size</strong> only fixes, <strong>2×</strong>, <strong>3×</strong> or <strong>4×</strong> also enlarges. <strong>Model</strong> underneath shows which model runs at each step; <strong>Change…</strong> opens the library.</div></li>
+          <li><span class="pd-step-num">5</span><div><strong>Start</strong> with the button at the bottom right. It says <strong>Upscale selected</strong>, or <strong>Restore selected</strong> at Same size. The first time, it says <strong>Download 2 MB, then upscale</strong>: it fetches the model, checks it, and starts. While it downloads, the same button cancels.</div></li>
+          <li><span class="pd-step-num">6</span><div><strong>Check the result</strong> in the comparison, then press <strong>Open</strong> to view the file or <strong>Reveal</strong> to show it in its folder.</div></li>
+        </ol>
+        <div class="pd-callout">
+          <p>Upscaling models invent plausible detail. Text, faces, eyes and fine patterns can look convincing and still be wrong, so look closely before you rely on a result. LocalSR never overwrites your original.</p>
+        </div>
+      </section>
 
-<section id="compare"><h2>Compare before and after</h2>
-<p>To compare saved outputs, pick up to four in the <strong>Outputs</strong> tab and choose <strong>Compare these N</strong>.</p><p>When the selected item has a result, the preview shows the original on the left of the divider and the enhanced version on the right. Drag the divider, or focus it and use the arrow keys. It stays where it is while you zoom and pan, so a close look still shows both sides.</p><p><strong>Original · Split · Enhanced</strong> above the preview switches between the whole original, the divider and the whole result; the same views are in the <strong>View</strong> menu, and a new result starts in Split. Hold <kbd>M</kbd> to see the original from any view.</p><p>Scroll or pinch to zoom. The zoom controls appear at the bottom right while the pointer is over the picture. <strong>View → Actual Pixels (1:1)</strong> shows real pixels, which is the honest way to judge detail; <strong>View → Fit to Window</strong> zooms back out. A finished video sits on the same canvas with the same switch; the bar below it plays and pauses (or press <kbd>Space</kbd>), scrubs and changes the speed, and both versions play in sync.</p>
-</section>
+      <section id="edit" class="pd-section">
+        <h2>Edit with a prompt</h2>
+        <p><strong>Edit</strong> (new in 0.1.4, experimental, Mac only) changes a photo from a sentence you write. It uses a local image-editing model, so nothing is uploaded.</p>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div><strong>Select one image</strong> and choose <strong>Edit</strong> under Enhance.</div></li>
+          <li><span class="pd-step-num">2</span><div><strong>Write what should change</strong> in the text field, for example “make it a snowy winter day” or “remove the person on the left”.</div></li>
+          <li><span class="pd-step-num">3</span><div><strong>Check the model</strong> under <strong>Model</strong>. The first time, LocalSR suggests the largest model that fits your Mac; <strong>Change…</strong> opens the <em>Edit with a prompt</em> group of the model library. FLUX.2 klein 4B (about 5 or 8&nbsp;GB) is the one for 16&nbsp;GB Macs; Qwen Image Edit 2511 (11 to 26&nbsp;GB) needs 24&nbsp;GB or more. Each download is checked before use.</div></li>
+          <li><span class="pd-step-num">4</span><div><strong>Press Edit selected.</strong> The result is a new PNG named like <code>photo_localsr_edit_1a2b3c4d.png</code>, shown in the comparison.</div></li>
+        </ol>
+        <p><strong>Edit size</strong> (512, 768 or 1024&nbsp;px on the longest side) and, under Advanced, the step count and seed are optional. Larger sizes need more memory. Before an edit starts, LocalSR checks that enough memory is free, and it stops the edit if the Mac runs short. If an edit is refused or stopped, quit other apps and try again.</p>
+      </section>
 
-<section id="batch"><h2>Many files at once</h2>
-<ol>
-<li>Switch the Media list to <strong>Batch</strong>, or use <strong>Add Folder…</strong>: a folder becomes a batch.</li>
-<li>Choose the task and quality once. The start button now says <strong>Start 12 items</strong> (or however many there are).</li>
-<li>While the queue runs, the status bar shows an estimate for the current item and the whole queue, measured from items already finished. You can keep adding files with <strong>Add selected to queue</strong>, or stop with <strong>Cancel queue</strong>.</li>
-</ol>
-<p>Images and videos need separate runs, because they use different tasks. Try one representative file first before processing a large folder.</p>
-</section>
+      <section id="results" class="pd-section">
+        <h2>Where results go</h2>
+        <p>Results are always saved as new files. By default they go to your <strong>Desktop</strong>; change the folder under <strong>Advanced → Save to</strong>. <strong>File → Open Output Folder</strong> opens it.</p>
+        <p>The name tells you what happened: <code>photo_upscaled_4x.png</code>, <code>scan_denoised.png</code> or <code>clip_video_2x.mp4</code>. If a file with that name exists, a number is added instead of replacing it.</p>
+        <p><strong>Open</strong> and <strong>Reveal</strong> always act on the item selected in the Media list. Select a different finished item to open its result; the buttons are hidden while the selected item has no result yet.</p>
+      </section>
 
-<section id="models"><h2>Models, presets and recipes</h2>
-<p><strong>View → Models…</strong> (⇧⌘M, or Ctrl+Shift+M on Windows and Linux), or <strong>Change…</strong> under Model, opens the library. It lists every model with what it is good at, its size, author, license and source. Download or remove models there, or pin a model to the Quick or Best preset for a task. The <a href="../models/">model guide</a> explains each model in plain words.</p>
-<p>If you often use the same setup, press <strong>Save as recipe…</strong> next to Quality. Recipes appear next to Quick and Best and in the <strong>Presets</strong> menu.</p>
-<p>You can also use your own model: in the library, under <strong>Your own file</strong>, choose a checkpoint. <code>.safetensors</code> files are strongly recommended. <a href="../help/#custom-model">Watch the walkthrough video</a>. The two optional HAT face models are only available as copies you supply yourself, because their rights are unresolved.</p>
-</section>
+      <section id="compare" class="pd-section">
+        <h2>Compare before and after</h2>
+        <p>To compare saved outputs, pick up to four in the <strong>Outputs</strong> tab and choose <strong>Compare these N</strong>.</p>
+        <p>When the selected item has a result, the preview shows the original on the left of the divider and the enhanced version on the right. Drag the divider, or focus it and use the arrow keys. It stays where it is while you zoom and pan, so a close look still shows both sides.</p>
+        <p><strong>Original · Split · Enhanced</strong> above the preview switches between the whole original, the divider and the whole result; the same views are in the <strong>View</strong> menu, and a new result starts in Split. Hold <kbd>M</kbd> to see the original from any view.</p>
+        <p>Scroll or pinch to zoom. The zoom controls appear at the bottom right while the pointer is over the picture. <strong>View → Actual Pixels (1:1)</strong> shows real pixels, which is the honest way to judge detail; <strong>View → Fit to Window</strong> zooms back out. A finished video sits on the same canvas with the same switch; the bar below it plays and pauses (or press <kbd>Space</kbd>), scrubs and changes the speed, and both versions play in sync.</p>
+      </section>
 
-<section id="video"><h2>Video</h2>
-<ul>
-<li>Add a clip and press <strong>Start selected video</strong>. By default every frame goes through an image model, and the original timing, rotation and audio are kept. The video models in the library, FlashVSR and SeedVR2, look at several frames at once instead (<strong>Labs</strong>, heavy, hours per clip).</li>
-<li>iPhone and camera videos (H.264, HEVC, AAC) open directly on a Mac. WMV, DivX, FLV and a few older formats need FFmpeg; LocalSR shows the install command when a file needs it and uses an installed FFmpeg automatically. On Windows and Linux, H.264 and HEVC need that FFmpeg too.</li>
-<li>Exports use the <strong>Automatic</strong> format by default: on a Mac, HEVC written by the Mac’s hardware encoder while the next frames are upscaled; MKV, HDR preservation and Windows and Linux use AV1. Under <strong>Advanced → Video format</strong> you can choose AV1, VP9, lossless FFV1, or H.264 and HEVC. macOS writes H.264 and HEVC with its own encoders into MP4, and those files play almost everywhere.</li>
-<li><strong>Video is slow on any computer.</strong> Minutes of footage can take hours. Start with a few seconds, check the result, then run the whole clip.</li>
-<li><strong>De-flicker</strong> (under Advanced) evens out brightness flicker and the shimmer that upscaling adds in still areas, at about 40 ms per frame. The <strong>Colour</strong> fix colours black-and-white videos with steady colours. <strong>Cancel</strong> asks whether to keep the finished part; kept parts appear in Outputs marked Unfinished.</li>
- <li>HDR preservation, FlashVSR and SeedVR2 are marked <strong>Labs</strong>: they work, but their quality is not established yet.</li>
-</ul>
-</section>
+      <section id="batch" class="pd-section">
+        <h2>Many files at once</h2>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div>Switch the Media list to <strong>Batch</strong>, or use <strong>Add Folder…</strong>: a folder becomes a batch.</div></li>
+          <li><span class="pd-step-num">2</span><div>Choose the task and quality once. The start button now says <strong>Start 12 items</strong> (or however many there are).</div></li>
+          <li><span class="pd-step-num">3</span><div>While the queue runs, the status bar shows an estimate for the current item and the whole queue, measured from items already finished. You can keep adding files with <strong>Add selected to queue</strong>, or stop with <strong>Cancel queue</strong>.</div></li>
+        </ol>
+        <p>Images and videos need separate runs, because they use different tasks. Try one representative file first before processing a large folder.</p>
+      </section>
 
-<section id="settings"><h2>Output and hardware settings</h2><p>Windows supports DirectML, OpenVINO, Intel NPU and CUDA; Linux supports ROCm, OpenVINO and CUDA. See <a href="../compatibility/">Compatibility</a> for supported GPUs and setup.</p>
-<p><strong>Settings</strong> holds the defaults: appearance (theme, high contrast, viewer background, interface text), the default hardware, low priority, notifications and sound, the menu bar icon, the model folder and caches, updates and privacy. <strong>Advanced</strong> at the bottom of the Enhance panel holds the output and the choices for this session.</p>
-<ul>
-<li><strong>Format</strong> (PNG, JPEG, TIFF or WebP) for images and <strong>Save to</strong> for the output folder; the size is the <strong>Size</strong> row in the panel.</li>
-<li><strong>Preserve safe metadata and color profile</strong> converts colors to sRGB with a matching profile and copies only the date, artist and copyright. Location, camera serial numbers and similar details are never copied.</li>
-<li><strong>Hardware</strong> chooses where models run. <strong>Neural Engine</strong>, the default on Apple Silicon, runs Quick, Real-ESRGAN and JPEG cleanup on the Neural Engine and Best through Core ML on the GPU, two to three times as fast with far less energy; other models use the GPU. The first job with a model prepares it once, which can take a minute. <strong>Apple GPU (Metal)</strong> keeps every model on the GPU, and <strong>CPU</strong> is the slowest.</li>
-<li><strong>Tile</strong>, <strong>Halo</strong> and <strong>Precision</strong> control how large images are split to fit in memory. Leave them alone unless you run out of memory; <strong>Safe memory mode</strong> is the simple switch for that.</li>
-<li><strong>Hardware</strong> and <strong>Low priority</strong> in Advanced apply to this session; the defaults are in Settings. After a GPU failure, <strong>Retry on CPU</strong> runs that job on the CPU once.</li>
-</ul>
-</section>
+      <section id="models" class="pd-section">
+        <h2>Models, presets and recipes</h2>
+        <p><strong>View → Models…</strong> (<kbd>⇧⌘M</kbd>, or <kbd>Ctrl+Shift+M</kbd> on Windows and Linux), or <strong>Change…</strong> under Model, opens the library. It lists every model with what it is good at, its size, author, license and source. Download or remove models there, or pin a model to the Quick or Best preset for a task. The <a href="../models/">model guide</a> explains each model in plain words.</p>
+        <p>If you often use the same setup, press <strong>Save as recipe…</strong> next to Quality. Recipes appear next to Quick and Best and in the <strong>Presets</strong> menu.</p>
+        <p>You can also use your own model: in the library, under <strong>Your own file</strong>, choose a checkpoint. <code>.safetensors</code> files are strongly recommended. <a href="../help/#custom-model">Watch the walkthrough video</a>. The two optional HAT face models are only available as copies you supply yourself, because their rights are unresolved.</p>
+      </section>
 
-<section id="updates"><h2>Updates and privacy</h2>
-<p>LocalSR checks for a newer beta each time it starts, on macOS, Windows and Linux. When one is available, a notice offers <strong>Update Now</strong>: the update is downloaded, verified against LocalSR’s signing key, installed, and the app restarts. It waits until a running queue has finished. Settings, recipes, models and an installed GPU engine are kept. <strong>Check for Updates…</strong> checks by hand. The Linux <code>.deb</code> says when a new version exists, and <code>apt</code> installs it.</p>
-<p>Your photos and videos never leave your computer. After an update check, LocalSR sends an anonymous count (app version, platform and release channel, no identifiers) so the developer knows which versions and platforms are in use. Turn it off, or the update check itself, in <strong>Settings → Privacy &amp; updates</strong>. The <a href="../privacy/">privacy page</a> describes every connection the app makes, and why.</p>
-</section>
+      <section id="video" class="pd-section">
+        <h2>Video</h2>
+        <ul>
+          <li>Add a clip and press <strong>Start selected video</strong>. By default every frame goes through an image model, and the original timing, rotation and audio are kept. The video models in the library, FlashVSR and SeedVR2, look at several frames at once instead (<strong>Labs</strong>, heavy, hours per clip).</li>
+          <li>iPhone and camera videos (H.264, HEVC, AAC) open directly on a Mac. WMV, DivX, FLV and a few older formats need FFmpeg; LocalSR shows the install command when a file needs it and uses an installed FFmpeg automatically. On Windows and Linux, H.264 and HEVC need that FFmpeg too.</li>
+          <li>Exports use the <strong>Automatic</strong> format by default: on a Mac, HEVC written by the Mac’s hardware encoder while the next frames are upscaled; MKV, HDR preservation and Windows and Linux use AV1. Under <strong>Advanced → Video format</strong> you can choose AV1, VP9, lossless FFV1, or H.264 and HEVC. macOS writes H.264 and HEVC with its own encoders into MP4, and those files play almost everywhere.</li>
+          <li><strong>Video is slow on any computer.</strong> Minutes of footage can take hours. Start with a few seconds, check the result, then run the whole clip.</li>
+          <li><strong>De-flicker</strong> (under Advanced) evens out brightness flicker and the shimmer that upscaling adds in still areas, at about 40 ms per frame. The <strong>Colour</strong> fix colours black-and-white videos with steady colours. <strong>Cancel</strong> asks whether to keep the finished part; kept parts appear in Outputs marked Unfinished.</li>
+          <li>HDR preservation, FlashVSR and SeedVR2 are marked <strong>Labs</strong>: they work, but their quality is not established yet.</li>
+        </ul>
+      </section>
 
-<section id="finder"><h2>Finder (Mac) and the command line</h2>
-<p>On a Mac, <strong>File → System Integrations…</strong> installs an <strong>Enhance with LocalSR</strong> Quick Action for Finder, so you can right-click photos, videos or folders and send them to LocalSR with the Quick or Best preset. It also adds a <code>localsr-next</code> command for scripts. Move LocalSR to Applications first; both can be removed from the same dialog.</p>
-</section>
+      <section id="settings" class="pd-section">
+        <h2>Output and hardware settings</h2>
+        <p>Windows supports DirectML, OpenVINO, Intel NPU and CUDA; Linux supports ROCm, OpenVINO and CUDA. See <a href="../compatibility/">Compatibility</a> for supported GPUs and setup.</p>
+        <p><strong>Settings</strong> holds the defaults: appearance (theme, high contrast, viewer background, interface text), the default hardware, low priority, notifications and sound, the menu bar icon, the model folder and caches, updates and privacy. <strong>Advanced</strong> at the bottom of the Enhance panel holds the output and the choices for this session.</p>
+        <ul>
+          <li><strong>Format</strong> (PNG, JPEG, TIFF or WebP) for images and <strong>Save to</strong> for the output folder; the size is the <strong>Size</strong> row in the panel.</li>
+          <li><strong>Preserve safe metadata and color profile</strong> converts colors to sRGB with a matching profile and copies only the date, artist and copyright. Location, camera serial numbers and similar details are never copied.</li>
+          <li><strong>Hardware</strong> chooses where models run. <strong>Neural Engine</strong>, the default on Apple Silicon, runs Quick, Real-ESRGAN and JPEG cleanup on the Neural Engine and Best through Core ML on the GPU, two to three times as fast with far less energy; other models use the GPU. The first job with a model prepares it once, which can take a minute. <strong>Apple GPU (Metal)</strong> keeps every model on the GPU, and <strong>CPU</strong> is the slowest.</li>
+          <li><strong>Tile</strong>, <strong>Halo</strong> and <strong>Precision</strong> control how large images are split to fit in memory. Leave them alone unless you run out of memory; <strong>Safe memory mode</strong> is the simple switch for that.</li>
+          <li><strong>Hardware</strong> and <strong>Low priority</strong> in Advanced apply to this session; the defaults are in Settings. After a GPU failure, <strong>Retry on CPU</strong> runs that job on the CPU once.</li>
+        </ul>
+      </section>
 
-<section id="troubleshooting"><h2>Troubleshooting</h2>
-<ul>
-<li><strong>Open or Reveal is missing.</strong> Select an item in the Media list that has finished. The buttons belong to the selected item.</li>
-<li><strong>It is slow.</strong> On a Mac, check that <strong>Hardware</strong> is the Neural Engine or the Apple GPU; on Windows and Linux the standard download uses the CPU, and a GPU edition is faster on a supported graphics card, try <strong>Quick</strong>, use a smaller output scale, and close other heavy apps. <strong>View → Performance and Diagnostics…</strong> runs a short benchmark to compare the GPU and CPU on your Mac.</li>
-<li><strong>It stopped with a memory error.</strong> Turn on <strong>Safe memory mode</strong> or choose a smaller model. Very large images and 4× video need a lot of memory.</li>
-<li><strong>A video will not open.</strong> The format probably needs FFmpeg; follow the install command LocalSR shows. If it still fails, report the format.</li>
-<li><strong>The result looks plastic or wrong.</strong> Try another model or Photo instead of Illustration, and turn off fixes you do not need. Some damage cannot be recovered.</li>
-<li><strong>The app says the model does not fit.</strong> LocalSR compares the model with your free memory; pick a smaller model or close other apps.</li>
-</ul>
-<p>Still stuck? <strong>Copy diagnostics</strong> in <strong>View → Performance and Diagnostics…</strong> copies a hardware and app summary without file names or media. Paste it into a report on <a href="https://github.com/HerRei/local-upscale/issues">GitHub Issues</a>, or email it; the <a href="../support/">support page</a> says what else helps.</p>
-</section>
+      <section id="updates" class="pd-section">
+        <h2>Updates and privacy</h2>
+        <p>LocalSR checks for a newer beta each time it starts, on macOS, Windows and Linux. When one is available, a notice offers <strong>Update Now</strong>: the update is downloaded, verified against LocalSR’s signing key, installed, and the app restarts. It waits until a running queue has finished. Settings, recipes, models and an installed GPU engine are kept. <strong>Check for Updates…</strong> checks by hand. The Linux <code>.deb</code> says when a new version exists, and <code>apt</code> installs it.</p>
+        <p>Your photos and videos never leave your computer. After an update check, LocalSR sends an anonymous count (app version, platform and release channel, no identifiers) so the developer knows which versions and platforms are in use. Turn it off, or the update check itself, in <strong>Settings → Privacy &amp; updates</strong>. The <a href="../privacy/">privacy page</a> describes every connection the app makes, and why.</p>
+      </section>
 
-</div></div></main>
+      <section id="finder" class="pd-section">
+        <h2>Finder (Mac) and the command line</h2>
+        <p>On a Mac, <strong>File → System Integrations…</strong> installs an <strong>Enhance with LocalSR</strong> Quick Action for Finder, so you can right-click photos, videos or folders and send them to LocalSR with the Quick or Best preset. It also adds a <code>localsr-next</code> command for scripts. Move LocalSR to Applications first; both can be removed from the same dialog.</p>
+      </section>
+
+      <section id="troubleshooting" class="pd-section">
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>Open or Reveal is missing.</strong> Select an item in the Media list that has finished. The buttons belong to the selected item.</li>
+          <li><strong>It is slow.</strong> On a Mac, check that <strong>Hardware</strong> is the Neural Engine or the Apple GPU; on Windows and Linux the standard download uses the CPU, and a GPU edition is faster on a supported graphics card, try <strong>Quick</strong>, use a smaller output scale, and close other heavy apps. <strong>View → Performance and Diagnostics…</strong> runs a short benchmark to compare the GPU and CPU on your Mac.</li>
+          <li><strong>It stopped with a memory error.</strong> Turn on <strong>Safe memory mode</strong> or choose a smaller model. Very large images and 4× video need a lot of memory.</li>
+          <li><strong>A video will not open.</strong> The format probably needs FFmpeg; follow the install command LocalSR shows. If it still fails, report the format.</li>
+          <li><strong>The result looks plastic or invents wrong detail.</strong> Try another model or Photo instead of Illustration, and turn off fixes you do not need. Some damage cannot be recovered.</li>
+          <li><strong>The app says the model does not fit.</strong> LocalSR compares the model with your free memory; pick a smaller model or close other apps.</li>
+        </ul>
+        <p>Still stuck? <strong>Copy diagnostics</strong> in <strong>View → Performance and Diagnostics…</strong> copies a hardware and app summary without file names or media. Paste it into a report on <a href="https://github.com/HerRei/local-upscale/issues">GitHub Issues</a>, or email it; the <a href="../support/">support page</a> says what else helps.</p>
+      </section>
+
+      <nav class="pd-next" aria-label="Next pages">
+        <span class="pd-next-label">Next</span>
+        <div class="pd-next-grid">
+          <a class="pd-next-card" href="../help/">
+            <span class="pd-next-title">Help &amp; custom models <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Load your own checkpoint file and find answers to common questions.</span>
+          </a>
+          <a class="pd-next-card" href="../models/">
+            <span class="pd-next-title">Model guide <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Built-in models, file sizes, licences and when to use each one.</span>
+          </a>
+          <a class="pd-next-card" href="../compatibility/">
+            <span class="pd-next-title">Compatibility <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Supported graphics cards, engines and setup fixes.</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <script>(function(){var d=document.querySelector('.pd-toc');if(!d||!window.matchMedia)return;var s=d.querySelector('summary'),m=matchMedia('(max-width:900px)');function sync(){d.open=!m.matches;if(s)s.tabIndex=m.matches?0:-1;}sync();m.addEventListener('change',sync);})();</script>
+</main>
 <!-- chrome:footer:start -->
 <footer class="pf">
   <div class="wrap">
