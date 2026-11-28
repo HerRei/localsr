@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161616"><meta name="color-scheme" content="light dark">
-  <title>Mobile app — LocalSR</title>
+  <title>Mobile app · LocalSR</title>
   <meta name="description" content="LocalSR for Android and iPhone: upscale photos 4x on the phone itself, with no account and no network access.">
   <link rel="canonical" href="https://herrei.github.io/localsr/phone/">
   <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../styles.css"><!-- fonts:preview:start (localhost preview only; replaced by self-hosted files before publishing) --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap"><!-- fonts:preview:end --><!-- chrome:head:start -->
@@ -25,64 +25,125 @@
   </div>
 </header>
 <!-- chrome:header:end -->
-<main id="main" class="wrap">
-    <header class="document-hero"><p class="micro">Mobile app</p><h1>LocalSR on your phone.</h1><p>The same idea as the desktop app, made small: pick photos, and LocalSR upscales them 4x on the phone itself. There is no account, and the app has no network access, so your photos never leave the phone.</p></header>
-    <section class="download-top" aria-labelledby="get-title">
-      <h2 class="sr-only" id="get-title">Get the app</h2>
-      <div class="platforms phone-platforms">
-        <article class="platform" id="android" aria-labelledby="phone-android">
-          <h3 id="phone-android">Android</h3>
-          <p class="platform-req">Android 10 or later · phones</p>
-          <p>1.0.0 · APK, outside the Play Store</p>
-          <a class="btn btn-primary" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Download .apk · 28 MB</a>
-          <ul class="platform-more"><li><a href="https://github.com/HerRei/local-upscale/releases/tag/mobile-v1.0.0">Release notes and checksum</a></li><li><a href="https://herrei.itch.io/localsr">Also on itch.io</a></li></ul>
-        </article>
-        <article class="platform" id="iphone" aria-labelledby="phone-iphone">
-          <h3 id="phone-iphone">iPhone</h3>
-          <p class="platform-req">iOS 27 or later</p>
-          <p>1.0.0 · App Store</p>
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">Get it on the App Store</a>
-          <ul class="platform-more"><li>Free, no account, no in-app purchases.</li></ul>
-        </article>
-      </div>
-      <div class="os-notes phone-notes">
-        <div><h3>Installing the APK</h3><p>Download the file on the phone and open it. Android asks once whether your browser or file manager may install apps; allow it, then tap Install. Play Protect may scan the app first, because it does not come from the Play Store.</p></div>
-        <div><h3>Updates</h3><p>The APK does not update itself. New versions appear on this page, on GitHub and on itch.io, and install over the old one because they are signed with the same key.</p></div>
-      </div>
-    </section>
-    <div class="document-layout"><aside class="document-aside"><nav aria-label="On this page"><a href="#what">What it does</a><a href="#shots">Screenshots</a><a href="#privacy">Privacy</a><a href="#source">Source</a></nav></aside><div class="document-body">
+<main id="main" class="wrap pp-main">
+  <header class="pp-hero">
+    <p class="pp-eyebrow">Mobile app · v1.0.0</p>
+    <h1>LocalSR on your phone.</h1>
+    <p class="pp-lead">The desktop idea, made small: pick photos and LocalSR upscales them 4× on the phone itself. No account, no network access, nothing uploaded.</p>
+    <nav class="pp-jump" aria-label="On this page">
+      <a href="#shots">Screenshots</a>
+      <a href="#what">What it does</a>
+      <a href="#get-title">Get the app</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#source">Source</a>
+    </nav>
+  </header>
 
-      <section id="what"><h2>What it does</h2>
-        <ul>
-          <li><strong>Upscales photos 4x.</strong> Two small models are built in: Best for the cleanest result, Fast when you have many photos. On a recent iPhone, a 12 MP photo takes a few seconds.</li>
-          <li><strong>Several photos at once.</strong> Pick up to 20, and LocalSR works through them one after another.</li>
-          <li><strong>Before and after.</strong> Each result opens with a slider and pinch to zoom, so you can check the detail before you save it.</li>
-          <li><strong>Uses the fastest chip that works.</strong> On the first run, LocalSR checks once whether the NPU, the GPU or the CPU gives correct results fastest on your phone.</li>
-          <li><strong>Full 4x.</strong> An optional setting upscales 12 MP photos to 48 MP on phones with enough memory.</li>
-          <li><strong>iPhone share menu.</strong> In Photos, share a photo with "Upscale with LocalSR".</li>
+  <section class="pp-sec pp-sec-first" id="shots">
+    <h2>Screenshots</h2>
+    <p class="pp-measure">Screenshots from the iPhone app with my own photos.</p>
+    <div class="pp-phone-shots">
+      <figure>
+        <img src="../assets/phone/03_batch.webp" width="660" height="1434" loading="eager" decoding="async" alt="LocalSR on a phone, upscaling the first of three photos: a sign and a restaurant menu">
+        <figcaption>Queue up to 20 photos at once; LocalSR processes them one after another on the device.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/phone/02_compare.webp" width="660" height="1434" loading="eager" decoding="async" alt="A restaurant menu with the before and after slider in the middle and the result size, 2400 × 3200, 4×, below">
+        <figcaption>Compare before and after with a split slider and output dimensions (<code>2400 × 3200, 4×</code>) before saving.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/phone/01_zoom.webp" width="660" height="1434" loading="eager" decoding="async" alt="The same menu zoomed in: the original text is blurry on the left and sharp on the right">
+        <figcaption>Pinch to zoom into small lettering to inspect the 4× result closely.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pp-sec" id="what">
+    <div class="pp-sec-head">
+      <h2>What it does</h2>
+    </div>
+    <div class="pp-facts-grid">
+      <div class="pp-fact">
+        <h3>Free, with no paid tier</h3>
+        <p>Free to download on iPhone and Android, with no account and no in-app purchases. MIT-licensed.</p>
+        <a class="pp-proof" href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence on GitHub</a>
+      </div>
+      <div class="pp-fact">
+        <h3>No network access</h3>
+        <p>Both models are bundled inside the app. On iPhone it asks only to add photos to your library, not to read it.</p>
+        <a class="pp-proof" href="#privacy">Privacy details</a>
+      </div>
+      <div class="pp-fact">
+        <h3>Open source</h3>
+        <p>The mobile app source and release history live in the same repository as the desktop app.</p>
+        <a class="pp-proof" href="https://github.com/HerRei/local-upscale/tree/main/mobile">mobile/ on GitHub</a>
+      </div>
+      <div class="pp-fact">
+        <h3>On-device 4× runs</h3>
+        <p>Two built-in models (Best and Fast). On a recent iPhone, a 12 MP photo takes a few seconds.</p>
+        <a class="pp-proof" href="https://github.com/HerRei/local-upscale/blob/main/mobile/CHANGELOG.md">Mobile changelog</a>
+      </div>
+    </div>
+
+    <ul>
+      <li><strong>Upscales photos 4×.</strong> Choose Best for the cleanest result or Fast when working through many photos.</li>
+      <li><strong>Several photos at once.</strong> Pick up to 20 photos and LocalSR works through them sequentially.</li>
+      <li><strong>Before and after.</strong> Each result opens with a split slider and pinch to zoom before you save it.</li>
+      <li><strong>Uses the fastest chip that works.</strong> On first run, LocalSR checks whether the NPU, GPU, or CPU gives correct results fastest on your phone.</li>
+      <li><strong>Full 4× and iPhone share menu.</strong> An optional setting upscales 12 MP photos to 48 MP on phones with enough memory. In Apple Photos, share an image with “Upscale with LocalSR”.</li>
+    </ul>
+    <p class="pp-measure">Video upscaling, deblur/denoise fixes, and the larger models are in the <a href="../download/">desktop app</a>.</p>
+  </section>
+
+  <section class="pp-sec" aria-labelledby="get-title">
+    <div class="pp-sec-head">
+      <h2 id="get-title">Get the app</h2>
+    </div>
+    <div class="pp-platforms pp-platforms-2">
+      <article class="platform" id="android" aria-labelledby="phone-android">
+        <h3 id="phone-android">Android</h3>
+        <p class="platform-req">Android 10 or later · phones</p>
+        <p>1.0.0 · APK, outside the Play Store</p>
+        <a class="btn btn-primary" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Download .apk · 28 MB</a>
+        <ul class="platform-more">
+          <li><a href="https://github.com/HerRei/local-upscale/releases/tag/mobile-v1.0.0">Release notes and checksum</a></li>
+          <li><a href="https://herrei.itch.io/localsr">Also on itch.io</a></li>
         </ul>
-        <p>Videos, Restore and the larger models are only in the <a href="../download/">desktop app</a>.</p>
-      </section>
+      </article>
 
-      <section id="shots"><h2>Screenshots</h2>
-        <div class="phone-shots">
-          <img src="../assets/phone/03_batch.webp" width="660" height="1434" loading="lazy" decoding="async" alt="LocalSR on a phone, upscaling the first of three photos: a sign and a restaurant menu">
-          <img src="../assets/phone/02_compare.webp" width="660" height="1434" loading="lazy" decoding="async" alt="A restaurant menu with the before and after slider in the middle and the result size, 2400 × 3200, 4×, below">
-          <img src="../assets/phone/01_zoom.webp" width="660" height="1434" loading="lazy" decoding="async" alt="The same menu zoomed in: the original text is blurry on the left and sharp on the right">
-        </div>
-        <p class="micro">Screenshots from the iPhone app with my own photos.</p>
-      </section>
+      <article class="platform" id="iphone" aria-labelledby="phone-iphone">
+        <h3 id="phone-iphone">iPhone</h3>
+        <p class="platform-req">iOS 27 or later</p>
+        <p>1.0.0 · App Store</p>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">Get it on the App Store</a>
+        <ul class="platform-more">
+          <li>Free, no account, no in-app purchases.</li>
+        </ul>
+      </article>
+    </div>
 
-      <section id="privacy"><h2>Privacy</h2>
-        <p>The app makes no network requests: no account, no analytics, no ads. The models are part of the app. On the iPhone it asks only to add photos to your library, not to read it. The <a href="../privacy/">privacy page</a> has the details.</p>
-      </section>
+    <div class="pp-os-notes pp-os-notes-2">
+      <div>
+        <h3>Installing the APK</h3>
+        <p>Download the file on your phone and open it. Android asks once whether your browser or file manager may install apps; allow it, then tap Install. Play Protect may scan the app first because it comes from outside the Play Store.</p>
+      </div>
+      <div>
+        <h3>Updates</h3>
+        <p>The APK does not update itself. New versions appear on this page, on GitHub, and on itch.io, and install over the previous version because they are signed with the same key.</p>
+      </div>
+    </div>
+  </section>
 
-      <section id="source"><h2>Source</h2>
-        <p>The phone app is free software under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT license</a>. Its code is in <a href="https://github.com/HerRei/local-upscale/tree/main/mobile">mobile/</a> on GitHub, and its changes are in the <a href="https://github.com/HerRei/local-upscale/blob/main/mobile/CHANGELOG.md">mobile changelog</a>. It has its own version numbers, separate from the desktop app.</p>
-      </section>
+  <section class="pp-sec" id="privacy">
+    <h2>Privacy</h2>
+    <p class="pp-measure">The phone app makes no network requests: no account, no analytics, no ads. The models are bundled in the app. On iPhone it asks only to add photos to your library, not to read it. The <a href="../privacy/">privacy page</a> has the full details.</p>
+  </section>
 
-    </div></div>
-  </main>
+  <section class="pp-sec" id="source">
+    <h2>Source</h2>
+    <p class="pp-measure">The phone app is free software under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence</a>. Its code lives in <a href="https://github.com/HerRei/local-upscale/tree/main/mobile">mobile/</a> on GitHub, and its changes are listed in the <a href="https://github.com/HerRei/local-upscale/blob/main/mobile/CHANGELOG.md">mobile changelog</a>. Mobile releases use their own version numbers, separate from the desktop app.</p>
+  </section>
+</main>
 <!-- chrome:footer:start -->
 <footer class="pf">
   <div class="wrap">
