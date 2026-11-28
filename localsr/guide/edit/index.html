@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#161616"><meta name="color-scheme" content="light dark">
-<title>Edit with a prompt · LocalSR</title><meta name="description" content="Edit a photo by describing the change: models, memory, speed and known problems.">
+<title>Edit with a prompt · LocalSR</title><meta name="description" content="Edit a photo by describing the change: the edit models, memory needed, measured times, your own edit model, known problems and licences.">
 <link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../styles.css"><!-- chrome:head:start -->
 <link rel="stylesheet" href="../../pro-pages.css"><link rel="stylesheet" href="../../pages-docs.css"><script src="../../pro-chrome.js" defer></script>
 <!-- chrome:head:end -->
+<link rel="stylesheet" href="../../pages-guide.css">
 </head><body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- chrome:header:start -->
@@ -23,9 +24,235 @@
 <!-- chrome:header:end -->
 <main id="main" class="wrap pd-main">
   <header class="pd-head">
+    <p class="pd-eyebrow">Docs · User guide</p>
     <h1>Edit with a prompt</h1>
-    <p class="pd-lead">Describe the change, and LocalSR makes a new image on your computer.</p>
+    <p class="pd-lead">Describe the change in a sentence, and LocalSR makes a new image on your computer. Edit is the only part of LocalSR that takes a prompt.</p>
   </header>
+  <div class="pd-layout">
+    <aside class="pd-aside">
+      <details class="pd-toc" open>
+        <summary class="pd-toc-summary">On this page<span class="pd-toc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <nav aria-label="On this page">
+          <span class="gd-toc-h">Use it</span>
+          <a href="#what">What Edit is</a>
+          <a href="#use">Edit a photo</a>
+          <a href="#models">Which edit model</a>
+          <span class="gd-toc-h">Memory and speed</span>
+          <a href="#memory">How much memory an edit needs</a>
+          <a href="#where">Which computers can run Edit</a>
+          <a href="#times">How long an edit takes</a>
+          <span class="gd-toc-h">More</span>
+          <a href="#own">Use your own edit model</a>
+          <a href="#problems">Problems and what to do</a>
+          <a href="#licences">Licences</a>
+        </nav>
+      </details>
+    </aside>
+
+    <div class="pd-body">
+      <section id="new-in-07" class="pd-section pd-held-block" data-feature="edit-070" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+        <h2>New in 0.7: expert controls and prompt examples</h2>
+        <ul>
+          <li><strong>More of the graphics card is used.</strong> On a card with its own memory, Edit fits the largest size that fits and places the text encoder and the VAE on the GPU when they fit.</li>
+          <li><strong>Expert controls.</strong> A closed <em>Expert</em> group in Edit’s Advanced lets you set where the <strong>Text encoder</strong> and the <strong>VAE</strong> run (Automatic, GPU or CPU), a <strong>GPU memory</strong> limit (Automatic, or up to the size of the card), and <strong>Allow any edit size</strong>. GPU memory and Allow any edit size are not offered on a Mac, which has one shared memory. After an edit, the status bar says where the text encoder and the VAE ran.</li>
+          <li><strong>A measurement that led to them.</strong> A tester with a 12 GB NVIDIA card ran FLUX.2 klein 4B at 1024 px in 160 s with the text encoder and the VAE on the CPU, and in 19 s with everything on the GPU.</li>
+          <li><strong>Prompt examples.</strong> With FLUX.2 klein 4B and Qwen Image Edit 2511, <em>Examples</em> beside <em>What to change</em> offers ready prompts. Today that is Colour. Choosing one replaces your text, and undo brings it back.</li>
+          <li><strong>Fewer false stops on Linux and Windows.</strong> The memory guard no longer stops an edit with “the system swapped 0.5 GiB” while plenty of memory is free. It stops when memory really runs short or the system stalls on it, and the message says why.</li>
+        </ul>
+      </section>
+
+      <section id="what" class="pd-section">
+        <h2>What Edit is</h2>
+        <p><strong>Edit</strong> is the only part of LocalSR that takes a prompt. You select an image, write what should change, and LocalSR makes a new PNG with a local image-editing model. Nothing is uploaded. The upscaling and restoring in LocalSR are done by specialised image models such as SPAN, Real-ESRGAN, HAT and NAFNet, and they take no text at all.</p>
+        <dl class="pd-facts pd-facts-wide">
+          <div><dt>Status</dt><dd>Experimental.</dd></div>
+          <div><dt>Input</dt><dd>One selected image at a time. Batches are not supported.</dd></div>
+          <div><dt>Result</dt><dd>A new PNG in the output folder. The original stays as it is.</dd></div>
+          <div><dt>Size</dt><dd>512, 768 or 1024 px on the longest side. The app always starts at 512.</dd></div>
+          <div><dt>Download</dt><dd>The edit models are separate downloads of 5 to 26 GB, checked before use.</dd></div>
+          <div><dt>Runs on</dt><dd>Apple Silicon Macs, the Windows CUDA edition, and the Linux CUDA and ROCm editions. <a href="#where">Details</a></dd></div>
+        </dl>
+      </section>
+
+      <section id="use" class="pd-section">
+        <h2>Edit a photo</h2>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div><strong>Select one image</strong> and choose <strong>Edit</strong> under Enhance.</div></li>
+          <li><span class="pd-step-num">2</span><div><strong>Write what should change</strong> in the text field, for example “make it a snowy winter day” or “remove the person on the left”.</div></li>
+          <li><span class="pd-step-num">3</span><div><strong>Check the model</strong> under <strong>Model</strong>. The first time, LocalSR suggests the best one that fits your computer. <strong>Change…</strong> opens the <em>Edit with a prompt</em> group of the model library, which lists the sizes that fit, the memory each needs and the largest edit size it starts with. When the model is not on your computer yet, the start button names the download, for example “Download 5.3 GB, then edit”.</div></li>
+          <li><span class="pd-step-num">4</span><div><strong>Press Edit selected.</strong> While it runs, the canvas and the status bar name the phase (checking the model files, loading, reading the photo, reading your instruction, the sampling steps, finishing the image in parts, saving) with an overall percentage. The result is a new PNG named like <code>photo_localsr_edit_1a2b3c4d.png</code>, shown in the comparison.</div></li>
+        </ol>
+        <p><strong>Advanced</strong> holds the edit size, the step count, the seed, the output folder and the GPU. Sizes above what your computer can hold are disabled, and the photo is scaled down to the chosen longest edge before editing. Each model has its own step count (40 for Qwen Image Edit, 4 for FLUX.2 klein and Mage-Flow-Edit-Turbo); Steps overrides it for the chosen model only. Lower quantisations of a model can reduce edit fidelity.</p>
+      </section>
+
+      <section id="models" class="pd-section">
+        <h2>Which edit model to use</h2>
+        <p>The library has three families. On a 16 GB Mac, take FLUX.2 klein 4B. Qwen Image Edit 2511 needs 24 GB or more on a Mac.</p>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>Model</th><th>Sizes</th><th class="k-n">Steps</th><th>Licence</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FLUX.2 klein 4B</th><td>Q4_0, Q8_0</td><td class="k-n">4</td><td>Apache-2.0</td><td>Black Forest Labs’ distilled four-step editor. The default for 16 GB computers, and the one LocalSR falls back to when Qwen does not fit.</td></tr>
+            <tr><th scope="row">Mage-Flow-Edit-Turbo</th><td>Q6_K</td><td class="k-n">4</td><td>MIT</td><td>A four-step 4B editor from Microsoft Mage. An optional choice for 16 GB Macs and 8 GB GPUs, never chosen automatically. On a Mac it runs on the CPU, because the Metal backend produces an all-white image for its diffusion transformer.</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q2_K to Q8_0 (six sizes)</td><td class="k-n">40</td><td>Apache-2.0</td><td>A 20B editor. Q2_K is never the automatic choice.</td></tr>
+          </tbody>
+        </table></div>
+        <p>On a Mac, the first time you choose Edit, LocalSR picks the best bundle whose estimated peak stays within 35 % of the unified memory, so macOS and your other apps keep the rest. That gives FLUX.2 klein Q4_0 on 16 GB, Q8_0 on 24 to 32 GB, then Qwen Q3_K_S (36 GB), Q4_K_M (48 GB), Q6_K (64 GB) and Q8_0 (96 GB). A dedicated GPU starts with the largest Qwen bundle its memory holds. A saved choice is kept as long as it fits. If nothing fits, the smallest bundle is shown with the reason it cannot start.</p>
+      </section>
+
+      <section id="memory" class="pd-section">
+        <h2>How much memory an edit needs</h2>
+        <p>These are starting profiles, not measured fit guarantees: free memory, the image size and your other apps decide whether a job starts. Mac memory is unified memory; GPU memory is the memory of a separate graphics card, and the text encoders then run from system RAM.</p>
+        <div class="k-table-wrap"><table class="k-table">
+          <thead><tr><th>Model</th><th>Size</th><th class="k-n">Download</th><th class="k-n">Mac memory</th><th class="k-n">GPU memory</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FLUX.2 klein 4B</th><td>Q4_0</td><td class="k-n">4.9 GiB</td><td class="k-n">16 GiB</td><td class="k-n">8 GiB</td></tr>
+            <tr><th scope="row">FLUX.2 klein 4B</th><td>Q8_0</td><td class="k-n">8.3 GiB</td><td class="k-n">16 GiB</td><td class="k-n">8 GiB</td></tr>
+            <tr><th scope="row">Mage-Flow-Edit-Turbo</th><td>Q6_K</td><td class="k-n">6.2 GiB</td><td class="k-n">16 GiB</td><td class="k-n">8 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q2_K</td><td class="k-n">10.8 GiB</td><td class="k-n">24 GiB</td><td class="k-n">8 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q3_K_S</td><td class="k-n">14.0 GiB</td><td class="k-n">24 GiB</td><td class="k-n">12 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q4_K_M</td><td class="k-n">17.7 GiB</td><td class="k-n">32 GiB</td><td class="k-n">16 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q5_K_M</td><td class="k-n">19.4 GiB</td><td class="k-n">32 GiB</td><td class="k-n">20 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q6_K</td><td class="k-n">21.1 GiB</td><td class="k-n">36 GiB</td><td class="k-n">20 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q8_0</td><td class="k-n">25.7 GiB</td><td class="k-n">48 GiB</td><td class="k-n">24 GiB</td></tr>
+          </tbody>
+        </table></div>
+        <p class="k-meta">Source: the app’s Edit documentation, capacity profiles. GiB is 1024³ bytes. Download is the size of the whole bundle: transformer, text encoder, vision projection and VAE.</p>
+        <p>The largest edit size the app starts with grows with memory: 512 px below 36 GiB of unified memory, 768 px below 48 GiB, 1024 px above; on a graphics card 512 px below 12 GiB and 768 px below 16 GiB. The app always starts at 512 px, even on larger hardware. Below 16 GiB the app shows the smallest bundle and says why it cannot start.</p>
+        <h3>The memory guard</h3>
+        <p>Before an edit starts, LocalSR releases cached restoration models and checks that enough memory is free. While it runs, a small supervisor checks free memory, memory pressure, swap and the editing process every 250 ms, and it stops the edit when memory runs short. The message begins “Editing stopped to protect system memory” and names the reason. On a Mac some swapping is normal, so an edit stops only on critical pressure, when swap grows by more than the larger of 4 GiB and half of the memory, or when the system volume is nearly full while the Mac swaps to it. Next to a graphics card it stops when free host memory falls below the reserve, when swap grows by more than 512 MiB, or when memory pressure reaches warning.</p>
+      </section>
+
+      <section id="where" class="pd-section">
+        <h2>Which computers can run Edit</h2>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>System</th><th>Edition</th><th>Runs on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mac</th><td>The one DMG, Apple Silicon</td><td>Metal. Mage-Flow-Edit-Turbo runs on the CPU.</td></tr>
+            <tr><th scope="row">Windows</th><td>CUDA edition</td><td>The native CUDA runtime.</td></tr>
+            <tr><th scope="row">Linux</th><td>CUDA and ROCm editions</td><td>The native Vulkan runtime, which needs a working Vulkan driver on the selected GPU.</td></tr>
+            <tr><th scope="row">Windows, Linux</th><td>CPU and DirectML editions</td><td>Edit is not offered.</td></tr>
+          </tbody>
+        </table></div>
+        <p>With several graphics cards, LocalSR matches Vulkan cards by name. When two identical cards would be ambiguous, it refuses to start, so that it never checks one card and loads another. Show only one card to Vulkan with <code>GGML_VK_VISIBLE_DEVICES</code> in that case.</p>
+      </section>
+
+      <section id="times" class="pd-section">
+        <h2>How long an edit takes</h2>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>Machine</th><th>Model and size</th><th class="k-n">Time</th><th>Memory</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MacBook Pro, M1 Pro, 16 GB, other apps open<small>8 October 2026</small></th><td>FLUX.2 klein 4B Q4_0, 512 × 352 px</td><td class="k-n">about 130 s</td><td>2.6 GiB footprint, no swap</td></tr>
+            <tr><th scope="row">MacBook Pro, M1 Pro, 16 GB<small>22 November 2026</small></th><td>Mage-Flow-Edit-Turbo Q6_K, 512 × 288 px, on the CPU</td><td class="k-n">95.9 s</td><td>0.44 GiB footprint</td></tr>
+            <tr><th scope="row">Linux PC, AMD Radeon VII<small>from <a href="../../about-the-image/#hero-film">About the examples</a></small></th><td>Qwen Image Edit 2511, 1024 × 512 px, 40 steps</td><td class="k-n">about 22 min</td><td>not recorded</td></tr>
+            <tr><th scope="row">PC with an NVIDIA CUDA card<small>a user’s report, issue #194</small></th><td>not stated</td><td class="k-n">about 4 min, then under 1 min</td><td>not recorded</td></tr>
+          </tbody>
+        </table></div>
+        <p class="k-meta">The first two rows are LocalSR’s own measurements (Edit documentation, “Memory and lifecycle”). The 4 minutes and the under 1 minute come from the user who opened #194: the second figure is with all CPU threads and the VAE on the GPU, set by hand. Since 0.6.2 the editing engine uses all CPU threads; a user measured that at about twice as fast on a CUDA PC.</p>
+        <p>Apart from the two measured runs, the memory figures in the capacity table are calculated, not measured. Every timing on this page names its machine, and an edit on your computer can differ with the model, the size, your free memory and your other apps.</p>
+      </section>
+
+      <section id="own" class="pd-section">
+        <h2>Use your own edit model</h2>
+        <p>At the end of the <em>Edit with a prompt</em> list in the model library, <strong>Use your own edit model…</strong> lets you pick local model files without copying or downloading anything.</p>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div><strong>Choose the family:</strong> Qwen Image Edit 2511, Qwen Image 2.1, FLUX.2 klein or Mage-Flow-Edit-Turbo, the families the bundled stable-diffusion.cpp runtime supports. GGUF diffusion headers are detected when available.</div></li>
+          <li><span class="pd-step-num">2</span><div><strong>Pick the component files</strong> the family uses: the diffusion model, the text encoder, the vision projector (Qwen and Mage-Flow families) and the VAE.</div></li>
+          <li><span class="pd-step-num">3</span><div><strong>Save.</strong> Before saving, LocalSR runs a quick metadata check and refuses incompatible or unreadable files.</div></li>
+        </ol>
+        <p>Steps and guidance default per family: 40 steps and CFG 2.5 for Qwen Image Edit 2511, 40 steps and CFG 6.0 for Qwen Image 2.1, and 4 steps and CFG 1.0 for FLUX.2 klein and Mage-Flow-Edit-Turbo. The memory guard estimates the peak from the real sizes of your files. Paths and file names of your own files are left out of diagnostic summaries and redacted from crash reports. If a custom edit model uses a downloaded component, LocalSR updates its path when you move the model folder; your other files stay where you put them. You are responsible for the licence of any model files you supply. This is how to use Qwen Image 2.1, which LocalSR does not offer itself.</p>
+      </section>
+
+      <section id="problems" class="pd-section">
+        <h2>Problems and what to do</h2>
+        <p>Other problems, such as slow processing or a model that will not load, are on <a href="../../help/#troubleshooting">Help</a>. If yours is not listed, open an issue on <a href="https://github.com/HerRei/local-upscale/issues">GitHub</a> with <strong>Copy diagnostics</strong>.</p>
+
+        <div class="gd-case">
+          <h3>Edit stops with “Editing stopped to protect system memory”</h3>
+          <p class="gd-status">The memory guard, working as intended.</p>
+          <dl class="k-ledger">
+            <div><dt>You see</dt><dd>The job ends with a message that names the reason, for example that memory was left or that the Mac swapped too much.</dd></div>
+            <div><dt>Why</dt><dd>The guard stops an edit before it can push the whole computer into swap. <a href="#memory">How it decides</a></dd></div>
+            <div><dt>What to do</dt><dd>Close other apps and retry. Choose a smaller model or a smaller edit size under Advanced. If the message says the system volume is nearly full, free up disk space.</dd></div>
+          </dl>
+        </div>
+
+        <div class="gd-case">
+          <h3>Edit is missing, or says it cannot start</h3>
+          <dl class="k-ledger">
+            <div><dt>You see</dt><dd>No Edit task, or the model row shows the smallest bundle with a reason.</dd></div>
+            <div><dt>Why</dt><dd>The CPU and DirectML editions do not offer Edit. Below 16 GiB of memory no edit model starts.</dd></div>
+            <div><dt>What to do</dt><dd>On Windows or Linux, check the engine under <strong>Advanced → Engine</strong>: Edit is offered with the CUDA engine on Windows and with the CUDA and ROCm engines on Linux. See <a href="#where">which computers can run Edit</a> and <a href="../../compatibility/">System requirements</a>.</dd></div>
+          </dl>
+        </div>
+
+        <div class="gd-case">
+          <h3>Every edit fails after 10 seconds on Windows</h3>
+          <p class="gd-status"><span class="k-tag">Fixed in 0.5.2</span>Issue #160</p>
+          <dl class="k-ledger">
+            <div><dt>You see</dt><dd>Edit fails each time, and the message says a command with <code>--edit-probe</code> and <code>sd-cli.exe</code> timed out after 10 seconds.</dd></div>
+            <div><dt>Why</dt><dd>The check of the editing program inherited the connection between the app and its engine, which Windows blocks while the engine waits on it, so the check never finished.</dd></div>
+            <div><dt>What to do</dt><dd>Update to 0.5.2 or newer. Programs LocalSR starts no longer inherit that connection.</dd></div>
+          </dl>
+        </div>
+
+        <div class="gd-case">
+          <h3>“The Vulkan runtime cannot uniquely identify the selected GPU”</h3>
+          <p class="gd-status"><span class="k-tag">Fixed in 0.6.1</span>Issue #131 · Linux, AMD laptops</p>
+          <dl class="k-ledger">
+            <div><dt>You see</dt><dd>Edit stops before a model is loaded with that message.</dd></div>
+            <div><dt>Why</dt><dd>PyTorch and the graphics driver named the same GPU differently, for example “AMD Radeon Graphics” and “AMD Radeon 780M”.</dd></div>
+            <div><dt>What to do</dt><dd>Update to 0.6.1 or newer. LocalSR then uses the only GPU of the same make in that case and follows <code>GGML_VK_VISIBLE_DEVICES</code>. It still refuses a different card. If several identical cards are installed, expose one:
+              <div class="pd-code">
+                <div class="pd-code-head"><span>Linux</span><button type="button" class="pd-copy" data-copy-target="edit-vk">Copy</button></div>
+                <pre><code id="edit-vk">GGML_VK_VISIBLE_DEVICES=0 ./LocalSR-*.AppImage</code></pre>
+              </div></dd></div>
+          </dl>
+        </div>
+
+        <div class="gd-case">
+          <h3>An edit takes minutes on an NVIDIA card</h3>
+          <p class="gd-status"><span class="k-tag">Partly fixed in 0.6.2</span>Issue #194 is open</p>
+          <dl class="k-ledger">
+            <div><dt>You see</dt><dd>An edit takes about four minutes where it could take under one. The user who reported this measured both.</dd></div>
+            <div><dt>Why</dt><dd>Until 0.6.1, LocalSR started the editing engine with only 2 CPU threads, a setting meant for Macs with little memory.</dd></div>
+            <div><dt>What to do</dt><dd>Update to 0.6.2 or newer, which uses all threads. The released app has no setting for the editing command line, the thread count or where the VAE runs; the request for one is issue #194. <span class="gd-held" data-feature="edit-070-placement" data-state="held" data-hold="In 0.7.0, not released yet" hidden>In 0.7 the text encoder and the VAE go to the GPU when they fit, and the Expert controls set them by hand.</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="gd-case">
+          <h3>Edit a whole folder, or save an instruction as a recipe</h3>
+          <p class="gd-status"><span class="k-tag">Not available</span>Feature request #199 is open</p>
+          <dl class="k-ledger">
+            <div><dt>You see</dt><dd>Edit works on the selected image only, and batches are not supported yet. Issue #199 asks for saving the prompt as a recipe and applying it to a folder.</dd></div>
+            <div><dt>What to do</dt><dd>Edit one image at a time.</dd></div>
+          </dl>
+        </div>
+
+        <div class="gd-case gd-held" data-feature="edit-070-swap" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+          <h3>Edit stops with “the system swapped 0.5 GiB” on Linux or Windows</h3>
+          <dl class="k-ledger">
+            <div><dt>You see</dt><dd>An edit stops although plenty of memory is free.</dd></div>
+            <div><dt>Why</dt><dd>The guard counted a small amount of swap as a reason to stop. On Linux, swap on compressed memory (zram) and cold pages moved to swap long before memory runs short are normal.</dd></div>
+            <div><dt>What to do</dt><dd>In 0.7 the guard counts swap only while memory is tight, and on Linux it stops an edit that is thrashing. On a Linux PC with 8 GB of zram, the same edit that was stopped finished in 27 s on a rerun.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="licences" class="pd-section">
+        <h2>Licences of the edit models</h2>
+        <div class="k-table-wrap"><table class="k-table gd-wrap">
+          <thead><tr><th>Model</th><th>Licence</th><th>Where the files come from</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td>Apache-2.0</td><td>Qwen. GGUF quantisations by Unsloth, with the Qwen2.5-VL text and vision encoders and the Qwen Image VAE.</td></tr>
+            <tr><th scope="row">FLUX.2 klein 4B</th><td>Apache-2.0</td><td>Black Forest Labs. GGUF quantisations by leejet, the Qwen3-4B text encoder (Qwen, Apache-2.0) and the FLUX.2 autoencoder as published by Comfy-Org (Apache-2.0).</td></tr>
+            <tr><th scope="row">Mage-Flow-Edit-Turbo</th><td>MIT</td><td>Microsoft Mage. The original repositories are not publicly accessible, so LocalSR pins the public MIT repack by Comfy-Org (VAE) and johnsor’s Q6_K GGUF (MIT), with the Qwen3-VL-4B-Instruct encoders (Apache-2.0).</td></tr>
+            <tr><th scope="row">Qwen Image 2.1</th><td>Qwen Research License</td><td>Not offered: the licence allows research and evaluation only. You can supply your own files.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Edit models are optional downloads, verified before installation and checked again before editing, and never included in the installers. Every component has a pinned upstream revision, an exact size and a SHA-256 digest. For the other models and for what you may do with the pictures you make, see <a href="../../models/">Models</a>.</p>
+      </section>
+    </div>
+  </div>
 <!-- chrome:next:start -->
 <nav class="pn" aria-label="Next"><span class="pn-label">Next</span><div class="pn-grid"><a class="pn-card" href="../../guide/"><span class="pn-title">User guide</span><span class="pn-desc">From the first photo on.</span></a><a class="pn-card" href="../../models/"><span class="pn-title">Models</span><span class="pn-desc">The edit models and their licences.</span></a><a class="pn-card" href="../../help/#troubleshooting"><span class="pn-title">Troubleshooting</span><span class="pn-desc">When something goes wrong.</span></a></div></nav>
 <!-- chrome:next:end -->
