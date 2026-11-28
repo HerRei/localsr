@@ -602,32 +602,6 @@
    "run": "LocalSR 0.5.0's Linux edit runtime (stable-diffusion.cpp, Vulkan) with LocalSR's own arguments, 40 steps, on a Linux PC (AMD Radeon VII), 1309 s, 2026-11-28; upscale: LocalSR 0.7.0 development build (localsr process) on a Linux PC, AMD Radeon VII (ROCm), 2026-11-28"
   },
   {
-   "file": "app-070-dark.webp",
-   "role": "screenshot",
-   "sha256": "52826dfb93d24b5de1c36d6f69d988ede853eec9d9e16b1795edd45117fc14b1",
-   "pixels": [
-    2880,
-    1800
-   ],
-   "subject": "The LocalSR 0.7.0 candidate window, dark appearance",
-   "photo": "Hermes Reisner (the fox frame shown in the window)",
-   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: frame 1 of Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22, cropped to 1600 × 1067.",
-   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness stand-in, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the fox frame in place of the harness picture. Noise and Colour were ticked by clicking. Dark appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
-  },
-  {
-   "file": "app-070-light.webp",
-   "role": "screenshot",
-   "sha256": "8b5b49eb399c45b83f1d86e220a58d5b223ead858be223032fc7fdf46dba7085",
-   "pixels": [
-    2880,
-    1800
-   ],
-   "subject": "The LocalSR 0.7.0 candidate window, light appearance",
-   "photo": "Hermes Reisner (the fox frame shown in the window)",
-   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: frame 1 of Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22, cropped to 1600 × 1067.",
-   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness stand-in, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the fox frame in place of the harness picture. Noise and Colour were ticked by clicking. Light appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
-  },
-  {
    "file": "wall-bridge-input.jpg",
    "role": "input",
    "subject": "Woljeonggyo bridge at night, Gyeongju",
@@ -655,6 +629,84 @@
     2160,
     1440
    ]
+  },
+  {
+   "file": "app-070-dark.webp",
+   "role": "screenshot",
+   "sha256": "02ead4301b32835d292ff87e0100a2f26270b74f5f1963b7e3143e75533622fd",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise and Colour ticked; the plan line reads Noise → Colour → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Dark appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "app-070-dark-0.webp",
+   "role": "screenshot",
+   "sha256": "015915d3e445bc8971dc33f8daf28f5a3cd1f4cea0c53807b649a53ae001a0ba",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: nothing ticked; the plan line reads Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Dark appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "app-070-dark-1.webp",
+   "role": "screenshot",
+   "sha256": "e9fd2b627d5a9c02a3dae08595f9df2b21ee5f40082aa6ccb0fa873371573541",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise ticked; the plan line reads Noise → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Dark appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "app-070-light.webp",
+   "role": "screenshot",
+   "sha256": "8bdfe9d84b20c596bd57b87fac3d2c863107cf3609287d8fc22a34562192f040",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, light appearance: Noise and Colour ticked; the plan line reads Noise → Colour → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Light appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "app-070-light-0.webp",
+   "role": "screenshot",
+   "sha256": "cae1e3bfa62fcc426efeb15deccdcbef40f8329ec7b7207f0be3169d14ad2f92",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, light appearance: nothing ticked; the plan line reads Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Light appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "app-070-light-1.webp",
+   "role": "screenshot",
+   "sha256": "e039a3fe54d11cea170471c145262bd30b7fbd971b2a692aba35a7458da690b6",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, light appearance: Noise ticked; the plan line reads Noise → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Light appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
   }
  ]
 }
