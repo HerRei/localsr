@@ -12,20 +12,20 @@
 <header class="ph">
   <div class="wrap ph-row">
     <a class="ph-brand" href="../" aria-label="LocalSR home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg><span>LocalSR</span></a>
-    <nav class="ph-nav" aria-label="Main"><a href="../">Desktop app</a><a href="../phone/">Mobile app</a><a href="../models/">Models</a><a href="../guide/" aria-current="page">Guide</a><a href="../help/">Help</a></nav>
+    <nav class="ph-nav" aria-label="Main"><a href="../">Overview</a><a href="../models/">Models</a><a href="../guide/" aria-current="page">Docs</a><a href="../help/">Help</a><a href="../phone/">Mobile app</a></nav>
     <div class="ph-end">
       <a class="ph-quiet" href="https://github.com/HerRei/local-upscale">GitHub</a>
       <button type="button" class="ph-theme" data-theme-toggle aria-label="Switch between light and dark" hidden><svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
       <a class="ph-dl" href="../download/">Download</a>
-      <details class="ph-menu"><summary>Menu</summary><nav aria-label="Main, small screens"><a href="../">Desktop app</a><a href="../phone/">Mobile app</a><a href="../models/">Models</a><a href="../guide/" aria-current="page">Guide</a><a href="../help/">Help</a><a href="../download/">Download</a><a href="../demo/">Try it in your browser</a><a href="../compatibility/">Compatibility</a><a href="../release-notes/">Release notes</a><a href="https://github.com/HerRei/local-upscale">GitHub</a></nav></details>
+      <details class="ph-menu"><summary>Menu</summary><nav aria-label="Main, small screens"><a href="../">Overview</a><a href="../models/">Models</a><a href="../guide/" aria-current="page">Docs</a><a href="../help/">Help</a><a href="../phone/">Mobile app</a><a href="../download/">Download</a><a href="../compatibility/">System requirements</a><a href="../release-notes/">Release notes</a><a href="../demo/">Try it in your browser</a><a href="../privacy/">Privacy</a><a href="https://github.com/HerRei/local-upscale">GitHub</a></nav></details>
     </div>
   </div>
 </header>
 <!-- chrome:header:end -->
 <main id="main" class="wrap pd-main">
   <header class="pd-head">
-    <p class="pd-eyebrow">User guide · LocalSR 0.6 · 24 November 2026</p>
-    <h1>From first photo to finished result</h1>
+    <p class="pd-eyebrow">LocalSR 0.6 · 24 November 2026</p>
+    <h1>User guide</h1>
     <p class="pd-lead">Everything you need to get good results from LocalSR, in the order you will need it. Reading the first three sections takes about five minutes.</p>
   </header>
 
@@ -101,7 +101,7 @@
 
       <section id="edit" class="pd-section">
         <h2>Edit with a prompt</h2>
-        <p><strong>Edit</strong> (new in 0.1.4, experimental, Mac only) changes a photo from a sentence you write. It uses a local image-editing model, so nothing is uploaded.</p>
+        <p><strong>Edit</strong> (experimental; on Macs with Apple Silicon and on computers with a CUDA or ROCm graphics card) changes a photo from a sentence you write. It uses a local image-editing model, so nothing is uploaded.</p>
         <ol class="pd-steps">
           <li><span class="pd-step-num">1</span><div><strong>Select one image</strong> and choose <strong>Edit</strong> under Enhance.</div></li>
           <li><span class="pd-step-num">2</span><div><strong>Write what should change</strong> in the text field, for example “make it a snowy winter day” or “remove the person on the left”.</div></li>
@@ -138,7 +138,7 @@
 
       <section id="models" class="pd-section">
         <h2>Models, presets and recipes</h2>
-        <p><strong>View → Models…</strong> (<kbd>⇧⌘M</kbd>, or <kbd>Ctrl+Shift+M</kbd> on Windows and Linux), or <strong>Change…</strong> under Model, opens the library. It lists every model with what it is good at, its size, author, license and source. Download or remove models there, or pin a model to the Quick or Best preset for a task. The <a href="../models/">model guide</a> explains each model in plain words.</p>
+        <p><strong>View → Models…</strong> (<kbd>⇧⌘M</kbd>, or <kbd>Ctrl+Shift+M</kbd> on Windows and Linux), or <strong>Change…</strong> under Model, opens the library. It lists every model with what it is good at, its size, author, license and source. Download or remove models there, or pin a model to the Quick or Best preset for a task. The <a href="../models/">models page</a> explains each model in plain words.</p>
         <p>If you often use the same setup, press <strong>Save as recipe…</strong> next to Quality. Recipes appear next to Quick and Best and in the <strong>Presets</strong> menu.</p>
         <p>You can also use your own model: in the library, under <strong>Your own file</strong>, choose a checkpoint. <code>.safetensors</code> files are strongly recommended. <a href="../help/#custom-model">Watch the walkthrough video</a>. The two optional HAT face models are only available as copies you supply yourself, because their rights are unresolved.</p>
       </section>
@@ -181,15 +181,8 @@
 
       <section id="troubleshooting" class="pd-section">
         <h2>Troubleshooting</h2>
-        <ul>
-          <li><strong>Open or Reveal is missing.</strong> Select an item in the Media list that has finished. The buttons belong to the selected item.</li>
-          <li><strong>It is slow.</strong> On a Mac, check that <strong>Hardware</strong> is the Neural Engine or the Apple GPU; on Windows and Linux the standard download uses the CPU, and a GPU edition is faster on a supported graphics card, try <strong>Quick</strong>, use a smaller output scale, and close other heavy apps. <strong>View → Performance and Diagnostics…</strong> runs a short benchmark to compare the GPU and CPU on your Mac.</li>
-          <li><strong>It stopped with a memory error.</strong> Turn on <strong>Safe memory mode</strong> or choose a smaller model. Very large images and 4× video need a lot of memory.</li>
-          <li><strong>A video will not open.</strong> The format probably needs FFmpeg; follow the install command LocalSR shows. If it still fails, report the format.</li>
-          <li><strong>The result looks plastic or invents wrong detail.</strong> Try another model or Photo instead of Illustration, and turn off fixes you do not need. Some damage cannot be recovered.</li>
-          <li><strong>The app says the model does not fit.</strong> LocalSR compares the model with your free memory; pick a smaller model or close other apps.</li>
-        </ul>
-        <p>Still stuck? <strong>Copy diagnostics</strong> in <strong>View → Performance and Diagnostics…</strong> copies a hardware and app summary without file names or media. Paste it into a report on <a href="https://github.com/HerRei/local-upscale/issues">GitHub Issues</a>, or email it; the <a href="../support/">support page</a> says what else helps.</p>
+        <p>The list of common problems and their fixes is on the <a href="../help/#troubleshooting">Help page</a>: missing buttons, slow processing, memory errors, videos that will not open, results that look wrong, and models that do not fit or do not load.</p>
+        <p>Still stuck? <strong>Copy diagnostics</strong> in <strong>View → Performance and Diagnostics…</strong> copies a hardware and app summary without file names or media. Paste it into a report on <a href="https://github.com/HerRei/local-upscale/issues">GitHub Issues</a>, or email it; the <a href="../help/#support">Help page</a> says what else helps.</p>
       </section>
 
       <nav class="pd-next" aria-label="Next pages">
@@ -218,7 +211,7 @@
   <div class="wrap">
     <div class="pf-grid">
       <div class="pf-brand"><span class="ph-brand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg><span>LocalSR</span></span><p>Image and video restoration, on your computer.</p></div>
-      <nav class="pf-col" aria-label="Get LocalSR"><span class="pf-h">Get LocalSR</span><a href="../download/">Download</a><a href="../phone/">Mobile app</a><a href="../demo/">Try it in your browser</a><a href="../release-notes/">Release notes</a><a href="../SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a></nav><nav class="pf-col" aria-label="Docs"><span class="pf-h">Docs</span><a href="../help/">Help</a><a href="../guide/" aria-current="page">User guide</a><a href="../models/">Models</a><a href="../models/which/">Which model for which photo</a><a href="../compatibility/">Compatibility</a><a href="../help/#custom-model">Add your own model</a><a href="../compare/">LocalSR vs Upscayl</a></nav><nav class="pf-col" aria-label="About"><span class="pf-h">About</span><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../press/">Press</a><a href="../about-the-image/">About the examples</a></nav>
+      <nav class="pf-col" aria-label="Product"><span class="pf-h">Product</span><a href="../">Overview</a><a href="../download/">Download</a><a href="../phone/">Mobile app</a><a href="../demo/">Try it in your browser</a><a href="../compatibility/">System requirements</a><a href="../release-notes/">Release notes</a></nav><nav class="pf-col" aria-label="Docs"><span class="pf-h">Docs</span><a href="../guide/" aria-current="page">User guide</a><a href="../models/">Models</a><a href="../models/which/">Choose a model</a><a href="../help/#custom-model">Add your own model</a><a href="../about-the-image/">About the examples</a></nav><nav class="pf-col" aria-label="Help"><span class="pf-h">Help</span><a href="../help/#troubleshooting">Troubleshooting</a><a href="../help/#support">Report a problem</a><a href="../download/#verify">Verify a download</a><a href="../compare/">LocalSR vs Upscayl</a></nav><nav class="pf-col" aria-label="Project"><span class="pf-h">Project</span><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms and licence</a><a href="../press/">Press</a></nav>
     </div>
     <div class="pf-bottom"><span>LocalSR · MIT licence</span><span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span></div>
   </div>

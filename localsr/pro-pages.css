@@ -81,3 +81,15 @@ h1, h2, h3, h4{ font-weight:550; letter-spacing:-0.012em; color:var(--text); }
 [data-state="held"][hidden]{ display:none !important; }
 .held-shown{ position:relative; outline:1.5px dashed var(--border-strong); outline-offset:6px; border-radius:10px; }
 .held-shown::before{ content:"Held · " attr(data-hold); display:block; width:max-content; max-width:100%; margin-bottom:10px; padding:2px 8px; border-radius:999px; background:var(--text); color:var(--base); font-family:var(--mono); font-size:11.5px; }
+
+/* "Next" row at the end of a page (written by tools/apply_chrome.py) */
+.pn{ margin-top:72px; padding-top:28px; border-top:1px solid var(--border); display:grid; grid-template-columns:minmax(0, 1fr); gap:16px; }
+.pn-label{ font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--tertiary); }
+.pn-grid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
+.pn-card{ display:flex; flex-direction:column; gap:4px; padding:16px 18px; border:1px solid var(--border); border-radius:14px; background:var(--chrome); text-decoration:none; transition:border-color 150ms ease, background-color 150ms ease; }
+.pn-card:hover{ border-color:var(--border-strong); background:var(--hover); }
+.pn-title{ color:var(--text); font-weight:550; font-size:16px; }
+.pn-title::after{ content:" →"; color:var(--tertiary); }
+.pn-desc{ color:var(--secondary); font-size:14.5px; line-height:1.4; }
+.ph-dl[aria-current="page"]{ box-shadow:0 0 0 2px var(--base), 0 0 0 3px var(--text); }
+@media (max-width:760px){ .pn-grid{ grid-template-columns:minmax(0, 1fr); } }

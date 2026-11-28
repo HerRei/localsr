@@ -351,3 +351,29 @@
     try { init(); } catch {}
   }
 })();
+
+// The header stays at the top. Over the hero film it is transparent with light text; below the film it takes
+// the page's own colours. The small-screen menu closes on Escape and on a click outside it.
+(() => {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  const bar = document.querySelector('[data-hdr]');
+  if (!bar) return;
+  const film = document.querySelector('.film');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const past = film ? film.getBoundingClientRect().bottom < bar.offsetHeight + 8 : true;
+    bar.classList.toggle('over-film', !past);
+    bar.classList.toggle('is-stuck', past);
+    bar.classList.toggle('is-scrolled', scrollY > 24);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+  const menu = bar.querySelector('details.hdr-menu');
+  if (menu) {
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  }
+})();

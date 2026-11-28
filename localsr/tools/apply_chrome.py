@@ -15,15 +15,38 @@ LOGO = ('<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><pat
 MOON = '<svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 SUN = '<svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
 GITHUB = "https://github.com/HerRei/local-upscale"
-NAV = [("", "Desktop app"), ("phone/", "Mobile app"), ("models/", "Models"), ("guide/", "Guide"), ("help/", "Help")]
-MORE = [("download/", "Download"), ("demo/", "Try it in your browser"), ("compatibility/", "Compatibility"), ("release-notes/", "Release notes")]
+# One name per page. These lists are the only place a navigation label is written.
+NAV = [("", "Overview"), ("models/", "Models"), ("guide/", "Docs"), ("help/", "Help"), ("phone/", "Mobile app")]
+MORE = [("download/", "Download"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes"), ("demo/", "Try it in your browser"), ("privacy/", "Privacy")]
 FOOT = [
-    ("Get LocalSR", [("download/", "Download"), ("phone/", "Mobile app"), ("demo/", "Try it in your browser"), ("release-notes/", "Release notes"), ("SHA256SUMS", "Checksums"), (GITHUB, "Source on GitHub")]),
-    ("Docs", [("help/", "Help"), ("guide/", "User guide"), ("models/", "Models"), ("models/which/", "Which model for which photo"), ("compatibility/", "Compatibility"), ("help/#custom-model", "Add your own model"), ("compare/", "LocalSR vs Upscayl")]),
-    ("About", [("support/", "Support"), ("privacy/", "Privacy"), ("terms/", "Terms"), ("press/", "Press"), ("about-the-image/", "About the examples")]),
+    ("Product", [("", "Overview"), ("download/", "Download"), ("phone/", "Mobile app"), ("demo/", "Try it in your browser"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes")]),
+    ("Docs", [("guide/", "User guide"), ("models/", "Models"), ("models/which/", "Choose a model"), ("help/#custom-model", "Add your own model"), ("about-the-image/", "About the examples")]),
+    ("Help", [("help/#troubleshooting", "Troubleshooting"), ("help/#support", "Report a problem"), ("download/#verify", "Verify a download"), ("compare/", "LocalSR vs Upscayl")]),
+    ("Project", [(GITHUB, "Source on GitHub"), ("privacy/", "Privacy"), ("terms/", "Terms and licence"), ("press/", "Press")]),
 ]
+# Which header item is marked on a page that is not itself in the header.
+PARENT = {"models/which/": "models/", "models/guide/": "models/", "compatibility/": "guide/", "release-notes/": "guide/",
+          "whats-new/": "guide/", "whats-new/0.4/": "guide/", "support/": "help/", "demo/": "", "compare/": "", "about-the-image/": ""}
 # Which extra stylesheet a page loads on top of pro-pages.css.
 GROUP = {"download": "product", "models": "product", "compare": "product", "phone": "product", "demo": "product"}
+# Where a page sends the reader next, for pages that do not end with their own "Next" row.
+NEXT = {
+    "download/": [("guide/#first-image", "Your first image", "The user guide, from the first photo on."), ("compatibility/", "System requirements", "Graphics cards, engines and fixes."), ("release-notes/", "Release notes", "What changed in each version.")],
+    "models/": [("models/which/", "Choose a model", "Measured results by kind of damage."), ("help/#custom-model", "Add your own model", "Load a model file from disk."), ("guide/", "User guide", "How to use the app.")],
+    "models/which/": [("models/", "Models", "What each model does, and its licence."), ("help/#custom-model", "Add your own model", "Load a model file from disk."), ("download/", "Download", "Get LocalSR.")],
+    "compare/": [("download/", "Download", "Get LocalSR."), ("models/which/", "Choose a model", "Measured results by kind of damage."), ("about-the-image/", "About the examples", "Where every picture comes from.")],
+    "phone/": [("", "LocalSR for desktop", "The full app for macOS, Windows and Linux."), ("privacy/", "Privacy", "What leaves your device."), ("help/", "Help", "Problems and bug reports.")],
+    "privacy/": [("guide/#updates", "Updates and privacy settings", "Where the switches are in the app."), ("terms/", "Terms and licence", "What you may do with LocalSR."), ("download/", "Download", "Get LocalSR.")],
+    "terms/": [("models/#licenses", "Model licences", "Each model keeps its own licence."), ("privacy/", "Privacy", "What leaves your computer."), ("download/", "Download", "Get LocalSR.")],
+    "press/": [("download/", "Download", "The current version for all three systems."), ("about-the-image/", "About the examples", "Where every picture comes from."), ("phone/", "Mobile app", "LocalSR on iPhone and Android.")],
+}
+
+
+def current(here):
+    """The header item to mark: the page itself, or its parent."""
+    if here in PARENT:
+        return PARENT[here]
+    return here.split("/")[0] + "/" if here else ""
 
 
 def link(up, here, path, label, cls=""):
@@ -32,14 +55,48 @@ def link(up, here, path, label, cls=""):
     return f'<a{(" class=" + chr(34) + cls + chr(34)) if cls else ""} href="{href or "./"}"{current}>{label}</a>'
 
 
+def nav_link(up, top, path, label, cls=""):
+    """A header link; the home item is current only on the pages that belong to it."""
+    href = (up + path) or "./"
+    mark = ' aria-current="page"' if top is not None and path == top else ""
+    return f'<a{(" class=" + chr(34) + cls + chr(34)) if cls else ""} href="{href}"{mark}>{label}</a>'
+
+
+def next_row(up, here):
+    cards = "".join(f'<a class="pn-card" href="{(up + p) or "./"}"><span class="pn-title">{t}</span><span class="pn-desc">{d}</span></a>' for p, t, d in NEXT[here])
+    return f'<nav class="pn" aria-label="Next"><span class="pn-label">Next</span><div class="pn-grid">{cards}</div></nav>'
+
+
+def home_header():
+    nav = "".join(nav_link("", "", p, t, "nav-a") for p, t in NAV)
+    more = "".join(nav_link("", None, p, t) for p, t in NAV + MORE) + f'<a href="{GITHUB}">GitHub</a>'
+    return (f'<div class="hdr-bar over-film" data-hdr>\n  <header class="wrap hdr">\n    <a class="brand" href="./" aria-label="LocalSR home">{LOGO}<span>LocalSR</span></a>\n'
+            f'    <nav class="main-nav" aria-label="Main">{nav}</nav>\n    <div class="hdr-end">\n      <a class="nav-a gh-link" href="{GITHUB}">GitHub</a>\n'
+            f'      <button type="button" class="iconbtn" data-theme-toggle aria-label="Switch to dark appearance">{MOON}{SUN}</button>\n'
+            f'      <a class="btn btn-secondary hdr-dl" href="#download">Download</a>\n'
+            f'      <details class="hdr-menu"><summary>Menu</summary><nav aria-label="Main, small screens">{more}</nav></details>\n    </div>\n  </header>\n</div>')
+
+
+def home_footer():
+    def a(path, label):
+        href = path if path.startswith("http") else (path or "./")
+        return f'<a class="foot-a" href="{href}">{label}</a>'
+    cols = "".join(f'<nav class="foot-col" aria-label="{title}"><span class="ty-label faint">{title}</span>' + "".join(a(p, t) for p, t in items) + "</nav>" for title, items in FOOT)
+    return (f'<footer class="sf-tint foot">\n    <div class="wrap">\n      <div class="foot-grid">\n        <div style="display: flex; flex-direction: column; gap: 10px">'
+            f'<span class="brand">{LOGO}<span>LocalSR</span></span><p class="ty-small faint">Image and video restoration, on your computer.</p></div>\n        {cols}\n      </div>\n'
+            f'      <div class="foot-bottom ty-small faint num"><span>LocalSR <span data-version>v0.0.0</span> · MIT licence</span>'
+            f'<span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span></div>\n    </div>\n  </footer>')
+
+
 def header(up, here):
-    top = here.split("/")[0] + "/" if here else ""
-    nav = "".join(link(up, top, p, t) for p, t in NAV)
+    top = current(here)
+    nav = "".join(nav_link(up, top, p, t) for p, t in NAV)
+    dl_current = ' aria-current="page"' if here == "download/" else ""
     more = "".join(link(up, here, p, t) for p, t in NAV + MORE) + f'<a href="{GITHUB}">GitHub</a>'
     return (f'<header class="ph">\n  <div class="wrap ph-row">\n    <a class="ph-brand" href="{up}" aria-label="LocalSR home">{LOGO}<span>LocalSR</span></a>\n'
             f'    <nav class="ph-nav" aria-label="Main">{nav}</nav>\n    <div class="ph-end">\n      <a class="ph-quiet" href="{GITHUB}">GitHub</a>\n'
             f'      <button type="button" class="ph-theme" data-theme-toggle aria-label="Switch between light and dark" hidden>{MOON}{SUN}</button>\n'
-            f'      <a class="ph-dl" href="{up}download/">Download</a>\n'
+            f'      <a class="ph-dl" href="{up}download/"{dl_current}>Download</a>\n'
             f'      <details class="ph-menu"><summary>Menu</summary><nav aria-label="Main, small screens">{more}</nav></details>\n    </div>\n  </div>\n</header>')
 
 
@@ -82,8 +139,26 @@ def main():
         text = text.replace('<meta name="color-scheme" content="dark">', '<meta name="color-scheme" content="light dark">')
         text, has_header = put(text, "header", header(up, here), re.compile(r'<header class="site-header">.*?</header>', re.S))
         text, has_footer = put(text, "footer", footer(up, here), re.compile(r'<footer class="site-footer">.*?</footer>', re.S))
+        if here in NEXT:
+            row = block("next", next_row(up, here))
+            marked_next = re.compile(r"<!-- chrome:next:start -->.*?<!-- chrome:next:end -->", re.S)
+            if marked_next.search(text):
+                text = marked_next.sub(lambda _m: row, text, count=1)
+            else:
+                text = text.replace("</main>", row + "\n</main>", 1)
+        if not has_footer and here == "demo/":
+            text = text.replace("</body>", block("footer", footer(up, here)) + "\n</body>", 1)
+            has_footer = True
         page.write_text(text)
         done.append(f"{here}{'' if has_header else ' (no header)'}{'' if has_footer else ' (no footer)'}")
+    home = SITE / "index.html"
+    text = home.read_text()
+    version = re.search(r"<span data-version>([^<]+)</span>", text).group(1)
+    text, ok_h = put(text, "header", home_header(), re.compile(r'<header class="wrap hdr[^"]*">.*?</header>', re.S))
+    text, ok_f = put(text, "footer", home_footer().replace("v0.0.0", version), re.compile(r'<footer class="sf-tint foot">.*?</footer>', re.S))
+    assert ok_h and ok_f, "home header or footer not found"
+    home.write_text(text)
+    done.append("home")
     print(f"Frame written to {len(done)} pages: " + ", ".join(done))
 
 

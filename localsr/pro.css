@@ -191,6 +191,18 @@ body{margin:0}
   --fill-hover:rgba(255,255,255,.07); --fill-press:rgba(255,255,255,.12);
   --media-rim:rgba(255,255,255,.09); --focus:#f4f4f5;
   --accent:#f4f4f5; --accent-hover:#ffffff; --accent-press:#d9d9dc; --on-accent:#0c0c0e; --accent-text:#f4f4f5; position:relative; z-index:3; background:transparent; color:var(--text); text-shadow:0 1px 10px rgba(0,0,0,.55); }
+.site .hdr-bar{ position:sticky; top:0; z-index:var(--z-bar, 30); background:transparent; transition:background-color 200ms ease, box-shadow 200ms ease; }
+.site .hdr-bar.over-film.is-scrolled{ background:rgba(0,0,0,.6); -webkit-backdrop-filter:saturate(140%) blur(12px); backdrop-filter:saturate(140%) blur(12px); }
+.site .hdr-bar.is-stuck{ background:color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter:saturate(140%) blur(12px); backdrop-filter:saturate(140%) blur(12px); box-shadow:0 1px 0 var(--line); }
+.no-js .hdr-bar{ position:relative; }
+.main-nav .nav-a[aria-current="page"]{ color:var(--text); box-shadow:0 1px 0 var(--text); }
+.hdr-menu{ display:none; position:relative; }
+.hdr-menu summary{ list-style:none; cursor:pointer; font-size:14px; font-weight:500; color:var(--text); padding:10px 4px; }
+.hdr-menu summary::-webkit-details-marker{ display:none; }
+.hdr-menu nav{ position:absolute; right:0; top:calc(100% + 8px); min-width:230px; display:flex; flex-direction:column; padding:8px; border:1px solid var(--line-strong); border-radius:var(--r-md); background:var(--bg-raised); box-shadow:0 12px 40px rgba(0,0,0,.25); text-shadow:none; }
+.site .hdr-menu nav a{ padding:9px 12px; border-radius:8px; color:var(--text); text-decoration:none; font-size:15px; }
+.site .hdr-menu nav a:hover{ background:var(--fill-hover); }
+@media (max-width:860px){ .hdr-menu{ display:block; } }
 .hero.film-hero{ position:relative; z-index:0; min-height:0; padding:0; display:block; background:#000; margin-top:calc(-1 * var(--header-h)); }
 .film{ position:relative; height:max(580px, min(calc(100svh - 40px), 66vw)); background:#000; color:#f4f4f5; overflow:clip; }
 .film-stage{ position:absolute; top:0; right:0; width:84%; height:78%; overflow:clip; background:#000; }
