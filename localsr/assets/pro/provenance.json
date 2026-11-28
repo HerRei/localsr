@@ -633,7 +633,7 @@
   {
    "file": "film/edit-before.webp",
    "role": "input",
-   "sha256": "ebc187f784f77c4701027b1e102b354875af60930e6f646f48a09b1f59dfa480",
+   "sha256": "dab5d438595d4d482bcbd3729906a174822f2896f48e2cf5d953b7119de7312e",
    "pixels": [
     1600,
     833
@@ -641,12 +641,12 @@
    "subject": "Beatenberg above Lake Thun, with Eiger, Mönch and Jungfrau",
    "photo": "Hermes Reisner",
    "source": "Hermes Reisner, Beatenberg with Eiger, Mönch and Jungfrau above Lake Thun, 2025-05-01 (hermesreisner.com wall photo 02_beatenberg_eiger-moench-jungfrau_2025-05-01.jpg)",
-   "derived": "A 768 × 400 band of the 768 × 1024 reference that the edit model read, enlarged to 1600 × 833 (Lanczos), WebP."
+   "derived": "A 2:1 band of the photo reduced to 1024 × 512, the reference the edit model read; shown with 20 pixels trimmed at each side and enlarged to 1600 × 833 (Lanczos), WebP."
   },
   {
    "file": "film/edit-after.webp",
    "role": "result",
-   "sha256": "ae65b471668c2bd46f3403be9d2d1211c1b1c4f93407a80fffb623607a8b2cf1",
+   "sha256": "384b2d42a42bc70c9c13cf50d308ebd047d35a6ca8a9892b6b314c321cbe3015",
    "pixels": [
     1600,
     833
@@ -654,10 +654,10 @@
    "subject": "Beatenberg above Lake Thun, edited into winter",
    "photo": "Hermes Reisner",
    "source": "Hermes Reisner, Beatenberg with Eiger, Mönch and Jungfrau above Lake Thun, 2025-05-01 (hermesreisner.com wall photo 02_beatenberg_eiger-moench-jungfrau_2025-05-01.jpg)",
-   "derived": "The same 768 × 400 band of the 768 × 1024 edit, enlarged to 1600 × 833 (Lanczos, not by a model), WebP. Not graded. The prompt was: “Make it a snowy winter day. Fresh snow on the meadow and the trees. Keep the mountains and the composition the same.” Seed 42.",
-   "task": "Edit with a prompt",
-   "model": "Qwen-Image-Edit-2511, Q4_K_M (Qwen, Apache-2.0; LocalSR catalogue bundle for 16 GB graphics cards)",
-   "run": "LocalSR 0.5.0's Linux edit runtime (stable-diffusion.cpp, Vulkan) with LocalSR's own arguments, 40 steps, on a Linux PC (AMD Radeon VII), 2130 s, 2026-11-21"
+   "derived": "The 1024 × 512 edit enlarged ×2 by LocalSR (2048 × 1024), sides trimmed like the input, reduced to 1600 × 833, WebP. Not graded. The prompt was: “Make it a snowy winter day. Fresh snow on the meadow and the trees. Keep the mountains and the composition the same.” Seed 42.",
+   "task": "Edit with a prompt, then upscale ×2",
+   "model": "Qwen-Image-Edit-2511, Q4_K_M (Qwen, Apache-2.0; LocalSR catalogue bundle for 16 GB graphics cards); RealPLKSR ×4 NomosWebPhoto at ×2 (CC BY 4.0)",
+   "run": "LocalSR 0.5.0's Linux edit runtime (stable-diffusion.cpp, Vulkan) with LocalSR's own arguments, 40 steps, on a Linux PC (AMD Radeon VII), 1309 s, 2026-11-28; upscale: LocalSR 0.7.0 development build (localsr process) on a Linux PC, AMD Radeon VII (ROCm), 2026-11-28"
   }
  ]
 }
