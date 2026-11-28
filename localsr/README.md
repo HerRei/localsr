@@ -142,6 +142,12 @@ Measure through a server that compresses, as GitHub Pages does: `npx -y serve -l
 uncompressed, so its transfer sizes and times are worse than the real site's. Scores move by a few
 points between runs; compare tables made with the same server, run count and machine load.
 
+Smaller copies of the large pictures (the home wall, the app window, the Models bridge, the phone
+pictures) live in `r/` folders next to each original and are offered through `srcset`.
+`python3 localsr/tools/make_variants.py` makes them from the spec table at the top of the script,
+adds `srcset`/`sizes` and the provenance entries. Run it after replacing or adding such a picture;
+`--check` shows whether anything is out of date.
+
 ## Validation and publication
 
 Run these checks, then the portfolio's existing checks documented in the root README:
