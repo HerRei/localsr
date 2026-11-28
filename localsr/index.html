@@ -6,25 +6,25 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
-  <title>LocalSR · Free photo and video upscaler for Mac, Windows and Linux</title>
-  <meta name="description" content="Upscale, denoise and deblur photos and videos on your own computer. Free and open source, no account, nothing uploaded. For macOS, Windows and Linux.">
-  <link rel="canonical" href="https://herrei.github.io/localsr/">
+  <title>LocalSR · Free AI image and video upscaler for Mac, Windows and Linux</title>
+  <meta name="description" content="Free, open-source AI image and video upscaler that runs offline on Mac, Windows and Linux. Upscale, denoise, unblur and restore old photos and videos. No account, no upload, no watermark.">
+  <link rel="canonical" href="https://localsr.com/">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/host-grotesk-latin.woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LocalSR">
-  <meta property="og:title" content="LocalSR: upscale and restore photos, on your own computer">
-  <meta property="og:description" content="Free and open source for macOS, Windows and Linux. No account, nothing uploaded.">
-  <meta property="og:url" content="https://herrei.github.io/localsr/">
-  <meta property="og:image" content="https://herrei.github.io/localsr/assets/og.png">
+  <meta property="og:title" content="LocalSR: free AI upscaler for photos and video, on your own computer">
+  <meta property="og:description" content="Free and open source for macOS, Windows and Linux. Works offline: no account, nothing uploaded.">
+  <meta property="og:url" content="https://localsr.com/">
+  <meta property="og:image" content="https://localsr.com/assets/og.png">
   <meta property="og:image:alt" content="LocalSR. Upscale and restore photos, on your own computer. Free for macOS, Windows and Linux.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://herrei.github.io/localsr/assets/og.png">
+  <meta name="twitter:image" content="https://localsr.com/assets/og.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   
   <link rel="stylesheet" href="pro.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LocalSR","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 14 or later, Windows 10 or 11, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","url":"https://herrei.github.io/localsr/","author":{"@type":"Person","name":"Hermes Reisner","url":"https://hermesreisner.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LocalSR","description":"Free, open-source AI image and video upscaler that runs offline on your own computer: upscaling, noise and blur removal, JPEG repair, colour for black-and-white photos and editing with a text prompt.","applicationCategory":"MultimediaApplication","applicationSubCategory":"Image and video upscaler","operatingSystem":"macOS 14 or later, Windows 10 or 11, Linux","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","url":"https://localsr.com/","downloadUrl":"https://localsr.com/download/","image":"https://localsr.com/assets/og.png","sameAs":["https://github.com/HerRei/local-upscale"],"author":{"@type":"Person","name":"Hermes Reisner","url":"https://hermesreisner.com/"}}</script>
   <script src="pro.js" defer></script>
   <script src="hero-film.js" defer></script>
 </head>
@@ -85,8 +85,8 @@
             <button type="button" aria-current="true">Colour</button>
             <button type="button" aria-current="false">Upscale</button>
             <button type="button" aria-current="false">Anime</button>
-            <button type="button" aria-current="false">Blur</button>
-            <button type="button" aria-current="false">Old scans</button>
+            <button type="button" aria-current="false">Unblur</button>
+            <button type="button" aria-current="false">Old photos</button>
             <button type="button" aria-current="false">Edit</button>
             <button type="button" aria-current="false">Noise</button>
             <button type="button" aria-current="false">Video</button>
@@ -547,6 +547,8 @@
       <div class="wrap g12" style="row-gap: 24px">
         <h2 class="ty-h2 c1-4 rv">Questions</h2>
         <div class="c5-12 faq-list rv i1">
+          <details><summary>Does it work offline?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="ty-body">Yes. Once a model is downloaded, LocalSR upscales and repairs without a network connection, and nothing you open is uploaded. The update check and the anonymous count can be turned off. <a href="privacy/">Privacy</a> lists the connections it makes.</p></details>
+          <details><summary>Is it an alternative to Topaz or Upscayl?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="ty-body">For many jobs, yes. Like Upscayl, LocalSR is free and open source. Like Topaz Gigapixel and Topaz Video, it works on photos and video and runs on your own computer. <a href="compare/">LocalSR vs Upscayl</a> puts both on the same photos.</p></details>
           <details><summary>Will it use my graphics card?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="ty-body">On a Mac, yes: the Neural Engine and the Apple Silicon GPU, with a CPU fallback. On Windows and Linux, LocalSR offers the faster engine for your card after setup. <a href="compatibility/">System requirements</a> lists the graphics cards.</p></details>
           <details><summary>Can it recover the original detail?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="ty-body">Super-resolution estimates plausible detail. It cannot guarantee the recovery of information that was lost. Inspect small text, faces and fine patterns carefully.</p></details>
           <details><summary>What does beta mean here?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="ty-body">Features can still change. The Mac build is tested the most. Keep your originals.</p></details>

@@ -69,10 +69,21 @@ branch (the whole sequence was run once on a copy on 28.11.2026, and every check
 5. The window pictures on the home page (`assets/pro/app-070-dark*.webp`) were made from the
    candidate's interface code with a stand-in for the engine, as `assets/pro/provenance.json` says.
    Replace them with captures of the released app when there is one, and update their entries.
-6. All four must pass: `python3 localsr/tools/validate_site.py --publish`,
-   `python3 localsr/tools/sync_release.py --check`, `python3 localsr/tools/build_models.py --check`
-   and `node --test localsr/tests/pro.test.cjs`.
-7. Merge the branch into `main` and push. That publishes the site, so it needs the owner's go.
+6. Run `python3 localsr/tools/build_sitemap.py`, so `sitemap.xml` carries the release day's dates.
+7. All five must pass: `python3 localsr/tools/validate_site.py --publish`,
+   `python3 localsr/tools/sync_release.py --check`, `python3 localsr/tools/build_models.py --check`,
+   `python3 localsr/tools/build_sitemap.py --check` and `node --test localsr/tests/pro.test.cjs`.
+8. Merge the branch into `main` and push. That publishes the site, so it needs the owner's go.
+
+## Search engines
+
+Every page has a canonical link to its own address on `https://localsr.com/`; redirect stubs
+(`support/`, `whats-new/`, `models/guide/`) point theirs at the page that replaced them. A new page
+needs a title that says what it does in the words people search with (for example "AI upscaler",
+"upscale video", "restore old photos"), a description and a canonical link. Then run
+`python3 localsr/tools/build_sitemap.py`: it writes `sitemap.xml` from those canonical links and
+leaves out stubs and `noindex` pages. Google Search Console (domain property `localsr.com`) and Bing
+Webmaster Tools show the searches that lead to the site.
 
 ## Updating the app release
 
