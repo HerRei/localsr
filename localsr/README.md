@@ -128,6 +128,20 @@ uses Apple Silicon. Results can differ slightly across numerical backends. The c
 provenance records the device and precision used for the published example. The lossless
 comparison assets are actual inference output, not the high-resolution source or CSS filters.
 
+## Speed test
+
+`node localsr/tools/speed_test.mjs <base URL> [--runs 3] [--out DIR] [--pages home,download]` runs Lighthouse
+(performance only, mobile and desktop) on home, download, models, phone, guide and compare and prints
+score, FCP, LCP, TBT, CLS and total transfer size per page and mode. Reports go to `--out`
+(default: the system temp folder), never into the repository. With `--runs` above 1 the table shows
+the median. Needs Node, Google Chrome (set `CHROME_PATH` if it is not in /Applications) and network
+access for `npx lighthouse`.
+
+Measure through a server that compresses, as GitHub Pages does: `npx -y serve -l 8715 <worktree root>`, then
+`node localsr/tools/speed_test.mjs http://127.0.0.1:8715`. `python3 -m http.server` sends everything
+uncompressed, so its transfer sizes and times are worse than the real site's. Scores move by a few
+points between runs; compare tables made with the same server, run count and machine load.
+
 ## Validation and publication
 
 Run these checks, then the portfolio's existing checks documented in the root README:
