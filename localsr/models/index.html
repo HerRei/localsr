@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161616"><meta name="color-scheme" content="light dark">
   <title>Models · LocalSR</title>
-  <meta name="description" content="What every LocalSR model does, who made it, download size, licence terms before you download, and the HAT face-restoration deep-dive.">
+  <meta name="description" content="Every model LocalSR can run: which to take first, what each is for and not for, download size, memory, author and licence, and what you may do with the results.">
   <link rel="canonical" href="https://herrei.github.io/localsr/models/">
   <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../styles.css"><!-- chrome:head:start -->
 <link rel="stylesheet" href="../pro-pages.css"><link rel="stylesheet" href="../pages-product.css"><script src="../pro-chrome.js" defer></script>
 <!-- chrome:head:end -->
+<link rel="stylesheet" href="../pages-models.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,567 +26,449 @@
   </div>
 </header>
 <!-- chrome:header:end -->
-<main id="main" class="wrap pp-main">
-  <header class="pp-hero">
-    <p class="pp-eyebrow">Updated 24 November 2026</p>
-    <h1>Models</h1>
-    <p class="pp-lead">What each LocalSR model does, who trained it, how big the download is, and what licence terms apply before you download. For measured comparisons by damage type, see <a href="which/">Choose a model</a>.</p>
-  </header>
-
-  <nav class="pp-doors" aria-label="Start here">
-    <a href="which/"><span class="pp-door-t">Choose a model</span><span class="pp-door-d">Measured results by kind of damage: blur, noise, lettering, JPEG.</span></a>
-    <a href="#summary"><span class="pp-door-t">All models</span><span class="pp-door-d">Every model with its task, size, author and licence.</span></a>
-    <a href="../help/#custom-model"><span class="pp-door-t">Add your own model</span><span class="pp-door-d">Load a model file from disk.</span></a>
-    <a href="#licenses"><span class="pp-door-t">Licences</span><span class="pp-door-d">What you may do with each model's results.</span></a>
-  </nav>
-
-  <section class="pp-sec pp-sec-first" id="summary" aria-labelledby="summary-title">
-    <div class="pp-sec-head">
-      <h2 id="summary-title">All models at a glance</h2>
-      <p class="pp-measure">Every model runs locally on your computer; nothing is uploaded. The application is MIT-licensed, while model weights keep their own licences.</p>
+<main id="main" class="k-page mm">
+  <section class="k-hero k-dark mm-hero">
+    <div class="mm-stage" data-mm-stage>
+      <div class="mm-stage-in">
+        <img src="../assets/models/bridge-strip.webp" width="2048" height="1152" alt="A stone bridge and its reflection in a river, in five vertical bands: enlarged by Photo S, by Photo M, the small copy as it went in, enlarged by HAT-S and by the Best model" fetchpriority="high" decoding="async">
+        <div class="mm-bands" role="group" aria-label="The whole picture from one model">
+          <button type="button" class="mm-band" aria-pressed="false"><img src="../assets/models/bridge-photo-s.webp" width="2048" height="1152" alt="" loading="lazy" decoding="async"><span class="mm-band-name">Photo S</span><span class="mm-band-sub">Quick · 2.5 MB</span></button>
+          <button type="button" class="mm-band" aria-pressed="false"><img src="../assets/models/bridge-photo-m.webp" width="2048" height="1152" alt="" loading="lazy" decoding="async"><span class="mm-band-name">Photo M</span><span class="mm-band-sub">8.1 MB</span></button>
+          <button type="button" class="mm-band mm-band-copy" aria-pressed="false"><img src="../assets/models/bridge-copy.webp" width="2048" height="1152" alt="" decoding="async"><span class="mm-band-name">The copy</span><span class="mm-band-sub">512 × 288, what went in</span></button>
+          <button type="button" class="mm-band" aria-pressed="false"><img src="../assets/models/bridge-hat-s.webp" width="2048" height="1152" alt="" loading="lazy" decoding="async"><span class="mm-band-name">HAT-S</span><span class="mm-band-sub">81.1 MB</span></button>
+          <button type="button" class="mm-band" aria-pressed="false"><img src="../assets/models/bridge-best.webp" width="2048" height="1152" alt="" loading="lazy" decoding="async"><span class="mm-band-name">Best</span><span class="mm-band-sub">NomosWebPhoto · 29.7 MB</span></button>
+        </div>
+      </div>
+      <div class="mm-stage-fade"></div>
     </div>
-    <div class="pp-table-wrap" tabindex="0" role="region" aria-labelledby="summary-title">
-      <table class="pp-table pp-table-summary">
-        <thead>
-          <tr>
-            <th scope="col">Model</th>
-            <th scope="col">Task</th>
-            <th scope="col">Scale</th>
-            <th scope="col">Size</th>
-            <th scope="col">Author</th>
-            <th scope="col">Licence</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row"><a href="#upscale">LocalSR Photo S</a></th><td>Upscale (Quick preset)</td><td class="pp-num">4×</td><td class="pp-num">~2.5 MB</td><td>Hermes Reisner</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td></tr>
-          <tr><th scope="row"><a href="#upscale">LocalSR Photo M</a></th><td>Upscale</td><td class="pp-num">4×</td><td class="pp-num">~8 MB</td><td>Hermes Reisner</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td></tr>
-          <tr><th scope="row"><a href="#upscale">SPAN 4x NomosUni</a></th><td>Upscale</td><td class="pp-num">4×</td><td class="pp-num">~5 MB</td><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td></tr>
-          <tr><th scope="row"><a href="#upscale">RealPLKSR 4x NomosWebPhoto</a></th><td>Upscale (Best preset)</td><td class="pp-num">4×</td><td class="pp-num">~30 MB</td><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td></tr>
-          <tr><th scope="row"><a href="#upscale">Real-ESRGAN ×2</a></th><td>Upscale</td><td class="pp-num">2×</td><td class="pp-num">~67 MB</td><td>Xintao Wang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">BSD-3-Clause</span></td></tr>
-          <tr><th scope="row"><a href="#upscale">HAT-S ×4</a></th><td>Upscale</td><td class="pp-num">4×</td><td class="pp-num">~81 MB</td><td>XPixel Group</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-          <tr><th scope="row"><a href="#upscale">HAT-L ×4 ImageNet</a></th><td>Upscale</td><td class="pp-num">4×</td><td class="pp-num">~166 MB</td><td>XPixel Group</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-          <tr><th scope="row"><a href="#upscale">Real-ESRGAN ×4 · Classic</a></th><td>Upscale</td><td class="pp-num">4×</td><td class="pp-num">~67 MB</td><td>Xintao Wang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">BSD-3-Clause</span></td></tr>
-          <tr><th scope="row"><a href="#upscale">SwinIR ×4 Real · Transformer</a></th><td>Upscale</td><td class="pp-num">4×</td><td class="pp-num">~67 MB</td><td>Jingyun Liang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-          <tr><th scope="row"><a href="#denoise">RealPLKSR Denoise</a></th><td>Denoise</td><td class="pp-num">1×</td><td class="pp-num">~30 MB</td><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td></tr>
-          <tr><th scope="row"><a href="#denoise">NAFNet SIDD Width64</a></th><td>Denoise</td><td class="pp-num">1×</td><td class="pp-num">~464 MB</td><td>Liangyu Chen et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">MIT</span></td></tr>
-          <tr><th scope="row"><a href="#denoise">SCUNet Color · Blind Denoise</a></th><td>Denoise</td><td class="pp-num">1×</td><td class="pp-num">~72 MB</td><td>Kai Zhang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-          <tr><th scope="row"><a href="#deblur-jpeg">NAFNet GoPro Deblur</a></th><td>Motion blur</td><td class="pp-num">1×</td><td class="pp-num">~272 MB</td><td>Liangyu Chen et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">MIT</span></td></tr>
-          <tr><th scope="row"><a href="#deblur-jpeg">FBCNN Color</a></th><td>JPEG restoration</td><td class="pp-num">1×</td><td class="pp-num">~288 MB</td><td>Jiaxi Jiang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-          <tr><th scope="row"><a href="#anime">ESRGAN ×4 HFA2k</a></th><td>Illustration (Best)</td><td class="pp-num">4×</td><td class="pp-num">~34 MB</td><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td></tr>
-          <tr><th scope="row"><a href="#anime">RealPLKSR 4x HFA2k · Anime</a></th><td>Illustration</td><td class="pp-num">4×</td><td class="pp-num">~30 MB</td><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td></tr>
-          <tr><th scope="row"><a href="#anime">Real-ESRGAN ×4 Anime · Fast</a></th><td>Illustration</td><td class="pp-num">4×</td><td class="pp-num">~18 MB</td><td>Xintao Wang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">BSD-3-Clause</span></td></tr>
-          <tr><th scope="row"><a href="#faces">HAT-S ×4 Face</a> <span class="pp-tag pp-tag-outline">Labs</span></th><td>Face pass (user-supplied)</td><td class="pp-num">4×</td><td class="pp-num">~40 MB</td><td>HerRei / XPixel Group</td><td><span class="pp-tag pp-tag-outline">Unverified</span></td></tr>
-          <tr><th scope="row"><a href="#faces">HAT-L ×4 Face</a> <span class="pp-tag pp-tag-outline">Labs</span></th><td>Face pass (user-supplied)</td><td class="pp-num">4×</td><td class="pp-num">~166 MB</td><td>HerRei / XPixel Group</td><td><span class="pp-tag pp-tag-outline">Unverified</span></td></tr>
-          <tr><th scope="row"><a href="#editing">FLUX.2 klein 4B</a></th><td>Edit with a prompt</td><td class="pp-num">1×</td><td class="pp-num">4.9 / 8.3 GB</td><td>Black Forest Labs · leejet</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-          <tr><th scope="row"><a href="#editing">Qwen Image Edit 2511</a></th><td>Edit with a prompt</td><td class="pp-num">1×</td><td class="pp-num">10.8–25.7 GB</td><td>Qwen · Unsloth</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-          <tr><th scope="row"><a href="#video">FlashVSR v1.1</a> <span class="pp-tag pp-tag-outline">Labs</span></th><td>Video upscale</td><td class="pp-num">4×</td><td class="pp-num">6.4 GB</td><td>Junhao Zhuang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-          <tr><th scope="row"><a href="#video">RIFE 4.26</a> <span class="pp-tag pp-tag-outline">Labs</span></th><td>Frame interpolation</td><td class="pp-num">2× / 4× fps</td><td class="pp-num">~25 MB</td><td>hzwer</td><td><span class="pp-tag pp-tag-outline">MIT</span></td></tr>
-          <tr><th scope="row"><a href="#video">SeedVR2-3B</a> <span class="pp-tag pp-tag-outline">Labs</span></th><td>Video restore and upscale</td><td class="pp-num">4×</td><td class="pp-num">6.8 GB + 0.5 GB</td><td>ByteDance Seed · numz</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td></tr>
-        </tbody>
-      </table>
+    <div class="wrap k-hero-over">
+      <h1 class="k-title">Models</h1>
+      <p class="k-lead">Everything LocalSR can run, and which to take first. Each model is a network trained for one job, such as enlarging a photo or removing noise. None of them is a chatbot, and only Edit takes a prompt.</p>
+      <div class="k-actions">
+        <a class="btn btn-primary btn-large" href="#pick">Which one to pick</a>
+        <a class="btn btn-large" href="#library">The whole library</a>
+      </div>
+      <p class="k-meta">The picture: a 512 × 288 copy of one photo, enlarged four times by four of the models, with the copy itself in the middle. Point at a band, or tap it, for the whole picture. A bridge in Nuremberg, photo by Hermes Reisner; run on an M1 Pro, not graded.</p>
     </div>
   </section>
 
-  <div class="pp-doc-layout pp-sec">
-    <aside class="pp-aside">
-      <p class="pp-aside-title">On this page</p>
-      <nav aria-label="On this page">
-        <a href="#start">Start here</a>
-        <a href="#before-download">Before you download</a>
-        <a href="#upscale">Making images bigger</a>
-        <a href="#denoise">Noisy photos</a>
-        <a href="#deblur-jpeg">Blurry or JPEG-damaged</a>
-        <a href="#anime">Anime &amp; illustration</a>
-        <a href="#faces">Faces</a>
-        <a href="#editing">Edit with a prompt</a>
-        <a href="#video">Video (Labs)</a>
-        <a href="#licenses">Licence table</a>
-        <a href="#verify">How LocalSR verifies</a>
-        <a href="#face-availability">Face models (Labs)</a>
-      </nav>
-    </aside>
-
-    <div class="pp-doc-body">
-      <section class="pp-sec" id="start">
-        <h2>Start here</h2>
-        <p class="pp-measure">Built-in models download when you first pick them. Each catalogue row lists its author, licence, and compatible hardware before downloading. A model is a trained network file, not a separate program. LocalSR runs it on your computer, and your images never leave the machine.</p>
-        <p class="pp-measure"><strong>Not sure which to pick?</strong> Start with the <strong>Quick</strong> preset, <a href="#upscale">LocalSR Photo S</a>. It is a 2.5 MB download, runs fully on the Neural Engine of an Apple silicon Mac and quickly on other computers, and covers most photos. Move to a larger model only when you can name what the quick one is missing.</p>
-        <p class="pp-measure">Pick by what you want to fix:</p>
-        <ul>
-          <li><em>“Make it bigger and sharper”</em>: <a href="#upscale">upscaling models</a>. Choose by scale (2×, 4×) and how much quality you need.</li>
-          <li><em>“It’s grainy or noisy”</em>: <a href="#denoise">denoise models</a>. 1× models that keep the size and remove noise.</li>
-          <li><em>“It’s blurry, or an old JPEG”</em>: <a href="#deblur-jpeg">deblur and JPEG restoration</a>. Also 1×; chain them <em>before</em> an upscaler.</li>
-          <li><em>“It’s anime or a drawing”</em>: <a href="#anime">illustration models</a>, faster and cleaner on line art than photo models.</li>
-          <li><em>“Recover a face”</em>: <a href="#faces">optional face models</a>. Stronger terms apply; read the warning first.</li>
-          <li><em>“Restore a whole video”</em>: <a href="#video">FlashVSR or SeedVR2, Labs</a>. Experimental and heavy: hours per clip.</li>
-        </ul>
-      </section>
-
-      <section class="pp-sec" id="before-download">
-        <h2>Before you download</h2>
-        <div class="pp-callout">
-          <p><strong>Read this once before downloading any model.</strong></p>
+  <section class="k-sec" id="pick">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">Which one to pick</p>
+          <h2 class="k-h2">Start from what is wrong with the picture.</h2>
         </div>
-        <ul>
-          <li><strong>Models are third-party files with their own terms.</strong> LocalSR’s application is <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT-licensed</a>; the models are not. Each model’s licence and commercial-use status is listed in the <a href="#licenses">table below</a>. Personal use is broadly fine; publishing or selling outputs may carry attribution or licence conditions.</li>
-          <li><strong>Two models have unclear rights.</strong> The face-restoration checkpoints were fine-tuned for this project, but their training-data and weight rights are unresolved. LocalSR does not auto-download them. If you supply a copy, you are responsible for having the right to use it. <strong>No commercial-use claim is made</strong> for any face model.</li>
-          <li><strong>Results are reconstructions, not recovered truth.</strong> These networks invent plausible texture. Edges, text, eyes, and skin can look convincing and still be wrong. Keep your originals (LocalSR never overwrites them) and inspect results before you rely on or republish them.</li>
-          <li><strong>Download sizes vary widely.</strong> From 2.5 MB (Photo S) to 6.8 GB per SeedVR2 file. LocalSR downloads only from the pinned source, over HTTPS, and verifies the exact size and SHA-256 hash before installing (see <a href="#verify">how verification works</a>).</li>
-        </ul>
-      </section>
-
-      <section class="pp-sec" id="upscale">
-        <h2>Making images bigger</h2>
-        <div class="pp-model-list">
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>LocalSR Photo S</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-solid">Quick preset</span>
-                <span class="pp-tag pp-tag-outline">CC BY 4.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Hermes Reisner · since 0.6</p>
-            </div>
-            <p class="pp-model-desc">The default first choice for photos. LocalSR’s own model, trained only on public-domain (CC0) photos. On a sealed test of 99 photos it beats SPAN on every measure at the same speed. Runs fully on the Neural Engine.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~2.5 MB</span><span>~0.5 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>LocalSR Photo M</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">CC BY 4.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Hermes Reisner</p>
-            </div>
-            <p class="pp-model-desc">Fast alternative to Best for detailed photos and soft camera shots. No clear difference in detail from NomosWebPhoto, with higher fidelity (+2.6 dB), and about four times as fast (12 MP photo in 27 s vs 99 s on an M1 Pro). Runs fully on the Neural Engine.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~8 MB</span><span>~0.7 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>SPAN 4x NomosUni</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">CC BY 4.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Philip Hofmann · Quick until 0.5</p>
-            </div>
-            <p class="pp-model-desc">Tiny download, very fast, good general photo quality. Also the model behind the <a href="../about-the-image/">Marseille comparison example</a>.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~5 MB</span><span>~0.5 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>RealPLKSR 4x NomosWebPhoto</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-solid">Best preset</span>
-                <span class="pp-tag pp-tag-outline">CC BY 4.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Philip Hofmann</p>
-            </div>
-            <p class="pp-model-desc">Default Best preset when Quick falls short: finer texture in photos, better fidelity on faces and fabric. Slower than SPAN, still moderate.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~30 MB</span><span>~1.2 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>Real-ESRGAN ×2</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">BSD-3-Clause</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Xintao Wang et&nbsp;al.</p>
-            </div>
-            <p class="pp-model-desc">Use when you genuinely want 2× for a webpage, a modest print, or when a 4× jump is too large. Native 2× avoids the downsample a 4× model needs.</p>
-            <div class="pp-model-specs"><span>2× scale</span><span>~67 MB</span><span>~1.8 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>HAT-S ×4</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">XPixel Group</p>
-            </div>
-            <p class="pp-model-desc">A stronger, slower alternative for photos; the lightest of the HAT family and the base of the face-aware pair.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~81 MB</span><span>~2 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>HAT-L ×4 ImageNet</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">XPixel Group</p>
-            </div>
-            <p class="pp-model-desc">Maximum-quality stills on capable hardware; the largest official HAT variant. Roughly 3× slower than HAT-S; needs a strong GPU and patience.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~166 MB</span><span>~6 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>Real-ESRGAN ×4 · Classic</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">BSD-3-Clause</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Xintao Wang et&nbsp;al.</p>
-            </div>
-            <p class="pp-model-desc">The well-known real-world photo upscaler. Robust on photos with unknown blur, noise, and compression; smoother than NomosWebPhoto on fine texture.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~67 MB</span><span>~1.8 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>SwinIR ×4 Real · Transformer</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Jingyun Liang et&nbsp;al.</p>
-            </div>
-            <p class="pp-model-desc">A transformer trained on real-world degradation, between SPAN and HAT in cost. Sharp and strong on real photographs with mixed blur and compression.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~67 MB</span><span>~2.5 GB VRAM</span></div>
-          </article>
+        <div class="k-links"><a class="k-link" href="which/">Measured results by kind of damage</a></div>
+      </div>
+      <div class="mm-pick">
+        <div class="mm-pick-row">
+          <h3>A small or soft photo</h3>
+          <div class="mm-pick-take">
+            <p><span class="k-tag k-tag-solid">Quick</span> LocalSR Photo S</p>
+            <p><span class="k-tag k-tag-solid">Best</span> RealPLKSR ×4 NomosWebPhoto</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>Quick takes about a fifth of a second per megapixel on an M1 Pro. Best brings out more detail and takes longer.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#m-photo-s">Photo S</a><a class="k-link" href="#m-best">NomosWebPhoto</a><a class="k-link" href="which/#clean">Measured on clean photos</a></div>
+          </div>
         </div>
-
-        <p class="pp-measure">A practical path: <strong>Photo S</strong> first; if a specific image deserves more, try <strong>NomosWebPhoto</strong> or the faster <strong>Photo M</strong>; reserve <strong>HAT-L</strong> for hero shots. For 2× outputs, <strong>Real-ESRGAN ×2</strong> beats running a 4× model and shrinking.</p>
-        <p class="pp-measure"><strong>LocalSR’s own models.</strong> Photo S and Photo M are trained by Hermes Reisner on a home GPU using only CC0 photos, so weights are shared under CC&nbsp;BY&nbsp;4.0. The test set, numbers, and limits (Real-ESRGAN stays ahead on soft, noisy camera photos) are in the <a href="https://github.com/HerRei/localsr-models">technical report on GitHub</a>.</p>
-      </section>
-
-      <section class="pp-sec" id="denoise">
-        <h2>Noisy photos</h2>
-        <div class="pp-model-list">
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>RealPLKSR Denoise</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">CC BY 4.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Philip Hofmann</p>
-            </div>
-            <p class="pp-model-desc">Fast, light cleanup of grainy snapshots, evening phone photos, and high-ISO shots. Cleans while keeping size and character.</p>
-            <div class="pp-model-specs"><span>1× scale</span><span>~30 MB</span><span>~1 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>NAFNet SIDD Width64</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">MIT</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Liangyu Chen et&nbsp;al.</p>
-            </div>
-            <p class="pp-model-desc">The strongest denoise option, trained on real smartphone camera noise (SIDD). Highest-fidelity preset; large download, noticeably slower.</p>
-            <div class="pp-model-specs"><span>1× scale</span><span>~464 MB</span><span>~4 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>SCUNet Color · Blind Denoise</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Kai Zhang et&nbsp;al.</p>
-            </div>
-            <p class="pp-model-desc">For real photos with unknown mixed noise and mild compression. No strength setting; this variant keeps texture rather than inventing it.</p>
-            <div class="pp-model-specs"><span>1× scale</span><span>~72 MB</span><span>~1.5 GB VRAM</span></div>
-          </article>
+        <div class="mm-pick-row">
+          <h3>Noise and grain</h3>
+          <div class="mm-pick-take">
+            <p>Tick <strong>Noise</strong>: RealPLKSR Denoise</p>
+            <p>For noisy web and phone copies: DAT2 ×4 RealWebPhoto v4</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>SCUNet and NAFNet SIDD are in the library too; NAFNet SIDD is the strongest on camera noise. On the small test photos with simulated noise, Best alone came closer to the original than a denoiser first, and the DAT2 model was closer than Best on 27 of 29. On an M1 Pro it takes about ten times as long as Best.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#denoise">Noise models</a><a class="k-link" href="#m-dat2-realwebphoto">DAT2 RealWebPhoto v4</a><a class="k-link" href="which/#noise">Measured on noisy photos</a></div>
+          </div>
         </div>
-        <p class="pp-measure">All three are 1×: they keep the pixel size unchanged. Denoise <em>first</em>, then upscale, so the upscaler receives clean input.</p>
-      </section>
-
-      <section class="pp-sec" id="deblur-jpeg">
-        <h2>Blurry or JPEG-damaged</h2>
-        <div class="pp-model-list">
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>NAFNet GoPro Deblur</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">MIT</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Liangyu Chen et&nbsp;al.</p>
-            </div>
-            <p class="pp-model-desc">Camera-shake blur from moving subjects or long handheld exposures. Trained on the GoPro motion set; won’t fix a missed focus point, but handles motion blur well.</p>
-            <div class="pp-model-specs"><span>1× scale</span><span>~272 MB</span><span>~1.5 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>FBCNN Color</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Jiaxi Jiang et&nbsp;al.</p>
-            </div>
-            <p class="pp-model-desc">Old or re-shared JPEGs: blocking, ringing, mosquito noise. A 1× restoration pass, not an upscaler; chain it before upscaling old downloads and forwarded images.</p>
-            <div class="pp-model-specs"><span>1× scale</span><span>~288 MB</span><span>~2.5 GB VRAM</span></div>
-          </article>
+        <div class="mm-pick-row">
+          <h3>Blur from a moving camera</h3>
+          <div class="mm-pick-take">
+            <p>Tick <strong>Blur</strong>: NAFNet GoPro Deblur, then the upscaler</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>Closer to the original than Best alone on 28 of 29 blurred test photos. On line art, screentone, QR codes and pictures that are already sharp the model breaks: LocalSR then enlarges the picture without the fix and says so.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#m-nafnet-deblur">NAFNet GoPro Deblur</a><a class="k-link" href="which/#blur">Measured on blurred photos</a></div>
+          </div>
         </div>
-        <p class="pp-measure">For 2004-era camera clips and heavily compressed files, FBCNN followed by SPAN is a reliable order.</p>
-      </section>
-
-      <section class="pp-sec" id="anime">
-        <h2>Anime &amp; illustration</h2>
-        <div class="pp-model-list">
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>ESRGAN ×4 HFA2k</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-solid">Illustration Best</span>
-                <span class="pp-tag pp-tag-outline">CC BY 4.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Philip Hofmann · since 0.6</p>
-            </div>
-            <p class="pp-model-desc">Illustrations, anime, diagrams, and screenshots. Keeps flat colours, white backgrounds, QR codes, and fine lines intact.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~34 MB</span><span>~1.8 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>RealPLKSR 4x HFA2k · Anime</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">CC BY 4.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Philip Hofmann</p>
-            </div>
-            <p class="pp-model-desc">Anime cels, manga scans, illustrations, and clean line art. Photo models soften lines; this one keeps them crisp and runs fast enough for batches.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~30 MB</span><span>~0.8 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>Real-ESRGAN ×4 Anime · Fast</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">BSD-3-Clause</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Xintao Wang et&nbsp;al.</p>
-            </div>
-            <p class="pp-model-desc">A compact anime and illustration model: clean lines and flat colour in a fraction of the photo models’ time. Good for long batches of frames or scans.</p>
-            <div class="pp-model-specs"><span>4× scale</span><span>~18 MB</span><span>~0.9 GB VRAM</span></div>
-          </article>
+        <div class="mm-pick-row">
+          <h3>JPEG blocks</h3>
+          <div class="mm-pick-take">
+            <p>Tick <strong>JPEG artifacts</strong>: FBCNN, then the upscaler</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>FBCNN removes the blocks before the picture is enlarged. On the test’s recompressed photos, Best alone was already the better start.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#m-fbcnn">FBCNN</a><a class="k-link" href="which/#jpeg">Measured on recompressed JPEGs</a></div>
+          </div>
         </div>
-        <p class="pp-measure">HFA2k is published by Philip Hofmann under CC&nbsp;BY&nbsp;4.0 on <a href="https://huggingface.co/Phips/4xHFA2k_ludvae_realplksr_dysample">its model card</a>, so commercial use is allowed with attribution. (Its GitHub release spells the licence “CC-BY-0.4”, a typo for the same licence.) Real-ESRGAN Anime is BSD-3-Clause.</p>
-      </section>
-
-      <section class="pp-sec" id="faces">
-        <h2>Faces</h2>
-        <div class="pp-callout">
-          <p><strong>Warning: unresolved rights.</strong> The face-restoration checkpoints below were fine-tuned for this project, but their training-data and weight rights are not established. LocalSR does <strong>not</strong> download them automatically; you must supply a copy you are permitted to use, which LocalSR verifies by size and SHA-256. No commercial-use claim is made for either model or its outputs. Full details and measured trade-offs are in the <a href="#face-availability">deep-dive below</a>.</p>
+        <div class="mm-pick-row">
+          <h3>Anime, manga and line art</h3>
+          <div class="mm-pick-take">
+            <p>Set Content to <strong>Illustration</strong></p>
+            <p><span class="k-tag k-tag-solid">Quick</span> Real-ESRGAN ×4 Anime</p>
+            <p><span class="k-tag k-tag-solid">Best</span> ESRGAN ×4 HFA2k</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>Best keeps flat colours, white paper, QR codes and fine lines; take it for pages with small text or codes. Grey pages and scans stay grey. The older RealPLKSR ×4 HFA2k, which was Best until 0.5.2, can wash out colours, soften screentones and darken paper: it is still in the library, marked Labs. The Blur fix is skipped on line art and screentone.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#anime">Illustration models</a></div>
+          </div>
         </div>
-        <div class="pp-model-list">
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>HAT-S ×4 Face</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Labs</span>
-                <span class="pp-tag pp-tag-outline">Rights unverified</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">HerRei / XPixel Group</p>
-            </div>
-            <p class="pp-model-desc">Small, damaged, or degraded faces within photos. Runs as a companion to stock HAT-S: non-face regions keep the primary model’s output. Blended to recover damaged faces without regressing clean ones.</p>
-            <div class="pp-model-specs"><span>4× face pass</span><span>~40 MB</span><span>~2 GB VRAM</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>HAT-L ×4 Face</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Labs</span>
-                <span class="pp-tag pp-tag-outline">Rights unverified</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">HerRei / XPixel Group</p>
-            </div>
-            <p class="pp-model-desc">The same idea on the larger base: more recovery power, more cost. Also a companion; also SDR-trained (HDR quality unverified).</p>
-            <div class="pp-model-specs"><span>4× face pass</span><span>~166 MB</span><span>~6 GB VRAM</span></div>
-          </article>
+        <div class="mm-pick-row">
+          <h3>Lettering, masonry and buildings</h3>
+          <div class="mm-pick-take">
+            <p>DAT2 ×4 BHI Real, chosen in the library</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>Closer to the original than Best on 19 of 24 test photos. No preset picks it: on an M1 Pro it takes about ten times as long as Best, around 73 seconds per megapixel of input. Foliage and fur can come out soft.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#m-dat2-bhi">DAT2 BHI Real</a><a class="k-link" href="which/#structure">Measured on lettering</a></div>
+          </div>
         </div>
-        <p class="pp-measure">Both are experimental blends: they can smooth texture or alter fine features. Inspect eyes, teeth, and hair before keeping a result.</p>
-      </section>
-
-      <section class="pp-sec" id="editing">
-        <h2>Edit with a prompt</h2>
-        <div class="pp-model-list">
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>FLUX.2 klein 4B (Q4_0, Q8_0)</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Experimental</span>
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Black Forest Labs · GGUF by leejet</p>
-            </div>
-            <p class="pp-model-desc">Quick edits from a short instruction on a 16&nbsp;GB Mac. A distilled four-step editor by Black Forest Labs, with a Qwen3-4B text encoder.</p>
-            <div class="pp-model-specs"><span>4.9 or 8.3 GB</span><span>16 GB Mac</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>Qwen Image Edit 2511 (Q2_K to Q8_0)</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Experimental</span>
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Qwen (Alibaba) · GGUF by Unsloth</p>
-            </div>
-            <p class="pp-model-desc">Six sizes from Q2_K to Q8_0 for more faithful edits and text in images. Larger sizes keep more detail.</p>
-            <div class="pp-model-specs"><span>10.8–25.7 GB</span><span>24–48 GB Mac</span></div>
-          </article>
+        <div class="mm-pick-row">
+          <h3>A black-and-white photo or clip</h3>
+          <div class="mm-pick-take">
+            <p>Tick <strong>Colour</strong>: DDColor</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>The colours are a guess. The detail stays the original’s: the model only works on the brightness of the picture.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#m-ddcolor">DDColor</a></div>
+          </div>
         </div>
-        <p class="pp-measure">New in 0.1.4 and experimental. Edits run locally through <a href="https://github.com/leejet/stable-diffusion.cpp">stable-diffusion.cpp</a>, in quantized GGUF form from community repositories pinned by LocalSR to an exact revision and checksum. Lower quantizations can reduce fidelity. Qwen Image 2.1 is not offered because its Qwen Research License allows research and evaluation only.</p>
-      </section>
-
-      <section class="pp-sec" id="video">
-        <h2>Video <span class="pp-tag pp-tag-outline">Labs</span></h2>
-        <div class="pp-model-list">
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>FlashVSR v1.1</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Labs</span>
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">Junhao Zhuang et&nbsp;al. · since 0.6</p>
-            </div>
-            <p class="pp-model-desc">One-step diffusion video upscaling that looks at 37 frames at a time, so detail stays steady across frames. Runs on Apple silicon (MLX), AMD ROCm on Linux, and NVIDIA CUDA; large frames are split into tiles to fit memory.</p>
-            <div class="pp-model-specs"><span>6.4 GB</span><span>16 GB unified / 12 GB GPU</span><span>Hours per clip</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>RIFE 4.26 · frame interpolation</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Labs</span>
-                <span class="pp-tag pp-tag-outline">MIT</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">hzwer · Practical-RIFE</p>
-            </div>
-            <p class="pp-model-desc">In-between frames for smoother motion: 2× or 4× the frame rate, or 60 or 120 fps. Scene cuts stay cuts; very fast motion can smear.</p>
-            <div class="pp-model-specs"><span>2× / 4× fps</span><span>~25 MB</span><span>~2 GB memory</span></div>
-          </article>
-
-          <article class="pp-model-row">
-            <div class="pp-model-id">
-              <h3>SeedVR2-3B (FP16 and FP8)</h3>
-              <div class="pp-model-meta">
-                <span class="pp-tag pp-tag-outline">Labs</span>
-                <span class="pp-tag pp-tag-outline">Apache-2.0</span>
-              </div>
-              <p class="pp-mono" style="margin:6px 0 0; font-size:12.5px; color:var(--tertiary);">ByteDance Seed · numz</p>
-            </div>
-            <p class="pp-model-desc">Whole-clip video restoration and upscaling. The FP8 variant trades a little fidelity for a smaller download on NVIDIA CUDA or AMD ROCm. Requires its own supported GPU backend rather than the image models’ path.</p>
-            <div class="pp-model-specs"><span>6.8 GB + 0.5 GB</span><span>16 GB+ memory</span><span>Hours to days</span></div>
-          </article>
+        <div class="mm-pick-row" data-feature="pick-background" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+          <h3>Cut the subject out</h3>
+          <div class="mm-pick-take">
+            <p>Remove background: BiRefNet</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>Writes a transparent PNG, TIFF or WebP.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#background">BiRefNet</a></div>
+          </div>
         </div>
-        <p class="pp-measure">Experimental: SDR output only, memory use depends on clip length and output size, and 16 GB does not guarantee a fit. Test on a short segment before committing an evening. Everyday video upscaling in LocalSR uses the image models frame by frame, with the optional De-flicker step to calm shimmer; FlashVSR and SeedVR2 are the heavier Labs route that works on several frames at once.</p>
-      </section>
-
-      <section class="pp-sec" id="licenses">
-        <h2>Licence table</h2>
-        <p class="pp-measure">Every downloadable model, in one place. “Personal use” means private restoration of your own media; “commercial” means selling or publishing outputs as part of a product or service.</p>
-        <div class="pp-table-wrap" tabindex="0" role="region" aria-label="Model licence table">
-          <table class="pp-table">
-            <thead>
-              <tr><th scope="col">Model</th><th scope="col">Author</th><th scope="col">Licence</th><th scope="col">Commercial use</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">LocalSR Photo S / Photo M</th><td>Hermes Reisner</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span> <span class="pp-sub">MIT for code</span></td><td>Allowed with attribution</td></tr>
-              <tr><th scope="row">ESRGAN ×4 HFA2k</th><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td><td>Allowed with attribution</td></tr>
-              <tr><th scope="row">SPAN 4x NomosUni</th><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td><td>Allowed with attribution</td></tr>
-              <tr><th scope="row">RealPLKSR 4x NomosWebPhoto</th><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td><td>Allowed with attribution</td></tr>
-              <tr><th scope="row">RealPLKSR 4x HFA2k · Anime</th><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td><td>Allowed with attribution</td></tr>
-              <tr><th scope="row">RealPLKSR Denoise</th><td>Philip Hofmann</td><td><span class="pp-tag pp-tag-outline">CC BY 4.0</span></td><td>Allowed with attribution</td></tr>
-              <tr><th scope="row">Real-ESRGAN ×2 / ×4 / ×4 Anime</th><td>Xintao Wang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">BSD-3-Clause</span></td><td>Allowed under BSD terms</td></tr>
-              <tr><th scope="row">SwinIR ×4 Real</th><td>Jingyun Liang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td><td>Allowed under Apache terms</td></tr>
-              <tr><th scope="row">SCUNet Color</th><td>Kai Zhang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td><td>Allowed under Apache terms</td></tr>
-              <tr><th scope="row">HAT-S ×4 / HAT-L ×4 ImageNet</th><td>XPixel Group</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td><td>Allowed under Apache terms</td></tr>
-              <tr><th scope="row">HAT-S ×4 Face / HAT-L ×4 Face</th><td>HerRei / XPixel Group</td><td><span class="pp-tag pp-tag-outline">Rights unverified</span></td><td><strong>Unclear (user-supplied; no commercial claim)</strong></td></tr>
-              <tr><th scope="row">NAFNet SIDD / GoPro Deblur</th><td>Liangyu Chen et&nbsp;al. (megvii-research)</td><td><span class="pp-tag pp-tag-outline">MIT</span></td><td>Allowed under MIT terms</td></tr>
-              <tr><th scope="row">FBCNN Color</th><td>Jiaxi Jiang et&nbsp;al.</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td><td>Allowed under Apache terms</td></tr>
-              <tr><th scope="row">FlashVSR v1.1</th><td>Junhao Zhuang et&nbsp;al. · OpenImagingLab</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td><td>Allowed under Apache terms</td></tr>
-              <tr><th scope="row">RIFE 4.26</th><td>hzwer · Practical-RIFE</td><td><span class="pp-tag pp-tag-outline">MIT</span></td><td>Allowed under MIT terms</td></tr>
-              <tr><th scope="row">SeedVR2-3B (FP16/FP8)</th><td>ByteDance Seed · numz</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td><td>Allowed under Apache terms</td></tr>
-              <tr><th scope="row">Qwen Image Edit 2511 <span class="pp-sub">with Qwen2.5-VL encoder and Qwen Image VAE</span></th><td>Qwen (Alibaba) · GGUF by Unsloth</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td><td>Allowed under Apache terms</td></tr>
-              <tr><th scope="row">FLUX.2 klein 4B <span class="pp-sub">with Qwen3-4B encoder and FLUX.2 VAE</span></th><td>Black Forest Labs · GGUF by leejet</td><td><span class="pp-tag pp-tag-outline">Apache-2.0</span></td><td>Allowed under Apache terms</td></tr>
-              <tr><th scope="row">YuNet face detector <span class="pp-sub">helper, not a picker model</span></th><td>Shiqi Yu · OpenCV Zoo</td><td><span class="pp-tag pp-tag-outline">MIT</span></td><td>Allowed under MIT terms</td></tr>
-            </tbody>
-          </table>
+        <div class="mm-pick-row">
+          <h3>A video</h3>
+          <div class="mm-pick-take">
+            <p>The same presets, frame by frame</p>
+            <p><span class="k-tag">Labs</span> FlashVSR, SeedVR2 and RIFE</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>Quick uses Photo S for video too. FlashVSR and SeedVR2 are video models of several gigabytes: they need at least a Mac with 16 GB or a 12 GB graphics card, and a job can take hours. RIFE makes in-between frames for smoother motion.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#video">Video models</a><a class="k-link" href="../guide/video/">Video guide</a></div>
+          </div>
         </div>
-        <p class="pp-measure">Licences cover the models, not your photos: your media stays yours in every case. When in doubt (especially before any use of the face-model rows) check the linked source page for each model in the app’s catalogue, or seek advice. This guide is plain-language orientation, not legal advice.</p>
-      </section>
-
-      <section class="pp-sec" id="verify">
-        <h2>How LocalSR verifies downloads</h2>
-        <p class="pp-measure">Every model the app offers is pinned: an exact source URL, an exact file size, and an exact SHA-256 hash recorded before release. Downloads are HTTPS-only, checked against those pins, and installed atomically so a partial or altered file never becomes selectable. Files you import yourself are verified against the same hashes where a model is curated; unverified pickle or TorchScript checkpoints are blocked by default rather than loaded.</p>
-        <p class="pp-measure">That protects you from corrupted and tampered downloads. It is <em>not</em> a rights check: a verified file is still governed by its licence.</p>
-      </section>
-
-      <section class="pp-sec" id="face-availability">
-        <h2>Face models (Labs): availability</h2>
-        <p class="pp-measure">Both face checkpoints are optional <strong>Labs</strong> companions in the current beta. Neither is downloaded automatically or published: their checkpoint and training-data rights are unresolved. If you have a copy you are permitted to use, LocalSR verifies it before loading. Stock HAT remains the general-purpose choice within each pair.</p>
-      </section>
-
-      <section class="pp-sec" id="face-hat-s">
-        <h2>Face models: HAT-S Face, the lighter model</h2>
-        <p class="pp-measure">The selected blend combines 90% stock HAT-S with 10% of the face-tuned 95k checkpoint (α = 0.10). Interpolation recovered a useful model after the original GAN/perceptual fine-tune regressed on clean images.</p>
-        <div class="pp-table-wrap" tabindex="0" role="region" aria-label="Reported HAT-S recovery PSNR">
-          <table class="pp-table">
-            <caption>Reported HAT-S recovery PSNR, 512 held-out faces</caption>
-            <thead><tr><th scope="col">Bucket</th><th scope="col" class="pp-r">Stock</th><th scope="col" class="pp-r">Selected</th><th scope="col" class="pp-r">Change</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Clean</th><td class="pp-num pp-r">32.59</td><td class="pp-num pp-r">31.97</td><td class="pp-num pp-r">−0.62 dB</td></tr>
-              <tr><th scope="row">Mild</th><td class="pp-num pp-r">28.70</td><td class="pp-num pp-r">28.83</td><td class="pp-num pp-r">+0.13 dB</td></tr>
-              <tr><th scope="row">Hard</th><td class="pp-num pp-r">25.78</td><td class="pp-num pp-r">25.86</td><td class="pp-num pp-r">+0.08 dB</td></tr>
-            </tbody>
-          </table>
+        <div class="mm-pick-row">
+          <h3>Change the picture with words</h3>
+          <div class="mm-pick-take">
+            <p><span class="k-tag">Experimental</span> Edit: FLUX.2 klein 4B</p>
+            <p>With more memory: Qwen Image Edit 2511</p>
+          </div>
+          <div class="mm-pick-note">
+            <p>The only place where you type a prompt. A bundle is 5 to 28 GB and carries a language model that reads the prompt, also on your computer. FLUX.2 klein is the default on a 16 GB Mac.</p>
+            <div class="mm-pick-links"><a class="k-link" href="#editing">Edit models</a><a class="k-link" href="../guide/edit/">Edit guide</a></div>
+          </div>
         </div>
-        <p class="pp-measure">Hard-bucket SSIM improved from 0.6842 to 0.7012. These are the HAT-S recovery report’s measurements, not a new benchmark.</p>
-        <p class="pp-checkpoint"><strong>Exact file:</strong> <code>base_95k_interp_a0p1.pth</code><br><span class="pp-mono">40,484,805 bytes · 4× native scale</span><br><strong>SHA-256:</strong> <code>92277daf002214307bea6f1e06b4fa745acdb7690728a0a9a619076e7bc8d7f2</code></p>
-        <p><a href="https://github.com/HerRei/HAT/blob/main/docs/models/hat-s-face.md">HAT-S model card</a> · <a href="https://github.com/HerRei/HAT/blob/main/FACE_SR_SALVAGE_REPORT.md">Recovery report</a></p>
-      </section>
-
-      <section class="pp-sec" id="face-hat-l">
-        <h2>Face models: HAT-L Face, the larger model</h2>
-        <p class="pp-measure">Three L1-only stages ran for 250k, 250k, and 299k iterations, without GAN or perceptual loss. Training plateaued in a roughly 0.1 dB band. Raw face-tuned weights improved mildly degraded faces by about 1 dB but lost about 1.9 dB on clean inputs.</p>
-        <p class="pp-measure">From 14 candidates, the selected blend combines <strong>75% stock ImageNet HAT-L and 25% face-tuned run 3</strong> (α = 0.25). Its reported results balance recovery with a much smaller clean-image cost.</p>
-        <div class="pp-table-wrap" tabindex="0" role="region" aria-label="Reported HAT-L recovery PSNR">
-          <table class="pp-table">
-            <caption>Reported HAT-L recovery PSNR, 512-image buckets</caption>
-            <thead><tr><th scope="col">Bucket</th><th scope="col" class="pp-r">Stock</th><th scope="col" class="pp-r">Selected</th><th scope="col" class="pp-r">Change</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Clean</th><td class="pp-num pp-r">32.78</td><td class="pp-num pp-r">32.58</td><td class="pp-num pp-r">−0.19 dB</td></tr>
-              <tr><th scope="row">Mild</th><td class="pp-num pp-r">28.69</td><td class="pp-num pp-r">29.13</td><td class="pp-num pp-r">+0.44 dB</td></tr>
-              <tr><th scope="row">Hard</th><td class="pp-num pp-r">25.72</td><td class="pp-num pp-r">25.97</td><td class="pp-num pp-r">+0.25 dB</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="pp-measure">Deltas come from unrounded report values; the displayed clean scores subtract to −0.20 dB. SSIM and ArcFace were also evaluated, but their numeric results are not reproduced here. The VGG perceptual detail stage was not launched.</p>
-        <p class="pp-checkpoint"><strong>Exact file:</strong> <code>hat_l_x4_face_task4.pth</code><br><span class="pp-mono">165,676,233 bytes · 4× native scale</span><br><strong>SHA-256:</strong> <code>8a5548208310fcc7195abd4e1cf17ed87faaf3e5c38e2edeb63a45ac5b9c2af4</code></p>
-        <p><a href="https://github.com/HerRei/HAT/blob/main/docs/models/hat-l-face.md">HAT-L model card and selection notes</a></p>
-      </section>
-
-      <section class="pp-sec" id="face-use">
-        <h2>Face models: use the matching companion</h2>
-        <ol>
-          <li>Select stock HAT-S or stock HAT-L as the primary model.</li>
-          <li>Choose Faces under Fix first.</li>
-          <li>Acknowledge the checkpoint terms and import the exact copy you are permitted to use. LocalSR checks the file’s size and SHA-256.</li>
-          <li>Adjust face fidelity and inspect the result. Non-face regions keep the primary model’s output.</li>
-        </ol>
-        <p class="pp-measure">No installer bundles either checkpoint.</p>
-      </section>
-
-      <section class="pp-sec" id="face-limits">
-        <h2>Face models: measured gains, with limits</h2>
-        <p class="pp-measure">HDR preservation (Labs) keeps float precision and adapts HAT detail to the source’s light and colour. Both face forks remain SDR-trained; their HDR detail quality is unverified. The feature exports 10-bit HLG/PQ as a Labs experiment, with SDR display previews.</p>
-        <p class="pp-measure">These reports use synthetic degradation and checkpoint-selection sets. They do not establish a controlled HAT-S versus HAT-L comparison, general photographic improvements, or video quality. The larger model costs more memory and processing time.</p>
-        <p class="pp-measure">Neither interpolation nor L1-only training guarantees accurate missing detail or preserved identity. Results can look smooth or contain incorrect texture. Keep the original image and inspect eyes, teeth, hair, and other fine features.</p>
-        <p class="pp-measure">Apache-2.0 applies to the HAT source code; it does not independently establish rights to fine-tuned weights or their training images. No commercial-use claim is made. Neither checkpoint is published.</p>
-      </section>
+      </div>
+      <div class="k-note">
+        <strong>Reconstructions</strong>
+        <p>These networks invent plausible detail. Edges, text, eyes and skin can look convincing and still be wrong. LocalSR never overwrites your original, so keep it and look at a result before you rely on it.</p>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="k-sec k-dark" id="own">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">LocalSR’s own models</p>
+          <h2 class="k-h2">Two photo models trained for LocalSR.</h2>
+          <p class="k-lead">Photo S and Photo M were trained by Hermes Reisner, only on public-domain photos. No other model’s weights are in them.</p>
+        </div>
+        <div class="k-links"><a class="k-link" href="localsr/">How they were trained and tested</a></div>
+      </div>
+      <div class="mm-own">
+        <figure class="k-tile" style="--ar:16/9">
+          <button type="button" class="k-pic" aria-pressed="false" aria-label="A glacier river, Kandersteg. Show what went in">
+            <img class="k-out" src="../assets/models/river-photo-s.webp" width="2048" height="1152" alt="A milky glacier river between spruce woods and a gravel bank, enlarged four times by LocalSR Photo S" loading="lazy" decoding="async">
+            <img class="k-in" src="../assets/models/river-input.jpg" width="512" height="288" alt="" loading="lazy" decoding="async">
+            <span class="k-chip k-a">Photo S</span><span class="k-chip k-b">What went in</span>
+          </button>
+          <figcaption class="k-cap"><strong>A glacier river, Kandersteg</strong><span>512 × 288 pixels enlarged to 2048 × 1152 with Photo S on an M1 Pro. Not graded.</span></figcaption>
+        </figure>
+        <div class="mm-own-cards">
+          <article class="k-card">
+            <div class="k-card-top"><h3>LocalSR Photo S</h3><span class="k-tag k-tag-solid">Quick</span></div>
+            <p>The first choice for photos.</p>
+            <dl class="k-ledger">
+              <div><dt>Download</dt><dd>2.5 MB</dd></div>
+              <div><dt>Network</dt><dd>0.62 million parameters</dd></div>
+              <div><dt>Speed</dt><dd>188 ms per megapixel</dd></div>
+            </dl>
+          </article>
+          <article class="k-card">
+            <div class="k-card-top"><h3>LocalSR Photo M</h3><span class="k-tag">In the library</span></div>
+            <p>Detailed photos and soft camera shots.</p>
+            <dl class="k-ledger">
+              <div><dt>Download</dt><dd>8.1 MB</dd></div>
+              <div><dt>Network</dt><dd>2.03 million parameters</dd></div>
+              <div><dt>Speed</dt><dd>485 ms per megapixel</dd></div>
+            </dl>
+          </article>
+          <p class="k-meta">Speed: per megapixel of input on an M1 Pro, on the Neural Engine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="k-sec" id="library">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">The library</p>
+          <h2 class="k-h2">Every model, with the same facts.</h2>
+          <p class="k-lead">Open a row for what the model is for and not for, where it runs, who made it, what its licence allows and the file LocalSR pins.</p>
+        </div>
+      </div>
+      <p class="mm-legend">
+        <span><span class="k-tag k-tag-solid">Quick</span><span class="k-tag k-tag-solid">Best</span> what the two presets use</span>
+        <span><span class="k-tag">Labs</span> what the app itself marks as still experimental</span>
+        <button type="button" class="mm-all" data-mm-all aria-pressed="false" hidden>Open all</button>
+      </p>
+    <!-- models:library:start -->
+    <div class="mm-group" id="upscale">
+      <div class="mm-group-head"><h3 class="k-h3">Photos</h3><p>Enlarge a photo two to four times.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-photo-s">
+        <summary><span class="mm-name">LocalSR Photo S <span class="k-tag k-tag-solid">Quick</span></span><span class="mm-sum">Fast everyday photos</span><span class="mm-by">Hermes Reisner</span><span class="mm-n">4×</span><span class="mm-n">2.5 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> The first choice for photos, and what the Quick preset uses. A compact network trained only on public-domain (CC0) photos.</p><p><strong>Not for.</strong> Photos only: not trained for illustration, anime or pixel art. On soft, noisy camera photos Real-ESRGAN restores more.</p><p><strong>Speed.</strong> 188 ms per input megapixel on an M1 Pro’s Neural Engine.</p><p><a class="k-link" href="localsr/">How it was trained and tested</a></p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>2.5 MB</dd></div><div><dt>Memory</dt><dd>About 0.5 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.</dd></div><div><dt>Author</dt><dd>Hermes Reisner</dd></div><div><dt>Source</dt><dd><a href="https://github.com/HerRei/localsr-models">github.com/HerRei/localsr-models</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>2,479,984 bytes<code class="mm-hash">73e4b540753cbe8ba2897cef2c6c3e8e51436835fa6c67217a997c3e1b13ea17</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-best">
+        <summary><span class="mm-name">RealPLKSR ×4 NomosWebPhoto <span class="k-tag k-tag-solid">Best</span> <span class="k-tag">Labs</span></span><span class="mm-sum">More photo detail than Quick, and slower</span><span class="mm-by">Philip Hofmann</span><span class="mm-n">4×</span><span class="mm-n">29.7 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> What the Best preset uses for photos. Trained on real-world JPEG damage; it brings out more detail than Quick and takes longer.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>29.7 MB</dd></div><div><dt>Memory</dt><dd>About 1.2 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU, through Core ML.</dd></div><div><dt>Author</dt><dd>Philip Hofmann</dd></div><div><dt>Source</dt><dd><a href="https://huggingface.co/Phips/4xNomosWebPhoto_RealPLKSR">huggingface.co/Phips/4xNomosWebPhoto_RealPLKSR</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>29,683,482 bytes<code class="mm-hash">a9db66c9b674c6a5025b6ef3bee71a57c33b8605d8a2de0980470f89002efbbe</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-photo-m">
+        <summary><span class="mm-name">LocalSR Photo M</span><span class="mm-sum">Detailed photos and soft camera shots</span><span class="mm-by">Hermes Reisner</span><span class="mm-n">4×</span><span class="mm-n">8.1 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Detailed photos and soft camera shots. Trained on CC0 photos with an added lens-blur regime. It is in the library; no preset picks it.</p><p><strong>Not for.</strong> Photos only: not trained for illustration, anime or pixel art.</p><p><strong>Speed.</strong> 485 ms per input megapixel on an M1 Pro’s Neural Engine.</p><p><a class="k-link" href="localsr/">How it was trained and tested</a></p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>8.1 MB</dd></div><div><dt>Memory</dt><dd>About 0.7 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.</dd></div><div><dt>Author</dt><dd>Hermes Reisner</dd></div><div><dt>Source</dt><dd><a href="https://github.com/HerRei/localsr-models">github.com/HerRei/localsr-models</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>8,142,848 bytes<code class="mm-hash">5446207377284658a3c306dd5eac0aa2662f4f9344ee10f59ea3ab4ec67c18c1</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-span">
+        <summary><span class="mm-name">SPAN ×4 NomosUni</span><span class="mm-sum">Fast photos, seconds even on a CPU</span><span class="mm-by">Philip Hofmann</span><span class="mm-n">4×</span><span class="mm-n">4.5 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> A very light photo upscaler: seconds even on a CPU. It was the Quick preset until 0.5.2.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>4.5 MB</dd></div><div><dt>Memory</dt><dd>About 0.5 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Neural Engine. Runs on the Intel NPU too.</dd></div><div><dt>Author</dt><dd>Philip Hofmann</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Phhofm/models">github.com/Phhofm/models</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>4,546,346 bytes<code class="mm-hash">3a9037c36de90e7825c030176c8e193dfd7897ef4b5df91b8bdc59ffb6ab65ca</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-real-esrgan-x4">
+        <summary><span class="mm-name">Real-ESRGAN ×4</span><span class="mm-sum">The classic photo upscaler, robust on unknown damage</span><span class="mm-by">Xintao Wang et al.</span><span class="mm-n">4×</span><span class="mm-n">67.0 MB</span><span class="mm-lic">BSD-3-Clause</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> The classic real-world photo upscaler. Robust on photos with unknown blur, noise and compression; smoother than the Best model on fine texture.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>67.0 MB</dd></div><div><dt>Memory</dt><dd>About 1.8 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Neural Engine. Runs on the Intel NPU too.</dd></div><div><dt>Author</dt><dd>Xintao Wang et al.</dd></div><div><dt>Source</dt><dd><a href="https://github.com/xinntao/Real-ESRGAN">github.com/xinntao/Real-ESRGAN</a></dd></div><div><dt>Licence</dt><dd><a href="https://opensource.org/license/bsd-3-clause">BSD-3-Clause</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>67,040,989 bytes<code class="mm-hash">4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-real-esrgan-x2">
+        <summary><span class="mm-name">Real-ESRGAN ×2</span><span class="mm-sum">Native 2× for modest enlargements</span><span class="mm-by">Xintao Wang et al.</span><span class="mm-n">2×</span><span class="mm-n">67.1 MB</span><span class="mm-lic">BSD-3-Clause</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> A native 2× model for modest enlargements. It avoids the extra downscaling a 4× model needs when a true 2× result is wanted.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>2×</dd></div><div><dt>Download</dt><dd>67.1 MB</dd></div><div><dt>Memory</dt><dd>About 1.8 GB</dd></div><div><dt>Runs on</dt><dd>Mac: can run on the Neural Engine. Runs on the Intel NPU too.</dd></div><div><dt>Author</dt><dd>Xintao Wang et al.</dd></div><div><dt>Source</dt><dd><a href="https://github.com/xinntao/Real-ESRGAN">github.com/xinntao/Real-ESRGAN</a></dd></div><div><dt>Licence</dt><dd><a href="https://opensource.org/license/bsd-3-clause">BSD-3-Clause</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>67,061,725 bytes<code class="mm-hash">49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-swinir">
+        <summary><span class="mm-name">SwinIR ×4 Real</span><span class="mm-sum">Transformer upscaler, sharp and slower</span><span class="mm-by">Jingyun Liang et al.</span><span class="mm-n">4×</span><span class="mm-n">67.1 MB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> A transformer upscaler trained on real-world degradation: sharp, and slower. Strong on real photographs with mixed blur and compression.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>67.1 MB</dd></div><div><dt>Memory</dt><dd>About 2.5 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU.</dd></div><div><dt>Author</dt><dd>Jingyun Liang et al.</dd></div><div><dt>Source</dt><dd><a href="https://github.com/JingyunLiang/SwinIR">github.com/JingyunLiang/SwinIR</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>67,129,861 bytes<code class="mm-hash">b9afb61e65e04eb7f8aba5095d070bbe9af28df76acd0c9405aeb33b814bcfc6</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-hat-s">
+        <summary><span class="mm-name">HAT-S ×4</span><span class="mm-sum">Lighter HAT for laptops and small graphics cards</span><span class="mm-by">XPixel Group</span><span class="mm-n">4×</span><span class="mm-n">81.1 MB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> The lightest official HAT variant, for laptops and smaller graphics cards.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>81.1 MB</dd></div><div><dt>Memory</dt><dd>About 2 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU.</dd></div><div><dt>Author</dt><dd>XPixel Group</dd></div><div><dt>Source</dt><dd><a href="https://github.com/XPixelGroup/HAT">github.com/XPixelGroup/HAT</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>81,089,561 bytes<code class="mm-hash">a92f81bd2c0c1aaa371a6e4d6cac69e749fde2e36196885ee47a4a3667542c9a</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-hat-l">
+        <summary><span class="mm-name">HAT-L ×4 ImageNet</span><span class="mm-sum">Highest fidelity on clean sources, slow</span><span class="mm-by">XPixel Group</span><span class="mm-n">4×</span><span class="mm-n">165.8 MB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> The largest official HAT variant: the highest fidelity on clean sources, at the highest cost. For capable hardware.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>165.8 MB</dd></div><div><dt>Memory</dt><dd>About 6 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU.</dd></div><div><dt>Author</dt><dd>XPixel Group</dd></div><div><dt>Source</dt><dd><a href="https://github.com/XPixelGroup/HAT">github.com/XPixelGroup/HAT</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>165,774,123 bytes<code class="mm-hash">5992bd38522f2b8faf11ea4bd8ee08de92465bb66892166576999afc36d60043</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-dat2-bhi">
+        <summary><span class="mm-name">DAT2 ×4 BHI Real</span><span class="mm-sum">Lettering, buildings and clean photos, very slow</span><span class="mm-by">Philip Hofmann</span><span class="mm-n">4×</span><span class="mm-n">140.2 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Sharpest on lettering, masonry and clean photos. No preset picks it: choose it in the library.</p><p><strong>Not for.</strong> Foliage and fur can come out soft. On an M1 Pro it takes about ten times as long as Best: around 73 seconds per megapixel of input.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>140.2 MB</dd></div><div><dt>Memory</dt><dd>About 4 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU.</dd></div><div><dt>Author</dt><dd>Philip Hofmann</dd></div><div><dt>Source</dt><dd><a href="https://huggingface.co/Phips/4xBHI_dat2_real">huggingface.co/Phips/4xBHI_dat2_real</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>140,196,334 bytes<code class="mm-hash">14d85e754935332e289d04ab9c29ca2ebaf33dcc8ead4a637d92fe3fbbaaa0b0</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-dat2-realwebphoto">
+        <summary><span class="mm-name">DAT2 ×4 RealWebPhoto v4</span><span class="mm-sum">Noisy, compressed web and phone photos, very slow</span><span class="mm-by">Philip Hofmann</span><span class="mm-n">4×</span><span class="mm-n">140.3 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> For photos that were resized, compressed and noisy before upscaling, such as web and phone copies. No preset picks it: choose it in the library.</p><p><strong>Not for.</strong> On an M1 Pro it takes about ten times as long as Best: around 73 seconds per megapixel of input.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>140.3 MB</dd></div><div><dt>Memory</dt><dd>About 4 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU.</dd></div><div><dt>Author</dt><dd>Philip Hofmann</dd></div><div><dt>Source</dt><dd><a href="https://huggingface.co/Phips/4xRealWebPhoto_v4_dat2">huggingface.co/Phips/4xRealWebPhoto_v4_dat2</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>140,299,118 bytes<code class="mm-hash">9b82f8f60826e59b9d2e56a6e6ad9a842b84d57a9ec5ed7377bf120032b2c4c9</code></dd></div></dl></div>
+      </details>
+    </div>
+    <div class="mm-group" id="anime">
+      <div class="mm-group-head"><h3 class="k-h3">Illustration, anime and manga</h3><p>Set Content to Illustration, and the presets pick these.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-real-esrgan-anime">
+        <summary><span class="mm-name">Real-ESRGAN ×4 Anime <span class="k-tag k-tag-solid">Quick</span></span><span class="mm-sum">Fast anime and illustration, clean lines and flat colour</span><span class="mm-by">Xintao Wang et al.</span><span class="mm-n">4×</span><span class="mm-n">17.9 MB</span><span class="mm-lic">BSD-3-Clause</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> What Quick uses for illustrations. A compact network for anime and drawings: crisp lines and flat colour, in a fraction of the time of the photo models.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>17.9 MB</dd></div><div><dt>Memory</dt><dd>About 0.9 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Neural Engine. Runs on the Intel NPU too.</dd></div><div><dt>Author</dt><dd>Xintao Wang et al.</dd></div><div><dt>Source</dt><dd><a href="https://github.com/xinntao/Real-ESRGAN">github.com/xinntao/Real-ESRGAN</a></dd></div><div><dt>Licence</dt><dd><a href="https://opensource.org/license/bsd-3-clause">BSD-3-Clause</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>17,938,799 bytes<code class="mm-hash">f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-esrgan-hfa2k">
+        <summary><span class="mm-name">ESRGAN ×4 HFA2k <span class="k-tag k-tag-solid">Best</span></span><span class="mm-sum">Anime and illustration, keeps colours and fine lines</span><span class="mm-by">Philip Hofmann</span><span class="mm-n">4×</span><span class="mm-n">33.7 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> What Best uses for illustrations since 0.6.0. It keeps flat colours, white paper, QR codes and fine line art.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>33.7 MB</dd></div><div><dt>Memory</dt><dd>About 1.8 GB</dd></div><div><dt>Runs on</dt><dd>Mac: can run on the Neural Engine. Runs on the Intel NPU too.</dd></div><div><dt>Author</dt><dd>Philip Hofmann</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Phhofm/models/releases/tag/4xHFA2k">github.com/Phhofm/models/releases/tag/4xHFA2k</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>33,676,982 bytes<code class="mm-hash">74fa66be8d316a7db40292e9c1dd13ffced8e838bd4351284dc0d7422e1a0743</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-realplksr-hfa2k">
+        <summary><span class="mm-name">RealPLKSR ×4 HFA2k <span class="k-tag">Labs</span></span><span class="mm-sum">Anime frames; can wash out colour on scans</span><span class="mm-by">Philip Hofmann</span><span class="mm-n">4×</span><span class="mm-n">29.7 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> An experimental upscaler for anime frames.</p><p><strong>Not for.</strong> It can soften fine lines and screentones, darken white paper and reduce colour saturation on manga and comic scans. That is why Best no longer uses it.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Upscale</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>29.7 MB</dd></div><div><dt>Memory</dt><dd>About 0.8 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU, through Core ML.</dd></div><div><dt>Author</dt><dd>Philip Hofmann</dd></div><div><dt>Source</dt><dd><a href="https://huggingface.co/Phips/4xHFA2k_ludvae_realplksr_dysample">huggingface.co/Phips/4xHFA2k_ludvae_realplksr_dysample</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>29,715,988 bytes<code class="mm-hash">c6e44af18fd3159787b0dbf81d432a6c1ba12c736fc1184b107ed091e49e327c</code></dd></div></dl></div>
+      </details>
+    </div>
+    <div class="mm-group" id="denoise">
+      <div class="mm-group-head"><h3 class="k-h3">Noise</h3><p>Tick Noise. These keep the size of the picture.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-realplksr-denoise">
+        <summary><span class="mm-name">RealPLKSR Denoise</span><span class="mm-sum">Fast photo denoising</span><span class="mm-by">Philip Hofmann</span><span class="mm-n">1×</span><span class="mm-n">29.6 MB</span><span class="mm-lic">CC BY 4.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Fast, light denoising for photos.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Noise fix</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>29.6 MB</dd></div><div><dt>Memory</dt><dd>About 1 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU, through Core ML.</dd></div><div><dt>Author</dt><dd>Philip Hofmann</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Phhofm/models">github.com/Phhofm/models</a></dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>29,559,554 bytes<code class="mm-hash">f4774fbe13ceaa9df390343c2baaa980061458ef27292fa6aca6740d87608a8e</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-scunet">
+        <summary><span class="mm-name">SCUNet Color</span><span class="mm-sum">Photos with unknown noise and mild compression</span><span class="mm-by">Kai Zhang et al.</span><span class="mm-n">1×</span><span class="mm-n">72.0 MB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Denoising for real photos with unknown noise and mild compression. It has no strength setting and keeps texture rather than inventing it.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Noise fix</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>72.0 MB</dd></div><div><dt>Memory</dt><dd>About 1.5 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU.</dd></div><div><dt>Author</dt><dd>Kai Zhang et al.</dd></div><div><dt>Source</dt><dd><a href="https://github.com/cszn/SCUNet">github.com/cszn/SCUNet</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>71,982,841 bytes<code class="mm-hash">fa78899ba2caec9d235a900e91d96c689da71c42029230c2028b00f09f809c2e</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-nafnet-sidd">
+        <summary><span class="mm-name">NAFNet SIDD Width64</span><span class="mm-sum">Strongest camera-noise removal, large download</span><span class="mm-by">Liangyu Chen, Xiaojie Chu, Xiangyu Zhang, and Jian Sun</span><span class="mm-n">1×</span><span class="mm-n">464.2 MB</span><span class="mm-lic">MIT</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> The strongest removal of real camera noise in the library, and a large download.</p><p><strong>Not for.</strong> On some scanned documents its output turns unstable. LocalSR detects that and does not write the result. With DirectML on Windows its results can differ from the CPU’s.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Noise fix</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>464.2 MB</dd></div><div><dt>Memory</dt><dd>About 4 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU. Runs on the Intel NPU too.</dd></div><div><dt>Author</dt><dd>Liangyu Chen, Xiaojie Chu, Xiangyu Zhang, and Jian Sun</dd></div><div><dt>Source</dt><dd><a href="https://github.com/megvii-research/NAFNet">github.com/megvii-research/NAFNet</a></dd></div><div><dt>Licence</dt><dd><a href="https://opensource.org/license/mit">MIT</a><small>Commercial use allowed.</small></dd></div><div><dt>Pinned file</dt><dd>464,154,961 bytes<code class="mm-hash">cd685efaae01f7c4e9951f2deab05780079c8eb1e49ed664b72f6db04dabb445</code></dd></div></dl></div>
+      </details>
+    </div>
+    <div class="mm-group" id="deblur-jpeg">
+      <div class="mm-group-head"><h3 class="k-h3">Blur and JPEG damage</h3><p>Tick Blur or JPEG artifacts. Each is repaired before the picture is enlarged.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-nafnet-deblur">
+        <summary><span class="mm-name">NAFNet GoPro Deblur</span><span class="mm-sum">Camera-shake blur</span><span class="mm-by">Liangyu Chen et al. / megvii-research</span><span class="mm-n">1×</span><span class="mm-n">271.8 MB</span><span class="mm-lic">MIT</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Removes camera-motion blur from a single photo. The Blur fix uses it.</p><p><strong>Not for.</strong> It breaks on line art, screentone, QR codes and pictures that are already sharp. LocalSR never keeps such a result: it enlarges the picture without the fix and says so.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Blur fix</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>271.8 MB</dd></div><div><dt>Memory</dt><dd>About 1.5 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU. Runs on the Intel NPU too.</dd></div><div><dt>Author</dt><dd>Liangyu Chen et al. / megvii-research</dd></div><div><dt>Source</dt><dd><a href="https://github.com/megvii-research/NAFNet">github.com/megvii-research/NAFNet</a></dd></div><div><dt>Licence</dt><dd><a href="https://opensource.org/license/mit">MIT</a><small>Commercial use allowed.</small></dd></div><div><dt>Pinned file</dt><dd>271,778,961 bytes<code class="mm-hash">329d3ab4077b8d6b7ff61de376e483714667960bf85be027bf4335cda701196f</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-fbcnn">
+        <summary><span class="mm-name">FBCNN Color</span><span class="mm-sum">JPEG blocks, before upscaling</span><span class="mm-by">Jiaxi Jiang et al.</span><span class="mm-n">1×</span><span class="mm-n">287.8 MB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Removes JPEG blocking before upscaling. The JPEG artifacts fix uses it.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>JPEG artifacts fix</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>287.8 MB</dd></div><div><dt>Memory</dt><dd>About 2.5 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Neural Engine. Runs on the Intel NPU too.</dd></div><div><dt>Author</dt><dd>Jiaxi Jiang et al.</dd></div><div><dt>Source</dt><dd><a href="https://github.com/jiaxi-jiang/FBCNN">github.com/jiaxi-jiang/FBCNN</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>287,755,111 bytes<code class="mm-hash">8b0e4ef23d59cf7ac934a342cb31a17619e4fa4a0b3374a9d78c5174312387e8</code></dd></div></dl></div>
+      </details>
+    </div>
+    <div class="mm-group" id="colour">
+      <div class="mm-group-head"><h3 class="k-h3">Colour</h3><p>Tick Colour for a black-and-white photo or clip.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-ddcolor">
+        <summary><span class="mm-name">DDColor</span><span class="mm-sum">Colour for black-and-white photos and video</span><span class="mm-by">Xiaoyang Kang et al. · DDColor</span><span class="mm-n">1×</span><span class="mm-n">911.9 MB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Adds colour to black-and-white photos and to black-and-white video. It works on the brightness of the picture and keeps the original detail.</p><p><strong>Not for.</strong> The colours are a guess.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Colour fix</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>911.9 MB</dd></div><div><dt>Memory</dt><dd>About 2 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU. On DirectML, OpenVINO and NPU devices it runs on the CPU.</dd></div><div><dt>Author</dt><dd>Xiaoyang Kang et al. · DDColor</dd></div><div><dt>Source</dt><dd><a href="https://huggingface.co/piddnad/ddcolor_modelscope">huggingface.co/piddnad/ddcolor_modelscope</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>911,914,869 bytes<code class="mm-hash">d81711971ec59200da26d5e8a1afae8dd3778d495ea8ad7a7dadc769f403f7e7</code></dd></div></dl></div>
+      </details>
+    </div>
+    <div class="mm-group" id="background" data-feature="models-background" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+      <div class="mm-group-head"><h3 class="k-h3">Background</h3><p>Cut the subject out of a photo.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-birefnet">
+        <summary><span class="mm-name">BiRefNet</span><span class="mm-sum">Background removal</span><span class="mm-by">ZhengPeng et al.</span><span class="mm-n">1×</span><span class="mm-n">444.5 MB</span><span class="mm-lic">MIT</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Removes the background of a photo and writes a transparent PNG, TIFF or WebP.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Remove background</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>444.5 MB</dd></div><div><dt>Runs on</dt><dd>On DirectML, OpenVINO and NPU devices it runs on the CPU.</dd></div><div><dt>Author</dt><dd>ZhengPeng et al.</dd></div><div><dt>Source</dt><dd><a href="https://huggingface.co/ZhengPeng7/BiRefNet">huggingface.co/ZhengPeng7/BiRefNet</a></dd></div><div><dt>Licence</dt><dd><a href="https://opensource.org/license/mit">MIT</a><small>Commercial use allowed.</small></dd></div><div><dt>Pinned file</dt><dd>444,473,596 bytes<code class="mm-hash">9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154</code></dd></div></dl></div>
+      </details>
+    </div>
+    <div class="mm-group" id="video">
+      <div class="mm-group-head"><h3 class="k-h3">Video</h3><p>Ordinary video runs frame by frame with the photo models. These work on the clip itself.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-flashvsr">
+        <summary><span class="mm-name">FlashVSR v1.1 <span class="k-tag">Labs</span></span><span class="mm-sum">Video upscaling over several frames at once</span><span class="mm-by">Junhao Zhuang et al. · OpenImagingLab</span><span class="mm-n">4×</span><span class="mm-n">6.44 GB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Video upscaling that looks at several frames at once, so detail stays steadier in motion.</p><p><strong>Not for.</strong> Large frames are tiled, so a job can take hours. SDR output only.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Video</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>6.44 GB in 3 files</dd></div><div><dt>Memory</dt><dd>16 GB unified memory, or a 12 GB graphics card</dd></div><div><dt>Runs on</dt><dd>Apple silicon (MLX) and AMD graphics on Linux (ROCm). A CUDA engine for NVIDIA is available. Not on DirectML, OpenVINO or the CPU.</dd></div><div><dt>Author</dt><dd>Junhao Zhuang et al. · OpenImagingLab</dd></div><div><dt>Source</dt><dd><a href="https://github.com/OpenImagingLab/FlashVSR">github.com/OpenImagingLab/FlashVSR</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>3 files, each pinned by size and SHA-256</dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-seedvr2">
+        <summary><span class="mm-name">SeedVR2-3B <span class="k-tag">Labs</span></span><span class="mm-sum">Video restoration for powerful hardware</span><span class="mm-by">ByteDance Seed · numz</span><span class="mm-n">4×</span><span class="mm-n">7.28 GB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Video restoration for powerful hardware.</p><p><strong>Not for.</strong> A job can take hours or days, and 16 GB does not guarantee that a clip fits. SDR output only.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Video</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>7.28 GB in 2 files</dd></div><div><dt>Memory</dt><dd>16 GB unified memory, or a 16 GB graphics card</dd></div><div><dt>Runs on</dt><dd>Apple silicon (Metal) and AMD graphics (ROCm). A CUDA engine for NVIDIA is available. Not on DirectML.</dd></div><div><dt>Author</dt><dd>ByteDance Seed · numz</dd></div><div><dt>Source</dt><dd><a href="https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler">github.com/numz/ComfyUI-SeedVR2_VideoUpscaler</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>2 files, each pinned by size and SHA-256</dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-seedvr2-fp8">
+        <summary><span class="mm-name">SeedVR2-3B FP8 <span class="k-tag">Labs</span></span><span class="mm-sum">The same model in a smaller file</span><span class="mm-by">ByteDance Seed · numz</span><span class="mm-n">4×</span><span class="mm-n">3.89 GB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> The same model in a smaller file.</p><p><strong>Not for.</strong> A job can still take hours or days. SDR output only.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Video</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>3.89 GB in 2 files</dd></div><div><dt>Memory</dt><dd>A 12 GB graphics card</dd></div><div><dt>Runs on</dt><dd>Only on AMD graphics with ROCm, or on the CUDA engine for NVIDIA.</dd></div><div><dt>Author</dt><dd>ByteDance Seed · numz</dd></div><div><dt>Source</dt><dd><a href="https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler">github.com/numz/ComfyUI-SeedVR2_VideoUpscaler</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>2 files, each pinned by size and SHA-256</dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-rife">
+        <summary><span class="mm-name">RIFE 4.26 <span class="k-tag">Labs</span></span><span class="mm-sum">In-between frames for smoother motion</span><span class="mm-by">hzwer · Practical-RIFE</span><span class="mm-n">–</span><span class="mm-n">24.6 MB</span><span class="mm-lic">MIT</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Makes in-between frames for smoother motion: twice or four times the frame rate, or 60 or 120 frames per second.</p><p><strong>Not for.</strong> Very fast motion can smear. Scene cuts are kept as cuts.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Frame interpolation</dd></div><div><dt>Download</dt><dd>24.6 MB</dd></div><div><dt>Memory</dt><dd>8 GB unified memory, or a 2 GB graphics card</dd></div><div><dt>Runs on</dt><dd>Apple, NVIDIA and AMD graphics, and the CPU.</dd></div><div><dt>Author</dt><dd>hzwer · Practical-RIFE</dd></div><div><dt>Source</dt><dd><a href="https://github.com/hzwer/Practical-RIFE">github.com/hzwer/Practical-RIFE</a></dd></div><div><dt>Licence</dt><dd><a href="https://opensource.org/license/mit">MIT</a><small>Commercial use allowed.</small></dd></div><div><dt>Pinned file</dt><dd>24,636,301 bytes<code class="mm-hash">45c7f74156704769dc9f85cfcaf8552e1e926f9399dcfa3a553dee88fac6f53f</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-deepfilternet">
+        <summary><span class="mm-name">DeepFilterNet3</span><span class="mm-sum">Background noise out of speech</span><span class="mm-by">Hendrik Schröter · DeepFilterNet</span><span class="mm-n">–</span><span class="mm-n">8.0 MB</span><span class="mm-lic">MIT OR Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Removes background noise such as hum, wind and hiss from speech in a video’s sound.</p><p><strong>Not for.</strong> Music may sound worse.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Clean up audio</dd></div><div><dt>Download</dt><dd>8.0 MB</dd></div><div><dt>Runs on</dt><dd>The CPU, through ONNX Runtime.</dd></div><div><dt>Author</dt><dd>Hendrik Schröter · DeepFilterNet</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Rikorose/DeepFilterNet">github.com/Rikorose/DeepFilterNet</a></dd></div><div><dt>Licence</dt><dd><a href="https://opensource.org/license/mit">MIT OR Apache-2.0</a><small>Commercial use allowed.</small></dd></div><div><dt>Pinned file</dt><dd>7,983,136 bytes<code class="mm-hash">c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-dpdfnet">
+        <summary><span class="mm-name">DPDFNet</span><span class="mm-sum">Stronger noise removal from speech</span><span class="mm-by">Ceva · DPDFNet</span><span class="mm-n">–</span><span class="mm-n">14.9 MB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> Stronger removal of noise from speech.</p><p><strong>Not for.</strong> Music may sound worse.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Clean up audio</dd></div><div><dt>Download</dt><dd>14.9 MB</dd></div><div><dt>Runs on</dt><dd>The CPU, through ONNX Runtime.</dd></div><div><dt>Author</dt><dd>Ceva · DPDFNet</dd></div><div><dt>Source</dt><dd><a href="https://github.com/ceva-ip/DPDFNet">github.com/ceva-ip/DPDFNet</a></dd></div><div><dt>Licence</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>14,857,107 bytes<code class="mm-hash">7b3afbb260a08fe9af3d16e3bda992971be1e7e951d1dee7c2d235f5c43f5631</code></dd></div></dl></div>
+      </details>
+    </div>
+    <div class="mm-group" id="editing">
+      <div class="mm-group-head"><h3 class="k-h3">Edit with a prompt</h3><p>Describe the change, and a new picture is made. Each bundle includes a language model that reads your words, also on your computer.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-flux2-klein">
+        <summary><span class="mm-name">FLUX.2 klein 4B <span class="k-tag">Experimental</span></span><span class="mm-sum">The default edit bundle for a 16 GB Mac</span><span class="mm-by">Black Forest Labs</span><span class="mm-n">1×</span><span class="mm-n">5.29–8.92 GB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> The default edit bundle for a 16 GB Mac. Four steps per edit.</p><div class="k-table-wrap mm-sizes"><table class="k-table"><thead><tr><th scope="col">Size</th><th scope="col" class="k-n">Download</th><th scope="col" class="k-n">Mac memory</th><th scope="col" class="k-n">Graphics card</th></tr></thead><tbody><tr><th scope="row">Q4_0</th><td class="k-n">5.29 GB</td><td class="k-n">16 GB</td><td class="k-n">8 GB</td></tr><tr><th scope="row">Q8_0</th><td class="k-n">8.92 GB</td><td class="k-n">16 GB</td><td class="k-n">8 GB</td></tr></tbody></table></div></div><dl class="k-ledger"><div><dt>Task</dt><dd>Edit with a prompt</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>5.29–8.92 GB, 3 files per size</dd></div><div><dt>Steps</dt><dd>4 per edit</dd></div><div><dt>Author</dt><dd>Black Forest Labs</dd></div><div><dt>Source</dt><dd><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B">huggingface.co/black-forest-labs/FLUX.2-klein-4B</a></dd></div><div><dt>Licence</dt><dd><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/LICENSE.md">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>3 files per size, each pinned by size and SHA-256</dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-qwen-image-edit">
+        <summary><span class="mm-name">Qwen Image Edit 2511 <span class="k-tag">Experimental</span></span><span class="mm-sum">The larger edit model, in six sizes</span><span class="mm-by">Qwen</span><span class="mm-n">1×</span><span class="mm-n">11.59–27.55 GB</span><span class="mm-lic">Apache-2.0</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> The larger edit model, in six sizes for different amounts of memory.</p><div class="k-table-wrap mm-sizes"><table class="k-table"><thead><tr><th scope="col">Size</th><th scope="col" class="k-n">Download</th><th scope="col" class="k-n">Mac memory</th><th scope="col" class="k-n">Graphics card</th></tr></thead><tbody><tr><th scope="row">Q2_K</th><td class="k-n">11.59 GB</td><td class="k-n">24 GB</td><td class="k-n">8 GB</td></tr><tr><th scope="row">Q3_K_S</th><td class="k-n">15.01 GB</td><td class="k-n">24 GB</td><td class="k-n">12 GB</td></tr><tr><th scope="row">Q4_K_M</th><td class="k-n">19.03 GB</td><td class="k-n">32 GB</td><td class="k-n">16 GB</td></tr><tr><th scope="row">Q5_K_M</th><td class="k-n">20.82 GB</td><td class="k-n">32 GB</td><td class="k-n">20 GB</td></tr><tr><th scope="row">Q6_K</th><td class="k-n">22.64 GB</td><td class="k-n">36 GB</td><td class="k-n">20 GB</td></tr><tr><th scope="row">Q8_0</th><td class="k-n">27.55 GB</td><td class="k-n">48 GB</td><td class="k-n">24 GB</td></tr></tbody></table></div></div><dl class="k-ledger"><div><dt>Task</dt><dd>Edit with a prompt</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>11.59–27.55 GB, 4 files per size</dd></div><div><dt>Steps</dt><dd>40 per edit</dd></div><div><dt>Author</dt><dd>Qwen</dd></div><div><dt>Source</dt><dd><a href="https://huggingface.co/Qwen/Qwen-Image-Edit-2511">huggingface.co/Qwen/Qwen-Image-Edit-2511</a></dd></div><div><dt>Licence</dt><dd><a href="https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/LICENSE">Apache-2.0</a><small>Commercial use allowed, with credit to the author.</small></dd></div><div><dt>Pinned file</dt><dd>4 files per size, each pinned by size and SHA-256</dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-mage-flow">
+        <summary><span class="mm-name">Mage-Flow-Edit-Turbo <span class="k-tag">Experimental</span></span><span class="mm-sum">A fast edit model, optional</span><span class="mm-by">Microsoft</span><span class="mm-n">1×</span><span class="mm-n">6.68 GB</span><span class="mm-lic">MIT</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> A fast edit model, four steps per edit. Optional: LocalSR never picks it by itself.</p><p>On a Mac it runs on the CPU, about 1.5 minutes at 512 pixels; on NVIDIA and AMD graphics it uses the graphics card.</p><div class="k-table-wrap mm-sizes"><table class="k-table"><thead><tr><th scope="col">Size</th><th scope="col" class="k-n">Download</th><th scope="col" class="k-n">Mac memory</th><th scope="col" class="k-n">Graphics card</th></tr></thead><tbody><tr><th scope="row">Q6_K</th><td class="k-n">6.68 GB</td><td class="k-n">16 GB</td><td class="k-n">8 GB</td></tr></tbody></table></div></div><dl class="k-ledger"><div><dt>Task</dt><dd>Edit with a prompt</dd></div><div><dt>Scale</dt><dd>Same size</dd></div><div><dt>Download</dt><dd>6.68 GB, 4 files per size</dd></div><div><dt>Steps</dt><dd>4 per edit</dd></div><div><dt>Author</dt><dd>Microsoft</dd></div><div><dt>Source</dt><dd><a href="https://github.com/microsoft/Mage">github.com/microsoft/Mage</a></dd></div><div><dt>Licence</dt><dd><a href="https://github.com/microsoft/Mage/blob/main/LICENSE">MIT</a><small>Commercial use allowed. Its text encoder is Apache-2.0.</small></dd></div><div><dt>Pinned file</dt><dd>4 files per size, each pinned by size and SHA-256</dd></div></dl></div>
+      </details>
+    </div>
+    <div class="mm-group" id="faces">
+      <div class="mm-group-head"><h3 class="k-h3">Face companions</h3><p>Two fine-tunes that LocalSR lists and does not download.</p></div>
+      <div class="mm-cols" aria-hidden="true"><span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span></div>
+      <details class="mm-row" id="m-hat-s-face">
+        <summary><span class="mm-name">HAT-S ×4 Face <span class="k-tag">Labs</span></span><span class="mm-sum">Face companion for HAT-S; bring your own file</span><span class="mm-by">HerRei / XPixel Group</span><span class="mm-n">4×</span><span class="mm-n">40.5 MB</span><span class="mm-lic">Rights unresolved</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> A face companion for HAT-S, fine-tuned for this project.</p><p><strong>Not for.</strong> LocalSR does not download it: the rights to its training data and weights are unresolved. It can verify a copy you supply. The Faces option left the fix list in 0.6.0.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Face pass</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>40.5 MB, not downloaded by LocalSR</dd></div><div><dt>Memory</dt><dd>About 2 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU.</dd></div><div><dt>Author</dt><dd>HerRei / XPixel Group</dd></div><div><dt>Licence</dt><dd>Checkpoint rights unverified<small>Unresolved. No claim about commercial use is made.</small></dd></div><div><dt>Pinned file</dt><dd>40,484,805 bytes<code class="mm-hash">92277daf002214307bea6f1e06b4fa745acdb7690728a0a9a619076e7bc8d7f2</code></dd></div></dl></div>
+      </details>
+      <details class="mm-row" id="m-hat-l-face">
+        <summary><span class="mm-name">HAT-L ×4 Face <span class="k-tag">Labs</span></span><span class="mm-sum">Face companion for HAT-L; bring your own file</span><span class="mm-by">HerRei / XPixel Group</span><span class="mm-n">4×</span><span class="mm-n">165.7 MB</span><span class="mm-lic">Rights unresolved</span></summary>
+        <div class="mm-sheet"><div class="mm-text"><p><strong>For.</strong> A face companion for HAT-L, fine-tuned for this project.</p><p><strong>Not for.</strong> LocalSR does not download it: the rights to its training data and weights are unresolved. It can verify a copy you supply. The Faces option left the fix list in 0.6.0.</p></div><dl class="k-ledger"><div><dt>Task</dt><dd>Face pass</dd></div><div><dt>Scale</dt><dd>4×</dd></div><div><dt>Download</dt><dd>165.7 MB, not downloaded by LocalSR</dd></div><div><dt>Memory</dt><dd>About 6 GB</dd></div><div><dt>Runs on</dt><dd>Mac: Apple GPU.</dd></div><div><dt>Author</dt><dd>HerRei / XPixel Group</dd></div><div><dt>Licence</dt><dd>Checkpoint rights unverified<small>Unresolved. No claim about commercial use is made.</small></dd></div><div><dt>Pinned file</dt><dd>165,676,233 bytes<code class="mm-hash">8a5548208310fcc7195abd4e1cf17ed87faaf3e5c38e2edeb63a45ac5b9c2af4</code></dd></div></dl></div>
+      </details>
+    </div>
+    <!-- models:library:end -->
+      <p class="mm-helpers">Download sizes and memory are the figures of the app’s catalogue. One helper is not in the picker: the YuNet face detector (232,589 bytes, MIT, Shiqi Yu · OpenCV Zoo). De-flicker for video uses no model.</p>
+    </div>
+  </section>
+
+  <section class="k-sec k-tint" id="licenses">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">Licences</p>
+          <h2 class="k-h2">The app is MIT. Each model keeps its own licence.</h2>
+        </div>
+        <div class="k-links"><a class="k-link" href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">LocalSR’s MIT licence</a></div>
+      </div>
+      <div class="mm-answer">
+        <h3>May I publish or sell what I upscale?</h3>
+        <div>
+          <p><strong>Yes.</strong> Every model LocalSR downloads allows commercial use, and a licence covers the model, not your pictures: your media stays yours.</p>
+          <p>Most models ask for credit to their author; the table says which. The two face companions are the exception: the rights to them are unresolved, LocalSR does not download them and makes no claim about commercial use.</p>
+          <p>This is orientation in plain words, not legal advice. Each model’s sheet links its licence and its source.</p>
+        </div>
+      </div>
+      <div class="k-table-wrap" tabindex="0" role="region" aria-label="Licences by model">
+        <table class="k-table mm-lic-table">
+          <thead><tr><th scope="col">Licence</th><th scope="col">Models</th><th scope="col">Commercial use</th><th scope="col">Credit to the author</th></tr></thead>
+          <tbody>
+          <!-- models:licences:start -->
+          <tr><th scope="row">CC BY 4.0</th><td><a href="#m-photo-s">LocalSR Photo S</a>, <a href="#m-best">RealPLKSR ×4 NomosWebPhoto</a>, <a href="#m-photo-m">LocalSR Photo M</a>, <a href="#m-span">SPAN ×4 NomosUni</a>, <a href="#m-dat2-bhi">DAT2 ×4 BHI Real</a>, <a href="#m-dat2-realwebphoto">DAT2 ×4 RealWebPhoto v4</a>, <a href="#m-esrgan-hfa2k">ESRGAN ×4 HFA2k</a>, <a href="#m-realplksr-hfa2k">RealPLKSR ×4 HFA2k</a>, <a href="#m-realplksr-denoise">RealPLKSR Denoise</a></td><td>Allowed</td><td>Required</td></tr>
+          <tr><th scope="row">BSD-3-Clause</th><td><a href="#m-real-esrgan-x4">Real-ESRGAN ×4</a>, <a href="#m-real-esrgan-x2">Real-ESRGAN ×2</a>, <a href="#m-real-esrgan-anime">Real-ESRGAN ×4 Anime</a></td><td>Allowed</td><td>Required</td></tr>
+          <tr><th scope="row">Apache-2.0</th><td><a href="#m-swinir">SwinIR ×4 Real</a>, <a href="#m-hat-s">HAT-S ×4</a>, <a href="#m-hat-l">HAT-L ×4 ImageNet</a>, <a href="#m-scunet">SCUNet Color</a>, <a href="#m-fbcnn">FBCNN Color</a>, <a href="#m-ddcolor">DDColor</a>, <a href="#m-flashvsr">FlashVSR v1.1</a>, <a href="#m-seedvr2">SeedVR2-3B</a>, <a href="#m-seedvr2-fp8">SeedVR2-3B FP8</a>, <a href="#m-dpdfnet">DPDFNet</a>, <a href="#m-flux2-klein">FLUX.2 klein 4B</a>, <a href="#m-qwen-image-edit">Qwen Image Edit 2511</a></td><td>Allowed</td><td>Required</td></tr>
+          <tr><th scope="row">MIT</th><td><a href="#m-nafnet-sidd">NAFNet SIDD Width64</a>, <a href="#m-nafnet-deblur">NAFNet GoPro Deblur</a>, <a href="#m-rife">RIFE 4.26</a>, <a href="#m-mage-flow">Mage-Flow-Edit-Turbo</a></td><td>Allowed</td><td>Not required</td></tr>
+          <tr><th scope="row">MIT OR Apache-2.0</th><td><a href="#m-deepfilternet">DeepFilterNet3</a></td><td>Allowed</td><td>Not required</td></tr>
+          <tr><th scope="row">Rights unresolved</th><td><a href="#m-hat-s-face">HAT-S ×4 Face</a>, <a href="#m-hat-l-face">HAT-L ×4 Face</a></td><td>No claim is made</td><td>–</td></tr>
+          <!-- models:licences:end -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="k-sec">
+    <div class="wrap">
+      <div class="k-cols">
+        <div class="k-stack" id="verify">
+          <p class="k-label">Downloads</p>
+          <h2 class="k-h2">Every file is pinned.</h2>
+          <div class="k-prose">
+            <p>For each model the app records an exact source address, an exact file size and an exact SHA-256 hash before a release. Downloads use HTTPS only, are checked against those three, and are put in place in one step, so a partial or altered file never becomes selectable.</p>
+            <p>That protects you from damaged and tampered downloads. It is not a rights check: a verified file is still governed by its licence.</p>
+          </div>
+        </div>
+        <div class="k-stack" id="own-files">
+          <p class="k-label">Your own model files</p>
+          <h2 class="k-h2">Load a model LocalSR does not list.</h2>
+          <ul class="mm-three">
+            <li><strong>What loads.</strong> A <code>.safetensors</code> file of any architecture that Spandrel 0.4.2 reads, and NERVE and HEART files.</li>
+            <li><strong>The tick box.</strong> A <code>.pth</code>, <code>.pt</code> or <code>.ckpt</code> file can run code when it is opened, so LocalSR asks you to confirm each such file once.</li>
+            <li><strong>Names.</strong> Your models get a name you can change and their own group in the model picker.</li>
+          </ul>
+          <a class="k-link" href="../help/#custom-model">Add your own model, step by step</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap mm-next">
 <!-- chrome:next:start -->
 <nav class="pn" aria-label="Next"><span class="pn-label">Next</span><div class="pn-grid"><a class="pn-card" href="../models/which/"><span class="pn-title">Choose a model</span><span class="pn-desc">Measured results by kind of damage.</span></a><a class="pn-card" href="../models/localsr/"><span class="pn-title">LocalSR’s own models</span><span class="pn-desc">How Photo S and Photo M were trained and tested.</span></a><a class="pn-card" href="../help/#custom-model"><span class="pn-title">Add your own model</span><span class="pn-desc">Load a model file from disk.</span></a></div></nav>
 <!-- chrome:next:end -->
+  </div>
 </main>
 <!-- chrome:footer:start -->
 <footer class="pf">
@@ -598,4 +481,4 @@
   </div>
 </footer>
 <!-- chrome:footer:end -->
-<script src="../site.js" defer></script><script src="../count.js" defer></script></body></html>
+<script src="models.js" defer></script><script src="../site.js" defer></script><script src="../count.js" defer></script></body></html>
