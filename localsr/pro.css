@@ -553,6 +553,94 @@ body{margin:0}
 .site a.foot-a:hover{ color:var(--text); }
 .foot-bottom{ margin-top:48px; padding-block:24px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; }
 
+/* ===== after the film: how you use it, then the wall ===== */
+/* The app window comes first: three captures laid over each other, shown one after the other. */
+.seam{ background:#000; padding-block:clamp(28px, 3.4vw, 48px) var(--section-y); }
+.seam-in{ display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:28px clamp(24px, 4vw, 64px); align-items:end; }
+.seam-text{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
+.steps{ list-style:none; margin:4px 0 0; padding:0; width:100%; border-top:1px solid var(--line); }
+.steps li{ padding:11px 0; border-bottom:1px solid var(--line); color:var(--text-muted); transition:opacity var(--d-base) ease, color var(--d-base) ease; }
+.steps strong{ color:var(--text); font-weight:500; }
+.is-stepping .steps li{ opacity:.45; }
+.is-stepping[data-step="0"] .steps li[data-s="0"], .is-stepping[data-step="1"] .steps li[data-s="1"], .is-stepping[data-step="2"] .steps li[data-s="2"]{ opacity:1; color:var(--text); }
+.seam-win{ margin:0; min-width:0; }
+.steps-pic{ position:relative; aspect-ratio:1440 / 900; border-radius:var(--r-window); overflow:hidden; background:#18181b; box-shadow:0 30px 80px rgba(0,0,0,.6); outline:1px solid var(--line-strong); outline-offset:-1px; }
+.steps-pic img{ position:absolute; inset:0; width:100%; height:100%; max-width:none; display:block; transition:opacity 420ms ease; }
+.st-1, .st-2{ opacity:0; }
+[data-step="1"] .st-1, [data-step="2"] .st-1, [data-step="2"] .st-2{ opacity:1; }
+.seam-win figcaption{ margin-top:12px; }
+.seam-out{ display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:24px clamp(24px, 4vw, 64px); align-items:center; margin-top:clamp(32px, 4.4vw, 64px); }
+
+/* The wall: rows of results with the numbers between the pictures. A tile is one whole picture, the result.
+   What went in lies on top of it, hidden, and shows while the tile is pointed at, focused or pressed. */
+.wall-sec{ padding-bottom:calc(var(--section-y) * .5); }
+.wall-sec > .wrow:first-of-type{ margin-top:var(--head-gap); }
+.wall-note{ margin-top:var(--s-16); max-width:86ch; }
+.wrows{ padding-block:var(--s-8); }
+.wrow{ --rh:clamp(240px, 26vw, 380px); padding-block:var(--s-8); scroll-margin-top:calc(var(--header-h) + 24px); }
+.wrow-in{ display:flex; flex-wrap:wrap; gap:14px; padding-inline:var(--gutter); }
+.m-live .wrow{ overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; }
+.m-live .wrow::-webkit-scrollbar{ display:none; }
+.m-live .wrow-in{ flex-wrap:nowrap; width:max-content; margin-inline:auto; }
+.m-live .wrow .wt{ width:min(calc(var(--rh) * var(--ar)), 86vw); }
+.m-live .wrow .wt-pic{ aspect-ratio:auto; height:var(--rh); }
+.m-live .wn{ width:min(calc(var(--rh) * 1.05), 86vw); }
+.wt{ flex:none; margin:0; min-width:0; }
+.wrow .wt{ width:min(calc(var(--rh) * var(--ar)), 100%); }
+.wt-pic{ position:relative; display:block; width:100%; aspect-ratio:var(--ar); padding:0; border:0; border-radius:var(--r-md); overflow:hidden; background:var(--media-bg); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.wt-pic::after{ content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px var(--media-rim); pointer-events:none; }
+.wt-pic:focus-visible{ outline:2px solid var(--focus); outline-offset:3px; }
+.wt-pic img{ position:absolute; inset:0; width:100%; height:100%; max-width:none; display:block; object-fit:cover; object-position:var(--pos, 50% 50%); }
+.wt-in{ opacity:0; transition:opacity 260ms ease; }
+.wt-a, .wt-b{ top:12px; left:12px; transition:opacity var(--d-fast) ease; }
+.wt-b{ opacity:0; }
+.wt-pic:focus-visible .wt-in, .wt-pic[aria-pressed="true"] .wt-in, .is-wait .wt-in, .is-play .wt-in{ opacity:1; }
+.wt-pic:focus-visible .wt-b, .wt-pic[aria-pressed="true"] .wt-b, .is-wait .wt-b, .is-play .wt-b{ opacity:1; }
+.wt-pic:focus-visible .wt-a, .wt-pic[aria-pressed="true"] .wt-a, .is-wait .wt-a, .is-play .wt-a{ opacity:0; }
+@media (hover:hover){
+  .wt-pic:hover .wt-in, .wt-pic:hover .wt-b{ opacity:1; }
+  .wt-pic:hover .wt-a{ opacity:0; }
+}
+/* The first time a tile comes into view: what went in gives way to the result behind a wide soft edge, once. */
+.is-wait .wt-in{ transition:none; }
+@keyframes wt-sweep{ from{ -webkit-mask-position:100% 0; mask-position:100% 0; } to{ -webkit-mask-position:0% 0; mask-position:0% 0; } }
+@keyframes wt-fade{ from{ opacity:1; } to{ opacity:0; } }
+.is-play .wt-in{ transition:none; animation:wt-fade 1000ms var(--e-inout) both; }
+@supports ((-webkit-mask-image:linear-gradient(#000, #000)) or (mask-image:linear-gradient(#000, #000))){
+  .is-play .wt-in{
+    -webkit-mask-image:linear-gradient(90deg, transparent 0 38%, #000 62% 100%); mask-image:linear-gradient(90deg, transparent 0 38%, #000 62% 100%);
+    -webkit-mask-size:265% 100%; mask-size:265% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+    animation:wt-sweep 1100ms var(--e-inout) both;
+  }
+}
+.wt-cap{ margin-top:10px; display:flex; flex-direction:column; gap:3px; }
+.wn{ flex:none; width:min(calc(var(--rh) * 1.05), 100%); min-height:var(--rh); align-self:flex-start; padding:22px; border:1px solid var(--line); border-radius:var(--r-md); background:color-mix(in srgb, var(--text) 4%, transparent); display:flex; flex-direction:column; justify-content:flex-end; }
+.wn-n{ font-size:clamp(44px, 4.6vw, 72px); line-height:.92; font-weight:300; letter-spacing:-0.05em; white-space:nowrap; }
+.wn-p{ margin-top:12px; font-size:14px; line-height:1.5; color:var(--text-muted); }
+.held-tiles{ display:none; }
+.preview-held .held-tiles{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:24px; margin-top:var(--s-40); }
+
+.sends{ list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 32px; }
+.sends strong{ display:block; font-size:15px; font-weight:500; }
+.sends span{ display:block; margin-top:2px; font-size:14px; line-height:1.5; color:var(--text-muted); }
+.also h3{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.maker-big{ margin:0; }
+.maker-big blockquote{ margin:0; }
+.maker-big figcaption{ margin-top:20px; display:inline-flex; align-items:center; gap:12px; }
+@media (max-width:860px){
+  .seam-in, .seam-out{ grid-template-columns:minmax(0, 1fr); }
+  .seam-win{ order:-1; }
+}
+@media (max-width:600px){
+  .sends{ grid-template-columns:minmax(0, 1fr); }
+  .wn{ min-height:0; }
+  .wrow{ --rh:216px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .steps-pic img, .wt-in, .wt-a, .wt-b{ transition:none; }
+  .is-play .wt-in{ animation:none; opacity:0; }
+}
+
 /* ===== reveal ===== */
 @keyframes rv{ from{ opacity:0; translate:0 16px } to{ opacity:1; translate:0 0 } }
 .i1{ --i:1; } .i2{ --i:2; } .i3{ --i:3; } .i4{ --i:4; } .i5{ --i:5; }
