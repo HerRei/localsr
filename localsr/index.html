@@ -410,17 +410,21 @@
             <div><strong>FBCNN Color</strong><span class="ty-small muted">JPEG artifacts · Jiaxi Jiang et al.</span></div>
           </div>
         </div>
-        <div class="also also-5 rv">
+        <div class="also also-9 rv">
           <div><h3 class="ty-h4">Whole folders</h3><p>A folder or a queue, saved as a recipe. JPEG, PNG, WebP, TIFF, AVIF, camera RAW, and HEIC on a Mac.</p></div>
           <div><h3 class="ty-h4">Your own model files</h3><p>Load a model file you trust, for example from OpenModelDB, under Your own file. <a href="help/#custom-model">Watch the tutorial</a></p></div>
-          <div><h3 class="ty-h4">16-bit output <span class="tag-labs">New in 0.7</span></h3><p>PNG and TIFF results in 16 bits per channel, with the colour profile of the source kept.</p></div>
-          <div><h3 class="ty-h4">A closer look <span class="tag-labs">New in 0.7</span></h3><p>Zooming in shows the result at its full resolution. In the video compare view, the original and the result play together.</p></div>
+          <div><h3 class="ty-h4">Preview on your photo <span class="tag-labs">New in 0.7</span></h3><p>See what the ticked fixes and the upscale will do on a square of your photo before you start, step by step. Try a second model on the same square.</p></div>
+          <div><h3 class="ty-h4">Dust and scratches <span class="tag-labs">New in 0.7</span></h3><p>Paint over a speck or a scratch, and LocalSR fills it from the picture around it before the other fixes. For small marks on even areas.</p></div>
+          <div><h3 class="ty-h4">Remove a background <span class="tag-labs">New in 0.7</span></h3><p>Makes everything behind the main subject transparent, with BiRefNet, a 444 MB download. Saved as PNG.</p></div>
+          <div><h3 class="ty-h4">Fix strength <span class="tag-labs">New in 0.7</span></h3><p>Blur, JPEG artifacts and Noise each have Full, Medium or Light, so more of the grain and texture can stay.</p></div>
+          <div><h3 class="ty-h4">Recipes and workflows <span class="tag-labs">New in 0.7</span></h3><p>A library of your recipes, and four ready workflows: Old scan, Low-light phone photo, Drawing or anime, Web image.</p></div>
+          <div><h3 class="ty-h4">Old and shaky video <span class="tag-labs">New in 0.7</span></h3><p>Deinterlace camcorder, TV and DVD video, steady a shaky clip (Labs), and make slow motion at 2× or 4×.</p></div>
           <div><h3 class="ty-h4">Stop without losing work <span class="tag-labs">New in 0.7</span></h3><p>Stop a batch, and LocalSR keeps the photos that are already finished.</p></div>
         </div>
         <div class="stats new-stats rv">
           <div>
             <div class="ty-h2 num">1.26×</div>
-            <p><strong>Half precision, where it is safe.</strong> Real-ESRGAN runs 1.26× as fast on a MacBook Pro M1 Pro, LocalSR’s own models 1.20×, SPAN 1.18×. A model switches only where its result matches full precision to 45 dB PSNR or better. HAT and PLKSR do not switch.</p>
+            <p><strong>Half precision, where it is safe.</strong> On the Apple GPU setting, Real-ESRGAN runs 1.26× as fast on a MacBook Pro M1 Pro, LocalSR’s own models 1.20×, SPAN 1.18×. A model switches only where its result matches full precision to 45 dB PSNR or better. HAT and PLKSR do not switch.</p>
           </div>
           <div data-feature="speed-start" data-state="held" data-hold="Held: the machine for this timing is not recorded" hidden>
             <div class="ty-h2 num">79 ms</div>
@@ -432,10 +436,6 @@
           </div>
         </div>
         <ul class="held-list" data-held-container hidden>
-          <li data-feature="downloads-panel" data-state="held" data-hold="In progress, not merged yet" hidden><strong>Downloads in one place</strong><span>Model downloads in the app, with names, size and time left.</span></li>
-          <li data-feature="edit-expert" data-state="held" data-hold="In progress, not merged yet" hidden><strong>Edit expert options</strong><span>Memory budget, fit size and VRAM limit for image editing.</span></li>
-          <li data-feature="video-stabilise" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Stabilisation (#190)</strong><span>OpenCV, classic.</span></li>
-          <li data-feature="video-deinterlace" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Deinterlace</strong><span>FFmpeg bwdif or yadif.</span></li>
           <li data-feature="video-trim" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Trim, crop, rotate</strong><span>Video.</span></li>
           <li data-feature="video-ivtc" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Inverse telecine and frame-rate conversion</strong><span>Video.</span></li>
           <li data-feature="video-pro-export" data-state="held" data-hold="Planned for 0.7.0, not built yet" hidden><strong>Pro export</strong><span>ProRes, DNxHR, 10-bit, TIFF and EXR sequences.</span></li>

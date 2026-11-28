@@ -78,7 +78,7 @@
     <div class="k-rows">
       <div class="k-row" data-k-row data-dir="-1">
         <div class="k-row-in">
-          <div class="k-num"><span class="k-num-n">4×</span><p class="k-num-p"><strong>Larger photos.</strong> Choose Best for the cleanest result or Fast when working through many photos.</p></div>
+          <div class="k-num"><span class="k-num-n">4×</span><p class="k-num-p"><strong>Larger photos.</strong> Photos up to 3 MP are enlarged four times, larger ones twice.</p></div>
           <figure class="k-tile" style="--ar:660/1434">
             <div class="k-pic"><img src="../assets/phone/03_batch.webp" width="660" height="1434" loading="lazy" decoding="async" alt="LocalSR on a phone, upscaling the first of three photos: a sign and a restaurant menu"></div>
             <figcaption class="k-cap"><strong>A queue of photos</strong><span>Queue up to 20 photos at once; LocalSR processes them one after another on the device.</span></figcaption>
@@ -108,13 +108,13 @@
             </button>
             <figcaption class="k-cap"><strong>A restaurant menu</strong><span>Upscale ×4 · Best · the Android app · from a small, compressed copy</span></figcaption>
           </figure>
-          <div class="k-num"><span class="k-num-n">48 MP</span><p class="k-num-p"><strong>From a 12 MP photo.</strong> An optional setting upscales the full 4× on phones with enough memory.</p></div>
+          <div class="k-num"><span class="k-num-n">48 MP</span><p class="k-num-p"><strong>From a 12 MP photo.</strong> In 1.8 s on an iPhone 17 Pro and 6.6 s on an iPhone 11 Pro, with Best.</p></div>
           <figure class="k-tile" style="--ar:660/1434">
             <div class="k-pic"><img src="../assets/phone/01_zoom.webp" width="660" height="1434" loading="lazy" decoding="async" alt="The same menu zoomed in: the original text is blurry on the left and sharp on the right"></div>
             <figcaption class="k-cap"><strong>Up close</strong><span>Pinch to zoom into small lettering to inspect the 4× result closely.</span></figcaption>
           </figure>
-          <div class="k-num"><span class="k-num-n">2</span><p class="k-num-p"><strong>Built-in models.</strong> Best and Fast, both inside the app.</p></div>
-          <div class="k-num"><span class="k-num-n">0</span><p class="k-num-p"><strong>Network requests.</strong> No account, no analytics, no ads.</p></div>
+          <div class="k-num"><span class="k-num-n">2</span><p class="k-num-p"><strong>Built-in models.</strong> Best (PULSE-48) and Fast (SPAN-28), both inside the app.</p></div>
+          <div class="k-num"><span class="k-num-n">0</span><p class="k-num-p"><strong>Network requests.</strong> No account, no analytics, no ads. The Android app does not hold the internet permission.</p></div>
         </div>
       </div>
     </div>
@@ -134,19 +134,20 @@
       </div>
       <div class="k-cols">
         <dl class="k-ledger">
-          <div><dt>Models</dt><dd>Best and Fast<small>Best for the cleanest result, Fast when working through many photos.</small></dd></div>
+          <div><dt>Models</dt><dd>Best and Fast<small>Best is PULSE-48 and Fast is SPAN-28, two small models made for phones. Best for the cleanest result, Fast when working through many photos.</small></dd></div>
           <div><dt>At once</dt><dd>Up to 20 photos<small>LocalSR works through them one after another.</small></dd></div>
-          <div><dt>Largest result</dt><dd>48 MP from a 12 MP photo<small>With the optional full 4× setting, on phones with enough memory.</small></dd></div>
-          <div><dt>Speed</dt><dd>A few seconds for a 12 MP photo<small>On a recent iPhone.</small></dd></div>
+          <div><dt>Size</dt><dd>4× up to 3 MP, 2× above<small>A 12 MP photo becomes 48 MP. The Full 4× setting enlarges bigger photos four times too, on phones with enough memory.</small></dd></div>
+          <div><dt>Speed</dt><dd>1.8 s for a 12 MP photo<small>On an iPhone 17 Pro with Best, to 48 MP. 6.6 s on an iPhone 11 Pro. Both on the Neural Engine.</small></dd></div>
         </dl>
         <dl class="k-ledger">
           <div><dt>Chip</dt><dd>The fastest that works<small>On first run, LocalSR checks whether the NPU, GPU, or CPU gives correct results fastest on your phone.</small></dd></div>
           <div><dt>Share menu</dt><dd>“Upscale with LocalSR”<small>In Apple Photos, share an image to the app.</small></dd></div>
           <div><dt>Before saving</dt><dd>Split slider and pinch to zoom<small>Each result opens with both.</small></dd></div>
+          <div><dt>Saves as</dt><dd>HEIC on iPhone, JPEG on Android<small>As a new photo. The original is never changed.</small></dd></div>
           <div><dt>Price</dt><dd>Free, with no paid tier<small>No account and no in-app purchases. <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT-licensed</a>.</small></dd></div>
         </dl>
       </div>
-      <div class="k-note pm-desktop"><p class="k-label">On the desktop</p><p>Video upscaling, deblur/denoise fixes, and the larger models are in the <a href="../download/">desktop app</a>.</p></div>
+      <div class="k-note pm-desktop"><p class="k-label">On the desktop</p><p>Video, the separate fixes for blur, noise and JPEG damage, Edit, and the model library are in the <a href="../download/">desktop app</a>.</p></div>
     </div>
   </section>
 
