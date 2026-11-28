@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161616"><meta name="color-scheme" content="light dark">
   <title>Download · LocalSR</title>
-  <meta name="description" content="Download LocalSR for macOS, Windows or Linux: free, open-source photo and video upscaling on your own computer.">
+  <meta name="description" content="Download LocalSR for macOS, Windows or Linux: one file for your computer, which graphics engine it gets, offline editions and checksums.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://herrei.github.io/localsr/download/">
   <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../styles.css"><!-- chrome:head:start -->
 <link rel="stylesheet" href="../pro-pages.css"><link rel="stylesheet" href="../pages-product.css"><script src="../pro-chrome.js" defer></script>
 <!-- chrome:head:end -->
+<link rel="stylesheet" href="../pages-get.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,24 +27,34 @@
   </div>
 </header>
 <!-- chrome:header:end -->
-<main id="main" class="wrap pp-main">
-  <header class="pp-hero">
-    <p class="pp-eyebrow">Download · macOS, Windows, Linux</p>
-    <h1>Download LocalSR</h1>
-    <p class="pp-lead">Free and open source under the MIT licence. Pick the installer for your computer; GPU editions and offline parts are listed below.</p>
-    <nav class="pp-jump" aria-label="On this page">
-      <a href="#links">Installers</a>
-      <a href="#what-you-get">What you get</a>
-      <a href="#know">What to know</a>
-      <a href="#parts">Offline installers</a>
-      <a href="#verify">Check your file</a>
-      <a href="#source">Source and licences</a>
-    </nav>
-  </header>
+<main id="main" class="k-page dl">
+  <section class="k-hero k-dark dl-hero">
+    <div class="k-hero-media" style="--pos:50% 42%"><img src="../assets/pro/wall-turbines.webp" width="1440" height="960" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="k-hero-fade"></div>
+    <div class="wrap k-hero-over">
+      <p class="k-label">Download · macOS, Windows, Linux</p>
+      <h1 class="k-title">Download</h1>
+      <p class="k-lead">One file for your computer. LocalSR fetches what else it needs, and it is free and open source under the MIT licence.</p>
+      <div class="k-actions">
+        <a class="btn btn-primary btn-large" href="#links" data-dl-main>See the downloads</a>
+        <a class="btn btn-large" href="#card">Which file for my graphics card?</a>
+      </div>
+      <p class="k-meta" data-dl-meta>For macOS, Windows and Linux. On a phone: <a href="../phone/">LocalSR for iPhone and Android</a>.</p>
+      <p class="k-meta dl-pic">In the picture: turbines at sunset on the Costa de la Luz, a 360-pixel copy enlarged four times with LocalSR Photo M.</p>
+    </div>
+  </section>
 
-  <section class="pp-sec pp-sec-first" id="links" aria-labelledby="links-title">
-    <h2 class="sr-only" id="links-title">Installers</h2>
-    <div class="pp-platforms">
+  <section class="k-sec" id="links" aria-labelledby="links-title">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">The current version</p>
+          <h2 class="k-h2" id="links-title">One download per system.</h2>
+          <p class="k-lead">Each one is complete. On Windows and Linux it starts on the processor and gets the engine for your graphics card after setup.</p>
+        </div>
+        <div class="k-links"><a class="k-link" href="../release-notes/">Release notes</a><a class="k-link" href="../compatibility/">System requirements</a></div>
+      </div>
+      <div class="pp-platforms dl-cards">
         <!-- downloads:start -->
             <article class="platform" id="macos" data-platform="macos" data-size="531 MB" aria-labelledby="download-macos">
               <h3 id="download-macos">macOS</h3>
@@ -66,84 +77,98 @@
               <ul class="platform-more"><li>The only file you need: after setup, LocalSR offers the faster engine for your graphics card and downloads it.</li><li><a href="https://github.com/HerRei/local-upscale/releases/download/v0.6.3-beta/LocalSR-v0.6.3-beta-Linux-CPU-amd64.deb">Debian and Ubuntu package (.deb)</a> · 334 MB</li><li><a href="#parts">Offline installers</a> · for a computer without internet</li></ul>
             </article>
         <!-- downloads:end -->
-    </div>
-
-    <div class="pp-os-notes">
-      <div>
-        <h3>On a Mac</h3>
-        <p>Requires Apple Silicon and macOS 14 or later. Runs on the Neural Engine, Apple GPU, or CPU. Open the DMG and drag LocalSR to Applications. Signed and notarized by Apple; updates itself.</p>
-        <p>Homebrew: <code>brew install --cask herrei/tap/localsr</code></p>
       </div>
-      <div>
-        <h3>On Windows</h3>
-        <p>Requires Windows 10 or 11 (x86-64). Starts on CPU and offers CUDA or DirectML for your graphics card after setup. Installs for <em>Just me</em> without admin rights, or for everyone, and updates itself.</p>
-        <p>The installer is not code-signed yet. When SmartScreen warns, choose <em>More info</em>, then <em>Run anyway</em>.</p>
-      </div>
-      <div>
-        <h3>On Linux</h3>
-        <p>Requires x86-64 and glibc 2.35 or later (Ubuntu 22.04+, Debian 12+). Starts on CPU and offers AMD ROCm or NVIDIA CUDA after setup.</p>
-        <p>Make the AppImage executable with <code>chmod +x LocalSR-*.AppImage</code> and run it (it updates itself), or install the <code>.deb</code> with <code>sudo apt install ./LocalSR-*.deb</code>.</p>
-      </div>
-    </div>
-
-    <div class="pp-held-panel" data-feature="download-070-summary" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
-      <h2>Coming in 0.7.0</h2>
-      <p class="pp-measure">These changes are merged on the 0.7.0 release branch and are not in v0.6.2-beta yet:</p>
-      <ul>
-        <li><strong>New Enhance panel:</strong> pick fixes in a checklist (Blur, JPEG artifacts, Noise, Colour; De-flicker for video), see the plan and output at a glance, and open settings where needed. Adds light and dark appearance, system accent on macOS (<code>#3a6ea5</code> on Windows and Linux), and a distinct colour-blind palette.</li>
-        <li><strong>Half precision where verified safe:</strong> on an M1 Pro, Real-ESRGAN runs 1.26×, LocalSR PULSE models 1.20×, and SPAN 1.18× faster, gated on PSNR ≥ 45 dB and max error ≤ 16/255 against full precision. HAT, PLKSR, and CUDA stay full precision.</li>
-        <li><strong>Faster start and batches:</strong> worker ready drops from 1,670 to 79 ms and engine info from 1,778 to 333 ms; saving overlaps with processing (6 photos at 2048 px finish in 8.2 s instead of 9.5 s).</li>
-        <li><strong>16-bit output and safer stops:</strong> PNG and TIFF export in 16 bits per channel with source ICC profiles kept; stopping a batch saves finished photos.</li>
-        <li><strong>Detail zoom, synced video compare, and stay awake:</strong> full-resolution zoom crops in preview, synced original/result video playback, sleep prevention during long jobs, GPU placement for editing when VRAM allows, and a smaller host binary (29.7 to 19.7 MB).</li>
+      <ul class="k-facts dl-install" id="install">
+        <li class="k-fact">
+          <h3 class="k-h3">On a Mac</h3>
+          <p>Apple Silicon (M1 or newer) and macOS 14 or later; Intel Macs are not supported. Open the DMG and drag LocalSR to Applications. It is signed and notarized by Apple, and takes about 1.2 GB once installed.</p>
+          <p>With Homebrew: <code>brew install --cask herrei/tap/localsr</code></p>
+        </li>
+        <li class="k-fact">
+          <h3 class="k-h3">On Windows</h3>
+          <p>Windows 10 or 11 on a 64-bit Intel or AMD processor. Setup installs for <em>Just me</em> without administrator rights, or for everyone.</p>
+          <p>The installer is not code-signed. When SmartScreen warns, choose <em>More info</em>, then <em>Run anyway</em>.</p>
+        </li>
+        <li class="k-fact">
+          <h3 class="k-h3">On Linux</h3>
+          <p>A 64-bit Intel or AMD processor and glibc 2.35 or newer. Make the AppImage executable and start it: <code>chmod +x LocalSR-*.AppImage</code></p>
+          <p>On Ubuntu 22.04 or Debian 12 and newer you can take the package instead: <code>sudo apt install ./LocalSR-*.deb</code></p>
+        </li>
       </ul>
     </div>
   </section>
 
-  <section class="pp-sec" id="what-you-get" aria-labelledby="what-you-get-title">
-    <div class="pp-sec-head">
-      <h2 id="what-you-get-title">What you get</h2>
+  <section class="k-sec k-dark" id="card" aria-labelledby="card-title">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">Graphics cards on Windows and Linux</p>
+          <h2 class="k-h2" id="card-title">You need one file. LocalSR gets the engine for your graphics card.</h2>
+          <p class="k-lead">When it first starts, LocalSR checks your graphics card and offers the faster engine for it, then downloads and installs that engine itself. A Mac needs nothing more: its one download uses the Neural Engine and the Apple GPU.</p>
+        </div>
+        <a class="k-link" href="../compatibility/">Every card, with what it needs</a>
+      </div>
+      <div class="k-table-wrap" tabindex="0" role="region" aria-label="Which engine LocalSR offers for which graphics card">
+        <table class="k-table dl-table">
+          <thead><tr><th scope="col">Your graphics</th><th scope="col">On Windows, LocalSR offers</th><th scope="col">On Linux, LocalSR offers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NVIDIA RTX 20 series or newer<small>RTX 50 cards included</small></th><td>The NVIDIA CUDA engine<small>NVIDIA driver 580 or newer</small></td><td>The NVIDIA CUDA engine<small>NVIDIA driver 580 or newer</small></td></tr>
+            <tr><th scope="row">NVIDIA GTX 10 series and older</th><td>The DirectML engine</td><td>None: it runs on the processor</td></tr>
+            <tr><th scope="row">AMD Radeon</th><td>The DirectML engine</td><td>The AMD ROCm engine<small><a href="../compatibility/#linux">For the Radeons that ROCm supports</a></small></td></tr>
+            <tr><th scope="row">Intel graphics</th><td>The DirectML engine</td><td>Nothing to download: the standard file uses it<small>Once Intel’s compute driver is installed (<code>intel-opencl-icd</code>)</small></td></tr>
+            <tr><th scope="row">No graphics card, or an older one</th><td>Nothing: it runs on the processor</td><td>Nothing: it runs on the processor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="k-facts dl-card-notes">
+        <li class="k-fact">
+          <h3 class="k-h3">LocalSR shows only the processor</h3>
+          <p>The standard download contains the processor engine. Your graphics card is used once its engine is installed; until then LocalSR runs on the processor, which is slower. On Windows the processor edition shows a notice when it finds a DirectX 12 graphics card.</p>
+        </li>
+        <li class="k-fact">
+          <h3 class="k-h3">You closed the offer</h3>
+          <p>Open <strong>Settings → Performance → Engine → Change…</strong> to download, switch or remove an engine at any time. The processor engine stays installed as a fallback.</p>
+        </li>
+        <li class="k-fact">
+          <h3 class="k-h3">The computer has no internet</h3>
+          <p>Take an offline edition. It already contains the engine, or you import an engine file under the same Engine setting.</p>
+          <a class="k-link" href="#parts">Offline editions</a>
+        </li>
+      </ul>
     </div>
-    <div class="pp-facts-grid">
-      <div class="pp-fact">
-        <h3>Free, with no paid tier</h3>
-        <p>No trial, no credits, no watermark, and no account. The application is MIT-licensed.</p>
-        <a class="pp-proof" href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence on GitHub</a>
-      </div>
-      <div class="pp-fact">
-        <h3>Nothing is uploaded</h3>
-        <p>Photos and videos stay on your computer. An October test with all network access denied produced the identical SHA-256 output.</p>
-        <a class="pp-proof" href="../privacy/">Privacy policy</a>
-      </div>
-      <div class="pp-fact">
-        <h3>Open source</h3>
-        <p>Read the source code, inspect every build, or compile it yourself. Each release ships a source and notices archive.</p>
-        <a class="pp-proof" href="https://github.com/HerRei/local-upscale">Source on GitHub</a>
-      </div>
-      <div class="pp-fact">
-        <h3>Real runs, verified models</h3>
-        <p>Every example states the model, size, machine, and time. Model downloads check size and SHA-256 against pinned sources.</p>
-        <a class="pp-proof" href="../about-the-image/">How examples were made</a>
+  </section>
+
+  <section class="k-sec" id="size" aria-labelledby="size-title">
+    <div class="wrap">
+      <div class="k-cols">
+        <div class="k-stack">
+          <p class="k-label">Why the download is this large</p>
+          <h2 class="k-h2" id="size-title">It brings its own engine, so there is nothing else to install.</h2>
+          <div class="k-prose">
+            <p>Each download holds the app, its own Python and one build of PyTorch for its engine. You install that one file and nothing else.</p>
+            <p>Models are not inside. Each one downloads when you choose it, so you see its size, licence and source first, and nobody who wants only Quick has to fetch the models for Edit.</p>
+          </div>
+        </div>
+        <dl class="k-ledger">
+          <div><dt>The app</dt><dd>About 1.2 GB on a Mac once installed<small>It brings its own Python and PyTorch.</small></dd></div>
+          <div><dt>Models</dt><dd>2.5 MB for Quick (LocalSR Photo S), most others under 500 MB<small>The models for Edit are 5 to 28 GB.</small></dd></div>
+          <div><dt>Graphics engines</dt><dd>Several gigabytes for NVIDIA CUDA and AMD ROCm<small>The <a href="#parts">offline editions</a> list every file with its size.</small></dd></div>
+          <div><dt>Updates</dt><dd>An update downloads the app and its engine again<small>A Linux CUDA or ROCm update is about twice the size of its AppImage.</small></dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="pp-sec" id="know">
-    <h2>What to know first</h2>
-    <ul>
-      <li><strong>This is a beta.</strong> Features can still change, and not every graphics card has been tried yet. The Mac build is the most tested. The Windows and Linux packages pass the codec policy and an automated test of the installed app, but have not had this release’s manual checks.</li>
-      <li><strong>Graphics cards on Windows and Linux.</strong> The standard downloads run on the CPU. The GPU editions are listed below: <strong>AMD ROCm</strong> (Linux), tested on a Radeon RX&nbsp;9060&nbsp;XT; <strong>NVIDIA CUDA</strong> (Windows and Linux) and <strong>DirectML</strong> (Windows). CUDA needs a current NVIDIA driver; ROCm needs a supported Radeon and the amdgpu driver. Check <a href="../compatibility/">System requirements</a> for supported cards, drivers, and Linux workarounds.</li>
-      <li><strong>Phone and camera videos open on a Mac.</strong> LocalSR includes only royalty-free video formats (AV1, VP9, FFV1, and more). On macOS it hands H.264, HEVC, and AAC to the system codecs, so iPhone and camera clips open and export without extra software. Formats macOS cannot read (WMV, DivX, FLV) use an FFmpeg you install yourself; LocalSR finds it automatically and shows the install command when needed. On Windows and Linux there are no system codecs, so patent-licensed formats (H.264 and HEVC included) need that installed FFmpeg; images and royalty-free video work without it.</li>
-      <li><strong>Results are reconstructions, not recovered truth.</strong> Upscaling models invent plausible detail. Edges, text, eyes, and skin can look convincing and still be wrong. Keep your originals (LocalSR never overwrites them) and inspect results before you rely on or republish them.</li>
-      <li><strong>Models have their own licences.</strong> The app is MIT-licensed; the model files are not. Every model LocalSR downloads for you is published under Apache-2.0, MIT, BSD-3-Clause, or CC&nbsp;BY&nbsp;4.0, which allow personal and commercial use (CC&nbsp;BY with attribution). Only the two optional face models, which you supply yourself, have unresolved rights. See the <a href="../models/#licenses">model licence table</a>.</li>
-      <li><strong>What touches the network.</strong> Model downloads contact their pinned source (GitHub or Hugging&nbsp;Face) and are hash-verified. At launch the app checks for updates and sends an anonymous count (app version, platform, and channel, with no identifiers), which you can switch off under Check for Updates. This website counts visits without cookies; read the <a href="../privacy/">privacy page</a>.</li>
-      <li><strong>No warranty.</strong> LocalSR is free software provided as is under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence</a>, without warranty of any kind. Keep backups of anything that matters.</li>
-    </ul>
-    <p class="pp-measure">More detail: the <a href="../guide/">user guide</a> walks through the app, the <a href="../models/">models page</a> explains every model in plain words, and the <a href="../release-notes/">release notes</a> cover what ships.</p>
-  </section>
-
-  <section class="pp-sec" id="parts">
-    <h2>Offline installers</h2>
-    <p class="pp-measure">You do not need these if your computer is online: the standard installer sets LocalSR up and offers the faster engine for your graphics card afterwards. These complete editions are for offline computers, or to install the GPU edition in one step. GitHub limits release files to 2&nbsp;GB, so larger editions come in parts. Every file is listed in <a href="../SHA256SUMS">SHA256SUMS</a>.</p>
+  <section class="k-sec k-tint" id="parts" aria-labelledby="parts-title">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">Offline editions</p>
+          <h2 class="k-h2" id="parts-title">For a computer without internet.</h2>
+          <p class="k-lead">You do not need these if the computer is online. They are complete editions with the graphics engine inside. GitHub limits a release file to 2&nbsp;GB, so the larger ones come in parts. Every file is listed in <a href="../SHA256SUMS">SHA256SUMS</a>.</p>
+        </div>
+      </div>
+      <div class="dl-parts">
         <!-- parts:start -->
         <h3>Linux · AMD ROCm edition</h3>
           <p>Download all 4 parts into one folder, join them, check the result and make it executable:</p>
@@ -178,29 +203,91 @@ chmod +x LocalSR-v0.6.3-beta-Linux-CUDA-x86_64.AppImage</code></pre>
             <li><a href="https://github.com/HerRei/local-upscale/releases/download/v0.6.3-beta/LocalSR-v0.6.3-beta-Windows-DirectML-x86_64.exe">LocalSR-v0.6.3-beta-Windows-DirectML-x86_64.exe</a> <span class="quiet">260 MB</span></li>
           </ul>
         <!-- parts:end -->
+      </div>
+      <div class="k-note dl-import"><p class="k-label">An engine alone</p><p>To add an engine to a LocalSR that is already installed, download the engine’s <code>*.engine-payload.json</code>, its <code>.engine.tar.gz.part-*</code> files and their <code>.sig</code> files from <a href="https://github.com/HerRei/local-upscale/releases">GitHub Releases</a> into one folder. Then open <strong>Settings → Performance → Engine → Change… → Import engine from file…</strong> and choose the <code>.json</code> file.</p></div>
+    </div>
   </section>
 
-  <section class="pp-sec" id="verify">
-    <h2>Check your file</h2>
-    <p class="pp-measure">Compare the SHA-256 of your download with <a href="../SHA256SUMS">SHA256SUMS</a>. A match confirms you have the published file.</p>
-    <h3>macOS</h3>
-    <pre><code>shasum -a 256 LocalSR-*.dmg</code></pre>
-    <p class="pp-measure">The macOS installer is notarized by Apple. This command should report <code>accepted</code> and <code>Notarized Developer ID</code>:</p>
-    <pre><code>spctl -a -vv -t open --context context:primary-signature LocalSR-*.dmg</code></pre>
-    <h3>Windows (PowerShell)</h3>
-    <pre><code>Get-FileHash .\LocalSR-*.exe -Algorithm SHA256</code></pre>
-    <h3>Linux</h3>
-    <pre><code>sha256sum LocalSR-*.AppImage</code></pre>
+  <section class="k-sec" id="verify" aria-labelledby="verify-title">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">Check your file</p>
+          <h2 class="k-h2" id="verify-title">Compare the SHA-256 of your download.</h2>
+          <p class="k-lead">A match with <a href="../SHA256SUMS">SHA256SUMS</a> confirms you have the published file.</p>
+        </div>
+      </div>
+      <div class="dl-verify">
+        <div><h3 class="k-h3">macOS</h3><pre><code>shasum -a 256 LocalSR-*.dmg</code></pre>
+          <p>The macOS installer is notarized by Apple. This command should report <code>accepted</code> and <code>Notarized Developer ID</code>:</p>
+          <pre><code>spctl -a -vv -t open --context context:primary-signature LocalSR-*.dmg</code></pre></div>
+        <div><h3 class="k-h3">Windows (PowerShell)</h3><pre><code>Get-FileHash .\LocalSR-*.exe -Algorithm SHA256</code></pre></div>
+        <div><h3 class="k-h3">Linux</h3><pre><code>sha256sum LocalSR-*.AppImage</code></pre></div>
+      </div>
+    </div>
   </section>
 
-  <section class="pp-sec" id="source">
-    <h2>Source and licences</h2>
-    <p class="pp-measure">LocalSR is free software under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence</a>. Each installer has a source and notices bundle next to it on <a href="https://github.com/HerRei/local-upscale/releases">GitHub Releases</a>, with the exact sources of the libraries it ships. The <a href="../release-notes/#sources">release notes</a> list them.</p>
-    <p><a class="btn" href="../release-notes/">Read the release notes</a></p>
+  <section class="k-sec k-tint" id="updates" aria-labelledby="updates-title">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">After installing</p>
+          <h2 class="k-h2" id="updates-title">LocalSR updates itself.</h2>
+        </div>
+        <a class="k-link" href="../guide/#updates">Updates in the user guide</a>
+      </div>
+      <ul class="k-facts">
+        <li class="k-fact"><h3 class="k-h3">Every direct download</h3><p>The Mac app, the Windows installers and the Linux AppImages download a new version, check its signature, and install it when the queue is empty. Settings, recipes and the queue are backed up first.</p></li>
+        <li class="k-fact"><h3 class="k-h3">Two exceptions on Linux</h3><p>The <code>.deb</code> reports a new version and opens this page; install the new package with apt. An AppImage in a folder you cannot write to, such as <code>/opt</code>, has to be replaced by hand.</p></li>
+        <li class="k-fact"><h3 class="k-h3">Where the switches are</h3><p><strong>Check for Updates…</strong> is in the LocalSR menu on a Mac and in the Help menu elsewhere. The check at start is turned off under <strong>Settings → Privacy &amp; updates</strong>.</p><a class="k-link" href="../privacy/">What goes over the network</a></li>
+        <li class="k-fact"><h3 class="k-h3">Before you start</h3><p>This is a beta, and features can still change. LocalSR never overwrites your originals. On Windows and Linux, H.264 and HEVC video needs an FFmpeg that you install.</p><a class="k-link" href="../guide/video/">Video formats</a></li>
+      </ul>
+    </div>
   </section>
+
+  <section class="k-sec" id="source" aria-labelledby="source-title">
+    <div class="wrap">
+      <div class="k-cols">
+        <div class="k-stack">
+          <p class="k-label">Source and licences</p>
+          <h2 class="k-h2" id="source-title">Free software, with its sources beside every installer.</h2>
+          <div class="k-prose"><p>LocalSR is free software under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence</a>, provided as it is, without warranty. Each installer has a source and notices bundle next to it on <a href="https://github.com/HerRei/local-upscale/releases">GitHub Releases</a>, with the exact sources of the libraries it ships. The <a href="../release-notes/#sources">release notes</a> list them.</p></div>
+        </div>
+        <dl class="k-ledger">
+          <div><dt>Models</dt><dd>Each model keeps its own licence<small>The <a href="../models/#licenses">Models page</a> says what each one allows.</small></dd></div>
+          <div><dt>Older versions</dt><dd>Every release stays on <a href="https://github.com/HerRei/local-upscale/releases">GitHub Releases</a><small>With its own checksums and source bundle.</small></dd></div>
+          <div><dt>Phone</dt><dd><a href="../phone/">LocalSR for iPhone and Android</a><small>A separate app with its own version numbers.</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="k-sec k-tint dl-next070" id="in-070" data-feature="download-070-summary" data-state="held" data-hold="In 0.7.0, not released yet" hidden aria-labelledby="in070-title">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <div>
+          <p class="k-label">The next version</p>
+          <h2 class="k-h2" id="in070-title">In 0.7.0.</h2>
+        </div>
+        <a class="k-link" href="../release-notes/">Release notes</a>
+      </div>
+      <ul class="k-facts">
+        <li class="k-fact"><h3 class="k-h3">More repairs</h3><p>Dust and scratches, painted over by hand. Remove a background (BiRefNet, a 444 MB download). Fix strength: Full, Medium or Light. Deinterlacing for old video.</p></li>
+        <li class="k-fact"><h3 class="k-h3">Video</h3><p>Stabilise <span class="k-tag">Labs</span> and slow motion.</p></li>
+        <li class="k-fact"><h3 class="k-h3">See it before you run it</h3><p>A preview on your own photo, with a second model beside it. Every step stays visible during and after a job, with the time left per step. Zoom shows real pixels.</p></li>
+        <li class="k-fact"><h3 class="k-h3">Recipes and workflows</h3><p>A recipes library and four workflows: Old scan, Low-light phone photo, Drawing or anime, and Web image (JPEG). Example pictures in the model library.</p></li>
+        <li class="k-fact"><h3 class="k-h3">Edit</h3><p>Prompt examples for FLUX.2 klein and Qwen. Expert controls: where the text encoder and the decoder run, a video-memory limit and larger sizes.</p></li>
+        <li class="k-fact"><h3 class="k-h3">The window</h3><p>A clearer Enhance panel, with a time estimate after two runs and your system’s accent colour. Downloads in one place. Stopping a batch keeps the photos that are finished, and LocalSR keeps the computer awake during a job.</p></li>
+        <li class="k-fact"><h3 class="k-h3">Speed</h3><p>The engine is ready about 0.1 s after launch instead of 1.7 s. Previews of 24 MP JPEGs are about four times as fast, and a HEIC export takes 0.3 s instead of 1.6 s. Half precision on the Apple GPU setting.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap dl-nextrow">
 <!-- chrome:next:start -->
 <nav class="pn" aria-label="Next"><span class="pn-label">Next</span><div class="pn-grid"><a class="pn-card" href="../guide/#first-image"><span class="pn-title">Your first image</span><span class="pn-desc">The user guide, from the first photo on.</span></a><a class="pn-card" href="../compatibility/"><span class="pn-title">System requirements</span><span class="pn-desc">Graphics cards, engines and fixes.</span></a><a class="pn-card" href="../release-notes/"><span class="pn-title">Release notes</span><span class="pn-desc">What changed in each version.</span></a></div></nav>
 <!-- chrome:next:end -->
+  </div>
 </main>
 <!-- chrome:footer:start -->
 <footer class="pf">
@@ -213,4 +300,4 @@ chmod +x LocalSR-v0.6.3-beta-Linux-CUDA-x86_64.AppImage</code></pre>
   </div>
 </footer>
 <!-- chrome:footer:end -->
-<script src="../site.js" defer></script><script src="../count.js" defer></script></body></html>
+<script src="download.js" defer></script><script src="../site.js" defer></script><script src="../count.js" defer></script></body></html>
