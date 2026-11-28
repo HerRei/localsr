@@ -220,7 +220,7 @@
           <li><strong>Hardware</strong> chooses where models run. On Apple Silicon the default is the <strong>Neural Engine</strong> (Core ML), which runs Quick, Real-ESRGAN, JPEG cleanup and Best; other models use the Apple GPU. On the M1 Pro, per tile, the Neural Engine ran SPAN 2.0 times, Real-ESRGAN anime 3.4 times, FBCNN 2.4 times and RealPLKSR 1.3 times as fast as the Apple GPU (256 px tiles, 24 October 2026). The first job with a model and tile size prepares it once, which takes up to about a minute and up to about 4 GB of memory. <strong>Apple GPU (Metal)</strong> keeps every model on the GPU, and <strong>CPU</strong> is the slowest.</li>
           <li><strong>Tile</strong>, <strong>Halo</strong> and <strong>Precision</strong> control how large images are split to fit in memory. Leave them alone unless you run out of memory; <strong>Safe memory mode</strong> is the simple switch for that.</li>
           <li><strong>Run at low priority</strong> keeps other apps responsive; jobs take longer, on a Mac about twice as long. <strong>Hardware</strong> and <strong>Low priority</strong> in Advanced apply to this session; the defaults are in Settings. After a GPU failure, <strong>Retry on CPU</strong> runs that job on the CPU once.</li>
-          <li><strong>Labs</strong> marks options that are still experimental, such as CUDA, some models and parts of video. They are offered, and how well they work is not established yet.</li>
+          <li><strong>Labs</strong> marks the newer options: the NVIDIA CUDA engine, some models (among them the Best model, the video models and frame interpolation) and De-flicker. Edit with a prompt is labelled experimental.</li>
         </ul>
       </section>
 
