@@ -658,6 +658,32 @@
    "task": "Edit with a prompt, then upscale ×2",
    "model": "Qwen-Image-Edit-2511, Q4_K_M (Qwen, Apache-2.0; LocalSR catalogue bundle for 16 GB graphics cards); RealPLKSR ×4 NomosWebPhoto at ×2 (CC BY 4.0)",
    "run": "LocalSR 0.5.0's Linux edit runtime (stable-diffusion.cpp, Vulkan) with LocalSR's own arguments, 40 steps, on a Linux PC (AMD Radeon VII), 1309 s, 2026-11-28; upscale: LocalSR 0.7.0 development build (localsr process) on a Linux PC, AMD Radeon VII (ROCm), 2026-11-28"
+  },
+  {
+   "file": "app-070-dark.webp",
+   "role": "screenshot",
+   "sha256": "52826dfb93d24b5de1c36d6f69d988ede853eec9d9e16b1795edd45117fc14b1",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance",
+   "photo": "Hermes Reisner (the fox frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: frame 1 of Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22, cropped to 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness stand-in, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the fox frame in place of the harness picture. Noise and Colour were ticked by clicking. Dark appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "app-070-light.webp",
+   "role": "screenshot",
+   "sha256": "8b5b49eb399c45b83f1d86e220a58d5b223ead858be223032fc7fdf46dba7085",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, light appearance",
+   "photo": "Hermes Reisner (the fox frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: frame 1 of Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22, cropped to 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness stand-in, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the fox frame in place of the harness picture. Noise and Colour were ticked by clicking. Light appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
   }
  ]
 }

@@ -521,6 +521,7 @@ body{margin:0}
 /* ===== the hold switch ===== */
 .slot-box{ border:1.5px dashed var(--line-strong); border-radius:var(--r-md); aspect-ratio:4 / 5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:24px; text-align:center; }
 .slot-window{ margin:var(--head-gap) auto 0; max-width:1120px; }
+.win figcaption{ margin-top:14px; text-align:center; }
 .slot-window .slot-box{ aspect-ratio:2760 / 1722; }
 .slot-window figcaption{ margin-top:12px; text-align:center; }
 [data-state="held"]::before{ content:attr(data-hold); display:block; width:fit-content; max-width:100%; margin-bottom:10px; padding:5px 8px; border:1px dashed var(--line-strong); border-radius:var(--r-xs); font-size:11px; line-height:1.3; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); text-align:left; }
