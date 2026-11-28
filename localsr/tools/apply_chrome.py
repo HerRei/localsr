@@ -86,7 +86,7 @@ def home_footer():
         return f'<a class="foot-a" href="{href}">{label}</a>'
     cols = "".join(f'<nav class="foot-col" aria-label="{title}"><span class="ty-label faint">{title}</span>' + "".join(a(p, t) for p, t in items) + "</nav>" for title, items in FOOT)
     return (f'<footer class="sf-tint foot">\n    <div class="wrap">\n      <div class="foot-grid">\n        <div style="display: flex; flex-direction: column; gap: 10px">'
-            f'<span class="brand">{LOGO}<span>LocalSR</span></span><p class="ty-small faint">Image and video restoration, on your computer.</p></div>\n        {cols}\n      </div>\n'
+            f'<span class="brand">{LOGO}<span>LocalSR</span></span><p class="ty-small faint">Free AI image and video upscaler, on your computer.</p></div>\n        {cols}\n      </div>\n'
             f'      <div class="foot-bottom ty-small faint num"><span>LocalSR <span data-version>v0.0.0</span> · MIT licence</span>'
             f'<span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span></div>\n    </div>\n  </footer>')
 
@@ -106,7 +106,7 @@ def header(up, here):
 def footer(up, here):
     cols = "".join(f'<nav class="pf-col" aria-label="{title}"><span class="pf-h">{title}</span>' + "".join(link(up, here, p, t) for p, t in items) + "</nav>" for title, items in FOOT)
     return (f'<footer class="pf">\n  <div class="wrap">\n    <div class="pf-grid">\n      <div class="pf-brand"><span class="ph-brand">{LOGO}<span>LocalSR</span></span>'
-            f'<p>Image and video restoration, on your computer.</p></div>\n      {cols}\n    </div>\n'
+            f'<p>Free AI image and video upscaler, on your computer.</p></div>\n      {cols}\n    </div>\n'
             f'    <div class="pf-bottom"><span>LocalSR · MIT licence</span><span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span></div>\n  </div>\n</footer>')
 
 
