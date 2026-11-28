@@ -8,6 +8,12 @@
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && /[?&]preview=held\b/.test(location.search)) {
     for (const el of document.querySelectorAll('[data-state="held"]')) { el.hidden = false; el.classList.add('held-shown'); }
   }
+  // The small-screen menu closes on Escape and on a click outside it.
+  const menu = document.querySelector('details.ph-menu');
+  if (menu) {
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click', (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+  }
   const button = document.querySelector('[data-theme-toggle]');
   if (!button) return;
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
