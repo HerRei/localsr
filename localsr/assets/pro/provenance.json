@@ -488,31 +488,31 @@
   {
    "file": "film/night-before.webp",
    "role": "input",
-   "sha256": "1513c3cc3a8cfe5ee295198e2e5f6a2a762a75c9084e08a589a8a4eec85245c5",
+   "sha256": "0e539cb0b25effc83bacfeeff838cf4519536ea2ae52072cc84717bfde991f2d",
    "pixels": [
     1600,
     833
    ],
-   "subject": "A lit pavilion at night, reflected in a pond",
+   "subject": "A sand dune at night under the stars",
    "photo": "Hermes Reisner",
-   "source": "Immich, Hermes's library, asset b40cd248-e496-4a90-8515-3481738284ed (DSC02177.JPG, Sony ILCE-6600, E 16-70mm F4, ISO 10000, 1/30 s, f/4.5, 2026-09-01, 4000 × 6000 upright)",
-   "derived": "3200 × 1666 crop (x 400, y 1500) of the camera JPEG, halved to 1600 × 833, WebP 88. Not graded."
+   "source": "Immich, Hermes's library, asset 5e31ef0a-f6ac-4324-aaf7-463988c87320 (IMG_8903.HEIC, Apple iPhone 15 Pro, ISO 10000, 2025-08-27, 3024 × 4032 upright)",
+   "derived": "2400 × 1250 crop (x 500, y 1150) of the phone photo, reduced to 1600 × 833, WebP 90. Not graded."
   },
   {
    "file": "film/night-after.webp",
    "role": "result",
-   "sha256": "2c8071856bd4b0b693f0bdb1e2e8aa2cfcb6b3d2dbf7f373341eab4c49c8a4b3",
+   "sha256": "a896091bdf660b9b67acf18ed3b1f7fe65266e8b072a74bfc64e5941b72beeda",
    "pixels": [
     1600,
     833
    ],
-   "subject": "A lit pavilion at night, reflected in a pond",
+   "subject": "A sand dune at night under the stars",
    "photo": "Hermes Reisner",
-   "source": "Immich, Hermes's library, asset b40cd248-e496-4a90-8515-3481738284ed (DSC02177.JPG, Sony ILCE-6600, E 16-70mm F4, ISO 10000, 1/30 s, f/4.5, 2026-09-01, 4000 × 6000 upright)",
-   "derived": "The same 3200 × 1666 crop after noise removal, halved to 1600 × 833, WebP 82. Graded afterwards for the hero film (contrast, colour strength, cool shadows and warm lights, soft vignette; ffmpeg eq, colorbalance, curves, vignette). No retouching.",
+   "source": "Immich, Hermes's library, asset 5e31ef0a-f6ac-4324-aaf7-463988c87320 (IMG_8903.HEIC, Apple iPhone 15 Pro, ISO 10000, 2025-08-27, 3024 × 4032 upright)",
+   "derived": "The same crop after noise removal, reduced to 1600 × 833, WebP 86. Graded afterwards for the hero film (contrast, colour strength, warm lights, soft vignette; ffmpeg eq, colorbalance, curves, vignette). No retouching.",
    "task": "Remove noise, same size",
    "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
-   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 288 s for the 3200 × 1666 crop while the Mac was busy, 2026-11-28"
+   "run": "LocalSR 0.7.0 development build (localsr process --tile-size 512 --halo 64, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 22 s for the 2400 × 1250 crop, 2026-11-28"
   }
  ]
 }

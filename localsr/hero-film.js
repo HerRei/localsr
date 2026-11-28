@@ -157,9 +157,9 @@
     await wipe(B, FULL, 800); await sleep(1500);
   }
 
-  // 3. Noise: a pavilion at night, ISO 10,000.
+  // 3. Noise: a dune under the stars, phone photo at ISO 10,000.
   async function night() {
-    focus = [0.55, 0.45];
+    focus = [0.45, 0.5];
     src(A, 'night-before.webp'); src(B, 'night-after.webp'); place();
     say('A night photo at ISO 10,000');
     await uncover(); await sleep(700);
