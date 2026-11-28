@@ -1,5 +1,5 @@
 // LocalSR home page: the moving hero.
-// Real stills and clips of real runs, one chapter per thing LocalSR does. The large title, the lens, the wipes, the
+// Real stills and clips of real runs, one chapter per thing LocalSR does. Every picture carries the same colour grade. The large title, the lens, the wipes, the
 // prompt and the chapter lines are drawn here, so there is no text inside any picture. Without script the page
 // shows the first picture as a still.
 (() => {
@@ -205,26 +205,26 @@
     await uncover();
     lensTo(HEAD); await sleep(520);
     await wipe(B, HEAD, 520); await sleep(140);
-    say('Noise removed, then colour. The colour is a stand-in video model’s guess, graded.');
+    say('Noise removed, then colour. The colours are the model’s guess.');
     await wipe(C, HEAD, 760); await sleep(520);
     await tween(680, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
     lens.classList.add('out');
     await sleep(260);
-    // Stand-in, not a LocalSR feature yet: colour from a video model, brightness and detail from LocalSR's own frames.
-    if (await clipReady(V, 'fox-walk.mp4')) { say('The clip in colour: a stand-in, LocalSR colours stills, not video yet.'); await play(V, null, 1.15); await sleep(120); }
+    // LocalSR's own video colour: the model colours key frames, and the colour is held through the shot.
+    if (await clipReady(V, 'fox-walk.mp4')) { say('The clip runs on, and the colour holds from frame to frame.'); await play(V, null, 1.15); await sleep(120); }
     else await sleep(900);
   }
 
   // 2. Upscale: a 480-pixel copy grows to fill the frame, then LocalSR's own model takes over.
-  async function eagle() {
-    focus = [0.62, 0.4]; push = [1.06, 1];
-    if (!await pictures([[A, 'eagle-small.webp'], [B, 'eagle.webp']])) return;
+  async function upscale() {
+    focus = [0.5, 0.45]; push = [1.06, 1];
+    if (!await pictures([[A, 'butterfly-small.webp'], [B, 'butterfly.webp']])) return;
     place(); A.style.transform = 'scale(0.25)';
     say('A copy of a photo, 480 pixels wide');
     await uncover(); await sleep(180);
     await tween(520, (k) => { A.style.transform = `scale(${0.25 + 0.75 * k})`; });
     A.style.transform = ''; await sleep(140);
-    say('Four times the size with LocalSR’s own model, graded');
+    say('Four times the size with LocalSR’s own model');
     await reveal(B, 'r', 700); await sleep(1500);
   }
 
@@ -241,11 +241,11 @@
 
   // 4. Blur: a blurred copy of a photo, repaired from the middle outwards.
   async function blur() {
-    focus = [0.55, 0.5]; push = [1.05, 1];
-    if (!await pictures([[A, 'train-blurred.webp'], [B, 'train.webp']])) return;
-    place(); say('A blurred copy of a photo: a KTX train in Seoul');
+    focus = [0.42, 0.4]; push = [1.05, 1];
+    if (!await pictures([[A, 'pub-blurred.webp'], [B, 'pub.webp']])) return;
+    place(); say('A blurred copy of a photo: The Temple Bar, Dublin');
     await uncover(); await sleep(620);
-    say('Blur repaired, graded');
+    say('Blur repaired');
     await reveal(B, 'c', 760); await sleep(1650);
   }
 
@@ -256,7 +256,7 @@
     place(); say('Basel in 1913: a small JPEG copy of a scan from the Swiss National Library');
     await uncover(); await sleep(560);
     await reveal(B, 'd', 620); await sleep(260);
-    say('JPEG damage removed, enlarged, then coloured. The colours are the model’s guess, graded.');
+    say('JPEG damage removed, enlarged, then coloured. The colours are the model’s guess.');
     await reveal(C, 'd', 900); await sleep(1700);
   }
 
@@ -282,7 +282,7 @@
     if (!await pictures([[A, 'night-before.webp'], [B, 'night-after.webp']])) return;
     place(); say('A phone photo at ISO 10,000');
     await uncover(); await sleep(620);
-    say('Noise removed, graded');
+    say('Noise removed');
     await reveal(B, 'l', 820); await sleep(1600);
   }
 
@@ -293,16 +293,16 @@
     place(); say('A 640-pixel copy of a clip, Seoul at dusk');
     V.currentTime = 0; V.classList.add('on');
     await uncover();
-    later(1300, video, 'Four times the size, frame by frame, graded');
+    later(1300, video, 'Four times the size, frame by frame');
     await play(V, W, 0.9, [0.26, 0.56]);
   }
 
   // What each chapter is called in large type, how long it runs (for its progress line) and what it needs loaded.
   const CHAPTERS = [
     { run: fox, title: 'Add colour', ms: 7300, files: ['fox-walk.mp4'] },
-    { run: eagle, title: 'Enlarge four times', ms: 3500, files: ['eagle-small.webp', 'eagle.webp'] },
+    { run: upscale, title: 'Enlarge four times', ms: 3500, files: ['butterfly-small.webp', 'butterfly.webp'] },
     { run: anime, title: 'Anime and line art', ms: 4200, files: ['anime-small.mp4', 'anime.mp4'] },
-    { run: blur, title: 'Fix blur', ms: 3500, files: ['train-blurred.webp', 'train.webp'] },
+    { run: blur, title: 'Fix blur', ms: 3500, files: ['pub-blurred.webp', 'pub.webp'] },
     { run: scan, title: 'Restore old scans', ms: 4500, files: ['scan.webp', 'scan-clean.webp', 'scan-colour.webp'] },
     { run: edit, title: 'Edit with a prompt', ms: 4900, files: ['edit-before.webp', 'edit-after.webp'] },
     { run: night, title: 'Remove noise', ms: 3500, files: ['night-before.webp', 'night-after.webp'] },
@@ -352,7 +352,7 @@
     focus = [0.36, 0.3]; pictures(FOX).then(() => { place(); hide(B); C.style.clipPath = 'none'; });
     lens.classList.add('out'); index = 0; rail.forEach((b, n) => b.setAttribute('aria-current', String(n === 0)));
     title.textContent = CHAPTERS[0].title;
-    say('A fox on a trail camera: noise removed, colour added (a stand-in model’s guess), graded.');
+    say('A fox on a trail camera: noise removed, colour added (the model’s guess).');
     btn.classList.add('is-paused'); btn.setAttribute('aria-label', 'Play the film');
   } else {
     run();
