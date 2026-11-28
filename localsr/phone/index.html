@@ -25,125 +25,150 @@
   </div>
 </header>
 <!-- chrome:header:end -->
-<main id="main" class="wrap pp-main">
-  <header class="pp-hero">
-    <p class="pp-eyebrow">LocalSR Mobile · v1.0.0</p>
-    <h1>Mobile app</h1>
-    <p class="pp-lead">The desktop idea, made small: pick photos and LocalSR upscales them 4× on the phone itself. No account, no network access, nothing uploaded.</p>
-    <nav class="pp-jump" aria-label="On this page">
-      <a href="#shots">Screenshots</a>
-      <a href="#what">What it does</a>
-      <a href="#get-title">Get the app</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#source">Source</a>
-    </nav>
+<main id="main" class="wrap pp-main pm">
+  <header class="pm-hero">
+    <div class="pm-intro">
+      <p class="pp-eyebrow">LocalSR Mobile · v1.0.0</p>
+      <h1>Mobile app</h1>
+      <p class="pp-lead">The desktop idea, made small: pick photos and LocalSR upscales them 4× on the phone itself. No account, no network access, nothing uploaded.</p>
+      <div class="pm-get">
+        <a class="btn btn-primary btn-large" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">Get it on the App Store</a>
+        <a class="btn btn-large" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Download for Android · 28 MB</a>
+      </div>
+      <p class="pm-req">iOS 27 or later · Android 10 or later · Free, no in-app purchases</p>
+    </div>
+    <div class="pm-stage">
+      <ol class="pm-steps" data-pm-steps aria-label="What the recording shows">
+        <li><button type="button" data-at="0" aria-current="step"><strong>Choose photos</strong><span>Up to 20 at once.</span></button></li>
+        <li><button type="button" data-at="2.6" aria-current="false"><strong>Upscaled on the phone</strong><span>Here: 24 MP in 6.9 s on the Neural Engine.</span></button></li>
+        <li><button type="button" data-at="10.5" aria-current="false"><strong>Compare</strong><span>Drag between the original and the result.</span></button></li>
+        <li><button type="button" data-at="18.5" aria-current="false"><strong>Zoom in</strong><span>Pinch to check the small detail.</span></button></li>
+        <li><button type="button" data-at="29.5" aria-current="false"><strong>Save to Photos</strong><span>The result is added to your library.</span></button></li>
+      </ol>
+      <figure class="pm-device">
+        <div class="pm-phone">
+          <video data-pm-video src="../assets/phone/app-iphone.mp4" poster="../assets/phone/app-iphone-poster.webp" width="540" height="1170" muted playsinline loop autoplay preload="metadata" aria-label="A screen recording of LocalSR on an iPhone: a photo is chosen, upscaled, compared with the original, zoomed and saved"></video>
+        </div>
+        <figcaption>A screen recording of the iPhone app, with the photo picker cut out. The picture is Hiroshige’s Plum Park in Kameido, 1857. <button type="button" class="pm-toggle" data-pm-toggle aria-pressed="false" hidden>Pause</button></figcaption>
+      </figure>
+    </div>
   </header>
 
-  <section class="pp-sec pp-sec-first" id="shots">
-    <h2>Screenshots</h2>
-    <p class="pp-measure">Screenshots from the iPhone app with my own photos.</p>
-    <div class="pp-phone-shots">
+  <nav class="pp-jump pm-jump" aria-label="On this page">
+    <a href="#shots">Screenshots</a>
+    <a href="#what">What it does</a>
+    <a href="#get-title">Get the app</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#source">Source</a>
+  </nav>
+
+  <section class="pm-sec" id="shots">
+    <div class="pm-head">
+      <h2>Screenshots</h2>
+      <p>From the iPhone app, with my own photos.</p>
+    </div>
+    <div class="pm-shots">
       <figure>
-        <img src="../assets/phone/03_batch.webp" width="660" height="1434" loading="eager" decoding="async" alt="LocalSR on a phone, upscaling the first of three photos: a sign and a restaurant menu">
-        <figcaption>Queue up to 20 photos at once; LocalSR processes them one after another on the device.</figcaption>
+        <div class="pm-phone"><img src="../assets/phone/03_batch.webp" width="660" height="1434" loading="lazy" decoding="async" alt="LocalSR on a phone, upscaling the first of three photos: a sign and a restaurant menu"></div>
+        <figcaption><strong>A queue of photos.</strong> Queue up to 20 photos at once; LocalSR processes them one after another on the device.</figcaption>
       </figure>
       <figure>
-        <img src="../assets/phone/02_compare.webp" width="660" height="1434" loading="eager" decoding="async" alt="A restaurant menu with the before and after slider in the middle and the result size, 2400 × 3200, 4×, below">
-        <figcaption>Compare before and after with a split slider and output dimensions (<code>2400 × 3200, 4×</code>) before saving.</figcaption>
+        <div class="pm-phone"><img src="../assets/phone/02_compare.webp" width="660" height="1434" loading="lazy" decoding="async" alt="A restaurant menu with the before and after slider in the middle and the result size, 2400 × 3200, 4×, below"></div>
+        <figcaption><strong>Before and after.</strong> Compare with a split slider and see the output dimensions (<code>2400 × 3200, 4×</code>) before saving.</figcaption>
       </figure>
       <figure>
-        <img src="../assets/phone/01_zoom.webp" width="660" height="1434" loading="eager" decoding="async" alt="The same menu zoomed in: the original text is blurry on the left and sharp on the right">
-        <figcaption>Pinch to zoom into small lettering to inspect the 4× result closely.</figcaption>
+        <div class="pm-phone"><img src="../assets/phone/01_zoom.webp" width="660" height="1434" loading="lazy" decoding="async" alt="The same menu zoomed in: the original text is blurry on the left and sharp on the right"></div>
+        <figcaption><strong>Up close.</strong> Pinch to zoom into small lettering to inspect the 4× result closely.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="pp-sec" id="what">
-    <div class="pp-sec-head">
+  <section class="pm-sec" id="what">
+    <div class="pm-head">
       <h2>What it does</h2>
     </div>
-    <div class="pp-facts-grid">
+    <dl class="pm-nums">
+      <div><dt>4×</dt><dd><strong>Larger photos.</strong> Choose Best for the cleanest result or Fast when working through many photos.</dd></div>
+      <div><dt>20</dt><dd><strong>Photos at once.</strong> Pick up to 20 and LocalSR works through them one after another.</dd></div>
+      <div><dt>48 MP</dt><dd><strong>From a 12 MP photo.</strong> An optional setting upscales the full 4× on phones with enough memory.</dd></div>
+      <div><dt>0</dt><dd><strong>Network requests.</strong> No account, no analytics, no ads. Both models are inside the app.</dd></div>
+    </dl>
+    <div class="pp-facts-grid pm-facts">
       <div class="pp-fact">
         <h3>Free, with no paid tier</h3>
         <p>Free to download on iPhone and Android, with no account and no in-app purchases. MIT-licensed.</p>
         <a class="pp-proof" href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence on GitHub</a>
       </div>
       <div class="pp-fact">
-        <h3>No network access</h3>
-        <p>Both models are bundled inside the app. On iPhone it asks only to add photos to your library, not to read it.</p>
-        <a class="pp-proof" href="#privacy">Privacy details</a>
-      </div>
-      <div class="pp-fact">
-        <h3>Open source</h3>
-        <p>The mobile app source and release history live in the same repository as the desktop app.</p>
-        <a class="pp-proof" href="https://github.com/HerRei/local-upscale/tree/main/mobile">mobile/ on GitHub</a>
-      </div>
-      <div class="pp-fact">
         <h3>On-device 4× runs</h3>
         <p>Two built-in models (Best and Fast). On a recent iPhone, a 12 MP photo takes a few seconds.</p>
         <a class="pp-proof" href="https://github.com/HerRei/local-upscale/blob/main/mobile/CHANGELOG.md">Mobile changelog</a>
       </div>
+      <div class="pp-fact">
+        <h3>Uses the fastest chip that works</h3>
+        <p>On first run, LocalSR checks whether the NPU, GPU, or CPU gives correct results fastest on your phone.</p>
+        <a class="pp-proof" href="https://github.com/HerRei/local-upscale/tree/main/mobile">mobile/ on GitHub</a>
+      </div>
+      <div class="pp-fact">
+        <h3>From the share menu</h3>
+        <p>In Apple Photos, share an image with “Upscale with LocalSR”. On iPhone the app asks only to add photos to your library, not to read it.</p>
+        <a class="pp-proof" href="#privacy">Privacy details</a>
+      </div>
     </div>
-
-    <ul>
-      <li><strong>Upscales photos 4×.</strong> Choose Best for the cleanest result or Fast when working through many photos.</li>
-      <li><strong>Several photos at once.</strong> Pick up to 20 photos and LocalSR works through them sequentially.</li>
-      <li><strong>Before and after.</strong> Each result opens with a split slider and pinch to zoom before you save it.</li>
-      <li><strong>Uses the fastest chip that works.</strong> On first run, LocalSR checks whether the NPU, GPU, or CPU gives correct results fastest on your phone.</li>
-      <li><strong>Full 4× and iPhone share menu.</strong> An optional setting upscales 12 MP photos to 48 MP on phones with enough memory. In Apple Photos, share an image with “Upscale with LocalSR”.</li>
-    </ul>
-    <p class="pp-measure">Video upscaling, deblur/denoise fixes, and the larger models are in the <a href="../download/">desktop app</a>.</p>
+    <p class="pm-desktop">Video upscaling, deblur/denoise fixes, and the larger models are in the <a href="../download/">desktop app</a>.</p>
   </section>
 
-  <section class="pp-sec" aria-labelledby="get-title">
-    <div class="pp-sec-head">
+  <section class="pm-sec" aria-labelledby="get-title">
+    <div class="pm-head">
       <h2 id="get-title">Get the app</h2>
     </div>
-    <div class="pp-platforms pp-platforms-2">
-      <article class="platform" id="android" aria-labelledby="phone-android">
-        <h3 id="phone-android">Android</h3>
-        <p class="platform-req">Android 10 or later · phones</p>
-        <p>1.0.0 · APK, outside the Play Store</p>
-        <a class="btn btn-primary" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Download .apk · 28 MB</a>
-        <ul class="platform-more">
-          <li><a href="https://github.com/HerRei/local-upscale/releases/tag/mobile-v1.0.0">Release notes and checksum</a></li>
-          <li><a href="https://herrei.itch.io/localsr">Also on itch.io</a></li>
-        </ul>
-      </article>
-
-      <article class="platform" id="iphone" aria-labelledby="phone-iphone">
-        <h3 id="phone-iphone">iPhone</h3>
-        <p class="platform-req">iOS 27 or later</p>
-        <p>1.0.0 · App Store</p>
-        <a class="btn btn-primary" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">Get it on the App Store</a>
-        <ul class="platform-more">
-          <li>Free, no account, no in-app purchases.</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="pp-os-notes pp-os-notes-2">
-      <div>
-        <h3>Installing the APK</h3>
-        <p>Download the file on your phone and open it. Android asks once whether your browser or file manager may install apps; allow it, then tap Install. Play Protect may scan the app first because it comes from outside the Play Store.</p>
+    <div class="pm-getgrid">
+      <div class="pp-platforms pp-platforms-2">
+        <article class="platform" id="iphone" aria-labelledby="phone-iphone">
+          <h3 id="phone-iphone">iPhone</h3>
+          <p class="platform-req">iOS 27 or later</p>
+          <p>1.0.0 · App Store</p>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">Get it on the App Store</a>
+          <ul class="platform-more">
+            <li>Free, no account, no in-app purchases.</li>
+          </ul>
+        </article>
+        <article class="platform" id="android" aria-labelledby="phone-android">
+          <h3 id="phone-android">Android</h3>
+          <p class="platform-req">Android 10 or later · phones</p>
+          <p>1.0.0 · APK, outside the Play Store</p>
+          <a class="btn btn-primary" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Download .apk · 28 MB</a>
+          <ul class="platform-more">
+            <li><a href="https://github.com/HerRei/local-upscale/releases/tag/mobile-v1.0.0">Release notes and checksum</a></li>
+            <li><a href="https://herrei.itch.io/localsr">Also on itch.io</a></li>
+          </ul>
+        </article>
       </div>
-      <div>
-        <h3>Updates</h3>
-        <p>The APK does not update itself. New versions appear on this page, on GitHub, and on itch.io, and install over the previous version because they are signed with the same key.</p>
+      <div class="pm-notes">
+        <div>
+          <h3>Installing the APK</h3>
+          <p>Download the file on your phone and open it. Android asks once whether your browser or file manager may install apps; allow it, then tap Install. Play Protect may scan the app first because it comes from outside the Play Store.</p>
+        </div>
+        <div>
+          <h3>Updates</h3>
+          <p>The APK does not update itself. New versions appear on this page, on GitHub, and on itch.io, and install over the previous version because they are signed with the same key.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="pp-sec" id="privacy">
-    <h2>Privacy</h2>
-    <p class="pp-measure">The phone app makes no network requests: no account, no analytics, no ads. The models are bundled in the app. On iPhone it asks only to add photos to your library, not to read it. The <a href="../privacy/">privacy page</a> has the full details.</p>
-  </section>
+  <div class="pm-sec pm-pair">
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p>The phone app makes no network requests: no account, no analytics, no ads. The models are bundled in the app. On iPhone it asks only to add photos to your library, not to read it. The <a href="../privacy/">privacy page</a> has the full details.</p>
+    </section>
+    <section id="source">
+      <h2>Source</h2>
+      <p>The phone app is free software under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence</a>. Its code lives in <a href="https://github.com/HerRei/local-upscale/tree/main/mobile">mobile/</a> on GitHub, and its changes are listed in the <a href="https://github.com/HerRei/local-upscale/blob/main/mobile/CHANGELOG.md">mobile changelog</a>. Mobile releases use their own version numbers, separate from the desktop app.</p>
+    </section>
+  </div>
 
-  <section class="pp-sec" id="source">
-    <h2>Source</h2>
-    <p class="pp-measure">The phone app is free software under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence</a>. Its code lives in <a href="https://github.com/HerRei/local-upscale/tree/main/mobile">mobile/</a> on GitHub, and its changes are listed in the <a href="https://github.com/HerRei/local-upscale/blob/main/mobile/CHANGELOG.md">mobile changelog</a>. Mobile releases use their own version numbers, separate from the desktop app.</p>
-  </section>
-<!-- chrome:next:start -->
+  <!-- chrome:next:start -->
 <nav class="pn" aria-label="Next"><span class="pn-label">Next</span><div class="pn-grid"><a class="pn-card" href="../"><span class="pn-title">LocalSR for desktop</span><span class="pn-desc">The full app for macOS, Windows and Linux.</span></a><a class="pn-card" href="../privacy/"><span class="pn-title">Privacy</span><span class="pn-desc">What leaves your device.</span></a><a class="pn-card" href="../help/"><span class="pn-title">Help</span><span class="pn-desc">Problems and bug reports.</span></a></div></nav>
 <!-- chrome:next:end -->
 </main>
@@ -158,4 +183,4 @@
   </div>
 </footer>
 <!-- chrome:footer:end -->
-<script src="../site.js" defer></script><script src="../count.js" defer></script></body></html>
+<script src="phone.js" defer></script><script src="../site.js" defer></script><script src="../count.js" defer></script></body></html>
