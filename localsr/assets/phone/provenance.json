@@ -1,0 +1,93 @@
+{
+ "note": "Smaller copies of the phone page's pictures for srcset (tools/make_variants.py). The pictures themselves have no entries of their own; each copy is a plain resize of its original.",
+ "images": [
+  {
+   "file": "r/sign-480.webp",
+   "role": "copy",
+   "sha256": "f404361d84e404124b4f69d9361048015b9dfb0c88ff6941a52287d19bbb0996",
+   "pixels": [
+    480,
+    640
+   ],
+   "derived": "Resized copy of sign.webp (1200 × 1600) at 480 × 640 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/sign.webp"
+  },
+  {
+   "file": "r/sign-640.webp",
+   "role": "copy",
+   "sha256": "799810181d9bfe995a335ad4bc8e95ebc7ef069655a527e4bc2c262f74e97759",
+   "pixels": [
+    640,
+    853
+   ],
+   "derived": "Resized copy of sign.webp (1200 × 1600) at 640 × 853 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/sign.webp"
+  },
+  {
+   "file": "r/sign-810.webp",
+   "role": "copy",
+   "sha256": "905e77850308eccb66c9824b3e75d6b6ea99f42fe3ff57e49c51234905f7b109",
+   "pixels": [
+    810,
+    1080
+   ],
+   "derived": "Resized copy of sign.webp (1200 × 1600) at 810 × 1080 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/sign.webp"
+  },
+  {
+   "file": "r/menu-480.webp",
+   "role": "copy",
+   "sha256": "d45a2e73339b8b2611d5fd72b18dee6e93313c0470adaf8b49de86b406a909e9",
+   "pixels": [
+    480,
+    640
+   ],
+   "derived": "Resized copy of menu.webp (1200 × 1600) at 480 × 640 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/menu.webp"
+  },
+  {
+   "file": "r/menu-640.webp",
+   "role": "copy",
+   "sha256": "0753c89504a630b7509bc617ac313a72a24d92fad4167940806f21d911a9007d",
+   "pixels": [
+    640,
+    853
+   ],
+   "derived": "Resized copy of menu.webp (1200 × 1600) at 640 × 853 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/menu.webp"
+  },
+  {
+   "file": "r/menu-810.webp",
+   "role": "copy",
+   "sha256": "3fc6b33a3b8af29ade7effa2440ba2babf608bf5bcf0ab80e6d49dcf066fd375",
+   "pixels": [
+    810,
+    1080
+   ],
+   "derived": "Resized copy of menu.webp (1200 × 1600) at 810 × 1080 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/menu.webp"
+  },
+  {
+   "file": "r/02_compare-330.webp",
+   "role": "copy",
+   "sha256": "8a02a4745e45b1d5dd2bc8332d2b19ea2f35c5fb70d5374914c34c6b97441e16",
+   "pixels": [
+    330,
+    717
+   ],
+   "derived": "Resized copy of 02_compare.webp (660 × 1434) at 330 × 717 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/02_compare.webp"
+  },
+  {
+   "file": "r/02_compare-500.webp",
+   "role": "copy",
+   "sha256": "15417cab40cd52cc87095404d8bfe726aa43dc3123d99befbcf214049bbe598e",
+   "pixels": [
+    500,
+    1086
+   ],
+   "derived": "Resized copy of 02_compare.webp (660 × 1434) at 500 × 1086 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/02_compare.webp"
+  }
+ ]
+}
