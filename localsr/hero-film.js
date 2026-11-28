@@ -1,15 +1,18 @@
 // LocalSR home page: the moving hero.
-// Real stills and one clip of real runs. The lens, the wipes, the caption and the chapter lines are drawn here,
-// so there is no text inside any picture. Without script the page shows the first picture as a still.
+// Real stills and clips of real runs, one chapter per thing LocalSR does. The large title, the lens, the wipes, the
+// prompt and the chapter lines are drawn here, so there is no text inside any picture. Without script the page
+// shows the first picture as a still.
 (() => {
   'use strict';
   const root = document.querySelector('[data-film]');
   if (!root) return;
   const $ = (s) => root.querySelector(s);
   const stage = $('.film-stage');
-  const A = $('.film-a'), B = $('.film-b'), C = $('.film-c'), V = $('.film-v');
-  const cam = $('.film-cam'), veil = $('.film-veil'), lens = $('.film-lens'), mag = $('.film-mag'), magImg = mag.querySelector('img');
-  const edge = $('.film-edge'), cap = $('.film-cap'), btn = $('.film-pause');
+  const A = $('.film-a'), B = $('.film-b'), C = $('.film-c'), V = $('.film-v'), W = $('.film-w');
+  const cam = $('.film-cam'), veil = $('.film-veil'), lens = $('.film-lens');
+  const edge = $('.film-edge'), edge2 = $('.film-edge2'), hedge = $('.film-hedge');
+  const prompt = $('.film-prompt'), promptText = $('.film-prompt-t');
+  const title = $('.film-title'), cap = $('.film-cap'), btn = $('.film-pause');
   const rail = [...root.querySelectorAll('.film-rail button')];
   const BASE = 'assets/pro/film/';
   const IA = 1600 / 833;                 // every film picture has this shape
@@ -22,7 +25,7 @@
 
   let focus = [0.5, 0.5];                // the point of the picture that stays in view when the stage has another shape
   let userPaused = calm, onScreen = true, running = false;
-  let index = 0, jump = null, clock = 0, length = 1;
+  let index = 0, jump = null, clock = 0, length = 1, push = [1, 1.07];
   const paused = () => userPaused || !onScreen;
 
   // Picture coordinates (0..1) -> stage percent. The pictures are drawn with object-fit: cover.
@@ -37,7 +40,8 @@
   function place() {
     const g = geom();
     const x = g.vx < 1 ? (g.ox / (1 - g.vx)) * 100 : 50, y = g.vy < 1 ? (g.oy / (1 - g.vy)) * 100 : 50;
-    for (const el of [A, B, C, V]) el.style.objectPosition = `${x.toFixed(2)}% ${y.toFixed(2)}%`;
+    for (const el of [A, B, C, V, W]) el.style.objectPosition = `${x.toFixed(2)}% ${y.toFixed(2)}%`;
+    cam.style.transformOrigin = `${(focus[0] * 100).toFixed(0)}% ${(focus[1] * 100).toFixed(0)}%`;
   }
   function pct(R) {
     const g = geom();
@@ -52,6 +56,14 @@
     const round = (R[2] >= 0.999 && R[3] >= 0.999) ? '' : ' round 8px';
     el.style.clipPath = `inset(${c0(t).toFixed(3)}% ${c0(100 - l - w * rev).toFixed(3)}% ${c0(100 - t - h).toFixed(3)}% ${c0(l).toFixed(3)}%${round})`;
   }
+  // Whole-frame reveals in stage percent: from the left, from the right, from the top, or outwards from the middle.
+  const INSET = {
+    r: (k) => `inset(0 ${(100 - 100 * k).toFixed(3)}% 0 0)`,
+    l: (k) => `inset(0 0 0 ${(100 - 100 * k).toFixed(3)}%)`,
+    d: (k) => `inset(0 0 ${(100 - 100 * k).toFixed(3)}% 0)`,
+    c: (k) => `inset(0 ${(50 - 50 * k).toFixed(3)}% 0 ${(50 - 50 * k).toFixed(3)}%)`,
+  };
+  const hide = (el) => { el.style.clipPath = 'inset(0 100% 0 0)'; el.style.opacity = ''; };
   function lensPct(p, instant) {
     lens.classList.toggle('instant', !!instant);
     lens.style.left = p[0] + '%'; lens.style.top = p[1] + '%'; lens.style.width = p[2] + '%'; lens.style.height = p[3] + '%';
@@ -59,12 +71,17 @@
   }
   const lensTo = (R, instant) => lensPct(pct(R), instant);
   const say = (text) => { cap.textContent = text; };
-  const src = (el, name) => { if (!el.src.endsWith(name)) el.src = BASE + name; };
+  let titleTimer = 0;
+  function head(text) {
+    if (title.textContent === text) return;
+    title.classList.add('swap'); clearTimeout(titleTimer);
+    titleTimer = setTimeout(() => { title.textContent = text; title.classList.remove('swap'); }, 170);
+  }
   function tickClock(dt) {
     clock += dt;
     const k = Math.min(1, clock / length);
     const on = rail[index]; if (on) on.style.setProperty('--p', (k * 100).toFixed(1) + '%');
-    cam.style.transform = `scale(${(1 + 0.07 * k).toFixed(4)})`;   // a slow push-in through every chapter
+    cam.style.transform = `scale(${(push[0] + (push[1] - push[0]) * k).toFixed(4)})`;   // a slow move through every chapter
   }
 
   // Time that stands still while the film is paused or off screen. A click on a chapter line cancels it.
@@ -84,94 +101,216 @@
   }
   const sleep = (ms) => tween(ms, () => {});
 
-  async function wipe(el, R, ms) {
+  // Pictures and clips. Clips are fetched whole ahead of their chapter, so they start at once.
+  const blobs = new Map();
+  function warm(names) {
+    for (const name of names) {
+      if (/\.mp4$/.test(name)) {
+        if (!blobs.has(name)) blobs.set(name, fetch(BASE + name).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => URL.createObjectURL(b)).catch(() => null));
+      } else { const im = new Image(); im.decoding = 'async'; im.src = BASE + name; }
+    }
+  }
+  async function pictures(pairs) {         // [[element, file], ...]; false if one cannot be shown
+    const waits = pairs.map(([el, name]) => {
+      if (!el.src.endsWith(name)) el.src = BASE + name;
+      return (el.decode ? el.decode() : Promise.resolve()).then(() => true, () => el.complete && el.naturalWidth > 0);
+    });
+    const done = await Promise.race([Promise.all(waits), new Promise((r) => setTimeout(() => r(null), 4000))]);
+    return !!done && done.every(Boolean);
+  }
+  async function clipReady(el, name) {
+    if (el.dataset.name !== name) {
+      warm([name]);
+      const url = await Promise.race([blobs.get(name), new Promise((r) => setTimeout(() => r(null), 5000))]);
+      el.src = url || BASE + name; el.dataset.name = name; el.load();
+    }
+    if (el.readyState < 2) await Promise.race([new Promise((r) => el.addEventListener('loadeddata', r, { once: true })), new Promise((r) => setTimeout(r, 3000))]);
+    return el.readyState >= 2;
+  }
+
+  async function wipe(el, R, ms) {         // inside a rectangle, from the left
     const [l, t, w, h] = pct(R);
     edge.style.top = c0(t) + '%'; edge.style.height = Math.min(100, h) + '%'; edge.classList.add('on');
     try { await tween(ms, (k) => { clip(el, R, k); edge.style.left = (l + w * k) + '%'; }); }
     finally { edge.classList.remove('on'); }
   }
-  async function cover() { veil.classList.add('on'); await sleep(210); }
-  async function uncover() { await sleep(40); veil.classList.remove('on'); await sleep(200); }
+  async function reveal(el, dir, ms) {     // the whole frame
+    edge.style.top = '0'; edge.style.height = '100%'; edge2.style.top = '0'; edge2.style.height = '100%';
+    const lines = dir === 'd' ? [hedge] : dir === 'c' ? [edge, edge2] : [edge];
+    lines.forEach((e) => e.classList.add('on'));
+    try {
+      await tween(ms, (k) => {
+        el.style.clipPath = INSET[dir](k);
+        if (dir === 'r') edge.style.left = (100 * k) + '%';
+        else if (dir === 'l') edge.style.left = (100 - 100 * k) + '%';
+        else if (dir === 'd') hedge.style.top = (100 * k) + '%';
+        else { edge.style.left = (50 - 50 * k) + '%'; edge2.style.left = (50 + 50 * k) + '%'; }
+      });
+    } finally { lines.forEach((e) => e.classList.remove('on')); }
+    el.style.clipPath = 'none';
+  }
+  async function cover() { veil.classList.add('on'); await sleep(150); }
+  async function uncover() { await sleep(30); veil.classList.remove('on'); await sleep(170); }
   function reset() {
-    A.style.transform = ''; cam.style.transform = ''; V.playbackRate = 1.2; V.classList.remove('on'); if (!V.paused) V.pause();
-    mag.classList.remove('on'); edge.classList.remove('on'); lens.classList.add('out');
-    clip(B, FULL, 0); clip(C, FULL, 0);
+    A.style.transform = ''; cam.style.transform = '';
+    for (const v of [V, W]) { v.classList.remove('on'); if (!v.paused) v.pause(); v.style.clipPath = ''; }
+    for (const e of [edge, edge2, hedge]) e.classList.remove('on');
+    lens.classList.add('out'); prompt.classList.remove('on'); promptText.textContent = '';
+    hide(B); hide(C);
   }
 
-  async function playClip(name, text) {
-    if (!V.src.endsWith(name)) { V.src = BASE + name; V.load(); }
-    if (V.readyState < 2) await Promise.race([new Promise((r) => V.addEventListener('loadeddata', r, { once: true })), new Promise((r) => setTimeout(r, 2500))]);
-    if (V.readyState < 2) return false;
-    V.currentTime = 0; say(text); V.classList.add('on');
+  // One clip, or two that run together: the copy that went in underneath, LocalSR's result above it behind a moving line.
+  async function play(under, over, rate, sweep) {
+    V.playbackRate = rate; V.currentTime = 0; V.classList.add('on');
+    if (over) { W.playbackRate = rate; W.currentTime = 0; W.style.clipPath = INSET.r(0); W.classList.add('on'); }
     let done = false; V.addEventListener('ended', () => { done = true; }, { once: true });
-    const t0 = performance.now(); let last = t0;
+    const t0 = performance.now(); let last = t0, shown = 0;
+    const total = (V.duration || 3) * 1000 / rate;
     await new Promise((resolve, reject) => {
       const tick = (now) => {
         if (jump !== null) return reject(CANCEL);
         if (done || now - t0 > 20000) return resolve();
-        if (paused()) { if (!V.paused) V.pause(); } else { tickClock(Math.min(now - last, MAXDT)); if (V.paused) V.play().catch(() => { done = true; }); }
-        last = now; frame(tick);
+        const dt = Math.min(now - last, MAXDT); last = now;
+        if (paused()) { for (const v of [V, W]) if (!v.paused) v.pause(); }
+        else {
+          tickClock(dt); shown += dt;
+          if (V.paused) V.play().catch(() => { done = true; });
+          if (over) {
+            if (W.paused) W.play().catch(() => {});
+            if (Math.abs(W.currentTime - V.currentTime) > 0.08) W.currentTime = V.currentTime;
+            const k = Math.min(1, Math.max(0, (shown / total - sweep[0]) / (sweep[1] - sweep[0])));
+            const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+            W.style.clipPath = e >= 1 ? 'none' : INSET.r(e);
+            edge.style.top = '0'; edge.style.height = '100%'; edge.style.left = (100 * e) + '%';
+            edge.classList.toggle('on', k > 0 && k < 1);
+          }
+        }
+        frame(tick);
       };
       frame(tick);
     });
-    return true;
+    edge.classList.remove('on');
   }
 
-  // 1. The fox: noise, colour and x4 inside the lens, the lens opens, the clip runs on.
+  // 1. Colour: a trail-camera fox. Inside the lens the noise goes, then the colour comes; the lens opens and the clip runs on.
   const HEAD = [0.225, 0.13, 0.26, 0.58];
-  function foxSetup() {
-    focus = [0.36, 0.3];
-    src(A, 'fox-camera.webp'); src(B, 'fox-denoised.webp'); src(C, 'fox-colour.webp'); magImg.src = BASE + 'fox-face.webp'; place();
-  }
+  const FOX = [[A, 'fox-camera.webp'], [B, 'fox-denoised.webp'], [C, 'fox-colour.webp']];
   async function fox() {
-    foxSetup(); clip(B, HEAD, 0); clip(C, HEAD, 0);
-    say('A fox on the trail camera, 22 October 2021');
+    focus = [0.36, 0.3]; push = [1, 1.07];
+    if (!await pictures(FOX)) return;
+    place(); clip(B, HEAD, 0); clip(C, HEAD, 0);
+    say('A fox on a trail camera, October 2021');
     await uncover();
-    lensTo(HEAD); await sleep(750);
-    say('Noise removed'); await wipe(B, HEAD, 800); await sleep(300);
-    say('Colour added. The colours are the model’s guess, graded afterwards.'); await wipe(C, HEAD, 850); await sleep(450);
-    say('Enlarged four times');
-    const p = pct(HEAD), w = Math.min(46, p[2] * 1.45), h = Math.min(90, p[3] * 1.45);
-    mag.style.width = w + '%'; mag.style.height = h + '%';
-    mag.style.left = Math.min(Math.max(p[0] + p[2] / 2 - w / 2, 1), 99 - w) + '%';
-    mag.style.top = Math.min(Math.max(p[1] + p[3] / 2 - h / 2, 2), 98 - h) + '%';
-    mag.classList.add('on'); await sleep(1500); mag.classList.remove('on'); await sleep(260);
-    await tween(750, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
+    lensTo(HEAD); await sleep(520);
+    await wipe(B, HEAD, 520); await sleep(140);
+    say('Noise removed, then colour. The colour is a stand-in video model’s guess, graded.');
+    await wipe(C, HEAD, 760); await sleep(520);
+    await tween(680, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
     lens.classList.add('out');
-    await sleep(450);
-    // Stand-in, not a LocalSR feature yet: colour decided on one frame and carried along the motion.
-    const played = await playClip('fox-walk.mp4', 'The clip runs on. Colour carried along the motion: a stand-in, LocalSR cannot do this yet.');
-    await sleep(played ? 250 : 900);
+    await sleep(260);
+    // Stand-in, not a LocalSR feature yet: colour from a video model, brightness and detail from LocalSR's own frames.
+    if (await clipReady(V, 'fox-walk.mp4')) { say('The clip in colour: a stand-in, LocalSR colours stills, not video yet.'); await play(V, null, 1.15); await sleep(120); }
+    else await sleep(900);
   }
 
-  // 2. Too small: a 480-pixel copy grows to fill the frame, then LocalSR's own model takes over.
+  // 2. Upscale: a 480-pixel copy grows to fill the frame, then LocalSR's own model takes over.
   async function eagle() {
-    focus = [0.62, 0.4];
-    src(A, 'eagle-small.webp'); src(B, 'eagle.webp'); place();
-    A.style.transform = 'scale(0.25)';
-    say('A small copy of a photo, 480 pixels wide');
-    await uncover(); await sleep(260);
-    await tween(600, (k) => { A.style.transform = `scale(${0.25 + 0.75 * k})`; });
-    A.style.transform = ''; await sleep(180);
-    say('Enlarged four times with LocalSR’s own model, graded afterwards');
-    await wipe(B, FULL, 800); await sleep(1500);
+    focus = [0.62, 0.4]; push = [1.06, 1];
+    if (!await pictures([[A, 'eagle-small.webp'], [B, 'eagle.webp']])) return;
+    place(); A.style.transform = 'scale(0.25)';
+    say('A copy of a photo, 480 pixels wide');
+    await uncover(); await sleep(180);
+    await tween(520, (k) => { A.style.transform = `scale(${0.25 + 0.75 * k})`; });
+    A.style.transform = ''; await sleep(140);
+    say('Four times the size with LocalSR’s own model, graded');
+    await reveal(B, 'r', 700); await sleep(1500);
   }
 
-  // 3. Noise: a dune under the stars, phone photo at ISO 10,000.
+  // 3. Anime: a small copy of a clip and the result, running together.
+  async function anime() {
+    focus = [0.5, 0.45]; push = [1, 1.04];
+    if (!(await clipReady(V, 'anime-small.mp4') && await clipReady(W, 'anime.mp4'))) return;
+    place(); say(root.dataset.animeCredit || 'A small copy of an animated film');
+    V.currentTime = 0; V.classList.add('on');
+    await uncover();
+    await play(V, W, 1, [0.22, 0.5]);
+  }
+
+  // 4. Blur: a blurred copy of a photo, repaired from the middle outwards.
+  async function blur() {
+    focus = [0.55, 0.5]; push = [1.05, 1];
+    if (!await pictures([[A, 'train-blurred.webp'], [B, 'train.webp']])) return;
+    place(); say('A blurred copy of a photo: a KTX train in Seoul');
+    await uncover(); await sleep(620);
+    say('Blur repaired, graded');
+    await reveal(B, 'c', 760); await sleep(1650);
+  }
+
+  // 5. Old scans: repaired and enlarged first, then coloured, from the top down like a scanner.
+  async function scan() {
+    focus = [0.5, 0.5]; push = [1, 1.06];
+    if (!await pictures([[A, 'scan.webp'], [B, 'scan-clean.webp'], [C, 'scan-colour.webp']])) return;
+    place(); say(root.dataset.scanCredit || 'A scan of an old photograph');
+    await uncover(); await sleep(560);
+    await reveal(B, 'd', 620); await sleep(260);
+    say('Repaired and enlarged, then coloured. The colours are the model’s guess, graded.');
+    await reveal(C, 'd', 900); await sleep(1700);
+  }
+
+  // 6. Edit with a prompt: the words are typed, the picture changes.
+  const ASK = 'Turn this into deep winter';
+  async function edit() {
+    focus = [0.5, 0.55]; push = [1.05, 1];
+    if (!await pictures([[A, 'edit-before.webp'], [B, 'edit-after.webp']])) return;
+    place(); say('A mountain pass in summer');
+    await uncover(); await sleep(420);
+    prompt.classList.add('on');
+    await tween(900, (k) => { promptText.textContent = ASK.slice(0, Math.round(ASK.length * k)); });
+    promptText.textContent = ASK; await sleep(380);
+    say('Edited with FLUX.2 klein inside LocalSR, then enlarged. The original stays as it was.');
+    B.style.clipPath = 'none'; B.style.opacity = '0';
+    await tween(1000, (k) => { B.style.opacity = String(k); });
+    await sleep(1500); prompt.classList.remove('on'); await sleep(220);
+  }
+
+  // 7. Noise: a dune under the stars, phone photo at ISO 10,000.
   async function night() {
-    focus = [0.45, 0.5];
-    src(A, 'night-before.webp'); src(B, 'night-after.webp'); place();
-    say('A night photo at ISO 10,000');
-    await uncover(); await sleep(700);
-    say('Noise removed, graded afterwards');
-    await wipe(B, FULL, 1000); await sleep(1700);
+    focus = [0.45, 0.5]; push = [1, 1.06];
+    if (!await pictures([[A, 'night-before.webp'], [B, 'night-after.webp']])) return;
+    place(); say('A phone photo at ISO 10,000');
+    await uncover(); await sleep(620);
+    say('Noise removed, graded');
+    await reveal(B, 'l', 820); await sleep(1600);
   }
 
-  const CHAPTERS = [[fox, 10400], [eagle, 3900], [night, 4100]];
+  // 8. Video: a small copy of a clip and the result, frame by frame.
+  async function video() {
+    focus = [0.5, 0.5]; push = [1.04, 1];
+    if (!(await clipReady(V, 'street-small.mp4') && await clipReady(W, 'street.mp4'))) return;
+    place(); say('A 640-pixel copy of a clip, Seoul at dusk');
+    V.currentTime = 0; V.classList.add('on');
+    await uncover();
+    setTimeout(() => { if (CHAPTERS[index] && CHAPTERS[index].run === video) say('Four times the size, frame by frame, graded'); }, 1300);
+    await play(V, W, 1, [0.26, 0.56]);
+  }
+
+  // What each chapter is called in large type, how long it runs (for its progress line) and what it needs loaded.
+  const CHAPTERS = [
+    { run: fox, title: 'Add colour', ms: 7300, files: ['fox-walk.mp4'] },
+    { run: eagle, title: 'Enlarge four times', ms: 3500, files: ['eagle-small.webp', 'eagle.webp'] },
+    { run: anime, title: 'Anime and line art', ms: 4200, files: ['anime-small.mp4', 'anime.mp4'] },
+    { run: blur, title: 'Fix blur', ms: 3500, files: ['train-blurred.webp', 'train.webp'] },
+    { run: scan, title: 'Restore old scans', ms: 4500, files: ['scan.webp', 'scan-clean.webp', 'scan-colour.webp'] },
+    { run: edit, title: 'Edit with a prompt', ms: 4900, files: ['edit-before.webp', 'edit-after.webp'] },
+    { run: night, title: 'Remove noise', ms: 3500, files: ['night-before.webp', 'night-after.webp'] },
+    { run: video, title: 'Upscale video', ms: 3900, files: ['street-small.mp4', 'street.mp4'] },
+  ].slice(0, rail.length || 8);
 
   function mark(i) {
-    index = i; clock = 0; length = CHAPTERS[i][1];
-    rail.forEach((b, n) => { b.setAttribute('aria-current', String(n === i)); b.style.setProperty('--p', n < i ? '100%' : '0%'); });
+    index = i; clock = 0; length = CHAPTERS[i].ms;
+    rail.forEach((b, n) => { b.setAttribute('aria-current', String(n === i)); b.classList.toggle('done', n < i); b.style.setProperty('--p', n < i ? '100%' : '0%'); });
+    head(CHAPTERS[i].title);
+    warm(CHAPTERS[i].files); warm(CHAPTERS[(i + 1) % CHAPTERS.length].files);
   }
   async function run() {
     if (running) return; running = true;
@@ -180,7 +319,7 @@
       try {
         if (!first) await cover();
         first = false; reset(); mark(index);
-        await CHAPTERS[index][0]();
+        await CHAPTERS[index].run();
         index = (index + 1) % CHAPTERS.length;
       } catch (error) {
         if (error !== CANCEL) throw error;
@@ -191,13 +330,14 @@
 
   function setPaused(p) {
     userPaused = p;
-    btn.textContent = p ? 'Play' : 'Pause';
-    btn.setAttribute('aria-pressed', String(p));
+    btn.classList.toggle('is-paused', p);
+    btn.setAttribute('aria-label', p ? 'Play the film' : 'Pause the film');
     if (!p) run();
   }
   btn.addEventListener('click', () => setPaused(!userPaused));
   btn.hidden = false;
   rail.forEach((b, n) => b.addEventListener('click', () => {
+    if (n >= CHAPTERS.length) return;
     if (running) { jump = n; if (userPaused) setPaused(false); } else { index = n; setPaused(false); }
   }));
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }, { threshold: 0.15 }).observe(stage);
@@ -206,9 +346,11 @@
 
   root.classList.add('film-live');
   if (calm) {                             // reduced motion or data saver: the finished fox as a still, and a Play button
-    foxSetup(); clip(B, FULL, 0); clip(C, FULL, 1); lens.classList.add('out'); mark(0);
-    say('A fox on the trail camera: noise removed, colour added (the model’s guess), enlarged four times, graded.');
-    btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'true');
+    focus = [0.36, 0.3]; pictures(FOX).then(() => { place(); hide(B); C.style.clipPath = 'none'; });
+    lens.classList.add('out'); index = 0; rail.forEach((b, n) => b.setAttribute('aria-current', String(n === 0)));
+    title.textContent = CHAPTERS[0].title;
+    say('A fox on a trail camera: noise removed, colour added (a stand-in model’s guess), graded.');
+    btn.classList.add('is-paused'); btn.setAttribute('aria-label', 'Play the film');
   } else {
     run();
   }

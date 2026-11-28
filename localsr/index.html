@@ -61,36 +61,45 @@
 
     <section id="overview" class="hero film-hero">
       <div class="film" data-film>
-        <div class="film-stage" role="img" aria-label="A short silent film of real LocalSR results: a trail-camera frame of a fox loses its noise, gains colour and is enlarged, and the clip runs on; a small photo is enlarged four times; a night photo loses its noise.">
+        <div class="film-stage" role="img" aria-label="A short silent film of LocalSR results, one part for each thing it does: colour for a trail-camera fox, a small photo enlarged four times, an animated clip enlarged, a blurred photo repaired, an old scan restored, a photo edited with a prompt, a night photo without its noise, and a video clip enlarged.">
           <div class="film-cam">
           <img class="film-l film-a" src="assets/pro/film/fox-camera.webp" width="1600" height="833" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%">
           <img class="film-l film-b" src="assets/pro/film/fox-denoised.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(0 100% 0 0)">
           <img class="film-l film-c" src="assets/pro/film/fox-colour.webp" width="1600" height="833" alt="" decoding="async" style="clip-path: inset(0 100% 0 0)">
           <video class="film-l film-v" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <span class="film-edge"></span>
-          <div class="film-mag"><img src="assets/pro/film/fox-face.webp" width="704" height="700" alt="" loading="lazy" decoding="async"></div>
+          <video class="film-l film-w" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <span class="film-edge"></span><span class="film-edge film-edge2"></span><span class="film-hedge"></span>
           <span class="film-lens out"></span>
           </div>
+          <div class="film-prompt" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="film-prompt-t"></span><i></i></div>
           <div class="film-veil"></div>
           <div class="film-fade"></div>
         </div>
-        <noscript><style>.film-c{ clip-path:none !important; }</style></noscript>
+        <noscript><style>.film-c{ clip-path:none !important; } .film-title{ display:none; }</style></noscript>
         <div class="wrap film-over t-dark">
-          <h1 class="film-h1">Upscale and restore photos, <span>on your own computer.</span></h1>
-          <div class="film-row">
-            <div class="film-cta">
-              <a class="btn btn-primary btn-lg" href="#download">Download free</a>
-              <span>Free. No account. Nothing uploaded.</span>
+          <div class="film-main">
+            <div class="film-lead">
+              <p class="film-title" aria-hidden="true">Add colour</p>
+              <div class="film-side">
+                <button type="button" class="film-pause" aria-label="Pause the film" hidden><span></span></button>
+                <p class="film-cap num">A fox on a trail camera: noise removed, colour added (a stand-in model’s guess), graded.</p>
+              </div>
             </div>
-            <div class="film-side">
-              <p class="film-cap num">A fox on the trail camera: noise removed, colour added (the model’s guess), enlarged four times, graded.</p>
-              <button type="button" class="film-pause" aria-pressed="false" hidden>Pause</button>
+            <div class="film-promise">
+              <h1 class="film-h1">Upscale and restore photos and video, on your own computer.</h1>
+              <p>Free. No account. Nothing uploaded.</p>
+              <a class="btn btn-primary btn-lg" href="#download">Download free</a>
             </div>
           </div>
           <div class="film-rail" role="group" aria-label="Parts of the film">
-            <button type="button" aria-current="true">Noise and colour</button>
-            <button type="button" aria-current="false">Four times the size</button>
-            <button type="button" aria-current="false">Night photo</button>
+            <button type="button" aria-current="true">Colour</button>
+            <button type="button" aria-current="false">Upscale</button>
+            <button type="button" aria-current="false">Anime</button>
+            <button type="button" aria-current="false">Blur</button>
+            <button type="button" aria-current="false">Old scans</button>
+            <button type="button" aria-current="false">Edit</button>
+            <button type="button" aria-current="false">Noise</button>
+            <button type="button" aria-current="false">Video</button>
           </div>
           <div class="film-note">
             <p class="ty-small num">For macOS, Windows and Linux. Version <span data-version>v0.6.2-beta</span>.</p>
