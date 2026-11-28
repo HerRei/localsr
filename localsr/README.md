@@ -1,6 +1,6 @@
 # LocalSR showcase
 
-Published at **https://herrei.github.io/localsr/**. The pages are static HTML with one stylesheet
+Published at **https://localsr.com/**. The pages are static HTML with one stylesheet
 and two small progressive-enhancement scripts. Download links and content work without JavaScript.
 
 The look follows the desktop app's design language (`desktop/src/styles.css` in the app repository):
@@ -57,7 +57,7 @@ backend, signing, or physical testing without release evidence.
 Every page loads `count.js`, which sends
 `GET https://macmini-ci.tail34a4e0.ts.net/hit?p=<page path>&r=<external referrer host>` to the
 LocalSR stats collector on the Mac mini (the same Caddy host that serves `/releases/`). It skips
-Do Not Track, Global Privacy Control, and anything not served from `https://herrei.github.io`.
+Do Not Track, Global Privacy Control, and anything not served from `https://localsr.com` (or the old `https://herrei.github.io/localsr/` address).
 The server keeps only daily totals; see `privacy/index.html` for the public description, which must
 change whenever the counting changes. `tools/validate_site.py` fails if a page lacks the script.
 
@@ -91,7 +91,9 @@ application releases. There is no separate hosting service or build framework.
 ## Publishing an app update
 
 Installed LocalSR apps (v0.1.0-beta and later) check
-`https://herrei.github.io/localsr/updates/<channel>.json` at launch. The Beta
+`https://herrei.github.io/localsr/updates/<channel>.json` at launch; GitHub Pages answers with a
+301 to `https://localsr.com/updates/<channel>.json`, and the app follows HTTPS redirects only, so
+"Enforce HTTPS" must stay on for this repository. The Beta
 channel reads `updates/beta.json`; Stable reads `updates/stable.json` and ignores
 pre-releases.
 

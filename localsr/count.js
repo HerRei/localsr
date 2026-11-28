@@ -3,15 +3,16 @@
   try {
     const nav = navigator;
     if (nav.doNotTrack === '1' || nav.globalPrivacyControl === true) return;
-    if (location.protocol !== 'https:' || location.hostname !== 'herrei.github.io') return;
+    const own = ['localsr.com', 'www.localsr.com', 'herrei.github.io'];
+    if (location.protocol !== 'https:' || !own.includes(location.hostname)) return;
     let referrer = '';
     try {
       const host = document.referrer ? new URL(document.referrer).hostname : '';
-      if (host !== 'herrei.github.io') referrer = host;
+      if (!own.includes(host)) referrer = host;
     } catch {
       referrer = '';
     }
-    const query = new URLSearchParams({ p: location.pathname.slice(0, 200), r: referrer });
+    const query = new URLSearchParams({ p: (location.hostname === 'herrei.github.io' ? '' : '/localsr').concat(location.pathname).slice(0, 200), r: referrer });
     fetch(`https://macmini-ci.tail34a4e0.ts.net/hit?${query}`, {
       mode: 'no-cors',
       keepalive: true,
