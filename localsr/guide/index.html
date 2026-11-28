@@ -45,6 +45,7 @@
           <a href="#video">Video</a>
           <a href="#settings">Output and hardware settings</a>
           <a href="#updates">Updates and privacy</a>
+          <a href="#uninstall">Uninstall</a>
           <a href="#finder">Finder (Mac) and the command line</a>
           <a href="#troubleshooting">Troubleshooting</a>
         </nav>
@@ -172,6 +173,17 @@
         <h2>Updates and privacy</h2>
         <p>LocalSR checks for a newer beta each time it starts, on macOS, Windows and Linux. When one is available, a notice offers <strong>Update Now</strong>: the update is downloaded, verified against LocalSR’s signing key, installed, and the app restarts. It waits until a running queue has finished. Settings, recipes, models and an installed GPU engine are kept. <strong>Check for Updates…</strong> checks by hand. The Linux <code>.deb</code> says when a new version exists, and <code>apt</code> installs it.</p>
         <p>Your photos and videos never leave your computer. After an update check, LocalSR sends an anonymous count (app version, platform and release channel, no identifiers) so the developer knows which versions and platforms are in use. Turn it off, or the update check itself, in <strong>Settings → Privacy &amp; updates</strong>. The <a href="../privacy/">privacy page</a> describes every connection the app makes, and why.</p>
+      </section>
+
+      <section id="uninstall" class="pd-section">
+        <h2>Uninstall</h2>
+        <p>Quit LocalSR first. Exported files stay where you saved them.</p>
+        <ul>
+          <li><strong>Mac:</strong> move LocalSR to the Trash. Then delete <code>~/Library/Application Support/LocalSR</code>, which holds the models, settings and queue, and <code>~/Library/Caches/LocalSR</code>. If you turned on the Finder action, also delete <code>~/Library/Services/Enhance with LocalSR.workflow</code>.</li>
+          <li><strong>Windows:</strong> uninstall LocalSR under Settings → Apps, then delete <code>%LOCALAPPDATA%\LocalSR</code>.</li>
+          <li><strong>Linux:</strong> delete the AppImage, or remove the package with <code>sudo apt remove localsr</code>, then delete <code>${XDG_DATA_HOME:-~/.local/share}/LocalSR</code>.</li>
+        </ul>
+        <p>That folder holds your settings, recipes and downloaded models, so keep a copy if you want them back later. The <a href="../privacy/#storage">privacy page</a> lists what is stored where.</p>
       </section>
 
       <section id="finder" class="pd-section">

@@ -29,8 +29,15 @@
   <header class="pp-hero">
     <p class="pp-eyebrow">Updated 24 November 2026</p>
     <h1>Models</h1>
-    <p class="pp-lead">What each LocalSR model does, who trained it, how big the download is, and what licence terms apply before you download. For measured comparisons by damage type, see <a href="which/">which model for which photo</a>.</p>
+    <p class="pp-lead">What each LocalSR model does, who trained it, how big the download is, and what licence terms apply before you download. For measured comparisons by damage type, see <a href="which/">Choose a model</a>.</p>
   </header>
+
+  <nav class="pp-doors" aria-label="Start here">
+    <a href="which/"><span class="pp-door-t">Choose a model</span><span class="pp-door-d">Measured results by kind of damage: blur, noise, lettering, JPEG.</span></a>
+    <a href="#summary"><span class="pp-door-t">All models</span><span class="pp-door-d">Every model with its task, size, author and licence.</span></a>
+    <a href="../help/#custom-model"><span class="pp-door-t">Add your own model</span><span class="pp-door-d">Load a model file from disk.</span></a>
+    <a href="#licenses"><span class="pp-door-t">Licences</span><span class="pp-door-d">What you may do with each model's results.</span></a>
+  </nav>
 
   <section class="pp-sec pp-sec-first" id="summary" aria-labelledby="summary-title">
     <div class="pp-sec-head">
@@ -94,11 +101,7 @@
         <a href="#video">Video (Labs)</a>
         <a href="#licenses">Licence table</a>
         <a href="#verify">How LocalSR verifies</a>
-        <a href="#face-availability">Deep-dive: availability</a>
-        <a href="#face-hat-s">Deep-dive: HAT-S Face</a>
-        <a href="#face-hat-l">Deep-dive: HAT-L Face</a>
-        <a href="#face-use">Deep-dive: use</a>
-        <a href="#face-limits">Deep-dive: limits</a>
+        <a href="#face-availability">Face models (Labs)</a>
       </nav>
     </aside>
 
@@ -517,12 +520,12 @@
       </section>
 
       <section class="pp-sec" id="face-availability">
-        <h2>Deep-dive: availability</h2>
+        <h2>Face models (Labs): availability</h2>
         <p class="pp-measure">Both face checkpoints are optional <strong>Labs</strong> companions in the current beta. Neither is downloaded automatically or published: their checkpoint and training-data rights are unresolved. If you have a copy you are permitted to use, LocalSR verifies it before loading. Stock HAT remains the general-purpose choice within each pair.</p>
       </section>
 
       <section class="pp-sec" id="face-hat-s">
-        <h2>Deep-dive: HAT-S Face · the lighter model</h2>
+        <h2>Face models: HAT-S Face, the lighter model</h2>
         <p class="pp-measure">The selected blend combines 90% stock HAT-S with 10% of the face-tuned 95k checkpoint (α = 0.10). Interpolation recovered a useful model after the original GAN/perceptual fine-tune regressed on clean images.</p>
         <div class="pp-table-wrap" tabindex="0" role="region" aria-label="Reported HAT-S recovery PSNR">
           <table class="pp-table">
@@ -541,7 +544,7 @@
       </section>
 
       <section class="pp-sec" id="face-hat-l">
-        <h2>Deep-dive: HAT-L Face · the larger model</h2>
+        <h2>Face models: HAT-L Face, the larger model</h2>
         <p class="pp-measure">Three L1-only stages ran for 250k, 250k, and 299k iterations, without GAN or perceptual loss. Training plateaued in a roughly 0.1 dB band. Raw face-tuned weights improved mildly degraded faces by about 1 dB but lost about 1.9 dB on clean inputs.</p>
         <p class="pp-measure">From 14 candidates, the selected blend combines <strong>75% stock ImageNet HAT-L and 25% face-tuned run 3</strong> (α = 0.25). Its reported results balance recovery with a much smaller clean-image cost.</p>
         <div class="pp-table-wrap" tabindex="0" role="region" aria-label="Reported HAT-L recovery PSNR">
@@ -561,7 +564,7 @@
       </section>
 
       <section class="pp-sec" id="face-use">
-        <h2>Deep-dive: use the matching companion</h2>
+        <h2>Face models: use the matching companion</h2>
         <ol>
           <li>Select stock HAT-S or stock HAT-L as the primary model.</li>
           <li>Choose Faces under Fix first.</li>
@@ -572,7 +575,7 @@
       </section>
 
       <section class="pp-sec" id="face-limits">
-        <h2>Deep-dive: measured gains, with limits</h2>
+        <h2>Face models: measured gains, with limits</h2>
         <p class="pp-measure">HDR preservation (Labs) keeps float precision and adapts HAT detail to the source’s light and colour. Both face forks remain SDR-trained; their HDR detail quality is unverified. The feature exports 10-bit HLG/PQ as a Labs experiment, with SDR display previews.</p>
         <p class="pp-measure">These reports use synthetic degradation and checkpoint-selection sets. They do not establish a controlled HAT-S versus HAT-L comparison, general photographic improvements, or video quality. The larger model costs more memory and processing time.</p>
         <p class="pp-measure">Neither interpolation nor L1-only training guarantees accurate missing detail or preserved identity. Results can look smooth or contain incorrect texture. Keep the original image and inspect eyes, teeth, hair, and other fine features.</p>
