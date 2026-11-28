@@ -530,7 +530,7 @@
   {
    "file": "film/street-small.mp4",
    "role": "input",
-   "sha256": "5a8bcc92841efd5f221818d7e3200283ed5156c20e7ad89556f44b13f4d1e89e",
+   "sha256": "4393978b9b437125e6cdfb83f0bc1c52896fd7c3ccf5da30e89d584b712301d2",
    "pixels": [
     640,
     334
@@ -538,7 +538,7 @@
    "subject": "A street in Seoul at dusk",
    "photo": "Hermes Reisner",
    "source": "Immich, Hermes's library, asset 7d5a22c4-b268-4245-9e10-ab4095fca16e (DJI_20000212203132_0007_D_POC.MP4, 3840 × 2160, 29.97 fps, 2026-08-26, a street in Seoul at dusk), seconds 5.4 to 8.8",
-   "derived": "Cropped to 3840 × 2000 and reduced to 640 × 334 (area filter), 102 frames, H.264. The model read this clip at CRF 12; the page shows it re-encoded once at CRF 20."
+   "derived": "Cropped to 3840 × 2000 and reduced to 640 × 334 (area filter), 102 frames, H.264. The model read this clip at CRF 12; the page shows it re-encoded once at CRF 25."
   },
   {
    "file": "film/street.mp4",
@@ -641,7 +641,7 @@
    "subject": "Beatenberg above Lake Thun, with Eiger, Mönch and Jungfrau",
    "photo": "Hermes Reisner",
    "source": "Hermes Reisner, Beatenberg with Eiger, Mönch and Jungfrau above Lake Thun, 2025-05-01 (hermesreisner.com wall photo 02_beatenberg_eiger-moench-jungfrau_2025-05-01.jpg)",
-   "derived": "A 2:1 band of the photo reduced to 1024 × 512, the reference the edit model read; shown enlarged to 1600 × 800 (Lanczos), WebP."
+   "derived": "A 768 × 400 band of the 768 × 1024 reference that the edit model read, enlarged to 1600 × 833 (Lanczos), WebP."
   },
   {
    "file": "film/edit-after.webp",
@@ -654,10 +654,10 @@
    "subject": "Beatenberg above Lake Thun, edited into winter",
    "photo": "Hermes Reisner",
    "source": "Hermes Reisner, Beatenberg with Eiger, Mönch and Jungfrau above Lake Thun, 2025-05-01 (hermesreisner.com wall photo 02_beatenberg_eiger-moench-jungfrau_2025-05-01.jpg)",
-   "derived": "The 1024 × 512 edit enlarged ×2 by LocalSR and reduced to 1600 × 800, WebP. Not graded. The prompt was: “Make it a snowy winter day. Fresh snow on the meadow and the trees. Keep the mountains and the composition the same.” Seed 42.",
-   "task": "Edit with a prompt, then upscale ×2",
-   "model": "Qwen-Image-Edit-2511, Q4_K_M (Qwen, Apache-2.0; LocalSR catalogue bundle for 16 GB graphics cards); RealPLKSR ×4 NomosWebPhoto at ×2 (CC BY 4.0)",
-   "run": "LocalSR 0.5.0's Linux edit runtime (stable-diffusion.cpp, Vulkan) with LocalSR's own arguments, 40 steps, on a Linux PC (AMD Radeon VII), 2026-11-28; upscale: LocalSR 0.7.0 development build (localsr process) on a Linux PC, AMD Radeon VII (ROCm), 2026-11-28"
+   "derived": "The same 768 × 400 band of the 768 × 1024 edit, enlarged to 1600 × 833 (Lanczos, not by a model), WebP. Not graded. The prompt was: “Make it a snowy winter day. Fresh snow on the meadow and the trees. Keep the mountains and the composition the same.” Seed 42.",
+   "task": "Edit with a prompt",
+   "model": "Qwen-Image-Edit-2511, Q4_K_M (Qwen, Apache-2.0; LocalSR catalogue bundle for 16 GB graphics cards)",
+   "run": "LocalSR 0.5.0's Linux edit runtime (stable-diffusion.cpp, Vulkan) with LocalSR's own arguments, 40 steps, on a Linux PC (AMD Radeon VII), 2130 s, 2026-11-21"
   }
  ]
 }

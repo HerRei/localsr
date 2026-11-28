@@ -270,7 +270,7 @@
     prompt.classList.add('on');
     await tween(900, (k) => { promptText.textContent = ASK.slice(0, Math.round(ASK.length * k)); });
     promptText.textContent = ASK; await sleep(380);
-    say('Edited with Qwen Image Edit in LocalSR’s edit runtime, then enlarged. The original stays as it was.');
+    say('Edited with Qwen Image Edit in LocalSR’s edit runtime. The original stays as it was.');
     B.style.clipPath = 'none'; B.style.opacity = '0';
     await tween(1000, (k) => { B.style.opacity = String(k); });
     await sleep(1500); prompt.classList.remove('on'); await sleep(220);
