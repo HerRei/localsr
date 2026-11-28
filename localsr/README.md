@@ -45,6 +45,35 @@ On localhost, `?preview=held` shows held blocks with their reason as a label. To
 Before publishing, `python3 localsr/tools/validate_site.py --publish` must pass. It refuses held
 blocks, fonts loaded from Google, placeholder links and the preview ribbon.
 
+## Shipping the 0.7.0 pages
+
+The site for LocalSR 0.7.0 is the branch `redesign/pro-070`. Until 0.7.0 is released it shows
+v0.6.3-beta, and everything that exists only in 0.7.0 sits in held blocks. On release day, on that
+branch (the whole sequence was run once on a copy on 28.11.2026, and every check passed):
+
+1. Update `release.json` and `updates/beta.json` as described under "Updating the app release" and
+   "Publishing an app update", then run `python3 localsr/tools/sync_release.py`.
+2. Show the 0.7.0 blocks (macOS `sed`):
+
+   ```sh
+   grep -rl 'data-state="held"' localsr --include='*.html' | xargs sed -i '' -E \
+     's/ data-state="held" data-hold="(In 0\.7\.0[^"]*|Held until 0\.7\.0 is released)" hidden/ data-state="shipped"/g'
+   ```
+
+3. Models page: remove `"held": true` from the Background group in `localsr/models/notes.json`,
+   export the catalogue from the released tag with
+   `python3 localsr/tools/export_models.py <LocalSR checkout at the tag>`, then run
+   `python3 localsr/tools/build_models.py`.
+4. Press page: its 0.7.0 block lists the three window pictures as links, because a held block may not
+   contain a picture. Show them as pictures and take the two older window pictures out.
+5. The window pictures on the home page (`assets/pro/app-070-dark*.webp`) were made from the
+   candidate's interface code with a stand-in for the engine, as `assets/pro/provenance.json` says.
+   Replace them with captures of the released app when there is one, and update their entries.
+6. All four must pass: `python3 localsr/tools/validate_site.py --publish`,
+   `python3 localsr/tools/sync_release.py --check`, `python3 localsr/tools/build_models.py --check`
+   and `node --test localsr/tests/pro.test.cjs`.
+7. Merge the branch into `main` and push. That publishes the site, so it needs the owner's go.
+
 ## Updating the app release
 
 Update `release.json` with verified release asset names, sizes, checksums, platform
