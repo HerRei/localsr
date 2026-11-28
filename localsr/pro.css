@@ -441,11 +441,13 @@ body{margin:0}
 .lib strong{ display:block; font-size:15px; font-weight:500; }
 
 /* ===== maker and numbers ===== */
-.maker{ max-width:760px; margin-inline:auto; text-align:center; }
-.maker blockquote{ margin:0; }
-.maker figcaption{ margin-top:24px; display:inline-flex; align-items:center; gap:12px; }
+.price-why{ display:flex; flex-direction:column; gap:16px; }
+.price-why .ty-lead{ max-width:460px; }
+.maker{ margin:20px 0 0; padding-top:24px; border-top:1px solid var(--line); max-width:520px; }
+.maker blockquote{ margin:0; font-size:17px; line-height:1.6; color:var(--text); }
+.maker figcaption{ margin-top:16px; display:inline-flex; align-items:center; gap:12px; }
 .avatar{ width:36px; height:36px; border-radius:var(--r-full); border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; }
-.stats{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin-top:var(--s-64); border-top:1px solid var(--line); }
+.stats{ max-width:var(--wrap-mid); margin-inline:auto; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin-top:var(--s-64); border-top:1px solid var(--line); }
 .stats > div{ padding:28px 28px 0; border-left:1px solid var(--line); }
 .stats > div:first-child{ border-left:0; padding-left:0; }
 .stats p{ margin-top:8px; color:var(--text-muted); max-width:280px; }
@@ -509,7 +511,7 @@ body{margin:0}
 
 /* ===== footer ===== */
 .foot{ padding-block:72px 0; }
-.foot-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; }
+.foot-grid{ display:grid; grid-template-columns:1.5fr repeat(4, minmax(0, 1fr)); gap:40px 32px; }
 .foot-col.foot-site{ display:none; }
 .foot-col{ display:flex; flex-direction:column; }
 .foot-col .ty-label{ margin-bottom:12px; }
@@ -545,7 +547,6 @@ body{margin:0}
   .dr-fig, .dr-fig.wide, .dr-fig.full{ grid-column:auto; scroll-snap-align:start; }
   .foot-col.foot-site{ display:flex; } .foot-grid > :first-child{ grid-column:1 / -1; }
   .lib{ grid-template-columns:1fr; }
-  .maker{ text-align:left; }
   .stats{ grid-template-columns:1fr; } .stats > div{ border-left:0; padding:20px 0; border-top:1px solid var(--line); } .stats > div:first-child{ border-top:0; }
   .price-grid{ grid-template-columns:1fr; gap:32px; }
   .extras{ grid-template-columns:1fr; }
