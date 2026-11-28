@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161616"><meta name="color-scheme" content="light dark">
   <title>Download · LocalSR</title>
-  <meta name="description" content="Download LocalSR for macOS, Windows or Linux: the installers, the GPU editions, how to install and how to check your file.">
+  <meta name="description" content="Download LocalSR for macOS, Windows or Linux: free, open-source photo and video upscaling on your own computer.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://herrei.github.io/localsr/download/">
   <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../styles.css"><!-- fonts:preview:start (localhost preview only; replaced by self-hosted files before publishing) --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap"><!-- fonts:preview:end --><!-- chrome:head:start -->
@@ -26,11 +26,24 @@
   </div>
 </header>
 <!-- chrome:header:end -->
-<main id="main" class="wrap">
-    <header class="document-hero"><p class="micro">Download</p><h1>LocalSR for macOS,<br><em>Windows and Linux.</em></h1><p>The same free app on all three. Pick the installer for your computer; GPU editions and older versions are listed under each one.</p></header>
-    <section class="download-top" id="links" aria-labelledby="links-title">
-      <h2 class="sr-only" id="links-title">Installers</h2>
-      <div class="platforms">
+<main id="main" class="wrap pp-main">
+  <header class="pp-hero">
+    <p class="pp-eyebrow">Download · macOS, Windows, Linux</p>
+    <h1>Download LocalSR</h1>
+    <p class="pp-lead">Free and open source under the MIT licence. Pick the installer for your computer; GPU editions and offline parts are listed below.</p>
+    <nav class="pp-jump" aria-label="On this page">
+      <a href="#links">Installers</a>
+      <a href="#what-you-get">What you get</a>
+      <a href="#know">What to know</a>
+      <a href="#parts">Offline installers</a>
+      <a href="#verify">Check your file</a>
+      <a href="#source">Source and licences</a>
+    </nav>
+  </header>
+
+  <section class="pp-sec pp-sec-first" id="links" aria-labelledby="links-title">
+    <h2 class="sr-only" id="links-title">Installers</h2>
+    <div class="pp-platforms">
         <!-- downloads:start -->
             <article class="platform" id="macos" data-platform="macos" data-size="531 MB" aria-labelledby="download-macos">
               <h3 id="download-macos">macOS</h3>
@@ -53,30 +66,84 @@
               <ul class="platform-more"><li>The only file you need: after setup, LocalSR offers the faster engine for your graphics card and downloads it.</li><li><a href="https://github.com/HerRei/local-upscale/releases/download/v0.6.2-beta/LocalSR-v0.6.2-beta-Linux-CPU-amd64.deb">Debian and Ubuntu package (.deb)</a> · 334 MB</li><li><a href="#parts">Offline installers</a> · for a computer without internet</li></ul>
             </article>
         <!-- downloads:end -->
-      </div>
-      <div class="os-notes">
-        <div><h3>On a Mac</h3><p>Open the DMG and drag LocalSR onto the Applications folder. It is signed and notarized by Apple and updates itself. With Homebrew: <code class="inline-code">brew install --cask herrei/tap/localsr</code></p></div>
-        <div><h3>On Windows</h3><p>Run the installer. It asks whether to install for <em>Just me</em> (the default, no administrator rights) or <em>Everyone on this computer</em>, adds LocalSR to the Start menu and lets you choose the folder. LocalSR updates itself. The installer is not code-signed yet, so SmartScreen warns first: choose <em>More info</em>, then <em>Run anyway</em>.</p></div>
-        <div><h3>On Linux</h3><p>Make the AppImage executable with <code class="inline-code">chmod +x LocalSR-*.AppImage</code> and run it. It needs glibc 2.35 or later, as in Ubuntu 22.04. After the first start it offers to add itself to your applications menu, and it updates itself. On Ubuntu 22.04+ and Debian 12+ you can install the <code class="inline-code">.deb</code> instead: <code class="inline-code">sudo apt install ./LocalSR-*.deb</code>. It appears in the applications menu, tells you when a new version exists, and <code class="inline-code">apt</code> installs updates and removes it.</p></div>
-      </div>
-    </section>
-    <div class="document-layout"><aside class="document-aside"><nav aria-label="On this page"><a href="#know">What to know</a><a href="#parts">Offline installers</a><a href="#verify">Check your file</a><a href="#source">Source and licences</a></nav></aside><div class="document-body">
+    </div>
 
-      <section id="know"><h2>What to know first</h2>
-        <ul>
-          <li><strong>This is a beta.</strong> Features can still change, and not every graphics card has been tried yet. The Mac build is the most tested. The Windows and Linux packages pass the codec policy and an automated test of the installed app, but have not had this release’s manual checks.</li>
-          <li><strong>Graphics cards on Windows and Linux.</strong> The standard downloads run on the CPU. The GPU editions are listed under each platform: <strong>AMD ROCm</strong> (Linux), tested on a Radeon RX&nbsp;9060&nbsp;XT; <strong>NVIDIA CUDA</strong> (Windows and Linux) and <strong>DirectML</strong> (Windows). CUDA has not yet run on an NVIDIA card, and DirectML’s photo-denoising results can still differ from the CPU’s. CUDA needs a current NVIDIA driver; ROCm needs a supported Radeon and the amdgpu driver. The CUDA and ROCm editions are several gigabytes and come <a href="#parts">in parts</a>. Check <a href="../compatibility/">What runs on my computer</a> for supported graphics cards, drivers and Linux workarounds.</li>
-          <li><strong>Phone and camera videos open on a Mac.</strong> LocalSR itself includes only royalty-free video formats (AV1, VP9, FFV1 and more); on macOS it hands H.264, HEVC and AAC to the codecs that ship with the system, so iPhone and camera recordings open and export without extra software. Formats macOS cannot read (WMV, DivX, FLV) use an FFmpeg you install yourself; LocalSR finds it automatically and shows the install command when a file needs it. On Windows and Linux there are no such system codecs, so every patent-licensed format &mdash; H.264 and HEVC included &mdash; needs that installed FFmpeg; images and royalty-free video work without it.</li>
-          <li><strong>Results are reconstructions, not recovered truth.</strong> Upscaling models invent plausible detail. Edges, text, eyes, and skin can look convincing and still be wrong. Keep your originals · the app never overwrites them · and inspect results before you rely on or republish them.</li>
-          <li><strong>Models have their own licenses.</strong> The app is MIT-licensed; the model files are not. Every model LocalSR downloads for you is published under Apache-2.0, MIT, BSD-3-Clause or CC&nbsp;BY&nbsp;4.0, which allow personal and commercial use (CC&nbsp;BY with attribution). Only the two optional face models, which you have to supply yourself, have unresolved rights. The <a href="../models/#licenses">model license table</a> lists each one.</li>
-          <li><strong>Your media stays on your computer.</strong> Photos and videos are processed locally and never uploaded; there is no account. Model downloads contact their pinned source (GitHub or Hugging&nbsp;Face) and are hash-verified. At launch the macOS app checks for updates and sends an anonymous count with that check: app version, platform and channel, with no identifiers. You can turn it off under Check for Updates in the app’s … menu. This website counts visits without cookies. The <a href="../privacy/">privacy page</a> explains all of it.</li>
-          <li><strong>No warranty.</strong> LocalSR is free software provided as is under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT license</a>, without warranty of any kind. It is a beta: keep backups of anything that matters.</li>
-        </ul>
-        <p>More detail: the <a href="../guide/">user guide</a> walks through the app, the <a href="../models/">model guide</a> explains every model in plain words, and the <a href="../release-notes/">beta notes</a> cover what ships and what is still in development.</p>
-      </section>
+    <div class="pp-os-notes">
+      <div>
+        <h3>On a Mac</h3>
+        <p>Requires Apple Silicon and macOS 14 or later. Runs on the Neural Engine, Apple GPU, or CPU. Open the DMG and drag LocalSR to Applications. Signed and notarized by Apple; updates itself.</p>
+        <p>Homebrew: <code>brew install --cask herrei/tap/localsr</code></p>
+      </div>
+      <div>
+        <h3>On Windows</h3>
+        <p>Requires Windows 10 or 11 (x86-64). Starts on CPU and offers CUDA or DirectML for your graphics card after setup. Installs for <em>Just me</em> without admin rights, or for everyone, and updates itself.</p>
+        <p>The installer is not code-signed yet. When SmartScreen warns, choose <em>More info</em>, then <em>Run anyway</em>.</p>
+      </div>
+      <div>
+        <h3>On Linux</h3>
+        <p>Requires x86-64 and glibc 2.35 or later (Ubuntu 22.04+, Debian 12+). Starts on CPU and offers AMD ROCm or NVIDIA CUDA after setup.</p>
+        <p>Make the AppImage executable with <code>chmod +x LocalSR-*.AppImage</code> and run it (it updates itself), or install the <code>.deb</code> with <code>sudo apt install ./LocalSR-*.deb</code>.</p>
+      </div>
+    </div>
 
-      <section id="parts"><h2>Offline installers</h2>
-          <p>You do not need these if your computer is online: the standard download above sets LocalSR up, and after setup it offers the faster engine for your graphics card and downloads it by itself. These complete editions are for a computer without internet, or to install the GPU edition in one go. GitHub stores release files of up to 2&nbsp;GB, so the larger editions come in parts. Each file is listed in <a href="../SHA256SUMS">SHA256SUMS</a>.</p>
+    <div class="pp-held-panel" data-feature="download-070-summary" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+      <h2>Coming in 0.7.0</h2>
+      <p class="pp-measure">These changes are merged on the 0.7.0 release branch and are not in v0.6.2-beta yet:</p>
+      <ul>
+        <li><strong>New Enhance panel:</strong> pick fixes in a checklist (Blur, JPEG artifacts, Noise, Colour; De-flicker for video), see the plan and output at a glance, and open settings where needed. Adds light and dark appearance, system accent on macOS (<code>#3a6ea5</code> on Windows and Linux), and a distinct colour-blind palette.</li>
+        <li><strong>Half precision where verified safe:</strong> on an M1 Pro, Real-ESRGAN runs 1.26×, LocalSR PULSE models 1.20×, and SPAN 1.18× faster, gated on PSNR ≥ 45 dB and max error ≤ 16/255 against full precision. HAT, PLKSR, and CUDA stay full precision.</li>
+        <li><strong>Faster start and batches:</strong> worker ready drops from 1,670 to 79 ms and engine info from 1,778 to 333 ms; saving overlaps with processing (6 photos at 2048 px finish in 8.2 s instead of 9.5 s).</li>
+        <li><strong>16-bit output and safer stops:</strong> PNG and TIFF export in 16 bits per channel with source ICC profiles kept; stopping a batch saves finished photos.</li>
+        <li><strong>Detail zoom, synced video compare, and stay awake:</strong> full-resolution zoom crops in preview, synced original/result video playback, sleep prevention during long jobs, GPU placement for editing when VRAM allows, and a smaller host binary (29.7 to 19.7 MB).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pp-sec" id="what-you-get" aria-labelledby="what-you-get-title">
+    <div class="pp-sec-head">
+      <h2 id="what-you-get-title">What you get</h2>
+    </div>
+    <div class="pp-facts-grid">
+      <div class="pp-fact">
+        <h3>Free, with no paid tier</h3>
+        <p>No trial, no credits, no watermark, and no account. The application is MIT-licensed.</p>
+        <a class="pp-proof" href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence on GitHub</a>
+      </div>
+      <div class="pp-fact">
+        <h3>Nothing is uploaded</h3>
+        <p>Photos and videos stay on your computer. An October test with all network access denied produced the identical SHA-256 output.</p>
+        <a class="pp-proof" href="../privacy/">Privacy policy</a>
+      </div>
+      <div class="pp-fact">
+        <h3>Open source</h3>
+        <p>Read the source code, inspect every build, or compile it yourself. Each release ships a source and notices archive.</p>
+        <a class="pp-proof" href="https://github.com/HerRei/local-upscale">Source on GitHub</a>
+      </div>
+      <div class="pp-fact">
+        <h3>Real runs, verified models</h3>
+        <p>Every example states the model, size, machine, and time. Model downloads check size and SHA-256 against pinned sources.</p>
+        <a class="pp-proof" href="../about-the-image/">How examples were made</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-sec" id="know">
+    <h2>What to know first</h2>
+    <ul>
+      <li><strong>This is a beta.</strong> Features can still change, and not every graphics card has been tried yet. The Mac build is the most tested. The Windows and Linux packages pass the codec policy and an automated test of the installed app, but have not had this release’s manual checks.</li>
+      <li><strong>Graphics cards on Windows and Linux.</strong> The standard downloads run on the CPU. The GPU editions are listed below: <strong>AMD ROCm</strong> (Linux), tested on a Radeon RX&nbsp;9060&nbsp;XT; <strong>NVIDIA CUDA</strong> (Windows and Linux) and <strong>DirectML</strong> (Windows). CUDA has not yet run on an NVIDIA card, and DirectML’s photo-denoising results can still differ from the CPU’s. CUDA needs a current NVIDIA driver; ROCm needs a supported Radeon and the amdgpu driver. Check <a href="../compatibility/">What runs on my computer</a> for supported cards, drivers, and Linux workarounds.</li>
+      <li><strong>Phone and camera videos open on a Mac.</strong> LocalSR includes only royalty-free video formats (AV1, VP9, FFV1, and more). On macOS it hands H.264, HEVC, and AAC to the system codecs, so iPhone and camera clips open and export without extra software. Formats macOS cannot read (WMV, DivX, FLV) use an FFmpeg you install yourself; LocalSR finds it automatically and shows the install command when needed. On Windows and Linux there are no system codecs, so patent-licensed formats (H.264 and HEVC included) need that installed FFmpeg; images and royalty-free video work without it.</li>
+      <li><strong>Results are reconstructions, not recovered truth.</strong> Upscaling models invent plausible detail. Edges, text, eyes, and skin can look convincing and still be wrong. Keep your originals (LocalSR never overwrites them) and inspect results before you rely on or republish them.</li>
+      <li><strong>Models have their own licences.</strong> The app is MIT-licensed; the model files are not. Every model LocalSR downloads for you is published under Apache-2.0, MIT, BSD-3-Clause, or CC&nbsp;BY&nbsp;4.0, which allow personal and commercial use (CC&nbsp;BY with attribution). Only the two optional face models, which you supply yourself, have unresolved rights. See the <a href="../models/#licenses">model licence table</a>.</li>
+      <li><strong>What touches the network.</strong> Model downloads contact their pinned source (GitHub or Hugging&nbsp;Face) and are hash-verified. At launch the macOS app checks for updates and sends an anonymous count (app version, platform, and channel, with no identifiers), which you can switch off under Check for Updates. This website counts visits without cookies; read the <a href="../privacy/">privacy page</a>.</li>
+      <li><strong>No warranty.</strong> LocalSR is free software provided as is under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence</a>, without warranty of any kind. Keep backups of anything that matters.</li>
+    </ul>
+    <p class="pp-measure">More detail: the <a href="../guide/">user guide</a> walks through the app, the <a href="../models/">model guide</a> explains every model in plain words, and the <a href="../release-notes/">release notes</a> cover what ships.</p>
+  </section>
+
+  <section class="pp-sec" id="parts">
+    <h2>Offline installers</h2>
+    <p class="pp-measure">You do not need these if your computer is online: the standard installer sets LocalSR up and offers the faster engine for your graphics card afterwards. These complete editions are for offline computers, or to install the GPU edition in one step. GitHub limits release files to 2&nbsp;GB, so larger editions come in parts. Every file is listed in <a href="../SHA256SUMS">SHA256SUMS</a>.</p>
         <!-- parts:start -->
         <h3>Linux · AMD ROCm edition</h3>
           <p>Download all 4 parts into one folder, join them, check the result and make it executable:</p>
@@ -111,27 +178,27 @@ chmod +x LocalSR-v0.6.2-beta-Linux-CUDA-x86_64.AppImage</code></pre>
             <li><a href="https://github.com/HerRei/local-upscale/releases/download/v0.6.2-beta/LocalSR-v0.6.2-beta-Windows-DirectML-x86_64.exe">LocalSR-v0.6.2-beta-Windows-DirectML-x86_64.exe</a> <span class="quiet">260 MB</span></li>
           </ul>
         <!-- parts:end -->
-      </section>
+  </section>
 
-      <section id="verify"><h2>Check your file</h2>
-        <p>Compare the SHA-256 of your download with the one in <a href="../SHA256SUMS">SHA256SUMS</a>. A match confirms you have the published file.</p>
-        <h3>macOS</h3>
-        <pre><code>shasum -a 256 LocalSR-*.dmg</code></pre>
-        <p>The installer is also notarized by Apple. This should report <code>accepted</code> and <code>Notarized Developer ID</code>:</p>
-        <pre><code>spctl -a -vv -t open --context context:primary-signature LocalSR-*.dmg</code></pre>
-        <h3>Windows, in PowerShell</h3>
-        <pre><code>Get-FileHash .\LocalSR-*.exe -Algorithm SHA256</code></pre>
-        <h3>Linux</h3>
-        <pre><code>sha256sum LocalSR-*.AppImage</code></pre>
-      </section>
+  <section class="pp-sec" id="verify">
+    <h2>Check your file</h2>
+    <p class="pp-measure">Compare the SHA-256 of your download with <a href="../SHA256SUMS">SHA256SUMS</a>. A match confirms you have the published file.</p>
+    <h3>macOS</h3>
+    <pre><code>shasum -a 256 LocalSR-*.dmg</code></pre>
+    <p class="pp-measure">The macOS installer is notarized by Apple. This command should report <code>accepted</code> and <code>Notarized Developer ID</code>:</p>
+    <pre><code>spctl -a -vv -t open --context context:primary-signature LocalSR-*.dmg</code></pre>
+    <h3>Windows (PowerShell)</h3>
+    <pre><code>Get-FileHash .\LocalSR-*.exe -Algorithm SHA256</code></pre>
+    <h3>Linux</h3>
+    <pre><code>sha256sum LocalSR-*.AppImage</code></pre>
+  </section>
 
-      <section id="source"><h2>Source and licences</h2>
-        <p>LocalSR is free software under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT license</a>. Each installer has a source and notices bundle next to it on <a href="https://github.com/HerRei/local-upscale/releases">GitHub Releases</a>, with the exact sources of the libraries it ships. The <a href="../release-notes/#sources">release notes</a> list them.</p>
-        <a class="btn" href="../release-notes/">Read the release notes</a>
-      </section>
-
-    </div></div>
-  </main>
+  <section class="pp-sec" id="source">
+    <h2>Source and licences</h2>
+    <p class="pp-measure">LocalSR is free software under the <a href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">MIT licence</a>. Each installer has a source and notices bundle next to it on <a href="https://github.com/HerRei/local-upscale/releases">GitHub Releases</a>, with the exact sources of the libraries it ships. The <a href="../release-notes/#sources">release notes</a> list them.</p>
+    <p><a class="btn" href="../release-notes/">Read the release notes</a></p>
+  </section>
+</main>
 <!-- chrome:footer:start -->
 <footer class="pf">
   <div class="wrap">
