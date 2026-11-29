@@ -11,11 +11,17 @@ holds the evidence policy; its paper look was replaced in November 2026.
 ## Files
 
 - `index.html`, `showcase.js`: the home page and its example viewer (real results, a draggable line).
-- `styles.css`: the only stylesheet, for every page except the in-browser demo.
+- `styles.css`: the only stylesheet, for every page except the Showcase page.
 - `site.js`: on every page: marks the current section under "On this page", keeps table roles for
   tables that stack on phones, closes the small-screen menu.
 - `assets/examples/`: the home page examples, cut from real runs; `provenance.json` lists sources,
   crops, models, the computer each ran on, and checksums that `validate_site.py` checks.
+- `demo/` (the Showcase page; URL kept): the desktop app's interface replaying one recorded upscale, built into
+  `demo/assets/` (the scripted host is in the old HerRei.github.io repository, `tools/localsr-demo/`).
+  `demo/host.js` runs before it and keeps the page honest: the list `RECORDED` says which settings have a
+  recording, every other upscale shows "Not recorded" and a note, and model comparisons and prompt editing say
+  they run in the desktop app. `demo/frame.js` moves the "Guided tour" pill into the line above the app.
+  The page layout rules are the "Demo page frame" block in `pages-product.css`.
 - `compare/`, `models/which/`: measured comparisons; `compare/compare.js` drives their sliders.
 - `guide/`: the user guide the app opens from Help → LocalSR User Guide.
 - `models/`: every catalog model in plain words, the license table and the face-model evidence.

@@ -971,31 +971,41 @@ body {
 }
 
 /* ===== Demo page frame alignment ===== */
+/* The app's own stylesheet pins html, body and #app to the viewport with overflow hidden, which
+   squeezes the app to whatever the footer leaves over. On this page the document scrolls: the frame
+   fills the window below the header and keeps at least 600 px of app. */
+html:has(body.pp-demo) {
+  height: auto;
+  overflow: auto;
+}
+
 body.pp-demo {
+  height: auto;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+  overflow: visible;
+  display: block;
   background: var(--base);
   color: var(--body);
 }
 
 body.pp-demo > .ph {
-  flex: none;
   z-index: 30;
 }
 
 body.pp-demo > .pp-demo-main {
-  flex: 1;
-  min-height: 0;
   display: flex;
   flex-direction: column;
+  min-height: calc(100svh - 57px);
 }
 
 body.pp-demo #app {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 600px;
+  width: 100%;
+  height: auto;
+  min-height: 600px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 body.pp-demo #app > .app-shell {
@@ -1013,12 +1023,95 @@ body.pp-demo .pp-demo-loading {
 }
 
 body.pp-demo .tour-pill {
-  top: 70px;
+  /* Sits in the line above the app (moved there by the page script), never over the picture. */
+  position: static;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin: -3px 0 -3px 10px;
+  vertical-align: middle;
   background: var(--chrome);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   color: var(--text);
   font-family: var(--sans);
+}
+
+/* Notes from demo/host.js: what was and was not recorded. The frame sits above the app's status bar. */
+body.pp-demo > .pp-demo-main {
+  position: relative;
+}
+
+body.pp-demo .showcase-note {
+  position: absolute;
+  z-index: 20;
+  right: 16px;
+  bottom: 70px;
+  width: min(440px, calc(100% - 32px));
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--chrome);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-surface);
+  color: var(--text);
+  font-family: var(--sans);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 1100px) {
+  /* Over the picture area, not over the settings column (344 px wide, plus the gap). */
+  body.pp-demo .showcase-note {
+    right: 360px;
+  }
+}
+
+body.pp-demo .showcase-note[hidden] {
+  display: none;
+}
+
+body.pp-demo .showcase-note p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+body.pp-demo .showcase-note-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+body.pp-demo .showcase-note-actions a {
+  color: var(--text);
+}
+
+body.pp-demo .showcase-note-actions button {
+  margin-left: auto;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* An upscale that was not recorded: the main button says so instead of promising a download. */
+body.pp-demo .status-bar .start[data-showcase-off] {
+  font-size: 0;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+body.pp-demo .status-bar .start[data-showcase-off]::after {
+  content: "Not recorded";
+  font-size: 12px;
+}
+
+body.pp-demo .tour-pill[hidden] {
+  display: none;
 }
 
 body.pp-demo .tour-ring {
@@ -1147,13 +1240,6 @@ body.pp-demo .tour-actions .tour-quiet {
     white-space: normal;
   }
 
-  body.pp-demo .tour-pill {
-    top: auto;
-    bottom: 68px;
-    left: auto;
-    right: 12px;
-    transform: none;
-  }
 }
 
 @media (max-width: 640px) {
@@ -1259,8 +1345,6 @@ body.pp-demo .tour-actions .tour-quiet {
 
 /* ===== Phones (MOBILE-SPEC.md): nothing here applies above 700 px ===== */
 @media (max-width:700px){
-  body.pp-demo{ display:block; min-height:0; }
-  body.pp-demo > .pp-demo-main{ height:calc(100svh - 57px); min-height:520px; }
   .pm-intro .k-actions .btn{ background:var(--accent); border-color:transparent; color:var(--on-accent); }
   .compare-pick select, .compare-pick button{ min-height:44px; }
   .pp-jump a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }

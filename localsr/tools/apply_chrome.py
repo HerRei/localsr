@@ -17,9 +17,9 @@ SUN = '<svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidde
 GITHUB = "https://github.com/HerRei/local-upscale"
 # One name per page. These lists are the only place a navigation label is written.
 NAV = [("", "Overview"), ("models/", "Models"), ("guide/", "Docs"), ("help/", "Help"), ("phone/", "Mobile app")]
-MORE = [("download/", "Download"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes"), ("demo/", "Try it in your browser"), ("privacy/", "Privacy")]
+MORE = [("download/", "Download"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes"), ("demo/", "Showcase"), ("privacy/", "Privacy")]
 FOOT = [
-    ("Product", [("", "Overview"), ("download/", "Download"), ("phone/", "Mobile app"), ("demo/", "Try it in your browser"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes")]),
+    ("Product", [("", "Overview"), ("download/", "Download"), ("phone/", "Mobile app"), ("demo/", "Showcase"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes")]),
     ("Docs", [("guide/", "User guide"), ("guide/edit/", "Edit with a prompt"), ("guide/video/", "Video"), ("models/", "Models"), ("models/which/", "Choose a model"), ("models/localsr/", "LocalSR’s own models"), ("help/#custom-model", "Add your own model"), ("about-the-image/", "About the examples")]),
     ("Help", [("help/#troubleshooting", "Troubleshooting"), ("help/#support", "Report a problem"), ("download/#verify", "Verify a download"), ("compare/", "LocalSR vs Upscayl")]),
     ("Project", [(GITHUB, "Source on GitHub"), ("privacy/", "Privacy"), ("terms/", "Terms and licence"), ("press/", "Press")]),
