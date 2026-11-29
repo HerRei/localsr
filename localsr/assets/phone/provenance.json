@@ -88,6 +88,39 @@
    ],
    "derived": "Resized copy of 02_compare.webp (660 × 1434) at 500 × 1086 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
    "variant_of": "assets/phone/02_compare.webp"
+  },
+  {
+   "file": "r/01_zoom-330.webp",
+   "role": "copy",
+   "sha256": "b522510e9d70c4c01fc6edb0a9e2e393be79bada542a85479dc9fe90d4099606",
+   "pixels": [
+    330,
+    717
+   ],
+   "derived": "Resized copy of 01_zoom.webp (660 × 1434) at 330 × 717 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/01_zoom.webp"
+  },
+  {
+   "file": "r/01_zoom-500.webp",
+   "role": "copy",
+   "sha256": "908a9939cf12ad4c248f5718739614c59aa8586b628f782a4f36541f5e72c346",
+   "pixels": [
+    500,
+    1086
+   ],
+   "derived": "Resized copy of 01_zoom.webp (660 × 1434) at 500 × 1086 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/01_zoom.webp"
+  },
+  {
+   "file": "r/03_batch-330.webp",
+   "role": "copy",
+   "sha256": "8460b93b3c729725de264abb93db8de84fa9043ac41519db68bdad9bcaef0cd4",
+   "pixels": [
+    330,
+    717
+   ],
+   "derived": "Resized copy of 03_batch.webp (660 × 1434) at 330 × 717 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/phone/03_batch.webp"
   }
  ]
 }

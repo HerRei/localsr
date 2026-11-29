@@ -21,6 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://localsr.com/assets/og.png">
+  <link rel="preload" as="image" media="(max-width: 700px) and (pointer: coarse)" imagesrcset="assets/phone/r/01_zoom-330.webp 330w, assets/phone/r/01_zoom-500.webp 500w, assets/phone/01_zoom.webp 660w" imagesizes="52vw" fetchpriority="high">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   
   <link rel="stylesheet" href="pro.css">
@@ -30,7 +31,8 @@
 </head>
 <body>
 <div id="top" class="site t-light a-ink m-static no-js">
-<script>(function(){var s=document.currentScript.parentElement,q=new URLSearchParams(location.search).get('theme');s.classList.remove('no-js');var d=q?q==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d){s.classList.remove('t-light');s.classList.add('t-dark');}})();</script>
+<script>(function(){var s=document.currentScript.parentElement,q=new URLSearchParams(location.search).get('theme');s.classList.remove('no-js');var d=q?q==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d){s.classList.remove('t-light');s.classList.add('t-dark');}
+window.lsrStores=function(s){var r=s.previousElementSibling,u=navigator.userAgent||'',os=/Android/i.test(u)?'android':(/iPhone|iPad|iPod/.test(u)||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))?'ios':'',a=os&&r&&r.querySelector('[data-store="'+os+'"]');if(a)r.insertBefore(a,r.firstElementChild);};})();</script>
 <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- chrome:header:start -->
@@ -50,6 +52,35 @@
 <!-- chrome:header:end -->
 
   <main id="main">
+
+    <!-- The mobile app first: shown on phones only (pro.css, "phone first"). The desktop page starts at #overview. -->
+    <section id="mobile" class="mhero t-dark" aria-labelledby="mobile-title">
+      <div class="wrap">
+        <h2 id="mobile-title" class="mhero-title">LocalSR Mobile</h2>
+        <p class="mhero-lead">Upscale photos 4× on the phone itself. No account, no network access, nothing uploaded.</p>
+        <div class="stores" data-stores>
+          <a class="store" data-store="ios" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store"><span class="store-os">iPhone</span><span class="store-get">App Store</span></a>
+          <a class="store" data-store="android" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB"><span class="store-os">Android</span><span class="store-get">.apk · 28 MB</span></a>
+        </div><script>lsrStores(document.currentScript)</script>
+        <p class="mhero-meta num"><span>iOS 27 or later · Android 10 or later</span> <span>· Free, no in-app purchases</span></p>
+        <a class="tlink mhero-desk" href="#overview">LocalSR for desktop <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+      <div class="mshots">
+        <div class="mshots-in">
+          <div class="mphone mphone-side mphone-l"><img src="assets/phone/03_batch.webp" srcset="assets/phone/r/03_batch-330.webp 330w, assets/phone/03_batch.webp 660w" sizes="42vw" width="660" height="1434" alt="" loading="lazy" decoding="async"></div>
+          <div class="mphone mphone-side mphone-r"><img src="assets/phone/02_compare.webp" srcset="assets/phone/r/02_compare-330.webp 330w, assets/phone/r/02_compare-500.webp 500w, assets/phone/02_compare.webp 660w" sizes="42vw" width="660" height="1434" alt="" loading="lazy" decoding="async"></div>
+          <div class="mphone mphone-main"><img src="assets/phone/01_zoom.webp" srcset="assets/phone/r/01_zoom-330.webp 330w, assets/phone/r/01_zoom-500.webp 500w, assets/phone/01_zoom.webp 660w" sizes="52vw" width="660" height="1434" alt="LocalSR Mobile on an iPhone, zoomed into a restaurant menu: the original text is blurry on the left and sharp on the right" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <ul class="mfacts">
+          <li><span class="mfact-n num">48 MP</span><p><strong>From a 12 MP photo.</strong> In 1.8 s on an iPhone 17 Pro and 6.6 s on an iPhone 11 Pro, with Best.</p></li>
+          <li><span class="mfact-n num">20</span><p><strong>Photos at once.</strong> Pick up to 20 and LocalSR works through them one after another.</p></li>
+          <li><span class="mfact-n num">0</span><p><strong>Network requests.</strong> No account, no analytics, no ads. The Android app does not hold the internet permission.</p></li>
+        </ul>
+        <a class="tlink mhero-more" href="phone/">About the phone app <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
 
     <section id="overview" class="hero film-hero">
       <div class="film" data-film>
@@ -79,7 +110,7 @@
             <div class="film-promise">
               <h1 class="film-h1">Upscale and restore photos and video, on your own computer.</h1>
               <p>Free. No account. Nothing uploaded.</p>
-              <a class="btn btn-primary btn-lg" href="#download">Download free</a>
+              <a class="btn btn-primary btn-lg" href="#download"><span class="cta-desk">Download free</span><span class="cta-phone">Desktop downloads</span></a>
             </div>
           </div>
           <div class="film-rail" role="group" aria-label="Parts of the film">
@@ -434,6 +465,7 @@
           <h2 class="ty-h2">Download</h2>
           <p class="ty-lead"><span data-version>v0.6.3-beta</span>. Released <time datetime="2026-11-26">26 November 2026</time>. <a href="release-notes/">Release notes</a> · <a href="compatibility/">System requirements</a> · <a href="download/">All downloads and install notes</a></p>
         </div>
+        <p class="dl-phone"><span>The desktop app is for macOS, Windows and Linux.</span> <button type="button" class="btn btn-secondary" data-share data-share-url="https://localsr.com/download/" hidden>Send the link to your computer</button><span class="sr" aria-live="polite" data-share-status></span></p>
         <div class="platforms">
         <!-- downloads:start -->
             <article class="platform" data-platform="macos" data-size="531 MB" aria-labelledby="download-macos">
@@ -470,10 +502,10 @@
             <div style="display: flex; flex-direction: column; gap: 10px">
               <h3 class="ty-h4">LocalSR Mobile 1.0.0</h3>
               <p class="ty-body muted">Also on phones, for Android and iPhone. It upscales photos 4× on the phone itself and has no network access.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
-                <a class="btn btn-secondary" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Android · .apk · 28 MB</a>
-                <a class="btn btn-secondary" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">iPhone · App Store</a>
-              </div>
+              <div data-stores style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+                <a class="btn btn-secondary" data-store="android" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Android · .apk · 28 MB</a>
+                <a class="btn btn-secondary" data-store="ios" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">iPhone · App Store</a>
+              </div><script>lsrStores(document.currentScript)</script>
               <a class="tlink" href="phone/">About the phone app <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
           </div>

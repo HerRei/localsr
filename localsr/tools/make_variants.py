@@ -59,6 +59,8 @@ SPEC += [
     ("assets/phone/sign.webp", [480, 640, 810], [("phone/index.html", "(max-width: 860px) 345px, 405px")]),
     ("assets/phone/menu.webp", [480, 640, 810], [("phone/index.html", "(max-width: 860px) 345px, 405px")]),
     ("assets/phone/02_compare.webp", [330, 500], [(HOME, "132px"), ("phone/index.html", "(max-width: 860px) 212px, 250px")]),
+    ("assets/phone/01_zoom.webp", [330, 500], [(HOME, "52vw")]),
+    ("assets/phone/03_batch.webp", [330], [(HOME, "42vw")]),
 ]
 # The cat's input is a 256 × 192 PNG of 103 KB; the same pixels as lossless WebP are 65 KB.
 LOSSLESS = ("assets/examples/cat-input.png", "assets/pro/cat-input.webp", [(HOME, None)])
