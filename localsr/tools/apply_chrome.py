@@ -70,14 +70,26 @@ def next_row(up, here):
     return f'<nav class="pn" aria-label="Next"><span class="pn-label">Next</span><div class="pn-grid">{cards}</div></nav>'
 
 
+THEME_WORDS = '<span class="mt-dark">Dark appearance</span><span class="mt-light">Light appearance</span>'
+
+
+def menu(main, more, theme):
+    """The small-screen menu: the main pages, the other pages, and on phones the appearance switch."""
+    return (f'<summary><span class="m-open">Menu</span><span class="m-close">Close</span></summary>'
+            f'<nav aria-label="Main, small screens"><div class="menu-main">{main}</div><div class="menu-more">{more}</div>{theme}</nav>')
+
+
 def home_header():
     nav = "".join(nav_link("", "", p, t, "nav-a") for p, t in NAV)
-    more = "".join(nav_link("", None, p, t) for p, t in NAV + MORE) + f'<a href="{GITHUB}">GitHub</a>'
+    main = "".join(nav_link("", None, p, t) for p, t in NAV)
+    more = "".join(nav_link("", None, p, t) for p, t in MORE) + f'<a href="{GITHUB}">GitHub</a>'
+    theme = f'<button type="button" class="menu-theme" data-theme-toggle aria-label="Switch to dark appearance">{MOON}{SUN}{THEME_WORDS}</button>'
     return (f'<div class="hdr-bar over-film" data-hdr>\n  <header class="wrap hdr">\n    <a class="brand" href="./" aria-label="LocalSR home">{LOGO}<span>LocalSR</span></a>\n'
             f'    <nav class="main-nav" aria-label="Main">{nav}</nav>\n    <div class="hdr-end">\n      <a class="nav-a gh-link" href="{GITHUB}">GitHub</a>\n'
-            f'      <button type="button" class="iconbtn" data-theme-toggle aria-label="Switch to dark appearance">{MOON}{SUN}</button>\n'
+            f'      <button type="button" class="iconbtn hdr-theme" data-theme-toggle aria-label="Switch to dark appearance">{MOON}{SUN}</button>\n'
             f'      <a class="btn btn-secondary hdr-dl" href="#download">Download</a>\n'
-            f'      <details class="hdr-menu"><summary>Menu</summary><nav aria-label="Main, small screens">{more}</nav></details>\n    </div>\n  </header>\n</div>')
+            f'      <a class="btn btn-primary hdr-app" href="#mobile">Get the app</a>\n'
+            f'      <details class="hdr-menu">{menu(main, more, theme)}</details>\n    </div>\n  </header>\n</div>')
 
 
 def home_footer():
@@ -95,12 +107,16 @@ def header(up, here):
     top = current(here)
     nav = "".join(nav_link(up, top, p, t) for p, t in NAV)
     dl_current = ' aria-current="page"' if here == "download/" else ""
-    more = "".join(link(up, here, p, t) for p, t in NAV + MORE) + f'<a href="{GITHUB}">GitHub</a>'
+    main = "".join(link(up, here, p, t) for p, t in NAV)
+    more = "".join(link(up, here, p, t) for p, t in MORE) + f'<a href="{GITHUB}">GitHub</a>'
+    theme = f'<button type="button" class="menu-theme" data-theme-toggle aria-label="Switch between light and dark" hidden>{MOON}{SUN}{THEME_WORDS}</button>'
+    app = "#get-title" if here == "phone/" else f"{up}phone/"
     return (f'<header class="ph">\n  <div class="wrap ph-row">\n    <a class="ph-brand" href="{up}" aria-label="LocalSR home">{LOGO}<span>LocalSR</span></a>\n'
             f'    <nav class="ph-nav" aria-label="Main">{nav}</nav>\n    <div class="ph-end">\n      <a class="ph-quiet" href="{GITHUB}">GitHub</a>\n'
             f'      <button type="button" class="ph-theme" data-theme-toggle aria-label="Switch between light and dark" hidden>{MOON}{SUN}</button>\n'
             f'      <a class="ph-dl" href="{up}download/"{dl_current}>Download</a>\n'
-            f'      <details class="ph-menu"><summary>Menu</summary><nav aria-label="Main, small screens">{more}</nav></details>\n    </div>\n  </div>\n</header>')
+            f'      <a class="ph-dl ph-app" href="{app}">Get the app</a>\n'
+            f'      <details class="ph-menu">{menu(main, more, theme)}</details>\n    </div>\n  </div>\n</header>')
 
 
 def footer(up, here):
