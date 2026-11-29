@@ -284,3 +284,116 @@ html.k-live .k-row .k-num{ width:min(calc(var(--rh) * var(--nw, 1.05)), 86vw); }
 }
 @media (max-width:560px){ .k-ledger > div{ grid-template-columns:minmax(0, 1fr); } .k-note{ grid-template-columns:minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce){ .k-in, .k-chip, .ph{ transition:none; } .is-play .k-in{ animation:none; opacity:0; } }
+
+/* ===== Phones (MOBILE-SPEC.md): the sub-page frame and the kit up to 700 px. Nothing here applies above 700 px. ===== */
+.ph-app, .m-close, .menu-theme{ display:none; }
+.menu-main, .menu-more{ display:contents; }
+
+@media (max-width:700px){
+  html{ scroll-padding-top:68px; }
+  /* header: brand, one action, the menu; a solid bar (no blur over moving content) */
+  .ph{ background:var(--base); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  html.k-over .ph{ background:transparent; }
+  html.k-over.k-scrolled .ph{ background:rgba(0,0,0,.86); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .ph:has(.ph-menu[open]), html.k-over .ph:has(.ph-menu[open]){ background:var(--chrome); }
+  .ph-row{ gap:12px; }
+  .ph-end{ gap:2px; }
+  .ph-end > .ph-theme{ display:none; }
+  .ph-brand{ min-height:44px; }
+  .ph-dl{ position:relative; }
+  .ph-dl::after{ content:""; position:absolute; inset:-4px 0; }
+  .ph-menu{ position:static; }
+  .ph-menu summary{ min-width:56px; min-height:44px; padding:0 0 0 12px; display:flex; align-items:center; justify-content:flex-end; font-size:15px; }
+  .ph-menu[open] .m-open{ display:none; }
+  .ph-menu[open] .m-close{ display:inline; }
+  .ph-menu[open]::before{ content:""; position:absolute; z-index:1; left:0; right:0; top:100%; height:100vh; background:rgba(0,0,0,.5); }
+  .ph-menu nav{ z-index:2; left:0; right:0; top:100%; min-width:0; max-height:calc(100dvh - 57px); overflow-y:auto; overscroll-behavior:contain; padding:4px var(--gutter) 12px; border:0; border-top:1px solid var(--border); border-radius:0 0 14px 14px; box-shadow:0 24px 48px rgba(0,0,0,.3); }
+  .menu-main{ display:flex; flex-direction:column; padding-block:4px; }
+  .ph-menu .menu-main a{ min-height:48px; display:flex; align-items:center; padding:0; border-radius:0; font-size:18px; font-weight:500; letter-spacing:-0.01em; }
+  .menu-more{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:16px; padding-block:6px; border-top:1px solid var(--border); }
+  .ph-menu .menu-more a{ min-height:44px; display:flex; align-items:center; padding:0; border-radius:0; font-size:15px; color:var(--secondary); }
+  .ph-menu nav a:hover, .ph-menu nav a[aria-current="page"]{ background:none; }
+  .ph-menu nav a[aria-current="page"]{ color:var(--text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; }
+  .menu-theme{ display:flex; align-items:center; gap:10px; width:100%; min-height:48px; margin:0; padding:0; border:0; border-top:1px solid var(--border); background:none; color:var(--secondary); font:500 15px/1.2 var(--sans); text-align:left; cursor:pointer; }
+  .menu-theme[hidden]{ display:none; }
+  .menu-theme .ic-sun, .mt-light{ display:none; }
+  :root[data-theme="dark"] .menu-theme .ic-sun{ display:block; } :root[data-theme="dark"] .menu-theme .ic-moon{ display:none; }
+  :root[data-theme="dark"] .mt-light{ display:inline; } :root[data-theme="dark"] .mt-dark{ display:none; }
+
+  /* footer */
+  .pf{ margin-top:64px; padding-block:40px 24px; }
+  .pf-grid{ gap:28px 24px; }
+  .pf-col{ gap:0; }
+  .pf-col a{ display:flex; align-items:center; min-height:44px; }
+  .pf-h{ margin-bottom:6px; }
+  .pf-bottom{ margin-top:28px; }
+
+  /* small labels are 13 px; where a label sits inside a tight piece (a chip on a picture, a tag, a table head) it drops its capitals */
+  .k-label, .pf-h, .pn-label, .k-ledger dt{ font-size:13px; letter-spacing:.06em; }
+  .k-chip, .k-tag{ font-size:13px; letter-spacing:0; text-transform:none; }
+  .k-chip{ height:26px; } .k-tag{ height:22px; }
+  .k-table thead th{ font-size:13px; letter-spacing:0; text-transform:none; white-space:normal; }
+  .k-table thead .k-n{ font-size:13px; }
+  .k-meta, .k-cap span, .k-ledger dd small, .k-table .k-n, .pf-bottom{ font-size:14px; }
+
+  /* things to tap are 44 px high */
+  .k-link{ min-height:44px; }
+  .k-links{ gap:0 28px; }
+  .k-pause{ width:44px; height:44px; margin:-7px; border:0; }
+  .k-pause::before{ content:""; position:absolute; inset:7px; border-radius:50%; border:1px solid var(--border-strong); }
+  .k-rail{ grid-template-columns:repeat(var(--n, 5), minmax(0, 1fr)); gap:6px; }
+  .k-rail button{ height:44px; padding:14px 0 0; border-top:0; font-size:13px; }
+  .k-rail button::after{ content:""; position:absolute; left:0; right:0; top:4px; height:3px; border-radius:1.5px; background:var(--border-strong); }
+  .k-rail button::before{ top:4px; height:3px; border-radius:1.5px; z-index:1; }
+  .k-card-foot a{ display:inline-flex; align-items:center; min-height:44px; }
+  .pn-card{ padding:14px 16px; }
+
+  /* rhythm */
+  .k-sec-head{ gap:8px 48px; }
+  .k-hero .k-lead{ font-size:17px; }
+  .k-actions{ gap:10px; }
+  .k-actions .btn{ flex:1 1 100%; min-height:48px; }
+  .k-card{ padding:20px; }
+
+  /* tables. Up to three columns fit: smaller cells, heads that wrap. A table with class k-stack turns each row into
+     a card of label and value lines (labels from data-label), so no number hides beside the screen. */
+  .k-table{ font-size:14px; }
+  .k-table :is(th, td){ padding:10px 12px; }
+  .k-table.k-stack, .k-table.k-stack tbody, .k-table.k-stack tr, .k-table.k-stack :is(th, td){ display:block; width:auto; }
+  .k-table.k-stack thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .k-table.k-stack tbody tr{ padding:12px 14px; border-top:1px solid var(--border); }
+  .k-table.k-stack tbody tr:first-child{ border-top:0; }
+  .k-table.k-stack tbody :is(th, td){ padding:0; border:0; background:none; }
+  .k-table.k-stack tbody tr > :first-child{ margin-bottom:6px; font-size:16px; line-height:1.35; font-weight:500; color:var(--text); text-align:left; font-family:var(--sans); white-space:normal; }
+  .k-table.k-stack tbody tr > :not(:first-child){ display:flex; justify-content:space-between; align-items:baseline; gap:4px 16px; padding:3px 0; font-size:14px; text-align:right; white-space:normal; }
+  .k-table.k-stack tbody tr > :not(:first-child)::before{ content:attr(data-label); flex:none; max-width:55%; text-align:left; font-family:var(--sans); color:var(--secondary); }
+  .k-table.k-stack tr.is-ours{ background:color-mix(in srgb, var(--text) 5%, transparent); }
+}
+@media (max-width:700px) and (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .menu-theme .ic-sun{ display:block; } :root:not([data-theme="light"]) .menu-theme .ic-moon{ display:none; }
+  :root:not([data-theme="light"]) .mt-light{ display:inline; } :root:not([data-theme="light"]) .mt-dark{ display:none; }
+}
+/* a phone: the header's action is the phone app */
+@media (max-width:700px) and (pointer:coarse){
+  .ph-dl:not(.ph-app){ display:none; }
+  .ph-app{ display:inline-flex; }
+}
+
+/* Rows that move (the phone page): as on the home wall, a scroll-driven CSS animation moves the row up to 860 px
+   wide, never script; a keyboard focus turns the row back into a scroller; the first reveal is the plain fade. */
+@keyframes k-row-left{ from{ transform:translateX(0); } to{ transform:translateX(min(0px, calc(100cqw - 100%))); } }
+@keyframes k-row-right{ from{ transform:translateX(min(0px, calc(100cqw - 100%))); } to{ transform:translateX(0); } }
+@media (max-width:860px){
+  @supports (animation-timeline: view()) and (view-timeline-name: --k-row){
+    html.k-live .k-row{ overflow-x:clip; scroll-snap-type:none; container-type:inline-size; view-timeline:--k-row block; }
+    html.k-live .k-row-in{ margin-inline:0; animation:k-row-left linear both; animation-timeline:--k-row; animation-range:cover 0% cover 100%; will-change:transform; }
+    html.k-live .k-row[data-dir="1"] .k-row-in{ animation-name:k-row-right; }
+    html.k-live .k-row:has(:focus-visible){ overflow-x:auto; }
+    html.k-live .k-row:has(:focus-visible) .k-row-in{ animation:none; }
+  }
+  .is-play .k-in{ -webkit-mask-image:none; mask-image:none; animation:k-fade 1000ms var(--k-ease) both; }
+}
+/* the recording's step line on phones: eased by CSS on transform, fed four times a second (pro-chrome.js sets --pn) */
+@media (max-width:700px){
+  .k-rail button::before{ width:100%; transform-origin:0 50%; transform:scaleX(var(--pn, 0)); transition:transform 260ms linear; }
+}

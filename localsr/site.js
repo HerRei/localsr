@@ -25,7 +25,7 @@
 
   // Tables that stack into rows on phones lose their table role in some browsers; say it explicitly.
   function keepTableRoles(doc) {
-    doc.querySelectorAll('table.stack').forEach(table => {
+    doc.querySelectorAll('table.stack, table.k-stack').forEach(table => {
       table.setAttribute('role', 'table');
       table.querySelectorAll('thead, tbody').forEach(group => group.setAttribute('role', 'rowgroup'));
       table.querySelectorAll('tr').forEach(row => row.setAttribute('role', 'row'));

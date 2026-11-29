@@ -12,15 +12,15 @@
   const menu = document.querySelector('details.ph-menu');
   if (menu) {
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
-    document.addEventListener('click', (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    document.addEventListener('click', (event) => { if (menu.open && (!menu.contains(event.target) || event.target === menu)) menu.open = false; });
   }
   kit();
-  const button = document.querySelector('[data-theme-toggle]');
-  if (!button) return;
+  const buttons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+  if (!buttons.length) return;
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const label = () => button.setAttribute('aria-label', dark() ? 'Switch to light appearance' : 'Switch to dark appearance');
-  button.hidden = false; label();
-  button.addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; label(); });
+  const label = () => { for (const button of buttons) button.setAttribute('aria-label', dark() ? 'Switch to light appearance' : 'Switch to dark appearance'); };
+  for (const button of buttons) { button.hidden = false; button.addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; label(); }); }
+  label();
   // ----- The kit (styles: pro-pages.css, classes k-…; reference: Notes/LocalSR-site-070/SUBPAGE-KIT.md) -----
   // k-js marks that this script runs; k-live that things may move (no reduced motion).
   function kit() {
@@ -32,15 +32,14 @@
     // A showpiece hero lies under the header; the header is see-through for as long as the hero is behind it.
     const hero = document.querySelector('.k-hero');
     const bar = document.querySelector('.ph');
-    if (hero && bar) {
-      const over = () => {
-        const box = hero.getBoundingClientRect();
-        root.classList.toggle('k-over', box.bottom > bar.offsetHeight);
-        root.classList.toggle('k-scrolled', window.scrollY > 8);
-      };
-      over();
-      addEventListener('scroll', over, { passive: true });
-      addEventListener('resize', over);
+    // Two observers tell it where it is, so nothing is measured while the page scrolls.
+    if (hero && bar && 'IntersectionObserver' in window) {
+      new IntersectionObserver((es) => root.classList.toggle('k-over', es[es.length - 1].isIntersecting), { rootMargin: '-57px 0px 0px 0px' }).observe(hero);
+      const top = document.createElement('i');
+      top.setAttribute('aria-hidden', 'true');
+      top.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none';
+      document.body.prepend(top);
+      new IntersectionObserver((es) => root.classList.toggle('k-scrolled', !es[es.length - 1].isIntersecting)).observe(top);
     }
 
     // A video with steps: the steps follow the video, a click on a step jumps there, the caption names the step,
@@ -52,6 +51,7 @@
       const starts = steps.map((b) => Number(b.dataset.at));
       const caption = player.querySelector('[data-k-caption]');
       const toggle = player.querySelector('[data-k-toggle]');
+      const phone = matchMedia('(max-width: 700px)');
       let wanted = !still, onScreen = false, shown = -1, ticking = false;
       const mark = () => {
         let on = 0;
@@ -60,7 +60,9 @@
         steps.forEach((b, i) => {
           b.setAttribute('aria-current', i === on ? 'step' : 'false');
           b.classList.toggle('done', i < on);
-          b.style.setProperty('--p', i < on ? '100%' : i === on ? (clamp((video.currentTime - starts[on]) / Math.max(0.1, end - starts[on]), 0, 1) * 100).toFixed(1) + '%' : '0%');
+          const f = i < on ? 1 : i === on ? clamp((video.currentTime - starts[on]) / Math.max(0.1, end - starts[on]), 0, 1) : 0;
+          b.style.setProperty('--p', (f * 100).toFixed(1) + '%');
+          b.style.setProperty('--pn', f.toFixed(3));
         });
         if (caption && on !== shown) { shown = on; if (steps[on].dataset.say) caption.textContent = steps[on].dataset.say; }
       };
@@ -69,7 +71,7 @@
         if (wanted && onScreen) video.play().catch(() => {}); else video.pause();
         if (toggle) { toggle.classList.toggle('is-paused', !wanted); toggle.setAttribute('aria-label', wanted ? 'Pause the recording' : 'Play the recording'); }
       };
-      video.addEventListener('play', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } });
+      video.addEventListener('play', () => { if (!ticking && !phone.matches) { ticking = true; requestAnimationFrame(tick); } });
       video.addEventListener('timeupdate', mark);
       // The whole clip is fetched once and played from memory, so a jump to a step works on any server.
       const source = video.getAttribute('src');
@@ -134,7 +136,9 @@
       item.row.addEventListener('pointerleave', () => { item.hover = false; });
     });
     let running = false;
+    const narrow = matchMedia('(max-width: 860px)');     // up to here a CSS animation moves the rows (pro-pages.css), never script
     const frame = (now) => {
+      if (narrow.matches) { running = false; return; }
       const viewHeight = window.innerHeight, viewWidth = document.documentElement.clientWidth;
       let any = false;
       for (const item of rows) {
@@ -160,5 +164,16 @@
       if (!running && rows.some((item) => item.near)) { running = true; requestAnimationFrame(frame); }
     }, { rootMargin: '200px 0px' });
     rows.forEach((item) => near.observe(item.row));
+    // A row's pictures stop being lazy well before the row is on screen: a CSS animation moves the row, and lazy
+    // pictures inside a moving box keep the browser busy.
+    const soon = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        soon.unobserve(entry.target);
+        for (const img of entry.target.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager';
+      }
+    }, { rootMargin: '800px 0px' });
+    rows.forEach((item) => soon.observe(item.row));
+    if (narrow.addEventListener) narrow.addEventListener('change', () => { if (!running && !narrow.matches && rows.some((item) => item.near)) { running = true; requestAnimationFrame(frame); } });
   }
 })();
