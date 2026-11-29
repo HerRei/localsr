@@ -199,12 +199,12 @@ brew install ffmpeg             # macOS with Homebrew
       <section id="models" class="pd-section">
         <h2>Video models</h2>
         <p>By default every frame goes through an image model, and the original timing, rotation and audio are kept. Two models look at several frames at once instead. Both are Labs, give SDR output only, and can take hours or days for a clip.</p>
-        <div class="k-table-wrap"><table class="k-table gd-wrap">
+        <div class="k-table-wrap"><table class="k-table gd-wrap k-tstack">
           <thead><tr><th>Model</th><th>Runs on</th><th>Minimum memory</th><th>Licence</th></tr></thead>
           <tbody>
-            <tr><th scope="row">FlashVSR v1.1</th><td>Apple Silicon (MLX), NVIDIA CUDA, AMD ROCm on Linux</td><td>16 GB unified or 12 GB GPU memory</td><td>Apache-2.0</td></tr>
-            <tr><th scope="row">SeedVR2-3B, FP16</th><td>NVIDIA CUDA, AMD ROCm, Apple Metal</td><td>16 GB</td><td>Apache-2.0</td></tr>
-            <tr><th scope="row">SeedVR2-3B, FP8</th><td>NVIDIA CUDA, AMD ROCm</td><td>12 GB GPU memory</td><td>Apache-2.0</td></tr>
+            <tr><th scope="row">FlashVSR v1.1</th><td data-label="Runs on">Apple Silicon (MLX), NVIDIA CUDA, AMD ROCm on Linux</td><td data-label="Minimum memory">16 GB unified or 12 GB GPU memory</td><td data-label="Licence">Apache-2.0</td></tr>
+            <tr><th scope="row">SeedVR2-3B, FP16</th><td data-label="Runs on">NVIDIA CUDA, AMD ROCm, Apple Metal</td><td data-label="Minimum memory">16 GB</td><td data-label="Licence">Apache-2.0</td></tr>
+            <tr><th scope="row">SeedVR2-3B, FP8</th><td data-label="Runs on">NVIDIA CUDA, AMD ROCm</td><td data-label="Minimum memory">12 GB GPU memory</td><td data-label="Licence">Apache-2.0</td></tr>
           </tbody>
         </table></div>
         <p>16 GB does not guarantee that a SeedVR2 job fits: the FP8 download is smaller, but the working memory is not. Try a short clip at a modest output size first. The <a href="../../models/">Models page</a> lists every model.</p>
@@ -213,12 +213,12 @@ brew install ffmpeg             # macOS with Homebrew
       <section id="speed" class="pd-section">
         <h2>How long video takes</h2>
         <p>Video is not real time. High-resolution video can take hours or days, and the status bar shows an estimate only after the first tile or frame is done.</p>
-        <div class="k-table-wrap"><table class="k-table gd-wrap">
+        <div class="k-table-wrap"><table class="k-table gd-wrap k-tstack">
           <thead><tr><th>Machine</th><th>Clip</th><th>Model</th><th class="k-n">Time</th></tr></thead>
           <tbody>
-            <tr><th scope="row">MacBook Pro, M1 Pro<small>24 October 2026</small></th><td>15 s iPhone clip, 720 × 1280, 4× (461 frames)</td><td>SPAN, Neural Engine</td><td class="k-n">2 min 8 s</td></tr>
-            <tr><th scope="row">Radeon RX 9060 XT</th><td>5 min, 480p, 2×</td><td>SPAN</td><td class="k-n">about 100 min</td></tr>
-            <tr><th scope="row">Apple-silicon Mac, 16 GB</th><td>10 frames of a rotated 4K HLG clip, output 256 × 454 SDR</td><td>SeedVR2, three streamed clips</td><td class="k-n">about 4½ min</td></tr>
+            <tr><th scope="row">MacBook Pro, M1 Pro<small>24 October 2026</small></th><td data-label="Clip">15 s iPhone clip, 720 × 1280, 4× (461 frames)</td><td data-label="Model">SPAN, Neural Engine</td><td class="k-n" data-label="Time">2 min 8 s</td></tr>
+            <tr><th scope="row">Radeon RX 9060 XT</th><td data-label="Clip">5 min, 480p, 2×</td><td data-label="Model">SPAN</td><td class="k-n" data-label="Time">about 100 min</td></tr>
+            <tr><th scope="row">Apple-silicon Mac, 16 GB</th><td data-label="Clip">10 frames of a rotated 4K HLG clip, output 256 × 454 SDR</td><td data-label="Model">SeedVR2, three streamed clips</td><td class="k-n" data-label="Time">about 4½ min</td></tr>
           </tbody>
         </table></div>
         <p class="k-meta">First row: 3.6 frames per second, against 1.58 before video frames went through the Neural Engine in one call per frame. Last row: a small-output run; it does not show that a full 4K or 8K job is practical.</p>

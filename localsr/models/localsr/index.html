@@ -99,14 +99,14 @@
         <div class="k-num"><span class="k-num-n">+2.62 dB</span><p class="k-num-p"><strong>PSNR-Y, Photo M against NomosWebPhoto</strong>With about a quarter of the parameters.</p></div>
       </div>
       <div class="k-table-wrap mm-gap" tabindex="0" role="region" aria-label="Results on the sealed hold-out">
-        <table class="k-table">
+        <table class="k-table k-tstack">
           <thead><tr><th scope="col">Model</th><th scope="col" class="k-n">Parameters</th><th scope="col" class="k-n">PSNR-Y ↑</th><th scope="col" class="k-n">SSIM-Y ↑</th><th scope="col" class="k-n">LPIPS ↓</th><th scope="col" class="k-n">LPIPS-VGG ↓</th><th scope="col" class="k-n">DISTS ↓</th><th scope="col" class="k-n">Time per megapixel ↓</th></tr></thead>
           <tbody>
-            <tr class="is-ours"><th scope="row">LocalSR Photo S</th><td class="k-n">0.62 M</td><td class="k-n">28.40</td><td class="k-n">0.769</td><td class="k-n">0.2588</td><td class="k-n">0.3734</td><td class="k-n">0.1484</td><td class="k-n">9.1 s</td></tr>
-            <tr class="is-ours"><th scope="row">LocalSR Photo M</th><td class="k-n">2.03 M</td><td class="k-n">28.40</td><td class="k-n">0.772</td><td class="k-n">0.2450</td><td class="k-n">0.3584</td><td class="k-n">0.1392</td><td class="k-n">25.1 s</td></tr>
-            <tr><th scope="row">SPAN ×4 NomosUni</th><td class="k-n">2.24 M</td><td class="k-n">26.97</td><td class="k-n">0.746</td><td class="k-n">0.2761</td><td class="k-n">0.3758</td><td class="k-n">0.1591</td><td class="k-n">10.1 s</td></tr>
-            <tr><th scope="row">RealPLKSR ×4 NomosWebPhoto</th><td class="k-n">7.4 M</td><td class="k-n">25.78</td><td class="k-n">0.710</td><td class="k-n">0.2485</td><td class="k-n">0.3677</td><td class="k-n">0.1368</td><td class="k-n">200.8 s</td></tr>
-            <tr><th scope="row">Real-ESRGAN ×4</th><td class="k-n">16.7 M</td><td class="k-n">26.22</td><td class="k-n">0.742</td><td class="k-n">0.2420</td><td class="k-n">0.3413</td><td class="k-n">0.1281</td><td class="k-n">272.1 s</td></tr>
+            <tr class="is-ours"><th scope="row">LocalSR Photo S</th><td class="k-n" data-label="Parameters">0.62 M</td><td class="k-n" data-label="PSNR-Y ↑">28.40</td><td class="k-n" data-label="SSIM-Y ↑">0.769</td><td class="k-n" data-label="LPIPS ↓">0.2588</td><td class="k-n" data-label="LPIPS-VGG ↓">0.3734</td><td class="k-n" data-label="DISTS ↓">0.1484</td><td class="k-n" data-label="Time per megapixel ↓">9.1 s</td></tr>
+            <tr class="is-ours"><th scope="row">LocalSR Photo M</th><td class="k-n" data-label="Parameters">2.03 M</td><td class="k-n" data-label="PSNR-Y ↑">28.40</td><td class="k-n" data-label="SSIM-Y ↑">0.772</td><td class="k-n" data-label="LPIPS ↓">0.2450</td><td class="k-n" data-label="LPIPS-VGG ↓">0.3584</td><td class="k-n" data-label="DISTS ↓">0.1392</td><td class="k-n" data-label="Time per megapixel ↓">25.1 s</td></tr>
+            <tr><th scope="row">SPAN ×4 NomosUni</th><td class="k-n" data-label="Parameters">2.24 M</td><td class="k-n" data-label="PSNR-Y ↑">26.97</td><td class="k-n" data-label="SSIM-Y ↑">0.746</td><td class="k-n" data-label="LPIPS ↓">0.2761</td><td class="k-n" data-label="LPIPS-VGG ↓">0.3758</td><td class="k-n" data-label="DISTS ↓">0.1591</td><td class="k-n" data-label="Time per megapixel ↓">10.1 s</td></tr>
+            <tr><th scope="row">RealPLKSR ×4 NomosWebPhoto</th><td class="k-n" data-label="Parameters">7.4 M</td><td class="k-n" data-label="PSNR-Y ↑">25.78</td><td class="k-n" data-label="SSIM-Y ↑">0.710</td><td class="k-n" data-label="LPIPS ↓">0.2485</td><td class="k-n" data-label="LPIPS-VGG ↓">0.3677</td><td class="k-n" data-label="DISTS ↓">0.1368</td><td class="k-n" data-label="Time per megapixel ↓">200.8 s</td></tr>
+            <tr><th scope="row">Real-ESRGAN ×4</th><td class="k-n" data-label="Parameters">16.7 M</td><td class="k-n" data-label="PSNR-Y ↑">26.22</td><td class="k-n" data-label="SSIM-Y ↑">0.742</td><td class="k-n" data-label="LPIPS ↓">0.2420</td><td class="k-n" data-label="LPIPS-VGG ↓">0.3413</td><td class="k-n" data-label="DISTS ↓">0.1281</td><td class="k-n" data-label="Time per megapixel ↓">272.1 s</td></tr>
           </tbody>
         </table>
       </div>
@@ -184,14 +184,14 @@
       <p class="ml-read">Measured through Core ML with 256-pixel tiles.</p>
       <p class="ml-table-cap mm-gap"><strong>Old computers without a neural chip.</strong> Seconds per megapixel of input; lower is better.</p>
       <div class="k-table-wrap" tabindex="0" role="region" aria-label="Speed on old computers">
-        <table class="k-table">
+        <table class="k-table k-tstack">
           <thead><tr><th scope="col">Model</th><th scope="col" class="k-n">2017 laptop, i7-8550U, processor</th><th scope="col" class="k-n">Same laptop, Intel UHD 620 graphics</th><th scope="col" class="k-n">2012 Mac mini, i7-3720QM, processor</th></tr></thead>
           <tbody>
-            <tr class="is-ours"><th scope="row">LocalSR Photo S</th><td class="k-n">9.1 s</td><td class="k-n">15.0 s</td><td class="k-n">22.3 s</td></tr>
-            <tr><th scope="row">SPAN ×4 NomosUni</th><td class="k-n">10.1 s</td><td class="k-n">15.5 s</td><td class="k-n">22.1 s</td></tr>
-            <tr class="is-ours"><th scope="row">LocalSR Photo M</th><td class="k-n">25.1 s</td><td class="k-n">48.5 s</td><td class="k-n">58.9 s</td></tr>
-            <tr><th scope="row">RealPLKSR ×4 NomosWebPhoto</th><td class="k-n">200.8 s</td><td class="k-n">340.9 s</td><td class="k-n">317.1 s</td></tr>
-            <tr><th scope="row">Real-ESRGAN ×4</th><td class="k-n">272.1 s</td><td class="k-n">462.5 s</td><td class="k-n">554.0 s</td></tr>
+            <tr class="is-ours"><th scope="row">LocalSR Photo S</th><td class="k-n" data-label="2017 laptop, i7-8550U, processor">9.1 s</td><td class="k-n" data-label="Same laptop, Intel UHD 620 graphics">15.0 s</td><td class="k-n" data-label="2012 Mac mini, i7-3720QM, processor">22.3 s</td></tr>
+            <tr><th scope="row">SPAN ×4 NomosUni</th><td class="k-n" data-label="2017 laptop, i7-8550U, processor">10.1 s</td><td class="k-n" data-label="Same laptop, Intel UHD 620 graphics">15.5 s</td><td class="k-n" data-label="2012 Mac mini, i7-3720QM, processor">22.1 s</td></tr>
+            <tr class="is-ours"><th scope="row">LocalSR Photo M</th><td class="k-n" data-label="2017 laptop, i7-8550U, processor">25.1 s</td><td class="k-n" data-label="Same laptop, Intel UHD 620 graphics">48.5 s</td><td class="k-n" data-label="2012 Mac mini, i7-3720QM, processor">58.9 s</td></tr>
+            <tr><th scope="row">RealPLKSR ×4 NomosWebPhoto</th><td class="k-n" data-label="2017 laptop, i7-8550U, processor">200.8 s</td><td class="k-n" data-label="Same laptop, Intel UHD 620 graphics">340.9 s</td><td class="k-n" data-label="2012 Mac mini, i7-3720QM, processor">317.1 s</td></tr>
+            <tr><th scope="row">Real-ESRGAN ×4</th><td class="k-n" data-label="2017 laptop, i7-8550U, processor">272.1 s</td><td class="k-n" data-label="Same laptop, Intel UHD 620 graphics">462.5 s</td><td class="k-n" data-label="2012 Mac mini, i7-3720QM, processor">554.0 s</td></tr>
           </tbody>
         </table>
       </div>

@@ -355,19 +355,19 @@ html.k-live .k-row .k-num{ width:min(calc(var(--rh) * var(--nw, 1.05)), 86vw); }
   .k-actions .btn{ flex:1 1 100%; min-height:48px; }
   .k-card{ padding:20px; }
 
-  /* tables. Up to three columns fit: smaller cells, heads that wrap. A table with class k-stack turns each row into
+  /* tables. Up to three columns fit: smaller cells, heads that wrap. A table with class k-tstack turns each row into
      a card of label and value lines (labels from data-label), so no number hides beside the screen. */
   .k-table{ font-size:14px; }
   .k-table :is(th, td){ padding:10px 12px; }
-  .k-table.k-stack, .k-table.k-stack tbody, .k-table.k-stack tr, .k-table.k-stack :is(th, td){ display:block; width:auto; }
-  .k-table.k-stack thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  .k-table.k-stack tbody tr{ padding:12px 14px; border-top:1px solid var(--border); }
-  .k-table.k-stack tbody tr:first-child{ border-top:0; }
-  .k-table.k-stack tbody :is(th, td){ padding:0; border:0; background:none; }
-  .k-table.k-stack tbody tr > :first-child{ margin-bottom:6px; font-size:16px; line-height:1.35; font-weight:500; color:var(--text); text-align:left; font-family:var(--sans); white-space:normal; }
-  .k-table.k-stack tbody tr > :not(:first-child){ display:flex; justify-content:space-between; align-items:baseline; gap:4px 16px; padding:3px 0; font-size:14px; text-align:right; white-space:normal; }
-  .k-table.k-stack tbody tr > :not(:first-child)::before{ content:attr(data-label); flex:none; max-width:55%; text-align:left; font-family:var(--sans); color:var(--secondary); }
-  .k-table.k-stack tr.is-ours{ background:color-mix(in srgb, var(--text) 5%, transparent); }
+  .k-table.k-tstack, .k-table.k-tstack tbody, .k-table.k-tstack tr, .k-table.k-tstack :is(th, td){ display:block; width:auto; }
+  .k-table.k-tstack thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .k-table.k-tstack tbody tr{ padding:12px 14px; border-top:1px solid var(--border); }
+  .k-table.k-tstack tbody tr:first-child{ border-top:0; }
+  .k-table.k-tstack tbody :is(th, td){ padding:0; border:0; background:none; }
+  .k-table.k-tstack tbody tr > :first-child{ margin-bottom:6px; font-size:16px; line-height:1.35; font-weight:500; color:var(--text); text-align:left; font-family:var(--sans); white-space:normal; }
+  .k-table.k-tstack tbody tr > :not(:first-child){ display:flex; justify-content:space-between; align-items:baseline; gap:4px 16px; padding:3px 0; font-size:14px; text-align:right; white-space:normal; }
+  .k-table.k-tstack tbody tr > :not(:first-child)::before{ content:attr(data-label); flex:none; max-width:55%; text-align:left; font-family:var(--sans); color:var(--secondary); }
+  .k-table.k-tstack tr.is-ours{ background:color-mix(in srgb, var(--text) 5%, transparent); }
 }
 @media (max-width:700px) and (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) .menu-theme .ic-sun{ display:block; } :root:not([data-theme="light"]) .menu-theme .ic-moon{ display:none; }

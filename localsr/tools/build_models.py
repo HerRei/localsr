@@ -177,9 +177,9 @@ def licences(catalog, notes):
     for (licence, allowed, credit), value in rows.items():
         unresolved = allowed is None
         out.append(
-            f'          <tr><th scope="row">{esc(licence)}</th><td>{", ".join(value["names"])}</td>'
-            f'<td>{"No claim is made" if unresolved else "Allowed" if allowed else "Not allowed"}</td>'
-            f'<td>{"–" if unresolved else "Required" if credit else "Not required"}</td></tr>\n')
+            f'          <tr><th scope="row">{esc(licence)}</th><td data-label="Models">{", ".join(value["names"])}</td>'
+            f'<td data-label="Commercial use">{"No claim is made" if unresolved else "Allowed" if allowed else "Not allowed"}</td>'
+            f'<td data-label="Credit to the author">{"–" if unresolved else "Required" if credit else "Not required"}</td></tr>\n')
     return "".join(out)
 
 

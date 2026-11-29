@@ -90,12 +90,12 @@
       <section id="models" class="pd-section">
         <h2>Which edit model to use</h2>
         <p>The library has three families. On a 16 GB Mac, take FLUX.2 klein 4B. Qwen Image Edit 2511 needs 24 GB or more on a Mac.</p>
-        <div class="k-table-wrap"><table class="k-table gd-wrap">
+        <div class="k-table-wrap"><table class="k-table gd-wrap k-tstack">
           <thead><tr><th>Model</th><th>Sizes</th><th class="k-n">Steps</th><th>Licence</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><th scope="row">FLUX.2 klein 4B</th><td>Q4_0, Q8_0</td><td class="k-n">4</td><td>Apache-2.0</td><td>Black Forest Labs’ distilled four-step editor. The default for 16 GB computers, and the one LocalSR falls back to when Qwen does not fit.</td></tr>
-            <tr><th scope="row">Mage-Flow-Edit-Turbo</th><td>Q6_K</td><td class="k-n">4</td><td>MIT</td><td>A four-step 4B editor from Microsoft Mage. An optional choice for 16 GB Macs and 8 GB GPUs, never chosen automatically. On a Mac it runs on the CPU, because the Metal backend produces an all-white image for its diffusion transformer.</td></tr>
-            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q2_K to Q8_0 (six sizes)</td><td class="k-n">40</td><td>Apache-2.0</td><td>A 20B editor. Q2_K is never the automatic choice.</td></tr>
+            <tr><th scope="row">FLUX.2 klein 4B</th><td data-label="Sizes">Q4_0, Q8_0</td><td class="k-n" data-label="Steps">4</td><td data-label="Licence">Apache-2.0</td><td data-label="Notes">Black Forest Labs’ distilled four-step editor. The default for 16 GB computers, and the one LocalSR falls back to when Qwen does not fit.</td></tr>
+            <tr><th scope="row">Mage-Flow-Edit-Turbo</th><td data-label="Sizes">Q6_K</td><td class="k-n" data-label="Steps">4</td><td data-label="Licence">MIT</td><td data-label="Notes">A four-step 4B editor from Microsoft Mage. An optional choice for 16 GB Macs and 8 GB GPUs, never chosen automatically. On a Mac it runs on the CPU, because the Metal backend produces an all-white image for its diffusion transformer.</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td data-label="Sizes">Q2_K to Q8_0 (six sizes)</td><td class="k-n" data-label="Steps">40</td><td data-label="Licence">Apache-2.0</td><td data-label="Notes">A 20B editor. Q2_K is never the automatic choice.</td></tr>
           </tbody>
         </table></div>
         <p>On a Mac, the first time you choose Edit, LocalSR picks the best bundle whose estimated peak stays within 35 % of the unified memory, so macOS and your other apps keep the rest. That gives FLUX.2 klein Q4_0 on 16 GB, Q8_0 on 24 to 32 GB, then Qwen Q3_K_S (36 GB), Q4_K_M (48 GB), Q6_K (64 GB) and Q8_0 (96 GB). A dedicated GPU starts with the largest Qwen bundle its memory holds. A saved choice is kept as long as it fits. If nothing fits, the smallest bundle is shown with the reason it cannot start.</p>
@@ -104,18 +104,18 @@
       <section id="memory" class="pd-section">
         <h2>How much memory an edit needs</h2>
         <p>These are starting profiles, not measured fit guarantees: free memory, the image size and your other apps decide whether a job starts. Mac memory is unified memory; GPU memory is the memory of a separate graphics card, and the text encoders then run from system RAM.</p>
-        <div class="k-table-wrap"><table class="k-table">
+        <div class="k-table-wrap"><table class="k-table k-tstack">
           <thead><tr><th>Model</th><th>Size</th><th class="k-n">Download</th><th class="k-n">Mac memory</th><th class="k-n">GPU memory</th></tr></thead>
           <tbody>
-            <tr><th scope="row">FLUX.2 klein 4B</th><td>Q4_0</td><td class="k-n">4.9 GiB</td><td class="k-n">16 GiB</td><td class="k-n">8 GiB</td></tr>
-            <tr><th scope="row">FLUX.2 klein 4B</th><td>Q8_0</td><td class="k-n">8.3 GiB</td><td class="k-n">16 GiB</td><td class="k-n">8 GiB</td></tr>
-            <tr><th scope="row">Mage-Flow-Edit-Turbo</th><td>Q6_K</td><td class="k-n">6.2 GiB</td><td class="k-n">16 GiB</td><td class="k-n">8 GiB</td></tr>
-            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q2_K</td><td class="k-n">10.8 GiB</td><td class="k-n">24 GiB</td><td class="k-n">8 GiB</td></tr>
-            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q3_K_S</td><td class="k-n">14.0 GiB</td><td class="k-n">24 GiB</td><td class="k-n">12 GiB</td></tr>
-            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q4_K_M</td><td class="k-n">17.7 GiB</td><td class="k-n">32 GiB</td><td class="k-n">16 GiB</td></tr>
-            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q5_K_M</td><td class="k-n">19.4 GiB</td><td class="k-n">32 GiB</td><td class="k-n">20 GiB</td></tr>
-            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q6_K</td><td class="k-n">21.1 GiB</td><td class="k-n">36 GiB</td><td class="k-n">20 GiB</td></tr>
-            <tr><th scope="row">Qwen Image Edit 2511</th><td>Q8_0</td><td class="k-n">25.7 GiB</td><td class="k-n">48 GiB</td><td class="k-n">24 GiB</td></tr>
+            <tr><th scope="row">FLUX.2 klein 4B</th><td data-label="Size">Q4_0</td><td class="k-n" data-label="Download">4.9 GiB</td><td class="k-n" data-label="Mac memory">16 GiB</td><td class="k-n" data-label="GPU memory">8 GiB</td></tr>
+            <tr><th scope="row">FLUX.2 klein 4B</th><td data-label="Size">Q8_0</td><td class="k-n" data-label="Download">8.3 GiB</td><td class="k-n" data-label="Mac memory">16 GiB</td><td class="k-n" data-label="GPU memory">8 GiB</td></tr>
+            <tr><th scope="row">Mage-Flow-Edit-Turbo</th><td data-label="Size">Q6_K</td><td class="k-n" data-label="Download">6.2 GiB</td><td class="k-n" data-label="Mac memory">16 GiB</td><td class="k-n" data-label="GPU memory">8 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td data-label="Size">Q2_K</td><td class="k-n" data-label="Download">10.8 GiB</td><td class="k-n" data-label="Mac memory">24 GiB</td><td class="k-n" data-label="GPU memory">8 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td data-label="Size">Q3_K_S</td><td class="k-n" data-label="Download">14.0 GiB</td><td class="k-n" data-label="Mac memory">24 GiB</td><td class="k-n" data-label="GPU memory">12 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td data-label="Size">Q4_K_M</td><td class="k-n" data-label="Download">17.7 GiB</td><td class="k-n" data-label="Mac memory">32 GiB</td><td class="k-n" data-label="GPU memory">16 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td data-label="Size">Q5_K_M</td><td class="k-n" data-label="Download">19.4 GiB</td><td class="k-n" data-label="Mac memory">32 GiB</td><td class="k-n" data-label="GPU memory">20 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td data-label="Size">Q6_K</td><td class="k-n" data-label="Download">21.1 GiB</td><td class="k-n" data-label="Mac memory">36 GiB</td><td class="k-n" data-label="GPU memory">20 GiB</td></tr>
+            <tr><th scope="row">Qwen Image Edit 2511</th><td data-label="Size">Q8_0</td><td class="k-n" data-label="Download">25.7 GiB</td><td class="k-n" data-label="Mac memory">48 GiB</td><td class="k-n" data-label="GPU memory">24 GiB</td></tr>
           </tbody>
         </table></div>
         <p class="k-meta">Source: the app’s Edit documentation, capacity profiles. GiB is 1024³ bytes. Download is the size of the whole bundle: transformer, text encoder, vision projection and VAE.</p>
@@ -140,12 +140,12 @@
 
       <section id="times" class="pd-section">
         <h2>How long an edit takes</h2>
-        <div class="k-table-wrap"><table class="k-table gd-wrap">
+        <div class="k-table-wrap"><table class="k-table gd-wrap k-tstack">
           <thead><tr><th>Machine</th><th>Model and size</th><th class="k-n">Time</th><th>Memory</th></tr></thead>
           <tbody>
-            <tr><th scope="row">MacBook Pro, M1 Pro, 16 GB, other apps open<small>8 October 2026</small></th><td>FLUX.2 klein 4B Q4_0, 512 × 352 px</td><td class="k-n">about 130 s</td><td>2.6 GiB footprint, no swap</td></tr>
-            <tr><th scope="row">MacBook Pro, M1 Pro, 16 GB<small>22 November 2026</small></th><td>Mage-Flow-Edit-Turbo Q6_K, 512 × 288 px, on the CPU</td><td class="k-n">95.9 s</td><td>0.44 GiB footprint</td></tr>
-            <tr><th scope="row">PC with an NVIDIA CUDA card<small>a user’s report, issue #194</small></th><td>not stated</td><td class="k-n">about 4 min, then under 1 min</td><td>not recorded</td></tr>
+            <tr><th scope="row">MacBook Pro, M1 Pro, 16 GB, other apps open<small>8 October 2026</small></th><td data-label="Model and size">FLUX.2 klein 4B Q4_0, 512 × 352 px</td><td class="k-n" data-label="Time">about 130 s</td><td data-label="Memory">2.6 GiB footprint, no swap</td></tr>
+            <tr><th scope="row">MacBook Pro, M1 Pro, 16 GB<small>22 November 2026</small></th><td data-label="Model and size">Mage-Flow-Edit-Turbo Q6_K, 512 × 288 px, on the CPU</td><td class="k-n" data-label="Time">95.9 s</td><td data-label="Memory">0.44 GiB footprint</td></tr>
+            <tr><th scope="row">PC with an NVIDIA CUDA card<small>a user’s report, issue #194</small></th><td data-label="Model and size">not stated</td><td class="k-n" data-label="Time">about 4 min, then under 1 min</td><td data-label="Memory">not recorded</td></tr>
           </tbody>
         </table></div>
         <p class="k-meta">The first two rows are LocalSR’s own measurements (Edit documentation, “Memory and lifecycle”). The 4 minutes and the under 1 minute come from the user who opened #194: the second figure is with all CPU threads and the VAE on the GPU, set by hand. Since 0.6.2 the editing engine uses all CPU threads; a user measured that at about twice as fast on a CUDA PC.</p>
