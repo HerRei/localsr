@@ -47,10 +47,14 @@ blocks, fonts loaded from Google, placeholder links and the preview ribbon.
 
 ## Shipping the 0.7.0 pages
 
-The site for LocalSR 0.7.0 is the branch `redesign/pro-070`. Until 0.7.0 is released it shows
-v0.6.3-beta, and everything that exists only in 0.7.0 sits in held blocks. On release day, on that
-branch (the whole sequence was run once on a copy on 28.11.2026, and every check passed):
+The new site went live on localsr.com on 29.11.2026, before 0.7.0 (it was the branch
+`redesign/pro-070` in the old HerRei.github.io repository, merged here as c5f0baf). Until 0.7.0 is
+released it shows v0.6.3-beta: everything that exists only in 0.7.0 sits in held blocks, and commit
+f71fb33 took the rest off the home page (the How you use it section with the 0.7.0 window
+pictures, the seven New in 0.7 cards and the half-precision figure). On release day, on `main` in
+this repository (pushing `main` publishes the site):
 
+0. `git revert f71fb33` to bring those home page parts back.
 1. Update `release.json` and `updates/beta.json` as described under "Updating the app release" and
    "Publishing an app update", then run `python3 localsr/tools/sync_release.py`.
 2. Show the 0.7.0 blocks (macOS `sed`):
