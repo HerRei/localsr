@@ -113,8 +113,13 @@ backend, signing, or physical testing without release evidence.
 ## Visit counting
 
 Every page loads `count.js`, which sends
-`GET https://macmini-ci.tail34a4e0.ts.net/hit?p=<page path>&r=<external referrer host>` to the
-LocalSR stats collector on the Mac mini (the same Caddy host that serves `/releases/`). It skips
+`GET https://macmini-ci.tail34a4e0.ts.net/hit?p=<page path>&r=<external referrer host>&d=<phone|tablet|desktop>[&c=<tag>]`
+to the LocalSR stats collector on the Mac mini (the same Caddy host that serves `/releases/`). `c` is the
+lowercase `?ref=` or `?utm_source=` tag of the visited link. Clicks on named buttons send
+`GET .../hit?e=<button>&w=<page path>`: `download-<os>`, `store-ios`, `store-android`, `get-app`,
+`header-download`, `share-link`, `which-file`, `github`, `film-chapter`, `faq-<n>`, or the value of a
+`data-count` attribute (lowercase letters, digits, dashes, at most 40). Add `data-count="<name>"` to
+count a new button; the collector's dashboard lists clicks per button and page. It skips
 Do Not Track, Global Privacy Control, and anything not served from `https://localsr.com` (or the old `https://herrei.github.io/localsr/` address).
 The server keeps only daily totals; see `privacy/index.html` for the public description, which must
 change whenever the counting changes. `tools/validate_site.py` fails if a page lacks the script.
