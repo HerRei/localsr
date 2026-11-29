@@ -93,3 +93,8 @@ body.pp-demo .pp-demo-note{
   background:var(--base);
 }
 body.pp-demo .pp-demo-note a{ color:var(--text); }
+
+/* ===== Phones (MOBILE-SPEC.md): nothing here applies above 700 px ===== */
+@media (max-width:700px){
+  .hp-label, .hp-entry dt{ font-size:13px; letter-spacing:.06em; }
+}

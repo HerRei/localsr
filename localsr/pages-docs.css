@@ -887,3 +887,14 @@
     animation:none !important;
   }
 }
+
+/* ===== Phones (MOBILE-SPEC.md): nothing here applies above 700 px ===== */
+@media (max-width:700px){
+  .pd-toc nav a{ display:flex; align-items:center; min-height:44px; }
+  .pd-copy{ min-height:44px; }
+  .pd-table-wrap .beta-table{ min-width:0; }
+  .beta-table td{ white-space:normal; overflow-wrap:anywhere; }
+  .pd-eyebrow, .pd-toc-summary, .pd-next-label, .pd-facts dt{ font-size:13px; letter-spacing:.06em; }
+  .pd-table thead th, .pd-badge{ font-size:13px; letter-spacing:0; text-transform:none; }
+  .pd-code-head, .pd-copy, kbd, code{ font-size:13px; }
+}

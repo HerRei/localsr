@@ -307,3 +307,9 @@
     font-size:30px;
   }
 }
+
+/* ===== Phones (MOBILE-SPEC.md): nothing here applies above 700 px ===== */
+@media (max-width:700px){
+  .pd-toc nav .gd-toc-h, .pd-body p.k-label{ font-size:13px; letter-spacing:.06em; }
+  .pd-body .k-table code{ font-size:13px; }
+}

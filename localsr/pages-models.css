@@ -212,3 +212,14 @@
 @media (prefers-reduced-motion: reduce){
   .mm-band > img, .mm-band-name, .mm-row > summary, .mm-row > summary::after{ transition:none; }
 }
+
+/* ===== Phones (MOBILE-SPEC.md): nothing here applies above 700 px ===== */
+@media (max-width:700px){
+  .mm-band-name{ font-size:13px; letter-spacing:0; text-transform:none; }
+  .mm-all{ min-height:44px; }
+  .mm-pick-links{ gap:0 20px; }
+  .mw-jump a{ display:inline-flex; align-items:center; min-height:44px; }
+  .mm-cols{ font-size:13px; letter-spacing:.06em; }
+  .mm-band-sub, .mm-hash, .ml-attrib, .mw-runs, .mm-n, .mm-lic{ font-size:13px; }
+  .ml-pair li > span:first-child{ font-size:13px; }
+}

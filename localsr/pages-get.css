@@ -93,3 +93,8 @@
 .sr-page .k-table small{ display:block; margin-top:3px; font-size:13px; font-weight:400; color:var(--secondary); }
 .sr-page .k-table-wrap{ margin-top:12px; }
 .sr-page .k-meta{ margin-top:10px; }
+
+/* ===== Phones (MOBILE-SPEC.md): nothing here applies above 700 px ===== */
+@media (max-width:700px){
+  .sr-os dt, .dl-table td::before{ font-size:13px; letter-spacing:.06em; }
+}

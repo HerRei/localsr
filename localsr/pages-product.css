@@ -1256,3 +1256,26 @@ body.pp-demo .tour-actions .tour-quiet {
   .pm-wall .k-row{ --rh:min(118vw, 460px); }
   .pm-notes{ grid-template-columns:minmax(0, 1fr); }
 }
+
+/* ===== Phones (MOBILE-SPEC.md): nothing here applies above 700 px ===== */
+@media (max-width:700px){
+  body.pp-demo{ display:block; min-height:0; }
+  body.pp-demo > .pp-demo-main{ height:calc(100svh - 57px); min-height:520px; }
+  .pm-intro .k-actions .btn{ background:var(--accent); border-color:transparent; color:var(--on-accent); }
+  .k-meta span{ white-space:nowrap; }                      /* the two halves of the phone page's meta line */
+  .compare-pick select, .compare-pick button{ min-height:44px; }
+  .pp-jump a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
+  .pp-eyebrow, .pp-aside-title{ font-size:13px; letter-spacing:.06em; }
+  .pp-tag, .pp-table thead th, .pp-compare-figure .image-labels > span{ font-size:13px; letter-spacing:0; text-transform:none; }
+  .pp-table caption, .pp-table .pp-sub, .pp-compare-runs{ font-size:13px; }
+  /* .pp-table.k-tstack: the same rules as .k-table.k-tstack in pro-pages.css */
+  .pp-table.k-tstack{ min-width:0; font-size:14px; }
+  .pp-table.k-tstack, .pp-table.k-tstack tbody, .pp-table.k-tstack tr, .pp-table.k-tstack :is(th, td){ display:block; width:auto; }
+  .pp-table.k-tstack thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .pp-table.k-tstack tbody tr{ padding:12px 14px; border-top:1px solid var(--border); }
+  .pp-table.k-tstack tbody tr:first-child{ border-top:0; }
+  .pp-table.k-tstack tbody :is(th, td){ padding:0; border:0; background:none; }
+  .pp-table.k-tstack tbody tr > :first-child{ margin-bottom:6px; font-size:16px; line-height:1.35; font-weight:500; color:var(--text); text-align:left; font-family:var(--sans); white-space:normal; }
+  .pp-table.k-tstack tbody tr > :not(:first-child){ display:flex; justify-content:space-between; align-items:baseline; gap:4px 16px; padding:3px 0; font-size:14px; text-align:right; white-space:normal; }
+  .pp-table.k-tstack tbody tr > :not(:first-child)::before{ content:attr(data-label); flex:none; max-width:55%; text-align:left; font-family:var(--sans); font-size:14px; color:var(--secondary); }
+}
