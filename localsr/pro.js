@@ -218,9 +218,12 @@
       item.row.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') item.hover = true; });
       item.row.addEventListener('pointerleave', () => { item.hover = false; });
     });
+    // Up to 860 px wide the rows are moved by CSS (a scroll-driven animation in pro.css) or not at all, never from
+    // here: setting scrollLeft on every frame stuttered on phones.
+    const narrow = window.matchMedia ? window.matchMedia('(max-width: 860px)') : { matches: false };
     let running = false;
     const frame = (now) => {
-      const live = site.classList.contains('m-live');
+      const live = site.classList.contains('m-live') && !narrow.matches;
       const viewHeight = window.innerHeight;
       const viewWidth = document.documentElement.clientWidth;
       let any = false;
@@ -254,6 +257,14 @@
       }
     }, { rootMargin: '200px 0px' });
     rows.forEach((item) => near.observe(item.row));
+    if (narrow.addEventListener) {
+      narrow.addEventListener('change', () => {
+        if (!running && rows.some((item) => item.near)) {
+          running = true;
+          requestAnimationFrame(frame);
+        }
+      });
+    }
   }
 
   function copyFallback(text) {

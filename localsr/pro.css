@@ -561,6 +561,23 @@ body{margin:0}
   .wn{ min-height:0; }
   .wrow{ --rh:216px; }
 }
+/* Phones and narrow windows: the rows travel with the page through a scroll-driven animation, which the browser
+   runs alongside its own scrolling, instead of pro.js moving them every frame (that stuttered on phones). Each row
+   travels its whole length while it crosses the screen, so every picture passes by; a keyboard focus inside a row
+   turns it back into a scroller. Without scroll-driven animations the rows stay still and a finger scrolls them.
+   The first reveal of a tile is the plain fade here: an animated mask repaints the tile on every frame. */
+@keyframes wrow-left{ from{ transform:translateX(0); } to{ transform:translateX(min(0px, calc(100cqw - 100%))); } }
+@keyframes wrow-right{ from{ transform:translateX(min(0px, calc(100cqw - 100%))); } to{ transform:translateX(0); } }
+@media (max-width:860px){
+  @supports (animation-timeline: view()) and (view-timeline-name: --wrow){
+    .m-live .wrow{ overflow-x:clip; container-type:inline-size; view-timeline:--wrow block; }
+    .m-live .wrow-in{ margin-inline:0; animation:wrow-left linear both; animation-timeline:--wrow; animation-range:cover 0% cover 100%; will-change:transform; }
+    .m-live .wrow[data-dir="1"] .wrow-in{ animation-name:wrow-right; }
+    .m-live .wrow:has(:focus-visible){ overflow-x:auto; }
+    .m-live .wrow:has(:focus-visible) .wrow-in{ animation:none; }
+  }
+  .is-play .wt-in{ -webkit-mask-image:none; mask-image:none; animation:wt-fade 1000ms var(--e-inout) both; }
+}
 @media (prefers-reduced-motion: reduce){
   .steps-pic img, .wt-in, .wt-a, .wt-b{ transition:none; }
   .is-play .wt-in{ animation:none; opacity:0; }
