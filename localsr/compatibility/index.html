@@ -4,342 +4,366 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161616">
-  <meta name="color-scheme" content="dark">
-  <title>Compatibility · LocalSR</title>
-  <meta name="description" content="Supported graphics cards, CPU-only hardware, workarounds and driver requirements for LocalSR on macOS, Windows and Linux.">
+  <meta name="color-scheme" content="light dark">
+  <title>System requirements: Mac, Windows, Linux and graphics cards · LocalSR</title>
+  <meta name="description" content="What LocalSR needs on macOS, Windows and Linux: minimum system, graphics engines, memory per feature, graphics cards and fixes for known cases.">
   <link rel="canonical" href="https://localsr.com/compatibility/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css"><!-- chrome:head:start -->
+<link rel="stylesheet" href="../pro-pages.css"><link rel="stylesheet" href="../pages-docs.css"><script src="../pro-chrome.js" defer></script>
+<!-- chrome:head:end -->
+<link rel="stylesheet" href="../pages-get.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="logo" href="../" aria-label="LocalSR home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ece9df" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="#e0603f"/></svg><span>LocalSR</span></a>
-    <nav class="nav" aria-label="Main"><a href="../guide/">Guide</a><a href="../demo/">Demo</a><a href="../models/">Models</a><a href="../phone/">Mobile app</a><a href="../compatibility/" aria-current="page">Compatibility</a><a href="../help/">Help</a><a href="../compare/">vs Upscayl</a></nav>
-    <div class="header-end">
-      <a class="nav-quiet" href="https://github.com/HerRei/local-upscale">GitHub</a>
-      <a class="btn btn-small" href="../download/">Download</a>
-      <details class="menu"><summary>Menu</summary><nav aria-label="Main, small screens"><a href="../download/">Download</a><a href="../guide/">Guide</a><a href="../demo/">Demo</a><a href="../models/">Models</a><a href="../phone/">Mobile app</a><a href="../compatibility/" aria-current="page">Compatibility</a><a href="../help/">Help</a><a href="../compare/">vs Upscayl</a><a href="../release-notes/">Release notes</a><a href="https://github.com/HerRei/local-upscale">GitHub</a></nav></details>
+<!-- chrome:header:start -->
+<header class="ph">
+  <div class="wrap ph-row">
+    <a class="ph-brand" href="../" aria-label="LocalSR home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg><span>LocalSR</span></a>
+    <nav class="ph-nav" aria-label="Main"><a href="../">Overview</a><a href="../models/">Models</a><a href="../guide/" aria-current="page">Docs</a><a href="../help/">Help</a><a href="../phone/">Mobile app</a></nav>
+    <div class="ph-end">
+      <a class="ph-quiet" href="https://github.com/HerRei/local-upscale">GitHub</a>
+      <button type="button" class="ph-theme" data-theme-toggle aria-label="Switch between light and dark" hidden><svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <a class="ph-dl" href="../download/">Download</a>
+      <details class="ph-menu"><summary>Menu</summary><nav aria-label="Main, small screens"><a href="../">Overview</a><a href="../models/">Models</a><a href="../guide/">Docs</a><a href="../help/">Help</a><a href="../phone/">Mobile app</a><a href="../download/">Download</a><a href="../compatibility/" aria-current="page">System requirements</a><a href="../release-notes/">Release notes</a><a href="../demo/">Try it in your browser</a><a href="../privacy/">Privacy</a><a href="https://github.com/HerRei/local-upscale">GitHub</a></nav></details>
     </div>
   </div>
 </header>
+<!-- chrome:header:end -->
 
-<main id="main" class="wrap">
-  <header class="document-hero">
-    <h1>Compatibility</h1>
-    <p class="compat-lead">What runs on my computer: which graphics engine LocalSR uses on macOS, Windows and Linux, and what each card needs.</p>
-    <p class="micro compat-updated">Last checked: <time datetime="2026-11-22">22 November 2026</time>. Actual behaviour and stability depend on your graphics driver version.</p>
-    <p class="document-callout">From the next release, you can also pick the GPU engine inside the app under Advanced settings &gt; Hardware &gt; Engine or use Import engine from file offline.</p>
+<main id="main" class="wrap pd-main sr-page">
+  <header class="pd-head">
+    <p class="pd-eyebrow">Compatibility · LocalSR <span data-version>v0.6.3-beta</span></p>
+    <h1>System requirements</h1>
+    <p class="pd-lead">Will it run on my computer, which file do I take, and how much memory does it need.</p>
   </header>
 
-  <div class="document-layout">
-    <aside class="document-aside">
-      <nav aria-label="On this page">
-        <a href="#quick">Quick check</a>
-        <a href="#macos">macOS</a>
-        <a href="#windows">Windows</a>
-        <a href="#linux">Linux</a>
-        <a href="#workarounds">Setup and fixes</a>
-        <a href="#agent-prompt">Prompt for a coding agent</a>
-      </nav>
+  <div class="pd-layout">
+    <aside class="pd-aside">
+      <details class="pd-toc" open>
+        <summary class="pd-toc-summary">On this page<span class="pd-toc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <nav aria-label="On this page">
+          <a href="#quick">Minimum system</a>
+          <a href="#engines">Engines</a>
+          <a href="#memory">Memory</a>
+          <a href="#features">Features by system</a>
+          <a href="#cards">Graphics cards</a>
+          <a href="#workarounds">Known cases and fixes</a>
+          <a href="#agent-prompt">Prompt for a coding agent</a>
+        </nav>
+      </details>
     </aside>
 
-    <div class="document-body wide">
-      <section id="quick">
-        <h2>Quick check</h2>
-        <div class="table-wrap"><table class="data-table stack quick-table">
-          <thead><tr><th scope="col">System</th><th scope="col">Works</th><th scope="col">Needs setup</th><th scope="col">CPU only or not supported</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href="#macos">macOS</a></th><td data-label="Works">Apple Silicon M1 or newer</td><td data-label="Needs setup">None</td><td data-label="CPU only or not supported">Intel Macs not supported</td></tr>
-            <tr><th scope="row"><a href="#windows">Windows</a></th><td data-label="Works">GTX 16xx, RTX 20xx or newer; GTX 9xx/10xx and Titan V with the DirectML engine; any DirectX 12 GPU</td><td data-label="Needs setup">Intel Haswell (older driver)</td><td data-label="CPU only or not supported">Intel HD 4000 or older</td></tr>
-            <tr><th scope="row"><a href="#linux">Linux</a></th><td data-label="Works">GTX 16xx, RTX 20xx or newer; AMD RX 7000/9000, PRO W7000, W6800; Ryzen AI Max / AI 9; Intel Arc and Gen12</td><td data-label="Needs setup">AMD RX 6600-6800; Intel Gen9-11; experimental: Radeon 680M/610M, 780M/760M</td><td data-label="CPU only or not supported">GTX 9xx and 10xx; RX 5000; Vega and Radeon VII; Intel Gen7 or older</td></tr>
-          </tbody></table></div>
-        <p class="compat-legend"><span class="badge badge-works">Works</span> <span class="badge badge-workaround">Needs setup</span> <span class="badge badge-experimental">Experimental</span> <span class="badge badge-cpu">CPU only / Not supported</span></p>
+    <div class="pd-body">
+      <section id="quick" class="pd-section">
+        <h2>Minimum system</h2>
+        <p>LocalSR runs on the processor alone on all three systems. A graphics card makes it faster. You need one download, and after setup the app offers the engine for your graphics card.</p>
+        <div class="sr-answer">
+          <div class="sr-os" id="req-macos"><h3>macOS</h3>
+            <p class="sr-min">Apple Silicon (M1 or newer), macOS 14 or later. Intel Macs are not supported.</p>
+            <dl><div><dt>File</dt><dd>The DMG. About 1.2 GB once installed.</dd></div><div><dt>Used</dt><dd>Neural Engine, Apple GPU, processor</dd></div></dl></div>
+          <div class="sr-os" id="req-windows"><h3>Windows</h3>
+            <p class="sr-min">Windows 10 or 11 on a 64-bit Intel or AMD processor.</p>
+            <dl><div><dt>File</dt><dd>The standard installer. It offers the CUDA or DirectML engine after setup.</dd></div><div><dt>Used</dt><dd>Processor, DirectML, CUDA, OpenVINO, Intel NPU</dd></div></dl></div>
+          <div class="sr-os" id="req-linux"><h3>Linux</h3>
+            <p class="sr-min">A 64-bit Intel or AMD processor and glibc 2.35 or newer (Ubuntu 22.04, Debian 12).</p>
+            <dl><div><dt>File</dt><dd>The standard AppImage, or the .deb. It offers the CUDA or ROCm engine after setup.</dd></div><div><dt>Used</dt><dd>Processor, CUDA, ROCm, OpenVINO, Intel NPU</dd></div></dl></div>
+        </div>
+        <div class="k-note"><p class="k-label">Your graphics card</p><p>The tables under <a href="#cards">Graphics cards</a> say what each card gets. The short answer: RTX 20 series and newer use CUDA; older NVIDIA cards use DirectML on Windows and the processor on Linux; AMD uses DirectML on Windows and ROCm on Linux (RX 7000 and 9000); Intel uses DirectML on Windows and OpenVINO on Linux. Which file to download for it is on <a href="../download/#card">the Download page</a>.</p></div>
+        <p>Your graphics driver version affects behaviour and stability. A launch that works does not prove that a card is compatible: some operations fall back to the processor, for example <code>aten::roll</code> on DirectML.</p>
       </section>
 
-      <section id="macos">
-        <h2>macOS</h2>
-        <div class="table-wrap">
-          <table class="data-table compat-table stack">
-            <thead>
-              <tr>
-                <th scope="col">Graphics card</th>
-                <th scope="col">Status</th>
-                <th scope="col">Engine</th>
-                <th scope="col">What you need</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row"><strong>Apple Silicon (M1 or newer)</strong><span class="compat-sub">Neural Engine and integrated GPU</span></th>
-                <td data-label="Status"><span class="badge badge-works">Works</span></td>
-                <td data-label="Engine">MPS / Core ML</td>
-                <td data-label="What you need">Nothing extra required.</td>
-              </tr>
-              <tr><th scope="row"><strong>Intel Mac</strong></th><td data-label="Status"><span class="badge badge-cpu">Not supported</span></td><td data-label="Engine">None</td><td data-label="What you need">Intel Macs are not supported.</td></tr>
-            </tbody>
-          </table>
+      <section id="engines" class="pd-section">
+        <h2>Engines, and how LocalSR chooses</h2>
+        <p>An engine is the part that does the arithmetic. LocalSR names the one it uses in the status bar and under <strong>Settings → Performance</strong>.</p>
+        <dl class="k-ledger">
+          <div><dt>Neural Engine</dt><dd>The default on a Mac where Core ML is available<small>SPAN, Real-ESRGAN, FBCNN and the LocalSR models run through Core ML on the Neural Engine. RealPLKSR runs on the Apple GPU through Core ML. <a href="../models/#neural-engine">Time and energy, measured</a></small></dd></div>
+          <div><dt>Apple GPU (Metal, MPS)</dt><dd>PyTorch on the Apple GPU<small>HAT, SwinIR, NAFNet and SCUNet stay here. Choosing “Apple GPU (Metal)” keeps every model on it.</small></dd></div>
+          <div><dt>CUDA</dt><dd>NVIDIA RTX 20 series and newer, driver 580 or newer<small>Windows and Linux. Downloaded inside the app, or in an offline edition.</small></dd></div>
+          <div><dt>ROCm</dt><dd>AMD, Linux only<small>Downloaded inside the app, or in the offline ROCm AppImage.</small></dd></div>
+          <div><dt>DirectML</dt><dd>Any DirectX 12 graphics, Windows only<small>Runs the model as an ONNX graph in FP32 (ONNX Runtime DirectML 1.24.4).</small></dd></div>
+          <div><dt>OpenVINO</dt><dd>Intel graphics<small>Appears as “(OpenVINO)” devices in the Windows DirectML edition and the Linux standard download, once Intel’s compute driver is installed (Linux: <code>intel-opencl-icd</code>).</small></dd></div>
+          <div><dt>Intel NPU</dt><dd>“Intel AI Boost” in Core Ultra processors<small>Runs SPAN, the Real-ESRGAN models, FBCNN and NAFNet, 2 to 9 times as fast as the processor on a Core Ultra 200. Every other model, Quick (LocalSR Photo S) included, runs on the processor. Linux needs the <code>intel-driver-compiler-npu</code> package. AMD NPUs are not supported.</small></dd></div>
+          <div><dt>Processor</dt><dd>Always there<small>The bundled processor engine stays installed as a fallback if a downloaded engine fails to start.</small></dd></div>
+        </dl>
+        <div class="sr-two">
+          <div><h3 class="k-h3">On a Mac</h3>
+            <p>The first job with a model and tile size converts and compiles it: 1 to 40 seconds, and up to about 4 GB of memory for RealPLKSR on an M1 Pro. LocalSR keeps the Core ML version only if its result matches PyTorch at 45 dB or better and it is no more than 1.3 times slower than the Apple GPU. Otherwise the model stays on the Apple GPU. Only the M1 Pro has been measured; newer Macs choose between the Neural Engine and the GPU on their first tile.</p>
+            <p>Measured on the M1 Pro (24 October 2026, 256 px tiles), per tile against the Apple GPU in FP32: SPAN 2.0 times as fast, Real-ESRGAN anime 3.4, FBCNN 2.4, RealPLKSR 1.3.</p></div>
+          <div><h3 class="k-h3">On Windows and Linux</h3>
+            <p>You choose under <strong>Settings → Performance → Engine → Change…</strong>: processor, DirectML or CUDA on Windows; processor, CUDA or ROCm on Linux. On DirectML and OpenVINO the first run of a model at each tile shape compares the graphics result with the processor’s and uses the graphics only at 50 dB or better. If none of its settings matches, LocalSR stops with a message to use the processor.</p>
+            <p>Windows says how much memory it grants on each adapter; an integrated GPU counts its shared memory.</p></div>
+        </div>
+        <div class="sr-held" data-feature="sysreq-half-precision" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+          <div class="k-note"><p class="k-label">In 0.7.0: half precision</p><p>On the Apple GPU setting, ESRGAN, PULSE and SPAN switch to half precision when the model passed LocalSR’s check (at least 45 dB). Measured on the M1 Pro on 27 November 2026: 1.26, 1.20 and 1.18 times as fast. HAT and RealPLKSR did not pass. The default Neural Engine setting already runs these models as half-precision Core ML programs, and the processor always uses full precision.</p></div>
         </div>
       </section>
 
-      <section id="windows">
-        <h2>Windows</h2>
-        <div class="table-wrap">
-          <table class="data-table compat-table stack">
-            <thead>
-              <tr>
-                <th scope="col">Graphics card</th>
-                <th scope="col">Status</th>
-                <th scope="col">Engine</th>
-                <th scope="col">What you need</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row"><strong>NVIDIA Turing or newer</strong><span class="compat-sub">GTX 16xx, RTX 20xx+; sm_75, 80, 86, 90, 100, 120</span></th>
-                <td data-label="Status"><span class="badge badge-works">Works</span></td>
-                <td data-label="Engine">CUDA engine<span class="compat-sub">torch 2.13.0+cu130</span></td>
-                <td data-label="What you need">NVIDIA driver 580 or newer.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>NVIDIA Pascal, Maxwell, Volta</strong><span class="compat-sub">GTX 9xx, GTX 10xx, Titan V; no sm_50/60/70 in cu130</span></th>
-                <td data-label="Status"><span class="badge badge-works">Works</span></td>
-                <td data-label="Engine">DirectML engine<span class="compat-sub">CUDA 13 dropped these cards</span></td>
-                <td data-label="What you need">Use the DirectML engine (Windows 10 1903+, DX12 driver).</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>Any DirectX 12 GPU</strong><span class="compat-sub">NVIDIA Kepler+, AMD GCN / HD 7000+ incl. Vega iGPUs, Intel Haswell 4th gen+</span></th>
-                <td data-label="Status"><span class="badge badge-works">Works</span></td>
-                <td data-label="Engine">DirectML engine<span class="compat-sub">onnxruntime-directml 1.24.4</span></td>
-                <td data-label="What you need">Windows 10 1903+ and a DX12 driver. GPU check vs CPU decides per model.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>Intel Haswell (4th gen)</strong><span class="compat-sub">Integrated graphics</span></th>
-                <td data-label="Status"><span class="badge badge-workaround">Needs setup</span></td>
-                <td data-label="Engine">DirectML engine</td>
-                <td data-label="What you need">Driver 15.40.42.5063 or older; some drivers from 15.40.44.5107 disable DX12. <a href="#fix-haswell">See the fix</a></td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>Intel HD 4000 (Ivy Bridge) or older</strong><span class="compat-sub">WDDM 1.3</span></th>
-                <td data-label="Status"><span class="badge badge-cpu">CPU only</span></td>
-                <td data-label="Engine">CPU</td>
-                <td data-label="What you need">No DX12 support.</td>
-              </tr>
-            </tbody>
-          </table>
+      <section id="memory" class="pd-section">
+        <h2>Memory</h2>
+        <p>Memory is the computer’s RAM, or the graphics memory (VRAM), and on a Mac the unified memory. Large images are processed in tiles, and the <em>Safe memory</em> option makes the tiles smaller. Video adds the decoder, encoder and preview on top.</p>
+        <div class="sr-two">
+          <div><h3 class="k-h3">Upscaling and fixes</h3>
+            <div class="k-table-wrap"><table class="k-table"><thead><tr><th scope="col">Model</th><th scope="col" class="k-n">Memory while running</th></tr></thead><tbody>
+<tr><th scope="row">LocalSR Photo S (Quick)</th><td class="k-n">about 500 MB</td></tr>
+<tr><th scope="row">LocalSR Photo M</th><td class="k-n">about 700 MB</td></tr>
+<tr><th scope="row">SPAN ×4</th><td class="k-n">about 500 MB</td></tr>
+<tr><th scope="row">RealPLKSR NomosWebPhoto (Best)</th><td class="k-n">about 1.2 GB</td></tr>
+<tr><th scope="row">HAT-S ×4</th><td class="k-n">about 2 GB</td></tr>
+<tr><th scope="row">NAFNet SIDD (camera noise)</th><td class="k-n">about 4 GB</td></tr>
+<tr><th scope="row">HAT-L ×4</th><td class="k-n">about 6 GB</td></tr>
+            </tbody></table></div>
+            <p class="k-meta">Catalogue estimates.</p></div>
+          <div><h3 class="k-h3">Video models</h3>
+            <div class="k-table-wrap"><table class="k-table"><thead><tr><th scope="col">Model</th><th scope="col" class="k-n">Minimum</th></tr></thead><tbody>
+<tr><th scope="row">FlashVSR v1.1</th><td class="k-n">16 GB unified or 12 GB VRAM</td></tr>
+<tr><th scope="row">SeedVR2-3B</th><td class="k-n">16 GB unified or 16 GB VRAM</td></tr>
+<tr><th scope="row">SeedVR2-3B FP8</th><td class="k-n">24 GB unified or 12 GB VRAM</td></tr>
+<tr><th scope="row">RIFE 4.26 (interpolation)</th><td class="k-n">8 GB unified or 2 GB VRAM</td></tr>
+            </tbody></table></div>
+            <p class="k-meta">16 GB of video memory does not guarantee that a SeedVR2 job fits. SeedVR2 FP8 on five 4K frames measured 9.9 GiB of GPU memory plus 10 GiB of system memory on a Radeon RX 9060 XT.</p></div>
+        </div>
+        <h3 class="k-h3">Edit with a prompt</h3>
+        <p>These are starting profiles, not measured fit guarantees. Edit is one image at a time, at 512, 768 or 1024 px on the longest side (512 by default), and saves a new PNG.</p>
+        <div class="k-table-wrap" tabindex="0" role="region" aria-label="Memory needed for each edit model"><table class="k-table"><thead><tr><th scope="col">Edit model</th><th scope="col" class="k-n">Mac, unified memory</th><th scope="col" class="k-n">GPU memory</th></tr></thead><tbody>
+<tr><th scope="row">FLUX.2 klein 4B Q4_0 and Q8_0</th><td class="k-n">16 GB</td><td class="k-n">8 GB</td></tr>
+<tr><th scope="row">Mage-Flow-Edit-Turbo Q6_K</th><td class="k-n">16 GB</td><td class="k-n">8 GB</td></tr>
+<tr><th scope="row">Qwen Image Edit 2511 Q2_K</th><td class="k-n">24 GB</td><td class="k-n">8 GB</td></tr>
+<tr><th scope="row">Qwen Q3_K_S</th><td class="k-n">24 GB</td><td class="k-n">12 GB</td></tr>
+<tr><th scope="row">Qwen Q4_K_M</th><td class="k-n">32 GB</td><td class="k-n">16 GB</td></tr>
+<tr><th scope="row">Qwen Q5_K_M</th><td class="k-n">32 GB</td><td class="k-n">20 GB</td></tr>
+<tr><th scope="row">Qwen Q6_K</th><td class="k-n">36 GB</td><td class="k-n">20 GB</td></tr>
+<tr><th scope="row">Qwen Q8_0</th><td class="k-n">48 GB</td><td class="k-n">24 GB</td></tr>
+</tbody></table></div>
+        <dl class="k-ledger">
+          <div><dt>Default on a Mac</dt><dd>The best bundle whose estimated peak stays within 35 % of unified memory<small>FLUX.2 klein Q4_0 on 16 GB, Q8_0 on 24 to 32 GB, then Qwen Q3_K_S (36 GB), Q4_K_M (48), Q6_K (64) and Q8_0 (96).</small></dd></div>
+          <div><dt>Measured</dt><dd>16 GB M1 Pro, 512 × 352: FLUX.2 klein Q4_0 about 130 s, 2.6 GiB footprint, no swapping<small>Mage-Flow Q6_K runs on the processor on a Mac: 95.9 s at 512 × 288.</small></dd></div>
+          <div><dt>Memory guard</dt><dd>Stops an edit on critical memory pressure, swap growth or a stall, and names the reason</dd></div>
+          <div><dt>Download size</dt><dd>5 to 28 GB per edit model<small>Qwen Image 2.1 is not offered: its licence allows research only. You can supply your own files.</small></dd></div>
+        </dl>
+        <div class="sr-held" data-feature="sysreq-edit-070" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+          <div class="k-note"><p class="k-label">In 0.7.0: Edit</p><p>Expert controls choose whether the text encoder and the decoder run on the GPU, set a video-memory limit and allow larger sizes. On Windows and Linux the memory guard counts swap only while memory is tight, and a stall that shows a thrashing edit stops it.</p></div>
+        </div>
+        <h3 class="k-h3">Largest input</h3>
+        <p>A source image, RAW photo or video frame may have at most 178,956,970 pixels (about 179 megapixels). The output has 16 times as many pixels at 4×, so a source well below that limit can already be too large for your memory.</p>
+      </section>
+
+      <section id="features" class="pd-section">
+        <h2>Features by system</h2>
+        <div class="k-table-wrap" tabindex="0" role="region" aria-label="Which features need which system"><table class="k-table"><thead><tr><th scope="col">Feature</th><th scope="col">macOS</th><th scope="col">Windows</th><th scope="col">Linux</th></tr></thead><tbody>
+<tr><th scope="row">Edit with a prompt</th><td>Yes (Metal)</td><td>CUDA edition</td><td>CUDA and ROCm editions (Vulkan)</td></tr>
+<tr><th scope="row">FlashVSR</th><td>MLX</td><td>CUDA</td><td>CUDA, ROCm</td></tr>
+<tr><th scope="row">SeedVR2-3B</th><td>Apple Metal</td><td>CUDA (not DirectML)</td><td>CUDA, ROCm</td></tr>
+<tr><th scope="row">SeedVR2-3B FP8</th><td>No</td><td>CUDA</td><td>CUDA, ROCm</td></tr>
+<tr><th scope="row">RIFE interpolation</th><td>Apple GPU, processor</td><td>NVIDIA, AMD, processor</td><td>NVIDIA, AMD, processor</td></tr>
+<tr><th scope="row">Colour (DDColor)</th><td>Apple GPU</td><td>Processor on DirectML and OpenVINO</td><td>Processor on OpenVINO</td></tr>
+<tr><th scope="row">HEIC and JPEG XL photos in</th><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">HEIC output, and HEVC or ProRes in MOV</th><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">H.264 and HEVC video in and out</th><td>The system’s codecs</td><td>An FFmpeg that you install</td><td>An FFmpeg that you install</td></tr>
+</tbody></table></div>
+        <p>The processor and DirectML editions do not offer Edit. WMV, DivX, FLV and H.263 need an FFmpeg on every system. More in <a href="../guide/video/">Video</a>.</p>
+        <div class="sr-held" data-feature="sysreq-bgremove-070" data-state="held" data-hold="In 0.7.0, not released yet" hidden>
+          <div class="k-note"><p class="k-label">In 0.7.0: Remove background</p><p>BiRefNet (a 444 MB download) runs on the processor on DirectML, OpenVINO and the Intel NPU.</p></div>
         </div>
       </section>
 
-      <section id="linux">
-        <h2>Linux</h2>
-        <div class="table-wrap">
-          <table class="data-table compat-table stack">
-            <thead>
-              <tr>
-                <th scope="col">Graphics card</th>
-                <th scope="col">Status</th>
-                <th scope="col">Engine</th>
-                <th scope="col">What you need</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row"><strong>NVIDIA Turing or newer</strong><span class="compat-sub">GTX 16xx, RTX 20xx+; sm_75, 80, 86, 90, 100, 120</span></th>
-                <td data-label="Status"><span class="badge badge-works">Works</span></td>
-                <td data-label="Engine">CUDA engine<span class="compat-sub">torch 2.13.0+cu130</span></td>
-                <td data-label="What you need">NVIDIA driver 580 or newer.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>NVIDIA Pascal, Maxwell, Volta</strong><span class="compat-sub">GTX 9xx, GTX 10xx, Titan V; no sm_50/60/70 in cu130</span></th>
-                <td data-label="Status"><span class="badge badge-cpu">CPU only</span></td>
-                <td data-label="Engine">CPU<span class="compat-sub">CUDA 13 dropped them</span></td>
-                <td data-label="What you need">No sm_50/60/70 in cu130 wheels.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>AMD RX 7000 / 9000, Radeon PRO W7000, W6800</strong><span class="compat-sub">gfx1030, gfx1100, gfx1101, gfx1102, gfx1200, gfx1201</span></th>
-                <td data-label="Status"><span class="badge badge-works">Works</span></td>
-                <td data-label="Engine">ROCm engine<span class="compat-sub">torch 2.13.0+rocm7.2</span></td>
-                <td data-label="What you need">Ubuntu 24.04.3 / 22.04.5 class distro, amdgpu driver, user in video and render groups.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>AMD Ryzen AI Max / AI 9</strong><span class="compat-sub">gfx1150, gfx1151</span></th>
-                <td data-label="Status"><span class="badge badge-works">Works</span></td>
-                <td data-label="Engine">ROCm engine<span class="compat-sub">torch 2.13.0+rocm7.2</span></td>
-                <td data-label="What you need">Kernel 6.17.0-19 (Ubuntu HWE) or 6.18.4+, amdgpu driver, video and render groups.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>AMD RX 6600-6800 (RDNA2)</strong><span class="compat-sub">gfx1031, gfx1032, gfx1034</span></th>
-                <td data-label="Status"><span class="badge badge-workaround">Needs setup</span></td>
-                <td data-label="Engine">ROCm engine with override</td>
-                <td data-label="What you need">HSA_OVERRIDE_GFX_VERSION=10.3.0 (common; not confirmed on ROCm 7.2). <a href="#fix-rdna2">See the fix</a></td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>AMD Radeon 680M / 610M integrated graphics</strong><span class="compat-sub">gfx1035, gfx1036</span></th>
-                <td data-label="Status"><span class="badge badge-experimental">Experimental</span></td>
-                <td data-label="Engine">ROCm engine with 10.3.0 override</td>
-                <td data-label="What you need">Hang risk because display shares the GPU, plus APU memory settings. <a href="#fix-apu">See the fix</a></td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>AMD Radeon 780M / 760M integrated graphics</strong><span class="compat-sub">gfx1103; native target in torch 2.13</span></th>
-                <td data-label="Status"><span class="badge badge-experimental">Experimental</span></td>
-                <td data-label="Engine">ROCm engine</td>
-                <td data-label="What you need">GPU hangs and MES errors reported; kernel flags such as amdgpu.cwsr_enable=0 as last resort. <a href="#fix-apu">See the fix</a></td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>AMD RX 5000 (RDNA1)</strong><span class="compat-sub">gfx1010, gfx1012</span></th>
-                <td data-label="Status"><span class="badge badge-cpu">CPU only</span></td>
-                <td data-label="Engine">CPU</td>
-                <td data-label="What you need">No reliable kernels; overrides failed since ROCm 6.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>AMD Vega 56 / 64, Radeon VII, Vega APUs</strong><span class="compat-sub">Ryzen 2000G-5000G; gfx900, gfx902, gfx906, gfx90c</span></th>
-                <td data-label="Status"><span class="badge badge-cpu">CPU only</span></td>
-                <td data-label="Engine">CPU</td>
-                <td data-label="What you need">No rocBLAS/hipBLASLt for gfx900/906 in wheel; APU override gave 0% correct results in a user report.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>Intel Arc and Gen12 integrated graphics</strong></th>
-                <td data-label="Status"><span class="badge badge-works">Works</span></td>
-                <td data-label="Engine">OpenVINO (CPU download)</td>
-                <td data-label="What you need">Requires intel-opencl-icd.</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>Intel Gen9-11 integrated graphics</strong><span class="compat-sub">Skylake to Ice Lake</span></th>
-                <td data-label="Status"><span class="badge badge-workaround">Needs setup</span></td>
-                <td data-label="Engine">OpenVINO (CPU download)</td>
-                <td data-label="What you need">Needs intel-opencl-icd-legacy1 and intel-level-zero-gpu-legacy1 from intel/compute-runtime releases. <a href="#fix-intel">See the fix</a></td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>Intel Gen7 / 7.5 or older</strong><span class="compat-sub">Ivy Bridge, Haswell</span></th>
-                <td data-label="Status"><span class="badge badge-cpu">CPU only</span></td>
-                <td data-label="Engine">CPU</td>
-                <td data-label="What you need">Not supported by OpenVINO.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <section id="cards" class="pd-section">
+        <h2>Graphics cards</h2>
+        <ul class="sr-legend" aria-label="Status key">
+          <li><strong>Engine available</strong> LocalSR has an engine for this card and offers it.</li>
+          <li><strong>Needs setup</strong> A driver, a group or a setting first.</li>
+          <li><strong>Experimental</strong> Runs have hung or failed on this hardware.</li>
+          <li><strong>Processor only</strong> No engine for this card; LocalSR uses the processor.</li>
+        </ul>
+        <p class="k-meta">An engine being available does not mean every model and size runs on every card of a family. Recorded runs: Intel UHD 620 on DirectML, a Radeon RX 9060 XT on ROCm 7.2, and an Intel Arc (Arrow Lake) on OpenVINO.</p>
+        <h3 class="k-h3" id="macos">macOS</h3>
+<div class="k-table-wrap" tabindex="0" role="region" aria-label="macOS graphics"><table class="k-table sr-cards"><thead><tr><th scope="col">Graphics</th><th scope="col">Status</th><th scope="col">Engine</th><th scope="col">What you need</th></tr></thead><tbody>
+<tr><th scope="row">Apple Silicon (M1 or newer)<small>Neural Engine and Apple GPU</small></th><td><span class="k-tag k-tag-solid">Engine available</span></td><td>Core ML, MPS</td><td>Nothing extra.</td></tr>
+<tr><th scope="row">Intel Mac</th><td><span class="k-tag">Not supported</span></td><td>None</td><td>Intel Macs are not supported.</td></tr>
+</tbody></table></div>
+        <h3 class="k-h3" id="windows">Windows</h3>
+<div class="k-table-wrap" tabindex="0" role="region" aria-label="Windows graphics"><table class="k-table sr-cards"><thead><tr><th scope="col">Graphics</th><th scope="col">Status</th><th scope="col">Engine</th><th scope="col">What you need</th></tr></thead><tbody>
+<tr><th scope="row">NVIDIA RTX 20 series or newer<small>RTX 50 cards included</small></th><td><span class="k-tag k-tag-solid">Engine available</span></td><td>CUDA engine<small>torch 2.13.0+cu130</small></td><td>NVIDIA driver 580 or newer.</td></tr>
+<tr><th scope="row">NVIDIA GTX 10 series and older<small>Pascal, Maxwell, Volta</small></th><td><span class="k-tag k-tag-solid">Engine available</span></td><td>DirectML engine<small>CUDA 13 does not cover these cards</small></td><td>Take the DirectML engine under <strong>Settings → Performance → Engine</strong>.</td></tr>
+<tr><th scope="row">Any DirectX 12 graphics<small>NVIDIA, AMD, Intel</small></th><td><span class="k-tag k-tag-solid">Engine available</span></td><td>DirectML engine<small>ONNX Runtime DirectML 1.24.4</small></td><td>A DirectX 12 driver. LocalSR compares each model with the CPU before it uses the graphics (50 dB or better).</td></tr>
+<tr><th scope="row">Intel Haswell (4th generation)<small>Integrated graphics</small></th><td><span class="k-tag">Needs setup</span></td><td>DirectML engine</td><td>Driver 15.40.42.5063 or older; some drivers from 15.40.44.5107 disable DirectX 12. <a href="#fix-haswell">The fix</a></td></tr>
+<tr><th scope="row">Intel HD 4000 (Ivy Bridge) and older</th><td><span class="k-tag">Processor only</span></td><td>CPU</td><td>No DirectX 12 support.</td></tr>
+</tbody></table></div>
+        <h3 class="k-h3" id="linux">Linux</h3>
+<div class="k-table-wrap" tabindex="0" role="region" aria-label="Linux graphics"><table class="k-table sr-cards"><thead><tr><th scope="col">Graphics</th><th scope="col">Status</th><th scope="col">Engine</th><th scope="col">What you need</th></tr></thead><tbody>
+<tr><th scope="row">NVIDIA RTX 20 series or newer<small>RTX 50 cards included</small></th><td><span class="k-tag k-tag-solid">Engine available</span></td><td>CUDA engine<small>torch 2.13.0+cu130</small></td><td>NVIDIA driver 580 or newer.</td></tr>
+<tr><th scope="row">NVIDIA GTX 10 series and older<small>Pascal, Maxwell, Volta</small></th><td><span class="k-tag">Processor only</span></td><td>CPU</td><td>CUDA 13 does not cover these cards.</td></tr>
+<tr><th scope="row">AMD RX 7000 and 9000, Radeon PRO W7000, W6800<small>gfx1030, gfx1100, gfx1101, gfx1102, gfx1200, gfx1201</small></th><td><span class="k-tag k-tag-solid">Engine available</span></td><td>ROCm engine<small>torch 2.13.0+rocm7.2</small></td><td>An <code>amdgpu</code> driver, and your user in the <code>video</code> and <code>render</code> groups. <a href="#fix-groups">The fix</a></td></tr>
+<tr><th scope="row">AMD Ryzen AI Max and AI 9<small>gfx1150, gfx1151</small></th><td><span class="k-tag k-tag-solid">Engine available</span></td><td>ROCm engine</td><td>Kernel 6.17.0-19 (Ubuntu HWE) or 6.18.4 and newer, plus the same driver and groups.</td></tr>
+<tr><th scope="row">AMD RX 6600 to 6800 (RDNA2)<small>gfx1031, gfx1032, gfx1034</small></th><td><span class="k-tag">Needs setup</span></td><td>ROCm engine with an override</td><td><code>HSA_OVERRIDE_GFX_VERSION=10.3.0</code>, a common workaround that is not confirmed on ROCm 7.2. <a href="#fix-rdna2">The fix</a></td></tr>
+<tr><th scope="row">AMD Radeon 680M and 610M integrated<small>gfx1035, gfx1036</small></th><td><span class="k-tag">Experimental</span></td><td>ROCm engine with the 10.3.0 override</td><td>The display shares the GPU, so a run can hang the desktop. <a href="#fix-apu">The fix</a></td></tr>
+<tr><th scope="row">AMD Radeon 780M and 760M integrated<small>gfx1103</small></th><td><span class="k-tag">Experimental</span></td><td>ROCm engine</td><td>GPU hangs and MES errors are reported. <a href="#fix-apu">The fix</a></td></tr>
+<tr><th scope="row">AMD RX 5000 (RDNA1)<small>gfx1010, gfx1012</small></th><td><span class="k-tag">Processor only</span></td><td>CPU</td><td>No reliable kernels; overrides have failed since ROCm 6.</td></tr>
+<tr><th scope="row">AMD Vega 56 and 64, Radeon VII, Vega APUs<small>gfx900, gfx902, gfx906, gfx90c</small></th><td><span class="k-tag">Processor only</span></td><td>CPU</td><td>No rocBLAS or hipBLASLt for gfx900 and gfx906 in the PyTorch wheel.</td></tr>
+<tr><th scope="row">Intel Arc and Gen12 integrated</th><td><span class="k-tag k-tag-solid">Engine available</span></td><td>OpenVINO (in the standard download)</td><td>Intel’s compute driver (<code>intel-opencl-icd</code>); without it the device does not appear.</td></tr>
+<tr><th scope="row">Intel Gen9 to Gen11 integrated<small>Skylake to Ice Lake</small></th><td><span class="k-tag">Needs setup</span></td><td>OpenVINO</td><td><code>intel-opencl-icd-legacy1</code> and <code>intel-level-zero-gpu-legacy1</code>. <a href="#fix-intel">The fix</a></td></tr>
+<tr><th scope="row">Intel Gen7 and older<small>Ivy Bridge, Haswell</small></th><td><span class="k-tag">Processor only</span></td><td>CPU</td><td>OpenVINO does not support them.</td></tr>
+</tbody></table></div>
+        <div class="k-note"><p class="k-label">Intel XPU</p><p>Intel XPU packages are withheld: Intel’s oneAPI runtime licence asks the distributor to indemnify Intel. On Linux the Intel route is OpenVINO.</p></div>
       </section>
 
-      <section id="workarounds">
+      <section id="known" class="pd-section">
+        <h2>Known cases</h2>
+        <dl class="k-ledger">
+          <div id="mac-crash"><dt>Mac: “The inference engine ended unexpectedly” on macOS 14 or 15</dt><dd>Fixed in 0.6.1<small>0.6.0 contained a part of MLX that only macOS 26 can load, so the engine stopped at start on older macOS (#183). Update to 0.6.1 or newer; 0.6.3 is the current version.</small></dd></div>
+          <div><dt>Stuck on the processor although you have a GPU</dt><dd>Fixed in 0.6.1<small>If LocalSR has run on the processor since 0.6.0, choose the GPU again under Settings.</small></dd></div>
+          <div><dt>Linux: adding a video froze the app (Arch, CachyOS, Fedora)</dt><dd>Fixed in 0.6.1<small>The AppImage had no GStreamer plugins of its own (#185). It now brings its own royalty-free plugins.</small></dd></div>
+          <div><dt>Edit on AMD laptops: “cannot uniquely identify the selected GPU”</dt><dd>Fixed in 0.6.1<small>PyTorch and the driver named the GPU differently, for example “AMD Radeon Graphics” and “AMD Radeon 780M” (#131). LocalSR now uses the only GPU of that make.</small></dd></div>
+          <div><dt>Edit was slow on NVIDIA and other GPUs</dt><dd>Faster since 0.6.2<small>Edit started with 2 processor threads; a user measured about twice the speed on a CUDA PC after the change (#194).</small></dd></div>
+          <div><dt>Windows: every edit failed after 10 seconds</dt><dd>Fixed in 0.5.2<small>The editing program and an external FFmpeg inherited the connection between the app and its engine, which Windows blocks (#160).</small></dd></div>
+          <div><dt>Mac: first job with a model is slow</dt><dd>Expected once<small>The model is converted and compiled the first time, then cached.</small></dd></div>
+        </dl>
+      </section>
+
+<section id="workarounds" class="pd-section">
         <h2>Setup and fixes</h2>
-        <div class="workaround-list">
-          <h3>Linux</h3>
-          <details class="disclosure" id="fix-groups"><summary>AMD on Linux: join video and render groups</summary><div class="disclosure-body">
-            <p><strong>For:</strong> Everyone running the Linux ROCm engine on an AMD GPU. Log out and back in after running this.</p>
-            <div class="code-block">
-              <div class="code-head"><span>Terminal</span><button type="button" class="copy-btn" data-copy-target="cmd-groups">Copy</button></div>
-              <pre><code id="cmd-groups">sudo usermod -a -G video,render $USER</code></pre>
-            </div>
-            <dl class="fix-facts"><dt>Undo</dt><dd>Run <code>sudo gpasswd -d $USER render</code> and <code>sudo gpasswd -d $USER video</code>, then log out and back in.</dd><dt>Risk</dt><dd>Grants your user account direct access to local GPU and video device nodes.</dd></dl>
-          </div></details>
 
-          <details class="disclosure" id="fix-rdna2"><summary>AMD RX 6600 to 6800 on Linux: set the 10.3.0 override</summary><div class="disclosure-body">
-            <p><strong>For:</strong> Linux AMD RX 6600, 6700 and 6800 series GPUs (<code>gfx1031</code>, <code>gfx1032</code>, <code>gfx1034</code>).</p>
-            <div class="code-block">
-              <div class="code-head"><span>Terminal</span><button type="button" class="copy-btn" data-copy-target="cmd-rdna2">Copy</button></div>
-              <pre><code id="cmd-rdna2">HSA_OVERRIDE_GFX_VERSION=10.3.0 ./LocalSR-...-Linux-ROCm-x86_64.AppImage</code></pre>
+        <h3>Linux</h3>
+        <div class="pd-faq">
+          <details id="fix-groups">
+            <summary>AMD on Linux: join video and render groups<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body">
+              <p><strong>For:</strong> Everyone running the Linux ROCm engine on an AMD GPU. Log out and back in after running this.</p>
+              <div class="pd-code">
+                <div class="pd-code-head"><span>Terminal</span><button type="button" class="pd-copy" data-copy-target="cmd-groups">Copy</button></div>
+                <pre><code id="cmd-groups">sudo usermod -a -G video,render $USER</code></pre>
+              </div>
+              <dl class="pd-facts">
+                <div><dt>Undo</dt><dd>Run <code>sudo gpasswd -d $USER render</code> and <code>sudo gpasswd -d $USER video</code>, then log out and back in.</dd></div>
+                <div><dt>Risk</dt><dd>Grants your user account direct access to local GPU and video device nodes.</dd></div>
+              </dl>
             </div>
-            <dl class="fix-facts"><dt>Undo</dt><dd>It is only an environment variable for that launch. Close LocalSR and unset <code>HSA_OVERRIDE_GFX_VERSION</code>, or start the AppImage without it.</dd><dt>Risk</dt><dd>At your own risk: common workaround, not confirmed on ROCm 7.2. LocalSR's GPU check compares each model with the CPU before using the GPU; if results are wrong or the GPU hangs, unset it and use the CPU.</dd></dl>
-          </div></details>
+          </details>
 
-          <details class="disclosure" id="fix-apu"><summary>AMD integrated graphics on Linux: adjust APU memory and kernel flags</summary><div class="disclosure-body">
-            <p><strong>For:</strong> Radeon 680M/610M (<code>gfx1035</code>, <code>gfx1036</code>) and Radeon 780M/760M (<code>gfx1103</code>) integrated GPUs, as a last resort when runs fail or hang.</p>
-            <div class="code-block">
-              <div class="code-head"><span>Terminal</span><button type="button" class="copy-btn" data-copy-target="cmd-apu">Copy</button></div>
-              <pre><code id="cmd-apu">pipx install amd-debug-tools
+          <details id="fix-rdna2">
+            <summary>AMD RX 6600 to 6800 on Linux: set the 10.3.0 override<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body">
+              <p><strong>For:</strong> Linux AMD RX 6600, 6700 and 6800 series GPUs (<code>gfx1031</code>, <code>gfx1032</code>, <code>gfx1034</code>).</p>
+              <div class="pd-code">
+                <div class="pd-code-head"><span>Terminal</span><button type="button" class="pd-copy" data-copy-target="cmd-rdna2">Copy</button></div>
+                <pre><code id="cmd-rdna2">HSA_OVERRIDE_GFX_VERSION=10.3.0 ./LocalSR-...-Linux-ROCm-x86_64.AppImage</code></pre>
+              </div>
+              <dl class="pd-facts">
+                <div><dt>Undo</dt><dd>It is only an environment variable for that launch. Close LocalSR and unset <code>HSA_OVERRIDE_GFX_VERSION</code>, or start the AppImage without it.</dd></div>
+                <div><dt>Risk</dt><dd>At your own risk: common workaround, not confirmed on ROCm 7.2. LocalSR's GPU check compares each model with the CPU before using the GPU; if results are wrong or the GPU hangs, unset it and use the CPU.</dd></div>
+              </dl>
+            </div>
+          </details>
+
+          <details id="fix-apu">
+            <summary>AMD integrated graphics on Linux: adjust APU memory and kernel flags<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body">
+              <p><strong>For:</strong> Radeon 680M/610M (<code>gfx1035</code>, <code>gfx1036</code>) and Radeon 780M/760M (<code>gfx1103</code>) integrated GPUs, as a last resort when runs fail or hang.</p>
+              <div class="pd-code">
+                <div class="pd-code-head"><span>Terminal</span><button type="button" class="pd-copy" data-copy-target="cmd-apu">Copy</button></div>
+                <pre><code id="cmd-apu">pipx install amd-debug-tools
 amd-ttm --set &lt;GB&gt;</code></pre>
+              </div>
+              <p>Reboot after <code>amd-ttm --set &lt;GB&gt;</code>. Only as a last resort on <code>gfx1103</code>, add kernel parameter <code>amdgpu.cwsr_enable=0</code>.</p>
+              <dl class="pd-facts">
+                <div><dt>Undo</dt><dd>Run <code>amd-ttm --clear</code> and reboot. Remove <code>amdgpu.cwsr_enable=0</code> from your bootloader config and reboot.</dd></div>
+                <div><dt>Risk</dt><dd>At your own risk: display shares the GPU so runs can hang the desktop, and AMD does not test <code>amdgpu.cwsr_enable=0</code>.</dd></div>
+              </dl>
             </div>
-            <p>Reboot after <code>amd-ttm --set &lt;GB&gt;</code>. Only as a last resort on <code>gfx1103</code>, add kernel parameter <code>amdgpu.cwsr_enable=0</code>.</p>
-            <dl class="fix-facts"><dt>Undo</dt><dd>Run <code>amd-ttm --clear</code> and reboot. Remove <code>amdgpu.cwsr_enable=0</code> from your bootloader config and reboot.</dd><dt>Risk</dt><dd>At your own risk: display shares the GPU so runs can hang the desktop, and AMD does not test <code>amdgpu.cwsr_enable=0</code>.</dd></dl>
-          </div></details>
+          </details>
 
-          <details class="disclosure" id="fix-intel"><summary>Intel Gen9-11 on Linux: install legacy1 compute-runtime</summary><div class="disclosure-body">
-            <p><strong>For:</strong> Linux Intel Gen9 to Gen11 integrated graphics (Skylake to Ice Lake). After installing <code>intel-opencl-icd-legacy1</code> and <code>intel-level-zero-gpu-legacy1</code> from <a href="https://github.com/intel/compute-runtime/releases">intel/compute-runtime releases</a>, the GPU shows as <code>(OpenVINO)</code>.</p>
-            <div class="code-block">
-              <div class="code-head"><span>Terminal</span><button type="button" class="copy-btn" data-copy-target="cmd-intel">Copy</button></div>
-              <pre><code id="cmd-intel">sudo apt install ./intel-opencl-icd-legacy1_*.deb ./intel-level-zero-gpu-legacy1_*.deb</code></pre>
+          <details id="fix-intel">
+            <summary>Intel Gen9-11 on Linux: install legacy1 compute-runtime<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body">
+              <p><strong>For:</strong> Linux Intel Gen9 to Gen11 integrated graphics (Skylake to Ice Lake). After installing <code>intel-opencl-icd-legacy1</code> and <code>intel-level-zero-gpu-legacy1</code> from <a href="https://github.com/intel/compute-runtime/releases">intel/compute-runtime releases</a>, the GPU shows as <code>(OpenVINO)</code>.</p>
+              <div class="pd-code">
+                <div class="pd-code-head"><span>Terminal</span><button type="button" class="pd-copy" data-copy-target="cmd-intel">Copy</button></div>
+                <pre><code id="cmd-intel">sudo apt install ./intel-opencl-icd-legacy1_*.deb ./intel-level-zero-gpu-legacy1_*.deb</code></pre>
+              </div>
+              <dl class="pd-facts">
+                <div><dt>Undo</dt><dd>Remove both packages with your package manager (for example <code>sudo apt remove intel-opencl-icd-legacy1 intel-level-zero-gpu-legacy1</code>).</dd></div>
+                <div><dt>Risk</dt><dd>Replaces or pins the system OpenCL and Level Zero packages with the legacy1 release.</dd></div>
+              </dl>
             </div>
-            <dl class="fix-facts"><dt>Undo</dt><dd>Remove both packages with your package manager (for example <code>sudo apt remove intel-opencl-icd-legacy1 intel-level-zero-gpu-legacy1</code>).</dd><dt>Risk</dt><dd>Replaces or pins the system OpenCL and Level Zero packages with the legacy1 release.</dd></dl>
-          </div></details>
-
-          <h3>Windows</h3>
-          <details class="disclosure" id="fix-haswell"><summary>Intel Haswell on Windows: use an older driver</summary><div class="disclosure-body"><p><strong>For:</strong> Intel Haswell (4th gen) integrated graphics. Driver 15.40.42.5063 or older is needed; some drivers from 15.40.44.5107 disable DX12.</p><dl class="fix-facts"><dt>Undo</dt><dd>Restore your previous driver.</dd><dt>Risk</dt><dd>Some newer drivers disable DX12.</dd></dl></div></details>
-          <details class="disclosure" id="fix-win-dml"><summary>GTX 9xx, GTX 10xx and Titan V on Windows: use the DirectML engine</summary><div class="disclosure-body">
-            <p><strong>For:</strong> Windows systems with NVIDIA Pascal, Maxwell or Volta cards (dropped by CUDA 13). Use the <a href="../download/#windows">DirectML edition</a> instead of CUDA, or switch engine in the app from the next release.</p>
-            <p>In the app, choose <strong>Advanced settings &gt; Hardware &gt; Engine → DirectML</strong>.</p>
-            <dl class="fix-facts"><dt>Undo</dt><dd>Switch Engine back to CPU, or uninstall the DirectML edition.</dd><dt>Risk</dt><dd>LocalSR checks each model against the CPU first and falls back to CPU if DirectML results differ.</dd></dl>
-          </div></details>
+          </details>
         </div>
 
-        <div class="document-callout">
+        <h3>Windows</h3>
+        <div class="pd-faq">
+          <details id="fix-haswell">
+            <summary>Intel Haswell on Windows: use an older driver<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body">
+              <p><strong>For:</strong> Intel Haswell (4th gen) integrated graphics. Driver <span class="pd-mono">15.40.42.5063</span> or older is needed; some drivers from <span class="pd-mono">15.40.44.5107</span> disable DX12.</p>
+              <dl class="pd-facts">
+                <div><dt>Undo</dt><dd>Restore your previous driver.</dd></div>
+                <div><dt>Risk</dt><dd>Some newer drivers disable DX12.</dd></div>
+              </dl>
+            </div>
+          </details>
+
+          <details id="fix-win-dml">
+            <summary>GTX 9xx, GTX 10xx and Titan V on Windows: use the DirectML engine<span class="pd-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="pd-faq-body">
+              <p><strong>For:</strong> Windows systems with NVIDIA Pascal, Maxwell or Volta cards (dropped by CUDA 13). Use the <a href="../download/#windows">DirectML edition</a> instead of CUDA, or switch engine in the app.</p>
+              <p>In the app, choose <strong>Advanced → Engine → DirectML</strong>.</p>
+              <dl class="pd-facts">
+                <div><dt>Undo</dt><dd>Switch Engine back to CPU, or uninstall the DirectML edition.</dd></div>
+                <div><dt>Risk</dt><dd>LocalSR checks each model against the CPU first and falls back to CPU if DirectML results differ.</dd></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+
+        <div class="pd-callout">
           <p><strong>Not worth trying (use CPU instead):</strong> Intel HD 4000 and older, AMD RX 5000 (RDNA1), AMD Vega 56 / 64 / Radeon VII / Vega APUs, and any ROCm override on Windows.</p>
         </div>
       </section>
 
-      <section id="agent-prompt">
+      
+      <section id="agent-prompt" class="pd-section">
         <h2>Prompt for a coding agent (Linux, AMD)</h2>
-        <p>On Linux with an AMD GPU, you can paste this self-contained prompt into your coding agent to diagnose your card and set up a safe launcher script when applicable.</p>
-        <div class="prompt-actions"><button type="button" class="copy-btn" data-copy-target="agent-prompt-code">Copy prompt</button><a href="agent-prompt.txt">agent-prompt.txt</a></div>
-        <details class="disclosure">
-          <summary>Prompt for your coding agent</summary>
-          <div class="disclosure-body">
-            <div class="code-block">
-              <div class="code-head"><span>agent-prompt.txt</span></div>
-              <pre><code id="agent-prompt-code">Goal: Check an AMD GPU on Linux for LocalSR's ROCm engine. If there is no AMD GPU: for NVIDIA, recommend the CUDA engine for Turing or newer with driver 580+; older NVIDIA uses CPU on Linux. For Intel, recommend the OpenVINO route (see the LocalSR compatibility page). Stop without changes and report.
-
-Run these read-only diagnosis commands first (do not change anything yet):
-1. lspci -nn | grep -iE 'vga|3d|display'
-2. If rocminfo is installed: rocminfo | grep -i gfx
-3. groups
-4. uname -r
-5. Find the LocalSR AppImage path (check common locations such as ~/Downloads, ~/Applications, or ~/.local/bin, or ask me if it is not found).
-
-Match the detected GPU / gfx ID against this lookup table:
-- gfx1030, gfx1100, gfx1101, gfx1102, gfx1200, gfx1201 (RX 7000/9000, Radeon PRO W7000, W6800): Supported natively on ROCm. No HSA_OVERRIDE_GFX_VERSION override is needed. Check that amdgpu is in use and the user is in the video and render groups.
-- gfx1150, gfx1151: Supported natively on ROCm, no override needed, but requires Linux kernel 6.17.0-19 (Ubuntu HWE) or 6.18.4 or newer, plus amdgpu and video + render groups.
-- gfx1031, gfx1032, gfx1034 (RX 6600-6800, RDNA2): Works with workaround (common, not confirmed on ROCm 7.2). Run the ROCm AppImage with HSA_OVERRIDE_GFX_VERSION=10.3.0. Note: at the user's own risk; LocalSR's GPU check compares each model against the CPU before using the GPU.
-- gfx1035, gfx1036 (Radeon 680M / 610M iGPU): Experimental. Uses HSA_OVERRIDE_GFX_VERSION=10.3.0, with hang risk because the display shares the GPU, and may need APU memory settings (amd-debug-tools / amd-ttm). Do not change system settings or install tools without asking first and explaining the hang risk.
-- gfx1103 (Radeon 780M / 760M iGPU): Experimental (native target in torch 2.13, no override needed). GPU hangs and MES errors have been reported; kernel flags such as amdgpu.cwsr_enable=0 are a last resort only (AMD does not test them). Do not edit bootloader or kernel flags unless explicitly asked after reading the risk.
-- gfx900, gfx902, gfx906, gfx90c (Vega 56/64, Radeon VII, Vega APUs), gfx1010, gfx1012 (RX 5000, RDNA1), or any other unlisted AMD GPU: CPU only. Do not apply overrides; report that LocalSR should run on CPU.
-
-Hard rules:
-- If the user is missing video or render group membership, show exactly `sudo usermod -a -G video,render $USER` and say to log out and back in. Never run this command. You may still create the permitted launcher.
-- Never run sudo or change system settings without asking me first and showing the exact command (including installing packages or setting amd-ttm).
-- Never install packages from outside the Linux distribution repositories or official AMD/Intel sources.
-- Never edit bootloader or kernel flags unless I explicitly ask you to after reading the risk.
-- Never disable security features.
-- Never download a different LocalSR build.
-- Stop immediately and report if you see any GPU hang, kernel error, or MES error.
-
-Only change allowed without asking first:
-- If the GPU is a documented override case (gfx1031, gfx1032, gfx1034) and you found the LocalSR ROCm AppImage, you may create a small launcher script in my home directory (for example ~/.local/bin/localsr-amd) that exports HSA_OVERRIDE_GFX_VERSION=10.3.0 and execs that AppImage, make it executable, and print the exact command to delete it.
-
-Finish with this exact report format:
-Detected GPU + gfx ID: &lt;value&gt;
-Matched rule: &lt;row from the table above&gt;
-What was changed: &lt;file/action or "nothing"&gt;
-How to undo: &lt;exact command or "nothing to undo"&gt;
-Next step: &lt;e.g. "Start LocalSR with ~/.local/bin/localsr-amd and check Advanced settings &gt; Hardware" or "Use the CPU build/engine"&gt;
-</code></pre>
-            </div>
-          </div>
-        </details>
+        <p>On Linux with an AMD GPU, you can give this self-contained prompt to your coding agent. It runs read-only checks, matches your card against the table above and, only for the RX 6600 to 6800 override case, may write a small launcher script.</p>
+        <div class="pd-actions"><a class="pd-btn pd-btn-primary" href="agent-prompt.txt">Open agent-prompt.txt</a></div>
       </section>
 
-      <section><h2>Card not listed or still stuck?</h2><p>Visit <a href="../support/">Support</a> for help and bug reports.</p></section>
+      <section class="pd-section">
+        <h2>Card not listed or still stuck?</h2>
+        <p>The <a href="../help/#support">Help page</a> says where to report a problem and what to include.</p>
+      </section>
+
+      <nav class="pd-next" aria-label="Next pages">
+        <span class="pd-next-label">Next</span>
+        <div class="pd-next-grid">
+          <a class="pd-next-card" href="../download/">
+            <span class="pd-next-title">Download <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Installers for macOS, Windows and Linux, plus offline GPU editions.</span>
+          </a>
+          <a class="pd-next-card" href="../guide/">
+            <span class="pd-next-title">User guide <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Output settings, hardware selection and troubleshooting.</span>
+          </a>
+          <a class="pd-next-card" href="../help/">
+            <span class="pd-next-title">Help <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">How to report a problem and known beta limits.</span>
+          </a>
+        </div>
+      </nav>
     </div>
   </div>
+  <script>(function(){var d=document.querySelector('.pd-toc');if(!d||!window.matchMedia)return;var s=d.querySelector('summary'),m=matchMedia('(max-width:900px)');function sync(){d.open=!m.matches;if(s)s.tabIndex=m.matches?0:-1;}sync();m.addEventListener('change',sync);})();</script>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand"><a class="logo" href="../" aria-label="LocalSR home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ece9df" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="#e0603f"/></svg><span>LocalSR</span></a><p>Image and video restoration, on your computer. Free and open source for macOS, Windows and Linux.</p><p>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a>.</p></div>
-    <nav aria-label="Get LocalSR"><p class="footer-head">Get LocalSR</p><a href="../download/">Download</a><a href="../phone/">Mobile app</a><a href="../demo/">Try it in your browser</a><a href="../release-notes/">Release notes</a><a href="../SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a><a href="../compare/">LocalSR vs Upscayl</a></nav>
-    <nav aria-label="Docs"><p class="footer-head">Docs</p><a href="../help/">Help</a><a href="../guide/">User guide</a><a href="../models/">Models</a><a href="../models/which/">Which model for which photo</a><a href="../compatibility/">Compatibility</a><a href="../help/#custom-model">Add your own model</a></nav>
-    <nav aria-label="About"><p class="footer-head">About</p><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../press/">Press</a><a href="../about-the-image/">About the examples</a></nav>
+<!-- chrome:footer:start -->
+<footer class="pf">
+  <div class="wrap">
+    <div class="pf-grid">
+      <div class="pf-brand"><span class="ph-brand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg><span>LocalSR</span></span><p>Free AI image and video upscaler, on your computer.</p></div>
+      <nav class="pf-col" aria-label="Product"><span class="pf-h">Product</span><a href="../">Overview</a><a href="../download/">Download</a><a href="../phone/">Mobile app</a><a href="../demo/">Try it in your browser</a><a href="../compatibility/" aria-current="page">System requirements</a><a href="../release-notes/">Release notes</a></nav><nav class="pf-col" aria-label="Docs"><span class="pf-h">Docs</span><a href="../guide/">User guide</a><a href="../guide/edit/">Edit with a prompt</a><a href="../guide/video/">Video</a><a href="../models/">Models</a><a href="../models/which/">Choose a model</a><a href="../models/localsr/">LocalSR’s own models</a><a href="../help/#custom-model">Add your own model</a><a href="../about-the-image/">About the examples</a></nav><nav class="pf-col" aria-label="Help"><span class="pf-h">Help</span><a href="../help/#troubleshooting">Troubleshooting</a><a href="../help/#support">Report a problem</a><a href="../download/#verify">Verify a download</a><a href="../compare/">LocalSR vs Upscayl</a></nav><nav class="pf-col" aria-label="Project"><span class="pf-h">Project</span><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms and licence</a><a href="../press/">Press</a></nav>
+    </div>
+    <div class="pf-bottom"><span>LocalSR · MIT licence</span><span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span></div>
   </div>
 </footer>
+<!-- chrome:footer:end -->
 <script src="../site.js" defer></script>
 <script src="../count.js" defer></script>
 </body>

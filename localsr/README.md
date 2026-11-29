@@ -31,6 +31,60 @@ holds the evidence policy; its paper look was replaced in November 2026.
   and Newsreader belong to the earlier design and are no longer used.
 - `tools/`: release synchronizer and reproducible image preparation.
 
+## The redesigned home page (branch `redesign/pro-070`)
+
+`index.html` uses `pro.css` and `pro.js` and its own images in `assets/pro/` (sources and checksums in
+`assets/pro/provenance.json`). Every other page still uses `styles.css` and `site.js`. `showcase.js`
+is no longer loaded by the home page; it and its test stay until the old design is removed.
+
+A block for something that is planned, unfinished or lacks its proof is marked
+`data-feature="…" data-state="held" data-hold="<reason>" hidden`. A held block contains no picture.
+On localhost, `?preview=held` shows held blocks with their reason as a label. To ship one, set
+`data-state="shipped"`, remove `hidden` and `data-hold`, add the real result and its provenance entry.
+
+Before publishing, `python3 localsr/tools/validate_site.py --publish` must pass. It refuses held
+blocks, fonts loaded from Google, placeholder links and the preview ribbon.
+
+## Shipping the 0.7.0 pages
+
+The site for LocalSR 0.7.0 is the branch `redesign/pro-070`. Until 0.7.0 is released it shows
+v0.6.3-beta, and everything that exists only in 0.7.0 sits in held blocks. On release day, on that
+branch (the whole sequence was run once on a copy on 28.11.2026, and every check passed):
+
+1. Update `release.json` and `updates/beta.json` as described under "Updating the app release" and
+   "Publishing an app update", then run `python3 localsr/tools/sync_release.py`.
+2. Show the 0.7.0 blocks (macOS `sed`):
+
+   ```sh
+   grep -rl 'data-state="held"' localsr --include='*.html' | xargs sed -i '' -E \
+     's/ data-state="held" data-hold="(In 0\.7\.0[^"]*|Held until 0\.7\.0 is released)" hidden/ data-state="shipped"/g'
+   ```
+
+3. Models page: remove `"held": true` from the Background group in `localsr/models/notes.json`,
+   export the catalogue from the released tag with
+   `python3 localsr/tools/export_models.py <LocalSR checkout at the tag>`, then run
+   `python3 localsr/tools/build_models.py`.
+4. Press page: its 0.7.0 block lists the three window pictures as links, because a held block may not
+   contain a picture. Show them as pictures and take the two older window pictures out.
+5. The window pictures on the home page (`assets/pro/app-070-dark*.webp`) were made from the
+   candidate's interface code with a stand-in for the engine, as `assets/pro/provenance.json` says.
+   Replace them with captures of the released app when there is one, and update their entries.
+6. Run `python3 localsr/tools/build_sitemap.py`, so `sitemap.xml` carries the release day's dates.
+7. All five must pass: `python3 localsr/tools/validate_site.py --publish`,
+   `python3 localsr/tools/sync_release.py --check`, `python3 localsr/tools/build_models.py --check`,
+   `python3 localsr/tools/build_sitemap.py --check` and `node --test localsr/tests/pro.test.cjs`.
+8. Merge the branch into `main` and push. That publishes the site, so it needs the owner's go.
+
+## Search engines
+
+Every page has a canonical link to its own address on `https://localsr.com/`; redirect stubs
+(`support/`, `whats-new/`, `models/guide/`) point theirs at the page that replaced them. A new page
+needs a title that says what it does in the words people search with (for example "AI upscaler",
+"upscale video", "restore old photos"), a description and a canonical link. Then run
+`python3 localsr/tools/build_sitemap.py`: it writes `sitemap.xml` from those canonical links and
+leaves out stubs and `noindex` pages. Google Search Console (domain property `localsr.com`) and Bing
+Webmaster Tools show the searches that lead to the site.
+
 ## Updating the app release
 
 Update `release.json` with verified release asset names, sizes, checksums, platform
@@ -73,6 +127,26 @@ The optional `--source` argument reuses a local copy of the source photograph; `
 uses Apple Silicon. Results can differ slightly across numerical backends. The committed
 provenance records the device and precision used for the published example. The lossless
 comparison assets are actual inference output, not the high-resolution source or CSS filters.
+
+## Speed test
+
+`node localsr/tools/speed_test.mjs <base URL> [--runs 3] [--out DIR] [--pages home,download]` runs Lighthouse
+(performance only, mobile and desktop) on home, download, models, phone, guide and compare and prints
+score, FCP, LCP, TBT, CLS and total transfer size per page and mode. Reports go to `--out`
+(default: the system temp folder), never into the repository. With `--runs` above 1 the table shows
+the median. Needs Node, Google Chrome (set `CHROME_PATH` if it is not in /Applications) and network
+access for `npx lighthouse`.
+
+Measure through a server that compresses, as GitHub Pages does: `npx -y serve -l 8715 <worktree root>`, then
+`node localsr/tools/speed_test.mjs http://127.0.0.1:8715`. `python3 -m http.server` sends everything
+uncompressed, so its transfer sizes and times are worse than the real site's. Scores move by a few
+points between runs; compare tables made with the same server, run count and machine load.
+
+Smaller copies of the large pictures (the home wall, the app window, the Models bridge, the phone
+pictures) live in `r/` folders next to each original and are offered through `srcset`.
+`python3 localsr/tools/make_variants.py` makes them from the spec table at the top of the script,
+adds `srcset`/`sizes` and the provenance entries. Run it after replacing or adding such a picture;
+`--check` shows whether anything is out of date.
 
 ## Validation and publication
 

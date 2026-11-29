@@ -1,42 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161616"><meta name="color-scheme" content="dark">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161616"><meta name="color-scheme" content="light dark">
   <title>About the examples · LocalSR</title>
   <meta name="description" content="Where the example photos on the LocalSR website come from, how each input was made and which model and computer produced each result.">
   <link rel="canonical" href="https://localsr.com/about-the-image/">
-  <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../styles.css"><!-- chrome:head:start -->
+<link rel="stylesheet" href="../pro-pages.css"><link rel="stylesheet" href="../pages-docs.css"><script src="../pro-chrome.js" defer></script>
+<!-- chrome:head:end -->
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="logo" href="../" aria-label="LocalSR home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ece9df" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="#e0603f"/></svg><span>LocalSR</span></a>
-    <nav class="nav" aria-label="Main"><a href="../guide/">Guide</a><a href="../demo/">Demo</a><a href="../models/">Models</a><a href="../phone/">Mobile app</a><a href="../compatibility/">Compatibility</a><a href="../help/">Help</a><a href="../compare/">vs Upscayl</a></nav>
-    <div class="header-end">
-      <a class="nav-quiet" href="https://github.com/HerRei/local-upscale">GitHub</a>
-      <a class="btn btn-small" href="../download/">Download</a>
-      <details class="menu"><summary>Menu</summary><nav aria-label="Main, small screens"><a href="../download/">Download</a><a href="../guide/">Guide</a><a href="../demo/">Demo</a><a href="../models/">Models</a><a href="../phone/">Mobile app</a><a href="../compatibility/">Compatibility</a><a href="../help/">Help</a><a href="../compare/">vs Upscayl</a><a href="../release-notes/">Release notes</a><a href="https://github.com/HerRei/local-upscale">GitHub</a></nav></details>
+<!-- chrome:header:start -->
+<header class="ph">
+  <div class="wrap ph-row">
+    <a class="ph-brand" href="../" aria-label="LocalSR home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg><span>LocalSR</span></a>
+    <nav class="ph-nav" aria-label="Main"><a href="../" aria-current="page">Overview</a><a href="../models/">Models</a><a href="../guide/">Docs</a><a href="../help/">Help</a><a href="../phone/">Mobile app</a></nav>
+    <div class="ph-end">
+      <a class="ph-quiet" href="https://github.com/HerRei/local-upscale">GitHub</a>
+      <button type="button" class="ph-theme" data-theme-toggle aria-label="Switch between light and dark" hidden><svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <a class="ph-dl" href="../download/">Download</a>
+      <details class="ph-menu"><summary>Menu</summary><nav aria-label="Main, small screens"><a href="../">Overview</a><a href="../models/">Models</a><a href="../guide/">Docs</a><a href="../help/">Help</a><a href="../phone/">Mobile app</a><a href="../download/">Download</a><a href="../compatibility/">System requirements</a><a href="../release-notes/">Release notes</a><a href="../demo/">Try it in your browser</a><a href="../privacy/">Privacy</a><a href="https://github.com/HerRei/local-upscale">GitHub</a></nav></details>
     </div>
   </div>
 </header>
-<main id="main" class="wrap"><header class="document-hero"><p class="micro">Image and model credits</p><h1>Where the examples<br><em>come from.</em></h1><p>Every comparison on this site is a real run of LocalSR. Here is where each photo came from, how the input was made, and which model and computer produced the result.</p></header>
-    <div class="document-layout"><aside class="document-aside"><nav aria-label="On this page"><a href="#shown">How they are shown</a><a href="#butterfly">Butterfly</a><a href="#cat">Cat</a><a href="#ceiling">Ceiling</a><a href="#calf">Calf</a><a href="#marseille">Balconies</a><a href="#reading">Reading the results</a></nav></aside><div class="document-body">
-      <section id="shown"><h2>How they are shown</h2><p>Each pair is the same part of the input and of the result. The input is enlarged by your browser to the size of the result, the way any image viewer would; the result is shown at its real size. The cut results are saved as WebP at quality 90 (the cat uses the comparison page’s copy), with no sharpening or colour changes. The <a href="../assets/examples/provenance.json">processing record</a> lists every crop, file and checksum.</p></section>
-      <section id="butterfly"><h2>Butterfly</h2><p>A 768 × 1024 phone photo of a Westlicher Scheckenfalter, from my own library. LocalSR upscaled it four times with Best (<strong>RealPLKSR ×4 NomosWebPhoto</strong> by Philip Hofmann, CC&nbsp;BY&nbsp;4.0) to 3072 × 4096.</p><p>It ran in the packaged engine of LocalSR 0.2.1 on a MacBook Pro with an M1 Pro and 16&nbsp;GB, on the Apple GPU, in 9.2 seconds for the whole photo. A second run with all network access denied took 10.0 seconds and wrote a byte-identical file.</p></section>
-      <section id="cat"><h2>Cat</h2><p>A long-haired cat, photographed by <a href="https://unsplash.com/photos/Q_bl5gqPI3c">Ingo W. Dühring</a> (<a href="https://unsplash.com/license">Unsplash License</a>). As on the <a href="../compare/">comparison page</a>, it was reduced to 256 × 192; no blur, noise or compression was added.</p><p>LocalSR upscaled it four times with Best to 1024 × 768. The model ran through PyTorch in fp32, the same way as in the app, on a Linux PC with an AMD Radeon RX&nbsp;9060&nbsp;XT: about 0.1 seconds with the model already loaded. The comparison page keeps its inputs enlarged with hard pixels; for the home page the 256 × 192 input was recovered from that copy by averaging each 4 × 4 block.</p></section>
-      <section id="ceiling"><h2>Ceiling</h2><p>Painted ceiling beams, photographed with a Sony a6600 at ISO 6400 (6000 × 4000), from my own library. LocalSR removed the noise at the same size with <strong>SCUNet Color</strong> (Kai Zhang et al., Apache-2.0).</p><p>It ran in LocalSR 0.2.1 on the same MacBook Pro, in 117.5 seconds for the whole photo. The page shows a 752 × 564 crop at its real size.</p></section>
-      <section id="calf"><h2>Calf</h2><p>A 342 × 342 crop of a phone photo of a calf, from my own library, upscaled four times with Best to 1368 × 1368 in LocalSR 0.2.1 on the same MacBook Pro, in 2.4 seconds.</p></section>
-      <section id="marseille"><h2>Balconies in Marseille</h2><h3>The photograph</h3><p><a href="https://unsplash.com/photos/modern-apartment-building-with-colorful-balconies-against-blue-sky-n4bofMDUS_Y">Unité d’Habitation, Marseille, France</a>, photographed by <a href="https://unsplash.com/@absun">Tim Ziegelbaum</a>. The image is used under the <a href="https://unsplash.com/license">Unsplash License</a>. The photographer is credited for the source image; no endorsement of LocalSR is implied.</p><img class="document-image" src="../assets/marseille-print.webp" width="960" height="480" loading="lazy" alt="The landscape crop of the Marseille photograph, after processing with LocalSR."><h3>From input to output</h3><ol><li>Start with the 2268 × 4032 source photograph. Select a landscape crop from pixel coordinates (0, 1900) to (2268, 3034).</li><li>Resize that crop to <strong>480 × 240 pixels</strong> with Lanczos resampling. Save as PNG. No additional blur, noise, or compression artifacts are added.</li><li>Run the input through LocalSR's actual <strong>Quick Start / SPAN 4x NomosUni</strong> processing pipeline. Use 4× output, FP32 precision, a tile size of 256, and a 16-pixel halo.</li><li>Save the resulting <strong>1920 × 960</strong> image as lossless WebP for the comparison. No further sharpening or color changes are applied.</li></ol><p>The home page shows the middle of it: input pixels 80 to 400 across (320 × 240) and the matching 1280 × 960 pixels of the result.</p><p><a href="../assets/marseille-input.png">View the input</a> · <a href="../assets/marseille-output.webp">View the actual output</a> · <a href="../assets/image-provenance.json">Processing record</a></p><h3>The model</h3><p><a href="https://github.com/Phhofm/models/releases/tag/4xNomosUni_span_multijpg">4xNomosUni SPAN multijpg</a> by <strong>Philip Hofmann</strong>, distributed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. LocalSR checks the downloaded model against its pinned size and SHA-256 digest before use.</p><p>The public processing record includes the model checksum and the application source revision used to make this example. The website repository also contains a reproduction script.</p></section>
-      <section id="reading"><h2>Reading the results</h2><p>These are chosen examples, not a benchmark or a claim about every photograph. A high-resolution source is only ever used to make the small input; it is <strong>never substituted for the result</strong>. Measured results across many photos are on the <a href="../compare/">comparison page</a> and in <a href="../models/which/">which model for which photo</a>.</p><p>Super-resolution predicts plausible structure. Railings, small text, faces and textures can change in ways you may or may not want. Compare the result closely and keep the original.</p><a class="btn" href="../#viewer">Back to the examples</a></section>
-    </div></div>
-  </main>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand"><a class="logo" href="../" aria-label="LocalSR home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ece9df" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="#e0603f"/></svg><span>LocalSR</span></a><p>Image and video restoration, on your computer. Free and open source for macOS, Windows and Linux.</p><p>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a>.</p></div>
-    <nav aria-label="Get LocalSR"><p class="footer-head">Get LocalSR</p><a href="../download/">Download</a><a href="../phone/">Mobile app</a><a href="../demo/">Try it in your browser</a><a href="../release-notes/">Release notes</a><a href="../SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a><a href="../compare/">LocalSR vs Upscayl</a></nav>
-    <nav aria-label="Docs"><p class="footer-head">Docs</p><a href="../help/">Help</a><a href="../guide/">User guide</a><a href="../models/">Models</a><a href="../models/which/">Which model for which photo</a><a href="../compatibility/">Compatibility</a><a href="../help/#custom-model">Add your own model</a></nav>
-    <nav aria-label="About"><p class="footer-head">About</p><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../press/">Press</a><a href="../about-the-image/">About the examples</a></nav>
+<!-- chrome:header:end -->
+<main id="main" class="wrap pd-main">
+  <header class="pd-head">
+    <p class="pd-eyebrow">Image and model credits</p>
+    <h1>About the examples</h1>
+    <p class="pd-lead">Where each photo on this site came from, how the input was prepared, and which model and computer produced the output.</p>
+  </header>
+
+  <div class="pd-layout">
+    <aside class="pd-aside">
+      <details class="pd-toc" open>
+        <summary class="pd-toc-summary">On this page<span class="pd-toc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <nav aria-label="On this page">
+          <a href="#shown">How they are shown</a>
+          <a href="#butterfly">Butterfly</a>
+          <a href="#cat">Cat</a>
+          <a href="#ceiling">Ceiling</a>
+          <a href="#calf">Calf</a>
+          <a href="#marseille">Balconies</a>
+          <a href="#trail-camera">Trail camera</a>
+          <a href="#night-dune">Dune at night</a>
+          <a href="#hero-film">Hero film</a>
+          <a href="#photo-m-wall">Wall of results</a>
+          <a href="#reading">Reading the results</a>
+        </nav>
+      </details>
+    </aside>
+
+    <div class="pd-body">
+      <section id="shown" class="pd-section">
+        <h2>How they are shown</h2>
+        <p>On the home page a picture shows LocalSR’s result. The first time it scrolls into view it changes once from what went in to what came out; pointing at it, or tapping it, shows the input again for as long as you hold. Input and result always show the same part of the photo.</p>
+        <p>The three measured examples in the first row (the cat, the painted ceiling and Casa Batlló) are shown as they came out. Every picture in the hero film, the roe deer and the other photos of the wall carry one shared colour grade, on input and result alike, described below and in the <a href="../assets/pro/provenance.json">home page provenance record</a> alongside the <a href="../assets/examples/provenance.json">examples provenance record</a>. Pictures are saved as WebP without sharpening.</p>
+      </section>
+
+      <section id="butterfly" class="pd-section">
+        <h2>Butterfly</h2>
+        <p>A 768 × 1024 phone photo of a Westlicher Scheckenfalter, from my own library. LocalSR upscaled it four times with Best (<strong>RealPLKSR ×4 NomosWebPhoto</strong> by Philip Hofmann, CC&nbsp;BY&nbsp;4.0) to 3072 × 4096.</p>
+        <p>It ran in the packaged engine of LocalSR 0.2.1 on a MacBook Pro with an M1 Pro and 16&nbsp;GB, on the Apple GPU, in 9.2 seconds for the whole photo. A second run with all network access denied took 10.0 seconds and wrote a byte-identical file (<span class="pd-mono">29e18560…70512008</span>).</p>
+      </section>
+
+      <section id="cat" class="pd-section">
+        <h2>Cat</h2>
+        <p>A long-haired cat, photographed by <a href="https://unsplash.com/photos/Q_bl5gqPI3c">Ingo W. Dühring</a> (<a href="https://unsplash.com/license">Unsplash License</a>). As on the <a href="../compare/">comparison page</a>, it was reduced to 256 × 192; no blur, noise or compression was added.</p>
+        <p>LocalSR upscaled it four times with Best to 1024 × 768. The model ran through PyTorch in fp32, the same way as in the app, on a Linux PC with an AMD Radeon RX&nbsp;9060&nbsp;XT: about 0.1 seconds with the model already loaded. The comparison page keeps its inputs enlarged with hard pixels; for the home page the 256 × 192 input was recovered from that copy by averaging each 4 × 4 block.</p>
+      </section>
+
+      <section id="ceiling" class="pd-section">
+        <h2>Ceiling</h2>
+        <p>Painted ceiling beams, photographed with a Sony a6600 at ISO 6400 (6000 × 4000), from my own library. LocalSR removed the noise at the same size with <strong>SCUNet Color</strong> (Kai Zhang et al., Apache-2.0).</p>
+        <p>It ran in LocalSR 0.2.1 on the same MacBook Pro, in 117.5 seconds for the whole photo. The examples provenance record holds the 752 × 564 crop, and the home page viewer shows a 984 × 564 crop at 1:1.</p>
+      </section>
+
+      <section id="calf" class="pd-section">
+        <h2>Calf</h2>
+        <p>A 342 × 342 crop of a phone photo of a calf, from my own library, upscaled four times with Best to 1368 × 1368 in LocalSR 0.2.1 on the same MacBook Pro, in 2.4 seconds.</p>
+      </section>
+
+      <section id="marseille" class="pd-section">
+        <h2>Balconies in Marseille</h2>
+        <h3>The photograph</h3>
+        <p><a href="https://unsplash.com/photos/modern-apartment-building-with-colorful-balconies-against-blue-sky-n4bofMDUS_Y">Unité d’Habitation, Marseille, France</a>, photographed by <a href="https://unsplash.com/@absun">Tim Ziegelbaum</a>. The image is used under the <a href="https://unsplash.com/license">Unsplash License</a>. The photographer is credited for the source image; no endorsement of LocalSR is implied.</p>
+        <figure class="pd-figure">
+          <img src="../assets/marseille-print.webp" width="960" height="480" loading="lazy" alt="The landscape crop of the Marseille photograph, after processing with LocalSR.">
+          <figcaption>Landscape crop of the Marseille photograph after 4× processing with SPAN NomosUni.</figcaption>
+        </figure>
+        <h3>From input to output</h3>
+        <ol class="pd-steps">
+          <li><span class="pd-step-num">1</span><div>Start with the 2268 × 4032 source photograph. Select a landscape crop from pixel coordinates (0, 1900) to (2268, 3034).</div></li>
+          <li><span class="pd-step-num">2</span><div>Resize that crop to <strong>480 × 240 pixels</strong> with Lanczos resampling. Save as PNG. No additional blur, noise, or compression artifacts are added.</div></li>
+          <li><span class="pd-step-num">3</span><div>Run the input through LocalSR's actual <strong>Quick Start / SPAN 4x NomosUni</strong> processing pipeline. Use 4× output, FP32 precision, a tile size of 256, and a 16-pixel halo.</div></li>
+          <li><span class="pd-step-num">4</span><div>Save the resulting <strong>1920 × 960</strong> image as lossless WebP for the comparison. No further sharpening or color changes are applied.</div></li>
+        </ol>
+        <p><a href="../assets/marseille-input.png">View the input</a> · <a href="../assets/marseille-output.webp">View the actual output</a> · <a href="../assets/image-provenance.json">Processing record</a></p>
+        <h3>The model</h3>
+        <p><a href="https://github.com/Phhofm/models/releases/tag/4xNomosUni_span_multijpg">4xNomosUni SPAN multijpg</a> by <strong>Philip Hofmann</strong>, distributed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. LocalSR checks the downloaded model against its pinned size and SHA-256 digest before use.</p>
+        <p>The public processing record includes the model checksum and the application source revision used to make this example. The website repository also contains a reproduction script.</p>
+      </section>
+
+      <section id="trail-camera" class="pd-section">
+        <h2>Trail camera: fox and roe deer</h2>
+        <p>The roe deer under the app window on the home page and the fox at the start of the hero film come from Hermes Reisner’s RECONYX UltraFire XP9 infrared trail camera (roe deer photo 3776 × 2124, 2020-10-31; fox video 1920 × 1080, 2021-10-22).</p>
+        <p>The roe deer was processed with a LocalSR 0.7.0 development build (<span class="pd-mono">commit ce4539e7</span>) on a MacBook Pro M1 Pro (16 GB, Apple GPU): <strong>SCUNet Color</strong> (Apache-2.0) to remove noise, <strong>DDColor-L</strong> (Apache-2.0) to colourise, and <strong>RealPLKSR ×4 NomosWebPhoto</strong> (CC BY 4.0) to upscale ×4. Because the camera recorded infrared in black and white, all colours are invented by DDColor. The home page shows the camera’s frame and the result with the film’s colour grade. The app window above it is set to the same three models; it was drawn from the interface on its own, so it shows the plan, not that run.</p>
+        <p>For the fox in the hero film, every frame of the clip was denoised by SCUNet and then coloured by LocalSR’s video colour: DDColor guesses the colour on a key frame every 12 frames, and LocalSR holds that colour through the shot and carries it between key frames along the motion. It ran with the code of the 0.7.0 candidate (<span class="pd-mono">rc/0.7.0 1826f170</span>). The colours are invented by DDColor. In this shot the film’s grade lowers the exposure and strengthens the colour more than in the others.</p>
+      </section>
+
+      <section id="night-dune" class="pd-section">
+<h2>Dune at night</h2>
+<p>A 2400 × 1250 crop of an iPhone 15 Pro night photo of a sand dune under the stars (ISO 10000, 2025-08-27, from Hermes Reisner’s library), denoised at the same size with <strong>SCUNet Color</strong> in the LocalSR 0.7.0 development build (<code>commit ce4539e7</code>, MacBook Pro M1 Pro, Apple GPU, 22 s for the crop), and reduced to 1600 × 833. The input shown before it is the same crop.</p>
+<p>Every picture and clip in the hero film, inputs and results alike, carries the same colour grade, applied after LocalSR ran: one contrast curve, cooler shadows and warmer lights, colour strength brought to a common level and a soft vignette. An input and its result share the same numbers, so what changes between the two is LocalSR’s work and not the grade. Grey pictures stay grey. Nothing was retouched. The measured examples further down the home page are not graded.</p>
+</section>
+
+      <section id="hero-film" class="pd-section">
+        <h2>The other parts of the hero film</h2>
+        <p><strong>Enlarge four times.</strong> A swallowtail on zinnias, photographed by Hermes Reisner in Zhangjiajie on 25 August 2025. A 480 × 250 copy of a band of the photo was enlarged four times with <strong>LocalSR Photo M</strong> (CC BY 4.0), by the app’s own processing code in the 0.7.0 candidate on the MacBook Pro.</p>
+        <p><strong>Blur.</strong> The Temple Bar in Dublin, photographed by Hermes Reisner on 13 August 2026. The blurred picture is a made copy: a 19-pixel camera-shake blur was applied to the sharp photo for this example. LocalSR repaired it at the same size with <strong>NAFNet GoPro</strong> (Liangyu Chen et al., MIT) in the 0.7.0 development build on the MacBook Pro.</p>
+        <p><strong>Anime and line art.</strong> A scene from <a href="https://studio.blender.org/projects/hero/">Hero</a> (Blender Studio, 2018), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, (CC) Blender Foundation | studio.blender.org. A 412 × 214 copy of the scene was enlarged four times, frame by frame, with <strong>Real-ESRGAN ×4 Anime</strong> (Xintao Wang et al., BSD-3-Clause) in the 0.7.0 development build on the MacBook Pro (69 seconds for 92 frames).</p>
+        <p><strong>Old scan.</strong> Basel, the Mittlere Brücke with a steamboat, May 1913, by Arthur Wehrli (Photoglob-Wehrli), from the <a href="https://commons.wikimedia.org/wiki/File:CH-NB_Photoglob-Wehrli_EAD-WEHR-11476-B.tif">Swiss National Library</a>, public domain. For this example the scan was made small and saved as a strongly compressed JPEG (1200 × 625, quality 40). LocalSR removed the JPEG artifacts with <strong>FBCNN Color</strong> (Apache-2.0), coloured it with <strong>DDColor-L</strong> (Apache-2.0) and enlarged it twice with <strong>RealPLKSR ×4 NomosWebPhoto</strong> (CC BY 4.0), in the 0.7.0 development build on the MacBook Pro. The colours are invented by DDColor.</p>
+        <p><strong>Edit with a prompt.</strong> Beatenberg above Lake Thun, with Eiger, Mönch and Jungfrau, photographed by Hermes Reisner on 1 May 2025. The prompt was “Make it a snowy winter day. Fresh snow on the meadow and the trees. Keep the mountains and the composition the same.” It ran with <strong>Qwen-Image-Edit-2511</strong> (Apache-2.0) in LocalSR’s own edit runtime on a Linux PC with an AMD Radeon VII, on a 2:1 band of the photo at 1024 × 512 with 40 steps, and LocalSR then enlarged the result twice with RealPLKSR.</p>
+        <p><strong>Video.</strong> A street in Seoul at dusk, filmed by Hermes Reisner in August 2026. A 640 × 334 copy of 3.4 seconds was enlarged four times, frame by frame, with <strong>RealPLKSR ×4 NomosWebPhoto</strong> in the 0.7.0 development build on the MacBook Pro (5 minutes 27 seconds for 102 frames).</p>
+      </section>
+
+      <section id="photo-m-wall" class="pd-section">
+        <h2>Casa Batlló and the wall of results</h2>
+        <p><strong>Casa Batlló at night</strong> is one of the three measured examples: a 384 × 512 web copy of a photo from Hermes Reisner’s library, upscaled ×4 with <strong>LocalSR Photo M</strong> (<span class="pd-mono">4xLocalSRPhoto_PULSE-96x12</span>, CC BY 4.0) to 1536 × 2048. It was produced by running the model through the <span class="pd-mono">localsr-train</span> scorer code on Linux (CPU), rather than through the packaged desktop app.</p>
+        <p><strong>The other photos of the wall</strong> are Hermes Reisner’s own, from the Alps, Spain, Portugal, France, Hungary, China, Japan and Korea, plus a cat and a chamois. For each, a 3:2 or 3:4 crop was reduced to a small web copy (360 × 240 or 240 × 320, JPEG) and enlarged four times with LocalSR Photo M, by the app’s own processing code in the 0.7.0 candidate on a MacBook Pro M1 Pro (Apple GPU). Afterwards input and result received the film’s colour grade with the same numbers, so what changes between them is the model’s work.</p>
+      </section>
+
+      <section id="reading" class="pd-section">
+        <h2>Reading the results</h2>
+        <p>These are chosen examples, not a benchmark or a claim about every photograph. A high-resolution source is only ever used to make the small input; it is <strong>never substituted for the result</strong>. Measured results across many photos are on the <a href="../compare/">comparison page</a> and in <a href="../models/which/">choose a model</a>.</p>
+        <p>Super-resolution predicts plausible structure. Railings, small text, faces and textures can change in ways you may or may not want. Compare the result closely and keep the original.</p>
+        <div class="pd-actions">
+          <a class="pd-btn pd-btn-primary" href="../#viewer">Back to the examples</a>
+        </div>
+      </section>
+
+      <nav class="pd-next" aria-label="Next pages">
+        <span class="pd-next-label">Next</span>
+        <div class="pd-next-grid">
+          <a class="pd-next-card" href="../compare/">
+            <span class="pd-next-title">LocalSR vs Upscayl <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Side-by-side results measured across multiple photos.</span>
+          </a>
+          <a class="pd-next-card" href="../models/which/">
+            <span class="pd-next-title">Which model for which photo <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Compare built-in models on real test photos.</span>
+          </a>
+          <a class="pd-next-card" href="../models/">
+            <span class="pd-next-title">Model guide <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <span class="pd-next-desc">Every model’s size, speed, author and licence.</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <script>(function(){var d=document.querySelector('.pd-toc');if(!d||!window.matchMedia)return;var s=d.querySelector('summary'),m=matchMedia('(max-width:900px)');function sync(){d.open=!m.matches;if(s)s.tabIndex=m.matches?0:-1;}sync();m.addEventListener('change',sync);})();</script>
+</main>
+<!-- chrome:footer:start -->
+<footer class="pf">
+  <div class="wrap">
+    <div class="pf-grid">
+      <div class="pf-brand"><span class="ph-brand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3.5 9.5v-6h6M14.5 3.5h6v6M20.5 14.5v6h-6M9.5 20.5h-6v-6"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg><span>LocalSR</span></span><p>Free AI image and video upscaler, on your computer.</p></div>
+      <nav class="pf-col" aria-label="Product"><span class="pf-h">Product</span><a href="../">Overview</a><a href="../download/">Download</a><a href="../phone/">Mobile app</a><a href="../demo/">Try it in your browser</a><a href="../compatibility/">System requirements</a><a href="../release-notes/">Release notes</a></nav><nav class="pf-col" aria-label="Docs"><span class="pf-h">Docs</span><a href="../guide/">User guide</a><a href="../guide/edit/">Edit with a prompt</a><a href="../guide/video/">Video</a><a href="../models/">Models</a><a href="../models/which/">Choose a model</a><a href="../models/localsr/">LocalSR’s own models</a><a href="../help/#custom-model">Add your own model</a><a href="../about-the-image/" aria-current="page">About the examples</a></nav><nav class="pf-col" aria-label="Help"><span class="pf-h">Help</span><a href="../help/#troubleshooting">Troubleshooting</a><a href="../help/#support">Report a problem</a><a href="../download/#verify">Verify a download</a><a href="../compare/">LocalSR vs Upscayl</a></nav><nav class="pf-col" aria-label="Project"><span class="pf-h">Project</span><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms and licence</a><a href="../press/">Press</a></nav>
+    </div>
+    <div class="pf-bottom"><span>LocalSR · MIT licence</span><span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span></div>
   </div>
 </footer>
+<!-- chrome:footer:end -->
 <script src="../site.js" defer></script><script src="../count.js" defer></script></body></html>

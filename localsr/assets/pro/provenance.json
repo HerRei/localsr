@@ -1,0 +1,2469 @@
+{
+ "note": "Images of the redesigned home page. Every result is real model output. See about-the-image/ for the examples that are older than this file. Updated 2026-11-27 evening: hero and wall pictures from the Immich photo search (local preview only).",
+ "verified": "2026-11-27: each file was compared pixel by pixel with its source (mean absolute difference at most 1.6 of 255; sweep-butterfly.webp 7.0 after resampling).",
+ "images": [
+  {
+   "file": "noise-ceiling.webp",
+   "role": "result",
+   "sha256": "23f3365be1416758565d129e76cbaadd21cfcea4cec7c1aee1de31ce0780e0cb",
+   "pixels": [
+    984,
+    564
+   ],
+   "subject": "Painted ceiling beams, Sony a6600 at ISO 6400",
+   "photo": "Hermes Reisner",
+   "source": "The 6000 × 4000 photo and result of the corridor run (assets/examples/provenance.json, entry corridor)",
+   "derived": "984 × 564 crop at 1:1; it contains the 752 × 564 crop of assets/examples/corridor-result.webp (corridor-input.png for the input) from x = 116",
+   "task": "Remove noise, same size",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
+   "run": "LocalSR 0.2.1 packaged engine, MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 117.5 s for the whole 6000 × 4000 photo"
+  },
+  {
+   "file": "noise-ceiling-input.webp",
+   "role": "input",
+   "sha256": "2b7f813c946ef16a15b9184fd8e82dd8f0d1a3ea0283ceec7945184e4deb8efd",
+   "pixels": [
+    984,
+    564
+   ],
+   "subject": "Painted ceiling beams, Sony a6600 at ISO 6400",
+   "photo": "Hermes Reisner",
+   "source": "The 6000 × 4000 photo and result of the corridor run (assets/examples/provenance.json, entry corridor)",
+   "derived": "984 × 564 crop at 1:1; it contains the 752 × 564 crop of assets/examples/corridor-result.webp (corridor-input.png for the input) from x = 116"
+  },
+  {
+   "file": "night-batllo.webp",
+   "role": "result",
+   "sha256": "33411b1063370f456711f98801442e4881ca96bff5eadc280eb1a893bc751f35",
+   "pixels": [
+    1536,
+    2048
+   ],
+   "subject": "Casa Batlló at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Models film/media/showcase/best/83_barcelona_casa-batllo-at-night_2026-01-28.png",
+   "derived": "WebP copy made on 2026-11-27 for the design board; encoder settings not recorded",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)"
+  },
+  {
+   "file": "night-batllo-input.webp",
+   "role": "input",
+   "sha256": "928b5558913e1a2e18ec587dfa620dedb055c7bedcae98c8f81337651aea1f84",
+   "pixels": [
+    384,
+    512
+   ],
+   "subject": "Casa Batlló at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Models film/media/showcase/lr/83_barcelona_casa-batllo-at-night_2026-01-28.png",
+   "derived": "384 × 512 web copy of the photo (512 px long side, JPEG 85, 4:2:0), saved as WebP"
+  },
+  {
+   "file": "wall-deer.webp",
+   "role": "result",
+   "sha256": "61fa4b00dd7c08743a2cdd958735b325430b9f25e10762ac68b7374803357c3e",
+   "pixels": [
+    3040,
+    1520
+   ],
+   "subject": "A roe deer at night, trail camera",
+   "photo": "Hermes Reisner (trail camera)",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, 3776 × 2124, infrared (black and white)",
+   "derived": "The camera's info bars were cropped off (rows 38 to 2085 kept). After noise removal and colourising of the whole 3776 × 2048 frame, a 1520 × 760 crop (x 600, y 808 of the original) was upscaled ×4 to 6080 × 3040, then halved to 3040 × 1520 for the page and saved as WebP 90. The colours are invented by DDColor; the camera recorded none. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Remove noise, colourise, upscale ×4",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27: SCUNet 288 s and DDColor 133 s for the whole frame, RealPLKSR 18 s for the crop. The Mac was busy with other work, so the times are slow. NAFNet SIDD was tried first and refused the frame (unstable values)."
+  },
+  {
+   "file": "wall-deer-input.webp",
+   "role": "input",
+   "sha256": "130e706d9386836719536347f5fcfab7ff3c7bd26ad9384335cbf0b6b2f70f17",
+   "pixels": [
+    1520,
+    760
+   ],
+   "subject": "A roe deer at night, trail camera",
+   "photo": "Hermes Reisner (trail camera)",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, 3776 × 2124, infrared (black and white)",
+   "derived": "1520 × 760 crop (x 600, y 808) of the camera's JPEG, untouched apart from the crop, saved as WebP 92. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/fox-camera.webp",
+   "role": "input",
+   "sha256": "69f9f7c45da5edcdd3e45c2eace0c6ab2af103dfec89f6dd6117f0a1df491b27",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/fox-denoised.webp",
+   "role": "result",
+   "sha256": "d918d03671e98a895d5ba7a9efadccd338b8363f53a2b5fa6f370ce4f8fbfdba",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "camera bars cropped off, resized for the page, WebP Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Remove noise",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27. Graded afterwards (white balance, black point, contrast, colour strength); no retouching. Truly grey frames had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/night-before.webp",
+   "role": "input",
+   "sha256": "4c6eafac0dda4ec9121c0784d2b46306c1cc59d563276eb51a750eb85da8b301",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A sand dune at night under the stars",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset 5e31ef0a-f6ac-4324-aaf7-463988c87320 (IMG_8903.HEIC, Apple iPhone 15 Pro, ISO 10000, 2025-08-27, 3024 × 4032 upright)",
+   "derived": "2400 × 1250 crop (x 500, y 1150) of the phone photo, reduced to 1600 × 833, WebP 90. Not graded. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/night-after.webp",
+   "role": "result",
+   "sha256": "fcef13c3cf0ddc2414a12d78de0091a76268a3283446edbf955a24613da77a27",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A sand dune at night under the stars",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset 5e31ef0a-f6ac-4324-aaf7-463988c87320 (IMG_8903.HEIC, Apple iPhone 15 Pro, ISO 10000, 2025-08-27, 3024 × 4032 upright)",
+   "derived": "The same crop after noise removal, reduced to 1600 × 833, WebP 86. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Remove noise, same size",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process --tile-size 512 --halo 64, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 22 s for the 2400 × 1250 crop, 2026-11-28"
+  },
+  {
+   "file": "film/fox-colour.webp",
+   "role": "result",
+   "sha256": "cae6d02a09efb7f9d0d7692013f082638d742faf727ce4e5d63de948e2019a40",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A fox at night",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
+   "derived": "Frame 1 of the clip result (film/fox-walk.mp4), the key frame DDColor coloured, reduced to 1600 × 833, WebP 85. The colours are invented by DDColor. In this shot the grade lowers the exposure and strengthens the colour more than elsewhere (×1.9). Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Remove noise, colourise",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0)",
+   "run": "SCUNet: LocalSR 0.7.0 development build (commit ce4539e7) on a Linux PC (Radeon VII), 2026-11-27. Colour: the video colour of the 0.7.0 candidate (branch w/070-video-colour-anchor at fb4b2fe9, merged into rc/0.7.0 as 1826f170), the app’s own functions called from a script (video_colour.colour_frames with DDColor on 10 key frames), MacBook Pro M1 Pro, CPU, 2026-11-28"
+  },
+  {
+   "file": "film/fox-walk.mp4",
+   "role": "result",
+   "sha256": "f5f9188ec710efdf91ec75c109ecbf36b430dc29310c1b1e5d3eb521d35dc235",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "A fox at night, walking on",
+   "photo": "Hermes Reisner",
+   "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, the first 3.7 s (111 frames)",
+   "derived": "Every frame denoised by LocalSR, then coloured by LocalSR’s video colour: DDColor on a key frame every 12 frames, the colour held through the shot and carried between key frames along the motion. Reduced to 1600 × 832, H.264 CRF 21. The colours are invented by DDColor. In this shot the grade lowers the exposure and strengthens the colour more than elsewhere (×1.9). Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Remove noise, colourise (video)",
+   "model": "SCUNet Color, real-image PSNR (Apache-2.0); DDColor-L (Apache-2.0)",
+   "run": "SCUNet: LocalSR 0.7.0 development build (commit ce4539e7) on a Linux PC (Radeon VII), 2026-11-27. Colour: the video colour of the 0.7.0 candidate (branch w/070-video-colour-anchor at fb4b2fe9, merged into rc/0.7.0 as 1826f170), the app’s own functions called from a script (video_colour.colour_frames with DDColor on 10 key frames), MacBook Pro M1 Pro, CPU, 2026-11-28"
+  },
+  {
+   "file": "film/butterfly-small.webp",
+   "role": "input",
+   "sha256": "1b6c1f4975a804aedd40d9663c779d3a7d534fa369346262e4b3eb338a3fb854",
+   "pixels": [
+    480,
+    250
+   ],
+   "subject": "A swallowtail on zinnias",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a swallowtail on zinnias, Zhangjiajie, 2025-08-25 (hermesreisner.com wall photo 163_zhangjiajie_a-swallowtail-on-zinnias_2025-08-25.jpg, 1920 × 2560 copy)",
+   "derived": "A 1920 × 1000 band of the photo reduced to 480 × 250 (area filter), which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/butterfly.webp",
+   "role": "result",
+   "sha256": "7fbe78dc08e3de2187c9ed1ab3b1a1d0a62b08309274168d491050247f8a7e82",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A swallowtail on zinnias",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, a swallowtail on zinnias, Zhangjiajie, 2025-08-25 (hermesreisner.com wall photo 163_zhangjiajie_a-swallowtail-on-zinnias_2025-08-25.jpg, 1920 × 2560 copy)",
+   "derived": "The 1920 × 1000 result reduced to 1600 × 833, WebP 85. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "film/pub-blurred.webp",
+   "role": "input",
+   "sha256": "36ca2d824d2c0a6f118f08b22f95d72fc7fbdd5b86704b7ed230d1366de59c48",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "The Temple Bar, Dublin",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Temple Bar, Dublin, 2026-08-13 (hermesreisner.com wall photo 179_dublin_the-temple-bar_2026-08-13.jpg, 2133 × 2560 copy)",
+   "derived": "A 2133 × 1110 band of the photo reduced to 1600 × 833, then blurred for this example: a 19-pixel curved camera-shake kernel applied in linear light, slight noise, JPEG 92, which is the model input. A made copy, not a photo that was taken blurred. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/pub.webp",
+   "role": "result",
+   "sha256": "62194a34c33b1c066555a98977548eebc01de9b4facb76d5715defdb232e7dd3",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "The Temple Bar, Dublin",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Temple Bar, Dublin, 2026-08-13 (hermesreisner.com wall photo 179_dublin_the-temple-bar_2026-08-13.jpg, 2133 × 2560 copy)",
+   "derived": "The blurred copy after LocalSR, same size, WebP 85. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Fix blur, same size",
+   "model": "NAFNet GoPro, width 64 (Liangyu Chen et al., MIT)",
+   "run": "LocalSR rc/0.7.0 at ff917a66 (localsr process --model nafnet_gopro_deblur --device cpu), MacBook Pro M1 Pro 16 GB, 2026-11-28"
+  },
+  {
+   "file": "film/street-small.mp4",
+   "role": "input",
+   "sha256": "b38d629bf5587271146cd4ea81615781ff1ead8968275ca17cc8e629af75cf35",
+   "pixels": [
+    640,
+    334
+   ],
+   "subject": "A street in Seoul at dusk",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset 7d5a22c4-b268-4245-9e10-ab4095fca16e (DJI_20000212203132_0007_D_POC.MP4, 3840 × 2160, 29.97 fps, 2026-08-26, a street in Seoul at dusk), seconds 5.4 to 8.8",
+   "derived": "Cropped to 3840 × 2000 and reduced to 640 × 334 (area filter), 102 frames, H.264. The model read this clip at CRF 12; the page shows it re-encoded once at CRF 25. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/street.mp4",
+   "role": "result",
+   "sha256": "8b0cd3a787e2f430ddd7bb25990a686a789f8f85c793648719b03b9e4d057402",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "A street in Seoul at dusk",
+   "photo": "Hermes Reisner",
+   "source": "Immich, Hermes's library, asset 7d5a22c4-b268-4245-9e10-ab4095fca16e (DJI_20000212203132_0007_D_POC.MP4, 3840 × 2160, 29.97 fps, 2026-08-26, a street in Seoul at dusk), seconds 5.4 to 8.8",
+   "derived": "The 2560 × 1336 result reduced to 1600 × 832, H.264 CRF 26. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4, video, frame by frame",
+   "model": "RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 5 min 27 s for 102 frames, 2026-11-28"
+  },
+  {
+   "file": "film/anime-small.mp4",
+   "role": "input",
+   "sha256": "b13c0b2c0cabb13995e335e650e90229eb1fd12b377a6baa69339c4322d0a59a",
+   "pixels": [
+    412,
+    214
+   ],
+   "subject": "A scene from the animated film Hero",
+   "photo": "Blender Foundation (CC BY 4.0)",
+   "source": "Hero, Blender Studio, 2018, CC BY 4.0, (CC) Blender Foundation | studio.blender.org; file hero.mp4 (2048 × 858) from https://archive.org/details/hero_20260106, seconds 120.2 to 124.0",
+   "derived": "Cropped to 1648 × 858 and reduced to 412 × 214 (area filter), 92 frames; the model read these frames as PNG, the page shows them as H.264 (CRF 17). The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/anime.mp4",
+   "role": "result",
+   "sha256": "3ac1d1993ff68933c56985a194aaca83ade39c40ac506580ec32c302f9ef089d",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "A scene from the animated film Hero",
+   "photo": "Blender Foundation (CC BY 4.0)",
+   "source": "Hero, Blender Studio, 2018, CC BY 4.0, (CC) Blender Foundation | studio.blender.org; file hero.mp4 (2048 × 858) from https://archive.org/details/hero_20260106, seconds 120.2 to 124.0",
+   "derived": "The 1648 × 856 result frames reduced to 1600 × 832, H.264 CRF 23. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4, video, frame by frame",
+   "model": "Real-ESRGAN ×4 Anime 6B (Xintao Wang et al., BSD-3-Clause)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 69 s for 92 frames, 2026-11-28"
+  },
+  {
+   "file": "film/scan.webp",
+   "role": "input",
+   "sha256": "e3f7bc4575791b6207ab74b1bd22d54c15cce53840773fe0a5ceee09f7d8a167",
+   "pixels": [
+    1164,
+    606
+   ],
+   "subject": "Basel, the Mittlere Brücke with a steamboat, 1913",
+   "photo": "Arthur Wehrli (Photoglob-Wehrli), Swiss National Library, public domain",
+   "source": "Basel, Bei der neuen Rheinbrücke (the Mittlere Brücke with a steamboat), May 1913, Photoglob-Wehrli (Arthur Wehrli), Swiss National Library, EAD-WEHR-11476-B, public domain; 1920 px copy of the scan from Wikimedia Commons (File:CH-NB_Photoglob-Wehrli_EAD-WEHR-11476-B.tif)",
+   "derived": "Cropped to 1790 × 932 (plate border and caption cut off), then made small for this example: reduced to 1200 × 625 and saved as JPEG quality 40, which is the model input. Shown without its right edge (1164 × 606) as WebP. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/scan-clean.webp",
+   "role": "result",
+   "sha256": "1499803ee637aee0fd3a61ac3071f97e3192dcbcf070bbbc5d815887c66011d3",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Basel, the Mittlere Brücke with a steamboat, 1913",
+   "photo": "Arthur Wehrli (Photoglob-Wehrli), Swiss National Library, public domain",
+   "source": "Basel, Bei der neuen Rheinbrücke (the Mittlere Brücke with a steamboat), May 1913, Photoglob-Wehrli (Arthur Wehrli), Swiss National Library, EAD-WEHR-11476-B, public domain; 1920 px copy of the scan from Wikimedia Commons (File:CH-NB_Photoglob-Wehrli_EAD-WEHR-11476-B.tif)",
+   "derived": "The 2400 × 1250 result without its right edge, reduced to 1600 × 833, WebP. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Remove JPEG artifacts, upscale ×2",
+   "model": "FBCNN Color (Jiaxi Jiang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto at ×2 (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "film/scan-colour.webp",
+   "role": "result",
+   "sha256": "f1189059353e980b2f70f0162a55bcc6994a6ae03657094efa9316d955b8c008",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Basel, the Mittlere Brücke with a steamboat, 1913",
+   "photo": "Arthur Wehrli (Photoglob-Wehrli), Swiss National Library, public domain",
+   "source": "Basel, Bei der neuen Rheinbrücke (the Mittlere Brücke with a steamboat), May 1913, Photoglob-Wehrli (Arthur Wehrli), Swiss National Library, EAD-WEHR-11476-B, public domain; 1920 px copy of the scan from Wikimedia Commons (File:CH-NB_Photoglob-Wehrli_EAD-WEHR-11476-B.tif)",
+   "derived": "The 2400 × 1250 result without its right edge, reduced to 1600 × 833, WebP. The colours are invented by DDColor. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Remove JPEG artifacts, colourise, upscale ×2",
+   "model": "FBCNN Color (Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto at ×2 (CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28. The grey frame had one corner pixel changed by one level so the colourising result was kept."
+  },
+  {
+   "file": "film/edit-before.webp",
+   "role": "input",
+   "sha256": "02525293c765b66ea1560340e34e99eca9289e24a25b129f40a163f7b117e9e0",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Beatenberg above Lake Thun, with Eiger, Mönch and Jungfrau",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Beatenberg with Eiger, Mönch and Jungfrau above Lake Thun, 2025-05-01 (hermesreisner.com wall photo 02_beatenberg_eiger-moench-jungfrau_2025-05-01.jpg)",
+   "derived": "A 2:1 band of the photo reduced to 1024 × 512, the reference the edit model read; shown with 20 pixels trimmed at each side and enlarged to 1600 × 833 (Lanczos), WebP. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "film/edit-after.webp",
+   "role": "result",
+   "sha256": "f418ab178e53ee8f175962eb396a6055cca2ac1860bdf29552e13a9aeb850a7c",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Beatenberg above Lake Thun, edited into winter",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Beatenberg with Eiger, Mönch and Jungfrau above Lake Thun, 2025-05-01 (hermesreisner.com wall photo 02_beatenberg_eiger-moench-jungfrau_2025-05-01.jpg)",
+   "derived": "The 1024 × 512 edit enlarged ×2 by LocalSR (2048 × 1024), sides trimmed like the input, reduced to 1600 × 833, WebP. The prompt was: “Make it a snowy winter day. Fresh snow on the meadow and the trees. Keep the mountains and the composition the same.” Seed 42. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Edit with a prompt, then upscale ×2",
+   "model": "Qwen-Image-Edit-2511, Q4_K_M (Qwen, Apache-2.0; LocalSR catalogue bundle for 16 GB graphics cards); RealPLKSR ×4 NomosWebPhoto at ×2 (CC BY 4.0)",
+   "run": "LocalSR 0.5.0's Linux edit runtime (stable-diffusion.cpp, Vulkan) with LocalSR's own arguments, 40 steps, on a Linux PC (AMD Radeon VII), 1309 s, 2026-11-28; upscale: LocalSR 0.7.0 development build (localsr process) on a Linux PC, AMD Radeon VII (ROCm), 2026-11-28"
+  },
+  {
+   "file": "app-070-dark.webp",
+   "role": "screenshot",
+   "sha256": "02ead4301b32835d292ff87e0100a2f26270b74f5f1963b7e3143e75533622fd",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise and Colour ticked; the plan line reads Noise → Colour → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Dark appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "app-070-dark-0.webp",
+   "role": "screenshot",
+   "sha256": "015915d3e445bc8971dc33f8daf28f5a3cd1f4cea0c53807b649a53ae001a0ba",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: nothing ticked; the plan line reads Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Dark appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "app-070-dark-1.webp",
+   "role": "screenshot",
+   "sha256": "e9fd2b627d5a9c02a3dae08595f9df2b21ee5f40082aa6ccb0fa873371573541",
+   "pixels": [
+    2880,
+    1800
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise ticked; the plan line reads Noise → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Not a capture of the running app: the interface code is real, the engine behind it is the harness substitute, set to the state the app reports on a Mac with its engine ready (status Ready, no graphics-card offer) and with the roe deer frame in place of the harness picture. Best quality and the models of the roe deer result on this page were set (SCUNet Color for Noise, DDColor for Colour, RealPLKSR ×4 NomosWebPhoto); the other two steps were made by clearing the ticks, and with Noise alone the app names NAFNet SIDD for it. Dark appearance, standard contrast, default palette. WebP 82. To be replaced by captures of the released app."
+  },
+  {
+   "file": "wall-oeschinensee-input.jpg",
+   "role": "input",
+   "sha256": "41b8dc41361df96ac58551ee497e293af48d9b13e575e9664f7c6ccf31df4f9b",
+   "pixels": [
+    360,
+    240
+   ],
+   "subject": "Oeschinensee from above, Kandersteg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Oeschinensee from above, Kandersteg, 2021-08-20 (hermesreisner.com wall photo 31_kandersteg_oeschinensee-from-above_2021-08-20.jpg, 2560 × 1222 copy)",
+   "derived": "3:2 crop of the copy at 1440 × 960, shrunk to a quarter (360 × 240, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-oeschinensee.webp",
+   "role": "result",
+   "sha256": "400e875820616d04b3571d448604696609871c964e96c3c60e87f46a42eac1e9",
+   "pixels": [
+    1440,
+    960
+   ],
+   "subject": "Oeschinensee from above, Kandersteg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Oeschinensee from above, Kandersteg, 2021-08-20 (hermesreisner.com wall photo 31_kandersteg_oeschinensee-from-above_2021-08-20.jpg, 2560 × 1222 copy)",
+   "derived": "The model output (1440 × 960), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-ridge-input.jpg",
+   "role": "input",
+   "sha256": "70733f600b2207000676521faad58b8217b95abb519700372221e89f9dc88c3b",
+   "pixels": [
+    360,
+    240
+   ],
+   "subject": "The ridge path above the lake, Stoos",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The ridge path above the lake, Stoos, date unknown (hermesreisner.com wall photo 182_stoos_the-ridge-path-above-the-lake_date-unknown.jpg, 2560 × 1707 copy)",
+   "derived": "3:2 crop of the copy at 1440 × 960, shrunk to a quarter (360 × 240, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-ridge.webp",
+   "role": "result",
+   "sha256": "5f78b015bc96bd10eb1c8d8ac9873841051b27bbb43f4ce0572dd668440658d1",
+   "pixels": [
+    1440,
+    960
+   ],
+   "subject": "The ridge path above the lake, Stoos",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The ridge path above the lake, Stoos, date unknown (hermesreisner.com wall photo 182_stoos_the-ridge-path-above-the-lake_date-unknown.jpg, 2560 × 1707 copy)",
+   "derived": "The model output (1440 × 960), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-waterfall-input.jpg",
+   "role": "input",
+   "sha256": "1ff5e9bb03ae33bfb3f598952bb85c4ad5f1078f0dc7f4f2cf0552a985c2d411",
+   "pixels": [
+    360,
+    240
+   ],
+   "subject": "The waterfall from the meadow, Foroglio",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The waterfall from the meadow, Foroglio, date unknown (hermesreisner.com wall photo 52_foroglio_the-waterfall-from-the-meadow_date-unknown.jpg, 2304 × 1536 copy)",
+   "derived": "3:2 crop of the copy at 1440 × 960, shrunk to a quarter (360 × 240, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-waterfall.webp",
+   "role": "result",
+   "sha256": "120f80049180c13943c9fa1a2219cdc09bd977febed8e38658127d02a3f12830",
+   "pixels": [
+    1440,
+    960
+   ],
+   "subject": "The waterfall from the meadow, Foroglio",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The waterfall from the meadow, Foroglio, date unknown (hermesreisner.com wall photo 52_foroglio_the-waterfall-from-the-meadow_date-unknown.jpg, 2304 × 1536 copy)",
+   "derived": "The model output (1440 × 960), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-cliffs-input.jpg",
+   "role": "input",
+   "sha256": "5bfc7eb2dcceeb2ada2b52c26fe59eeb96bff6114163305574160ca6e5769e1c",
+   "pixels": [
+    360,
+    240
+   ],
+   "subject": "The cliffs to the cape, Sagres",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The cliffs to the cape, Sagres, 2023-03-03 (hermesreisner.com wall photo 148_sagres_the-cliffs-to-the-cape_2023-03-03.jpg, 2560 × 1920 copy)",
+   "derived": "3:2 crop of the copy at 1440 × 960, shrunk to a quarter (360 × 240, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-cliffs.webp",
+   "role": "result",
+   "sha256": "12d2004e3e15c54c28031645dcbdb5bd102351a094d3d9c75c23d7355a7001ce",
+   "pixels": [
+    1440,
+    960
+   ],
+   "subject": "The cliffs to the cape, Sagres",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The cliffs to the cape, Sagres, 2023-03-03 (hermesreisner.com wall photo 148_sagres_the-cliffs-to-the-cape_2023-03-03.jpg, 2560 × 1920 copy)",
+   "derived": "The model output (1440 × 960), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-turbines-input.jpg",
+   "role": "input",
+   "sha256": "15974a15d44bdc1d3fe5e8cf321fffc0d28288dd6a6e706ce14a412b40ff4764",
+   "pixels": [
+    360,
+    240
+   ],
+   "subject": "Turbines at sunset, Costa de la Luz",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Turbines at sunset, Costa de la Luz, 2023-03-01 (hermesreisner.com wall photo 39_costa-de-la-luz_turbines-at-sunset_2023-03-01.jpg, 2560 × 1382 copy)",
+   "derived": "3:2 crop of the copy at 1440 × 960, shrunk to a quarter (360 × 240, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-turbines.webp",
+   "role": "result",
+   "sha256": "e5ed92412214ba639f23f83e92ce31765e831642eb34bd44cb46db0a1e1e7a6f",
+   "pixels": [
+    1440,
+    960
+   ],
+   "subject": "Turbines at sunset, Costa de la Luz",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Turbines at sunset, Costa de la Luz, 2023-03-01 (hermesreisner.com wall photo 39_costa-de-la-luz_turbines-at-sunset_2023-03-01.jpg, 2560 × 1382 copy)",
+   "derived": "The model output (1440 × 960), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-malaga-input.jpg",
+   "role": "input",
+   "sha256": "272546416eec82aa54c7b63282312735a72b6531c9592150b3d0c801e8fd6430",
+   "pixels": [
+    360,
+    240
+   ],
+   "subject": "Málaga at night",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Málaga at night, 2023-03-05 (hermesreisner.com wall photo 63_malaga_the-city-at-night_2023-03-05.jpg, 2560 × 1920 copy)",
+   "derived": "3:2 crop of the copy at 1440 × 960, shrunk to a quarter (360 × 240, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-malaga.webp",
+   "role": "result",
+   "sha256": "e64d7c43aa6debc6a0bc1cfa4266b501ad8631bf5bd994b933b1222628f5e60b",
+   "pixels": [
+    1440,
+    960
+   ],
+   "subject": "Málaga at night",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Málaga at night, 2023-03-05 (hermesreisner.com wall photo 63_malaga_the-city-at-night_2023-03-05.jpg, 2560 × 1920 copy)",
+   "derived": "The model output (1440 × 960), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-jungfrau-input.jpg",
+   "role": "input",
+   "sha256": "9ae85fc91fc4cb28529caf62d820ba8c70b9e69080858e792b0908008e1ecffb",
+   "pixels": [
+    360,
+    240
+   ],
+   "subject": "The Jungfrau from Interlaken",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Jungfrau from Interlaken, 2024-07-14 (hermesreisner.com wall photo 57_interlaken_the-jungfrau_2024-07-14.jpg, 2560 × 2362 copy)",
+   "derived": "3:2 crop of the copy at 1440 × 960, shrunk to a quarter (360 × 240, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-jungfrau.webp",
+   "role": "result",
+   "sha256": "dd858af931fd37f51dd5760ec0499c69cb1fd7a7d89e1fde2ddd5ab741622879",
+   "pixels": [
+    1440,
+    960
+   ],
+   "subject": "The Jungfrau from Interlaken",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Jungfrau from Interlaken, 2024-07-14 (hermesreisner.com wall photo 57_interlaken_the-jungfrau_2024-07-14.jpg, 2560 × 2362 copy)",
+   "derived": "The model output (1440 × 960), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-bridge-input.jpg",
+   "role": "input",
+   "sha256": "f1e73d7f6af89b73a27ff00dc284199c2d75d85843dbd7d4cb7e8373c3c19036",
+   "pixels": [
+    360,
+    240
+   ],
+   "subject": "Woljeonggyo bridge at night, Gyeongju",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Woljeonggyo bridge at night, Gyeongju, 2026-09-01 (hermesreisner.com wall photo 55_gyeongju_woljeonggyo-at-night_2026-09-01.jpg, 2560 × 1920 copy)",
+   "derived": "3:2 crop of the copy at 1440 × 960, shrunk to a quarter (360 × 240, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-bridge.webp",
+   "role": "result",
+   "sha256": "20d51235154260cccae6cdae176c12cec714d13ac72be0da10636fb7bbcfcb75",
+   "pixels": [
+    1440,
+    960
+   ],
+   "subject": "Woljeonggyo bridge at night, Gyeongju",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Woljeonggyo bridge at night, Gyeongju, 2026-09-01 (hermesreisner.com wall photo 55_gyeongju_woljeonggyo-at-night_2026-09-01.jpg, 2560 × 1920 copy)",
+   "derived": "The model output (1440 × 960), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-danxia-input.jpg",
+   "role": "input",
+   "sha256": "df480806e3dfeb1a7440dffff2e34635f8b4b0c18c257d4ef4713685a795b09e",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "The Danxia hills at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Danxia hills at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 168_zhangye_the-danxia-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-danxia.webp",
+   "role": "result",
+   "sha256": "30c81e01f37e6107fd6ea911891845837bca556b1c18096f9f23e37c8334b740",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "The Danxia hills at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Danxia hills at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 168_zhangye_the-danxia-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-balloon-input.jpg",
+   "role": "input",
+   "sha256": "25e0baaf24d61b07c4875f6782f2482d4f8588a7234e7e319cee6e39a37a8a47",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "A balloon at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A balloon at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 167_zhangye_a-balloon-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-balloon.webp",
+   "role": "result",
+   "sha256": "508ca58e41bc5e60965d9c04904b01c6a8793612729473a1e7b62514a93338f0",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "A balloon at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A balloon at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 167_zhangye_a-balloon-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-lanterns-input.jpg",
+   "role": "input",
+   "sha256": "fa01adb16e8b4ec5ae40330ccba6d11bdb8f78da4251ca99a59373a7028f84d7",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "Lanterns overhead, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Lanterns overhead, Chongqing, 2025-08-23 (hermesreisner.com wall photo 123_chongqing_lanterns-overhead_2025-08-23.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-lanterns.webp",
+   "role": "result",
+   "sha256": "760d7447169b5340e22a96a5742dec42ef9ba44a965bf6b7e98468ed1665c42c",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "Lanterns overhead, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Lanterns overhead, Chongqing, 2025-08-23 (hermesreisner.com wall photo 123_chongqing_lanterns-overhead_2025-08-23.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-palau-input.jpg",
+   "role": "input",
+   "sha256": "5e6343365c577ba2811471d28e2d45ebbbc016e0f581042d154ee182287a7902",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "The Palau de les Arts, Valencia",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Palau de les Arts, Valencia, 2026-01-24 (hermesreisner.com wall photo 160_valencia_the-palau-de-les-arts_2026-01-24.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-palau.webp",
+   "role": "result",
+   "sha256": "c106044240128640b048541c90ea6f3d0c64aff33d96bc9efe0e9aeffb9d979f",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "The Palau de les Arts, Valencia",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Palau de les Arts, Valencia, 2026-01-24 (hermesreisner.com wall photo 160_valencia_the-palau-de-les-arts_2026-01-24.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-pavilion-input.jpg",
+   "role": "input",
+   "sha256": "056b6149e22a0608a3c66d3fc2a39f16294c2d7be6c05930ca523a1174e540dd",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "A pavilion over the city, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pavilion over the city, Chongqing, 2025-08-23 (hermesreisner.com wall photo 121_chongqing_a-pavilion-over-the-city_2025-08-23.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-pavilion.webp",
+   "role": "result",
+   "sha256": "e748bf27ffc41aeb71ecf3032f7716c8fbe5745e2845376bf1c318bb729dd1c2",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "A pavilion over the city, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pavilion over the city, Chongqing, 2025-08-23 (hermesreisner.com wall photo 121_chongqing_a-pavilion-over-the-city_2025-08-23.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-sagrada-input.jpg",
+   "role": "input",
+   "sha256": "3b171214d8dfbd1885c36bdee002495c2ccc8e40c9ee54401aefc71e0b21ff96",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "The Sagrada Família at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Sagrada Família at night, Barcelona, 2026-01-29 (hermesreisner.com wall photo 85_barcelona_the-sagrada-familia-at-night_2026-01-29.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-sagrada.webp",
+   "role": "result",
+   "sha256": "7d6c993f9c566ff4a865e276c1a64c0f798b09b7a208c4eb61ed2480705d449c",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "The Sagrada Família at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Sagrada Família at night, Barcelona, 2026-01-29 (hermesreisner.com wall photo 85_barcelona_the-sagrada-familia-at-night_2026-01-29.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-pagoda-input.jpg",
+   "role": "input",
+   "sha256": "00b47cdf28005f24e038f6edc09acfa5ffda66a77eecced966333ead2d3fcfee",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "A pagoda against the clouds, Tokyo",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pagoda against the clouds, Tokyo, 2025-08-21 (hermesreisner.com wall photo 154_tokyo_a-pagoda-against-the-clouds_2025-08-21.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-pagoda.webp",
+   "role": "result",
+   "sha256": "4286c6f13a11257878528376100060c3ca6fe5a99507d018bab0cac50dd7a722",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "A pagoda against the clouds, Tokyo",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pagoda against the clouds, Tokyo, 2025-08-21 (hermesreisner.com wall photo 154_tokyo_a-pagoda-against-the-clouds_2025-08-21.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-parliament-input.jpg",
+   "role": "input",
+   "sha256": "385efc17102a0129050026bd1f45950cd9024b162f2edd40e453f23954f6d9d9",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "The Parliament at night, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Parliament at night, Budapest, 2025-11-28 (hermesreisner.com wall photo 112_budapest_the-parliament-at-night_2025-11-28.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-parliament.webp",
+   "role": "result",
+   "sha256": "415c784450c50707bd8b0affa384da912aeb386790a5dc1426d37aaaf1fbeff7",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "The Parliament at night, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Parliament at night, Budapest, 2025-11-28 (hermesreisner.com wall photo 112_budapest_the-parliament-at-night_2025-11-28.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-pillars-input.jpg",
+   "role": "input",
+   "sha256": "70f8004da1796e43f452e978b9f3c494d8f7d925459a774d5f68520b860e64d0",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "Clouds over the pillars, Zhangjiajie",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Clouds over the pillars, Zhangjiajie, 2025-08-26 (hermesreisner.com wall photo 165_zhangjiajie_clouds-over-the-pillars_2025-08-26.jpg, 2207 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-pillars.webp",
+   "role": "result",
+   "sha256": "ca0b64b8fc986be0d7bd080e516bc67ce05eb112d0169f89d7b11e5fe064531d",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "Clouds over the pillars, Zhangjiajie",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Clouds over the pillars, Zhangjiajie, 2025-08-26 (hermesreisner.com wall photo 165_zhangjiajie_clouds-over-the-pillars_2025-08-26.jpg, 2207 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-bonsai-cat-input.jpg",
+   "role": "input",
+   "sha256": "4b45900ea104ae4004fd45e7ac2a89201136568981dcc56f50533d5f281befa1",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "A cat asleep by the bonsai",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A cat asleep by the bonsai, 2026-07-24 (hermesreisner.com wall photo 191_cat_asleep-by-the-bonsai_2026-07-24.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-bonsai-cat.webp",
+   "role": "result",
+   "sha256": "f5372ddbe85b79526470751f8cf3244945191ff574c258cea83b883ebede8734",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "A cat asleep by the bonsai",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A cat asleep by the bonsai, 2026-07-24 (hermesreisner.com wall photo 191_cat_asleep-by-the-bonsai_2026-07-24.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-chamois-input.jpg",
+   "role": "input",
+   "sha256": "e90c88a2b322a320f8f5d1a61eebb55960102fb16b853ae2d5f34dd27928c0d7",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "A chamois, Beatenberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A chamois, Beatenberg, 2025-05-01 (hermesreisner.com wall photo 01_beatenberg_chamois_2025-05-01.jpg, 1200 × 1600 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-chamois.webp",
+   "role": "result",
+   "sha256": "81cf9fa9ed3d07d685734e344f62d098b9cd5a2afe55b8c7c9d268421ee21e97",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "A chamois, Beatenberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A chamois, Beatenberg, 2025-05-01 (hermesreisner.com wall photo 01_beatenberg_chamois_2025-05-01.jpg, 1200 × 1600 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-eiffel-input.jpg",
+   "role": "input",
+   "sha256": "cbd5d6ac9d1aecc48e7102798e9af1b6f23c818074f18f4ec42df4edc5e0cefa",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "The Eiffel Tower from the Trocadéro, Paris",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Eiffel Tower from the Trocadéro, Paris, 2023-12-04 (hermesreisner.com wall photo 66_paris_the-eiffel-tower-from-the-trocadero_2023-12-04.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-eiffel.webp",
+   "role": "result",
+   "sha256": "b6e27a67062c323240d28c955cb4c9027ee72e04024c72fb4ce9d2903a6bd2bf",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "The Eiffel Tower from the Trocadéro, Paris",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Eiffel Tower from the Trocadéro, Paris, 2023-12-04 (hermesreisner.com wall photo 66_paris_the-eiffel-tower-from-the-trocadero_2023-12-04.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "wall-dome-input.jpg",
+   "role": "input",
+   "sha256": "a602a022b2bf766b15d4b581ea086d806953c884d0118618b30b96dfa3684295",
+   "pixels": [
+    240,
+    320
+   ],
+   "subject": "The castle dome, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The castle dome, Budapest, 2025-11-28 (hermesreisner.com wall photo 110_budapest_the-castle-dome_2025-11-28.jpg, 1920 × 2560 copy)",
+   "derived": "3:4 crop of the copy at 960 × 1280, shrunk to a quarter (240 × 320, PIL bicubic), JPEG 85, 4:2:0, which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+  },
+  {
+   "file": "wall-dome.webp",
+   "role": "result",
+   "sha256": "b209bd5f4e5d9491b147f4a8ffb8f60dd8c0df2a696dff6edaf3d37f408c44b1",
+   "pixels": [
+    960,
+    1280
+   ],
+   "subject": "The castle dome, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The castle dome, Budapest, 2025-11-28 (hermesreisner.com wall photo 110_budapest_the-castle-dome_2025-11-28.jpg, 1920 × 2560 copy)",
+   "derived": "The model output (960 × 1280), WebP 84. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+  },
+  {
+   "file": "r/wall-waterfall-600.webp",
+   "role": "result",
+   "sha256": "64313da93c0d5a0e4ef7875ce39e3c20172fa91d9cedd70d5a8276722444f4ed",
+   "pixels": [
+    600,
+    400
+   ],
+   "subject": "The waterfall from the meadow, Foroglio",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The waterfall from the meadow, Foroglio, date unknown (hermesreisner.com wall photo 52_foroglio_the-waterfall-from-the-meadow_date-unknown.jpg, 2304 × 1536 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-waterfall.webp (1440 × 960) at 600 × 400 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-waterfall.webp"
+  },
+  {
+   "file": "r/wall-waterfall-900.webp",
+   "role": "result",
+   "sha256": "5044ab9ebf9b3f9d4ec335edfc1f6e162646a5c1d2d8dba8ef212dd186d039dc",
+   "pixels": [
+    900,
+    600
+   ],
+   "subject": "The waterfall from the meadow, Foroglio",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The waterfall from the meadow, Foroglio, date unknown (hermesreisner.com wall photo 52_foroglio_the-waterfall-from-the-meadow_date-unknown.jpg, 2304 × 1536 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-waterfall.webp (1440 × 960) at 900 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-waterfall.webp"
+  },
+  {
+   "file": "r/wall-waterfall-1200.webp",
+   "role": "result",
+   "sha256": "667f436bdf75d3fe35fe979d4a650223dec0a17912f9de9ac71cb2b6f1c90359",
+   "pixels": [
+    1200,
+    800
+   ],
+   "subject": "The waterfall from the meadow, Foroglio",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The waterfall from the meadow, Foroglio, date unknown (hermesreisner.com wall photo 52_foroglio_the-waterfall-from-the-meadow_date-unknown.jpg, 2304 × 1536 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-waterfall.webp (1440 × 960) at 1200 × 800 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-waterfall.webp"
+  },
+  {
+   "file": "r/wall-cliffs-600.webp",
+   "role": "result",
+   "sha256": "1a272a9883b353a492a4690452073b2731a158843aa411595e1ef9fec5d1477a",
+   "pixels": [
+    600,
+    400
+   ],
+   "subject": "The cliffs to the cape, Sagres",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The cliffs to the cape, Sagres, 2023-03-03 (hermesreisner.com wall photo 148_sagres_the-cliffs-to-the-cape_2023-03-03.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-cliffs.webp (1440 × 960) at 600 × 400 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-cliffs.webp"
+  },
+  {
+   "file": "r/wall-cliffs-900.webp",
+   "role": "result",
+   "sha256": "90983ad3ab366f997a19c1d316b004d46fc996bf44627dea6a0ec0660c63ddb9",
+   "pixels": [
+    900,
+    600
+   ],
+   "subject": "The cliffs to the cape, Sagres",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The cliffs to the cape, Sagres, 2023-03-03 (hermesreisner.com wall photo 148_sagres_the-cliffs-to-the-cape_2023-03-03.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-cliffs.webp (1440 × 960) at 900 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-cliffs.webp"
+  },
+  {
+   "file": "r/wall-cliffs-1200.webp",
+   "role": "result",
+   "sha256": "f584b1aeb7e747ed9f6438d968be53be59f654b451674313eedc8619a1b89e2d",
+   "pixels": [
+    1200,
+    800
+   ],
+   "subject": "The cliffs to the cape, Sagres",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The cliffs to the cape, Sagres, 2023-03-03 (hermesreisner.com wall photo 148_sagres_the-cliffs-to-the-cape_2023-03-03.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-cliffs.webp (1440 × 960) at 1200 × 800 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-cliffs.webp"
+  },
+  {
+   "file": "r/wall-malaga-600.webp",
+   "role": "result",
+   "sha256": "8b0f694166e82c5d0f3256aace859f9834941cf95b33afd634e894e218c2cc73",
+   "pixels": [
+    600,
+    400
+   ],
+   "subject": "Málaga at night",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Málaga at night, 2023-03-05 (hermesreisner.com wall photo 63_malaga_the-city-at-night_2023-03-05.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-malaga.webp (1440 × 960) at 600 × 400 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-malaga.webp"
+  },
+  {
+   "file": "r/wall-malaga-900.webp",
+   "role": "result",
+   "sha256": "f7bf4fed06ba6c08a3c8ae70e59487ebbcab7899855b03c0e63a034c9ee005db",
+   "pixels": [
+    900,
+    600
+   ],
+   "subject": "Málaga at night",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Málaga at night, 2023-03-05 (hermesreisner.com wall photo 63_malaga_the-city-at-night_2023-03-05.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-malaga.webp (1440 × 960) at 900 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-malaga.webp"
+  },
+  {
+   "file": "r/wall-malaga-1200.webp",
+   "role": "result",
+   "sha256": "85a0e4538274a4bb7d74c9adb475d7c4b05d216ad0d6ff6450a979bb6be80cf0",
+   "pixels": [
+    1200,
+    800
+   ],
+   "subject": "Málaga at night",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Málaga at night, 2023-03-05 (hermesreisner.com wall photo 63_malaga_the-city-at-night_2023-03-05.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-malaga.webp (1440 × 960) at 1200 × 800 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-malaga.webp"
+  },
+  {
+   "file": "r/wall-ridge-600.webp",
+   "role": "result",
+   "sha256": "81df99d6dc331b9f7c16759fdd19b2db83d9ae0728509786e41690d3c00adcc9",
+   "pixels": [
+    600,
+    400
+   ],
+   "subject": "The ridge path above the lake, Stoos",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The ridge path above the lake, Stoos, date unknown (hermesreisner.com wall photo 182_stoos_the-ridge-path-above-the-lake_date-unknown.jpg, 2560 × 1707 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-ridge.webp (1440 × 960) at 600 × 400 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-ridge.webp"
+  },
+  {
+   "file": "r/wall-ridge-900.webp",
+   "role": "result",
+   "sha256": "3a8d6911952f586ce242334cc04150e311d8f88db3ca04b023a5d7b031b5d348",
+   "pixels": [
+    900,
+    600
+   ],
+   "subject": "The ridge path above the lake, Stoos",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The ridge path above the lake, Stoos, date unknown (hermesreisner.com wall photo 182_stoos_the-ridge-path-above-the-lake_date-unknown.jpg, 2560 × 1707 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-ridge.webp (1440 × 960) at 900 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-ridge.webp"
+  },
+  {
+   "file": "r/wall-ridge-1200.webp",
+   "role": "result",
+   "sha256": "757d1c134fd61a7aa636198b9dbeda649d2adb827e4a8278614748a02f907fda",
+   "pixels": [
+    1200,
+    800
+   ],
+   "subject": "The ridge path above the lake, Stoos",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The ridge path above the lake, Stoos, date unknown (hermesreisner.com wall photo 182_stoos_the-ridge-path-above-the-lake_date-unknown.jpg, 2560 × 1707 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-ridge.webp (1440 × 960) at 1200 × 800 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-ridge.webp"
+  },
+  {
+   "file": "r/wall-oeschinensee-600.webp",
+   "role": "result",
+   "sha256": "45b4e23c1bba5632dde1dd41fcac355cef1eca323b6ed59624b581350b59a664",
+   "pixels": [
+    600,
+    400
+   ],
+   "subject": "Oeschinensee from above, Kandersteg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Oeschinensee from above, Kandersteg, 2021-08-20 (hermesreisner.com wall photo 31_kandersteg_oeschinensee-from-above_2021-08-20.jpg, 2560 × 1222 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-oeschinensee.webp (1440 × 960) at 600 × 400 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-oeschinensee.webp"
+  },
+  {
+   "file": "r/wall-oeschinensee-900.webp",
+   "role": "result",
+   "sha256": "698186cb18f04fbbedab91f8d5506b8e48f1ac78043dd48b9315ef8a004e62cf",
+   "pixels": [
+    900,
+    600
+   ],
+   "subject": "Oeschinensee from above, Kandersteg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Oeschinensee from above, Kandersteg, 2021-08-20 (hermesreisner.com wall photo 31_kandersteg_oeschinensee-from-above_2021-08-20.jpg, 2560 × 1222 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-oeschinensee.webp (1440 × 960) at 900 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-oeschinensee.webp"
+  },
+  {
+   "file": "r/wall-oeschinensee-1200.webp",
+   "role": "result",
+   "sha256": "5a77dbe97bc555323b965d7425e673db7e4e35abf209b9d905593efe0fb83ec4",
+   "pixels": [
+    1200,
+    800
+   ],
+   "subject": "Oeschinensee from above, Kandersteg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Oeschinensee from above, Kandersteg, 2021-08-20 (hermesreisner.com wall photo 31_kandersteg_oeschinensee-from-above_2021-08-20.jpg, 2560 × 1222 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-oeschinensee.webp (1440 × 960) at 1200 × 800 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-oeschinensee.webp"
+  },
+  {
+   "file": "r/wall-bridge-600.webp",
+   "role": "result",
+   "sha256": "2c35dc3f7f30b4f43d7ae71e06492aeba0169e90dbdf4cef4225d2e564c218a3",
+   "pixels": [
+    600,
+    400
+   ],
+   "subject": "Woljeonggyo bridge at night, Gyeongju",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Woljeonggyo bridge at night, Gyeongju, 2026-09-01 (hermesreisner.com wall photo 55_gyeongju_woljeonggyo-at-night_2026-09-01.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-bridge.webp (1440 × 960) at 600 × 400 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-bridge.webp"
+  },
+  {
+   "file": "r/wall-bridge-900.webp",
+   "role": "result",
+   "sha256": "16ad5d68dd431320843c25a633fbfe6c663b371855d0a31599246ca7348bb5b4",
+   "pixels": [
+    900,
+    600
+   ],
+   "subject": "Woljeonggyo bridge at night, Gyeongju",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Woljeonggyo bridge at night, Gyeongju, 2026-09-01 (hermesreisner.com wall photo 55_gyeongju_woljeonggyo-at-night_2026-09-01.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-bridge.webp (1440 × 960) at 900 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-bridge.webp"
+  },
+  {
+   "file": "r/wall-bridge-1200.webp",
+   "role": "result",
+   "sha256": "5c23449b12b70ce3221c312cc705afa4a672fa53c675e79e71fe3287a44e18ff",
+   "pixels": [
+    1200,
+    800
+   ],
+   "subject": "Woljeonggyo bridge at night, Gyeongju",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Woljeonggyo bridge at night, Gyeongju, 2026-09-01 (hermesreisner.com wall photo 55_gyeongju_woljeonggyo-at-night_2026-09-01.jpg, 2560 × 1920 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-bridge.webp (1440 × 960) at 1200 × 800 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-bridge.webp"
+  },
+  {
+   "file": "r/wall-jungfrau-600.webp",
+   "role": "result",
+   "sha256": "ccf3ccb7acfdd9955f27ec530e1234240c99de1d2a7a4260363688f82f5ef64c",
+   "pixels": [
+    600,
+    400
+   ],
+   "subject": "The Jungfrau from Interlaken",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Jungfrau from Interlaken, 2024-07-14 (hermesreisner.com wall photo 57_interlaken_the-jungfrau_2024-07-14.jpg, 2560 × 2362 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-jungfrau.webp (1440 × 960) at 600 × 400 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-jungfrau.webp"
+  },
+  {
+   "file": "r/wall-jungfrau-900.webp",
+   "role": "result",
+   "sha256": "d76be504b89d5f3c9eca2f1209c69dc6a817ecdead9bddaf53ea8a76575436c7",
+   "pixels": [
+    900,
+    600
+   ],
+   "subject": "The Jungfrau from Interlaken",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Jungfrau from Interlaken, 2024-07-14 (hermesreisner.com wall photo 57_interlaken_the-jungfrau_2024-07-14.jpg, 2560 × 2362 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-jungfrau.webp (1440 × 960) at 900 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-jungfrau.webp"
+  },
+  {
+   "file": "r/wall-jungfrau-1200.webp",
+   "role": "result",
+   "sha256": "c98f07cc0718a0bc0f5cb4cad217ccfa570c4fbad3cacb992b4808f8faa20c00",
+   "pixels": [
+    1200,
+    800
+   ],
+   "subject": "The Jungfrau from Interlaken",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Jungfrau from Interlaken, 2024-07-14 (hermesreisner.com wall photo 57_interlaken_the-jungfrau_2024-07-14.jpg, 2560 × 2362 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-jungfrau.webp (1440 × 960) at 1200 × 800 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-jungfrau.webp"
+  },
+  {
+   "file": "r/wall-sagrada-360.webp",
+   "role": "result",
+   "sha256": "b5d6c62e078e04b0244c1efa11937f2006f8cfc76cbae2a5d4a08fcca2934f96",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "The Sagrada Família at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Sagrada Família at night, Barcelona, 2026-01-29 (hermesreisner.com wall photo 85_barcelona_the-sagrada-familia-at-night_2026-01-29.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-sagrada.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-sagrada.webp"
+  },
+  {
+   "file": "r/wall-sagrada-540.webp",
+   "role": "result",
+   "sha256": "7963164129531437ec06cc0ee6006963c5d2f07f940b9cb2750b740b52cde61c",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "The Sagrada Família at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Sagrada Família at night, Barcelona, 2026-01-29 (hermesreisner.com wall photo 85_barcelona_the-sagrada-familia-at-night_2026-01-29.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-sagrada.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-sagrada.webp"
+  },
+  {
+   "file": "r/wall-sagrada-720.webp",
+   "role": "result",
+   "sha256": "2701d00bcd07a78ae1f9bcce97f9242f4daba29ac0b0501d3cd5eaa7ec3feb06",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "The Sagrada Família at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Sagrada Família at night, Barcelona, 2026-01-29 (hermesreisner.com wall photo 85_barcelona_the-sagrada-familia-at-night_2026-01-29.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-sagrada.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-sagrada.webp"
+  },
+  {
+   "file": "r/wall-palau-360.webp",
+   "role": "result",
+   "sha256": "dd3667fe408d20ace7cc918326143273f4d9996e44f5e15410b49f55af4e7272",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "The Palau de les Arts, Valencia",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Palau de les Arts, Valencia, 2026-01-24 (hermesreisner.com wall photo 160_valencia_the-palau-de-les-arts_2026-01-24.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-palau.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-palau.webp"
+  },
+  {
+   "file": "r/wall-palau-540.webp",
+   "role": "result",
+   "sha256": "bdd93c81c35ac353a51667a785f1059f9d2b020f93bff1238827be59917e04a2",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "The Palau de les Arts, Valencia",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Palau de les Arts, Valencia, 2026-01-24 (hermesreisner.com wall photo 160_valencia_the-palau-de-les-arts_2026-01-24.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-palau.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-palau.webp"
+  },
+  {
+   "file": "r/wall-palau-720.webp",
+   "role": "result",
+   "sha256": "2a7458176e4be349d0edc1e2b4ad0cf1fe73874c9e8f999328cb9dbabc3bc951",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "The Palau de les Arts, Valencia",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Palau de les Arts, Valencia, 2026-01-24 (hermesreisner.com wall photo 160_valencia_the-palau-de-les-arts_2026-01-24.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-palau.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-palau.webp"
+  },
+  {
+   "file": "r/wall-danxia-360.webp",
+   "role": "result",
+   "sha256": "2e6aa5043489bbc2f8f0f00c4f9a0e71b811e09ff9531e7d417228761baa3165",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "The Danxia hills at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Danxia hills at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 168_zhangye_the-danxia-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-danxia.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-danxia.webp"
+  },
+  {
+   "file": "r/wall-danxia-540.webp",
+   "role": "result",
+   "sha256": "77474b13f008ef6f2564aeb49054e23026e5ca04b573f2bda398d1a5a9f38c1f",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "The Danxia hills at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Danxia hills at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 168_zhangye_the-danxia-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-danxia.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-danxia.webp"
+  },
+  {
+   "file": "r/wall-danxia-720.webp",
+   "role": "result",
+   "sha256": "38d7bc7829e7a0c4edf68e3109f522955f637d86423cc7e1e36f1614594be989",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "The Danxia hills at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Danxia hills at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 168_zhangye_the-danxia-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-danxia.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-danxia.webp"
+  },
+  {
+   "file": "r/wall-balloon-360.webp",
+   "role": "result",
+   "sha256": "437ea6093b389a6f5282a9db9b5861039e7c2dbbbbf64d7832ccffeba00d1b67",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "A balloon at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A balloon at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 167_zhangye_a-balloon-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-balloon.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-balloon.webp"
+  },
+  {
+   "file": "r/wall-balloon-540.webp",
+   "role": "result",
+   "sha256": "5049692128c49417cda2e212ba6ee69b4a92d5af3e29251594c7741750b8d02b",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "A balloon at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A balloon at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 167_zhangye_a-balloon-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-balloon.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-balloon.webp"
+  },
+  {
+   "file": "r/wall-balloon-720.webp",
+   "role": "result",
+   "sha256": "9ced92cb04dfa202d36e2637cb80bf7ef65db3d0f0295b7c90cf78cbf37da654",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "A balloon at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A balloon at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 167_zhangye_a-balloon-at-sunset_2025-08-30.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-balloon.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-balloon.webp"
+  },
+  {
+   "file": "r/wall-pavilion-360.webp",
+   "role": "result",
+   "sha256": "b96092fd345094665a63f06e8446df4d4ba7d7330afd7e42638cc04a283be4e0",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "A pavilion over the city, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pavilion over the city, Chongqing, 2025-08-23 (hermesreisner.com wall photo 121_chongqing_a-pavilion-over-the-city_2025-08-23.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pavilion.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pavilion.webp"
+  },
+  {
+   "file": "r/wall-pavilion-540.webp",
+   "role": "result",
+   "sha256": "d72af63b0f916d34c58059a3e83ab4582d20e111471db4b4d173dd9c2097bb49",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "A pavilion over the city, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pavilion over the city, Chongqing, 2025-08-23 (hermesreisner.com wall photo 121_chongqing_a-pavilion-over-the-city_2025-08-23.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pavilion.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pavilion.webp"
+  },
+  {
+   "file": "r/wall-pavilion-720.webp",
+   "role": "result",
+   "sha256": "24f11e870c28b86b97c011fa772aa453bf33b4ceb2af9591090562e8c6553f3f",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "A pavilion over the city, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pavilion over the city, Chongqing, 2025-08-23 (hermesreisner.com wall photo 121_chongqing_a-pavilion-over-the-city_2025-08-23.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pavilion.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pavilion.webp"
+  },
+  {
+   "file": "r/wall-lanterns-360.webp",
+   "role": "result",
+   "sha256": "66e96749b2a0c2cef78cf9357522e373886138a6b79ed0ee9d97202835b6de57",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "Lanterns overhead, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Lanterns overhead, Chongqing, 2025-08-23 (hermesreisner.com wall photo 123_chongqing_lanterns-overhead_2025-08-23.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-lanterns.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-lanterns.webp"
+  },
+  {
+   "file": "r/wall-lanterns-540.webp",
+   "role": "result",
+   "sha256": "feccf8fb2eb3b244c5d27d4282ed8882e80819a8d1951432a07c6484346f5eef",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "Lanterns overhead, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Lanterns overhead, Chongqing, 2025-08-23 (hermesreisner.com wall photo 123_chongqing_lanterns-overhead_2025-08-23.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-lanterns.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-lanterns.webp"
+  },
+  {
+   "file": "r/wall-lanterns-720.webp",
+   "role": "result",
+   "sha256": "082d4fd16621dd45b9ce6b8b9556942af351d701ca24c117dab6bfbdbca6533b",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "Lanterns overhead, Chongqing",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Lanterns overhead, Chongqing, 2025-08-23 (hermesreisner.com wall photo 123_chongqing_lanterns-overhead_2025-08-23.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-lanterns.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-lanterns.webp"
+  },
+  {
+   "file": "r/wall-parliament-360.webp",
+   "role": "result",
+   "sha256": "3193b9ffc8c0e33fc8ebc0d65935391363213a7f389dda7b1be65e71a276a7b6",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "The Parliament at night, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Parliament at night, Budapest, 2025-11-28 (hermesreisner.com wall photo 112_budapest_the-parliament-at-night_2025-11-28.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-parliament.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-parliament.webp"
+  },
+  {
+   "file": "r/wall-parliament-540.webp",
+   "role": "result",
+   "sha256": "e6ac8268f7c3b526a31c79c749616926b9c24fae1db3404a6122a927a5755a63",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "The Parliament at night, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Parliament at night, Budapest, 2025-11-28 (hermesreisner.com wall photo 112_budapest_the-parliament-at-night_2025-11-28.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-parliament.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-parliament.webp"
+  },
+  {
+   "file": "r/wall-parliament-720.webp",
+   "role": "result",
+   "sha256": "1c231a2afa968721ac037e956d0784b8561677152ac1aa4e1f453cf6b6705bc4",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "The Parliament at night, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Parliament at night, Budapest, 2025-11-28 (hermesreisner.com wall photo 112_budapest_the-parliament-at-night_2025-11-28.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-parliament.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-parliament.webp"
+  },
+  {
+   "file": "r/wall-pillars-360.webp",
+   "role": "result",
+   "sha256": "fbe74d9907f3f41b1819cbdf693c3b72bf6a6dc6da095a83cf3fb3a66d58f9c1",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "Clouds over the pillars, Zhangjiajie",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Clouds over the pillars, Zhangjiajie, 2025-08-26 (hermesreisner.com wall photo 165_zhangjiajie_clouds-over-the-pillars_2025-08-26.jpg, 2207 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pillars.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pillars.webp"
+  },
+  {
+   "file": "r/wall-pillars-540.webp",
+   "role": "result",
+   "sha256": "7164ea3dfb3e5ca3cf4ede92cfc565c5beb253f1c2a7b5e6fb84815922522b10",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "Clouds over the pillars, Zhangjiajie",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Clouds over the pillars, Zhangjiajie, 2025-08-26 (hermesreisner.com wall photo 165_zhangjiajie_clouds-over-the-pillars_2025-08-26.jpg, 2207 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pillars.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pillars.webp"
+  },
+  {
+   "file": "r/wall-pillars-720.webp",
+   "role": "result",
+   "sha256": "c15fa3cb10eb1348cb4f7c7f1ef4e55e884689da24d855b0bedc5737208e8a45",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "Clouds over the pillars, Zhangjiajie",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Clouds over the pillars, Zhangjiajie, 2025-08-26 (hermesreisner.com wall photo 165_zhangjiajie_clouds-over-the-pillars_2025-08-26.jpg, 2207 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pillars.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pillars.webp"
+  },
+  {
+   "file": "r/wall-bonsai-cat-360.webp",
+   "role": "result",
+   "sha256": "de5e152836e596b9b2d1637100240bb91db986e059fa08aafdf126f4ddc68fa9",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "A cat asleep by the bonsai",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A cat asleep by the bonsai, 2026-07-24 (hermesreisner.com wall photo 191_cat_asleep-by-the-bonsai_2026-07-24.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-bonsai-cat.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-bonsai-cat.webp"
+  },
+  {
+   "file": "r/wall-bonsai-cat-540.webp",
+   "role": "result",
+   "sha256": "3c13bab1f9dd4bdbbad5ce1b37df9034b849a13af747e726084110fcc798c273",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "A cat asleep by the bonsai",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A cat asleep by the bonsai, 2026-07-24 (hermesreisner.com wall photo 191_cat_asleep-by-the-bonsai_2026-07-24.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-bonsai-cat.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-bonsai-cat.webp"
+  },
+  {
+   "file": "r/wall-bonsai-cat-720.webp",
+   "role": "result",
+   "sha256": "e60461fcb0ee6f2138b938ce46f39ef89e284ad46f883a3d862edc4871535d3e",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "A cat asleep by the bonsai",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A cat asleep by the bonsai, 2026-07-24 (hermesreisner.com wall photo 191_cat_asleep-by-the-bonsai_2026-07-24.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-bonsai-cat.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-bonsai-cat.webp"
+  },
+  {
+   "file": "r/wall-chamois-360.webp",
+   "role": "result",
+   "sha256": "832949297e0fcf4ef69c3ca5d530e708392d760b7ba1ad19993fc2fa66139030",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "A chamois, Beatenberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A chamois, Beatenberg, 2025-05-01 (hermesreisner.com wall photo 01_beatenberg_chamois_2025-05-01.jpg, 1200 × 1600 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-chamois.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-chamois.webp"
+  },
+  {
+   "file": "r/wall-chamois-540.webp",
+   "role": "result",
+   "sha256": "a7e832198b5f16f46ad076f63d4856bd7315c94248618f5307a12de32e2d9bc3",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "A chamois, Beatenberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A chamois, Beatenberg, 2025-05-01 (hermesreisner.com wall photo 01_beatenberg_chamois_2025-05-01.jpg, 1200 × 1600 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-chamois.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-chamois.webp"
+  },
+  {
+   "file": "r/wall-chamois-720.webp",
+   "role": "result",
+   "sha256": "91e53a9106f52835fd06d45d8da50588c07783ff81d4d543e65d47862e6de01f",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "A chamois, Beatenberg",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A chamois, Beatenberg, 2025-05-01 (hermesreisner.com wall photo 01_beatenberg_chamois_2025-05-01.jpg, 1200 × 1600 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-chamois.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-chamois.webp"
+  },
+  {
+   "file": "r/wall-pagoda-360.webp",
+   "role": "result",
+   "sha256": "6976dc401be19be447e587358041f98c0cdcd48f409dcca8e69862f96e97dd18",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "A pagoda against the clouds, Tokyo",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pagoda against the clouds, Tokyo, 2025-08-21 (hermesreisner.com wall photo 154_tokyo_a-pagoda-against-the-clouds_2025-08-21.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pagoda.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pagoda.webp"
+  },
+  {
+   "file": "r/wall-pagoda-540.webp",
+   "role": "result",
+   "sha256": "d7dca12f66f080036f41d7cf3c38bff832c5fb9233b9040c9ea0045bf5568ed8",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "A pagoda against the clouds, Tokyo",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pagoda against the clouds, Tokyo, 2025-08-21 (hermesreisner.com wall photo 154_tokyo_a-pagoda-against-the-clouds_2025-08-21.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pagoda.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pagoda.webp"
+  },
+  {
+   "file": "r/wall-pagoda-720.webp",
+   "role": "result",
+   "sha256": "7f4bf18867e3194b128dc7be96e958c6039b62ca3f7401b18436ba789fd223b0",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "A pagoda against the clouds, Tokyo",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, A pagoda against the clouds, Tokyo, 2025-08-21 (hermesreisner.com wall photo 154_tokyo_a-pagoda-against-the-clouds_2025-08-21.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-pagoda.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-pagoda.webp"
+  },
+  {
+   "file": "r/wall-dome-360.webp",
+   "role": "result",
+   "sha256": "55c73c2e5d425dd7e1ef2ae4418f9baf9273849a5f9dcc3f537c1cbcd212b473",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "The castle dome, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The castle dome, Budapest, 2025-11-28 (hermesreisner.com wall photo 110_budapest_the-castle-dome_2025-11-28.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-dome.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-dome.webp"
+  },
+  {
+   "file": "r/wall-dome-540.webp",
+   "role": "result",
+   "sha256": "86537686777f72c25e7c6ee5c58f5d079159f07b73eae10a7570362b7fcbcb6b",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "The castle dome, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The castle dome, Budapest, 2025-11-28 (hermesreisner.com wall photo 110_budapest_the-castle-dome_2025-11-28.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-dome.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-dome.webp"
+  },
+  {
+   "file": "r/wall-dome-720.webp",
+   "role": "result",
+   "sha256": "4b178afebaf132ade05372ca8504ecaa0f2b9319b26ec5a3c699544ddba67b7d",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "The castle dome, Budapest",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The castle dome, Budapest, 2025-11-28 (hermesreisner.com wall photo 110_budapest_the-castle-dome_2025-11-28.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-dome.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-dome.webp"
+  },
+  {
+   "file": "r/wall-eiffel-360.webp",
+   "role": "result",
+   "sha256": "3915138eb9cc1ae742e1a31817349fcd3439c50a6f2147a55492a5c5f33be48c",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "The Eiffel Tower from the Trocadéro, Paris",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Eiffel Tower from the Trocadéro, Paris, 2023-12-04 (hermesreisner.com wall photo 66_paris_the-eiffel-tower-from-the-trocadero_2023-12-04.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-eiffel.webp (960 × 1280) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-eiffel.webp"
+  },
+  {
+   "file": "r/wall-eiffel-540.webp",
+   "role": "result",
+   "sha256": "042a2048de7d63c413e9d0a67592f968da6fdc621c42b9bc0057448f99d17abf",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "The Eiffel Tower from the Trocadéro, Paris",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Eiffel Tower from the Trocadéro, Paris, 2023-12-04 (hermesreisner.com wall photo 66_paris_the-eiffel-tower-from-the-trocadero_2023-12-04.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-eiffel.webp (960 × 1280) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-eiffel.webp"
+  },
+  {
+   "file": "r/wall-eiffel-720.webp",
+   "role": "result",
+   "sha256": "aab689a2938bc02c972e0021412d15911417e0f2c158cc7f618e820c97d37237",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "The Eiffel Tower from the Trocadéro, Paris",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Eiffel Tower from the Trocadéro, Paris, 2023-12-04 (hermesreisner.com wall photo 66_paris_the-eiffel-tower-from-the-trocadero_2023-12-04.jpg, 1920 × 2560 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-eiffel.webp (960 × 1280) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-eiffel.webp"
+  },
+  {
+   "file": "r/wall-deer-640.webp",
+   "role": "result",
+   "sha256": "73f5d39ce65619418d7d138bdd2e1a8166d544fdc9dcc072fe362c3285325bc0",
+   "pixels": [
+    640,
+    320
+   ],
+   "subject": "A roe deer at night, trail camera",
+   "photo": "Hermes Reisner (trail camera)",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, 3776 × 2124, infrared (black and white)",
+   "task": "Remove noise, colourise, upscale ×4",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27: SCUNet 288 s and DDColor 133 s for the whole frame, RealPLKSR 18 s for the crop. The Mac was busy with other work, so the times are slow. NAFNet SIDD was tried first and refused the frame (unstable values).",
+   "derived": "Resized copy of wall-deer.webp (3040 × 1520) at 640 × 320 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-deer.webp"
+  },
+  {
+   "file": "r/wall-deer-960.webp",
+   "role": "result",
+   "sha256": "50074f2a4f29a7437bc3ebe6c392254534c592f310d37dc6693a2731710f9dc5",
+   "pixels": [
+    960,
+    480
+   ],
+   "subject": "A roe deer at night, trail camera",
+   "photo": "Hermes Reisner (trail camera)",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, 3776 × 2124, infrared (black and white)",
+   "task": "Remove noise, colourise, upscale ×4",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27: SCUNet 288 s and DDColor 133 s for the whole frame, RealPLKSR 18 s for the crop. The Mac was busy with other work, so the times are slow. NAFNet SIDD was tried first and refused the frame (unstable values).",
+   "derived": "Resized copy of wall-deer.webp (3040 × 1520) at 960 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-deer.webp"
+  },
+  {
+   "file": "r/wall-deer-1520.webp",
+   "role": "result",
+   "sha256": "cd40c18761201d50a32a763357f097d8d064bd1d36ed6534a4b56d8f493b6d4b",
+   "pixels": [
+    1520,
+    760
+   ],
+   "subject": "A roe deer at night, trail camera",
+   "photo": "Hermes Reisner (trail camera)",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, 3776 × 2124, infrared (black and white)",
+   "task": "Remove noise, colourise, upscale ×4",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0); DDColor-L (Xiaoyang Kang et al., Apache-2.0); RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "LocalSR 0.7.0 development build (localsr process, commit ce4539e7), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-27: SCUNet 288 s and DDColor 133 s for the whole frame, RealPLKSR 18 s for the crop. The Mac was busy with other work, so the times are slow. NAFNet SIDD was tried first and refused the frame (unstable values).",
+   "derived": "Resized copy of wall-deer.webp (3040 × 1520) at 1520 × 760 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-deer.webp"
+  },
+  {
+   "file": "r/wall-deer-input-640.webp",
+   "role": "input",
+   "sha256": "2c9ab702a7129b23ff5d906c862086b43224048f86f8e601ec9954554450e33d",
+   "pixels": [
+    640,
+    320
+   ],
+   "subject": "A roe deer at night, trail camera",
+   "photo": "Hermes Reisner (trail camera)",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, 3776 × 2124, infrared (black and white)",
+   "derived": "Resized copy of wall-deer-input.webp (1520 × 760) at 640 × 320 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-deer-input.webp"
+  },
+  {
+   "file": "r/wall-deer-input-960.webp",
+   "role": "input",
+   "sha256": "9731298265e246d6ad9562cc78df4b3178f777224425e890c87c64a4e340b8fb",
+   "pixels": [
+    960,
+    480
+   ],
+   "subject": "A roe deer at night, trail camera",
+   "photo": "Hermes Reisner (trail camera)",
+   "source": "Reh-1_Oberwil_2020-10-31.jpg, RECONYX UltraFire XP9 trail camera, 2020-10-31 02:13, 3776 × 2124, infrared (black and white)",
+   "derived": "Resized copy of wall-deer-input.webp (1520 × 760) at 960 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-deer-input.webp"
+  },
+  {
+   "file": "r/app-070-dark-720.webp",
+   "role": "screenshot",
+   "sha256": "7e578f5160f8439d2af82efb202cb558324faf5131f93d9306c042eb4796c43e",
+   "pixels": [
+    720,
+    450
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise and Colour ticked; the plan line reads Noise → Colour → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark.webp (2880 × 1800) at 720 × 450 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark.webp"
+  },
+  {
+   "file": "r/app-070-dark-960.webp",
+   "role": "screenshot",
+   "sha256": "e30afc6d93836dff65d53e9fcfcafcaeb4d6102464fe3c3fe4dc838f7180750d",
+   "pixels": [
+    960,
+    600
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise and Colour ticked; the plan line reads Noise → Colour → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark.webp (2880 × 1800) at 960 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark.webp"
+  },
+  {
+   "file": "r/app-070-dark-1440.webp",
+   "role": "screenshot",
+   "sha256": "9b68a545736ced243605f4d71243b7d42160fde0946d0cde76559628e3ed2871",
+   "pixels": [
+    1440,
+    900
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise and Colour ticked; the plan line reads Noise → Colour → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark.webp (2880 × 1800) at 1440 × 900 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark.webp"
+  },
+  {
+   "file": "r/app-070-dark-1620.webp",
+   "role": "screenshot",
+   "sha256": "d743aeb2fb14d934b2d4d8b5c81f25908e49e6a47e0bb5a826ebe34f02c33ed6",
+   "pixels": [
+    1620,
+    1013
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise and Colour ticked; the plan line reads Noise → Colour → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark.webp (2880 × 1800) at 1620 × 1012 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark.webp"
+  },
+  {
+   "file": "r/app-070-dark-0-720.webp",
+   "role": "screenshot",
+   "sha256": "5cf06e37ae2f23df38a586783d574ce1be9f88bc35f144f63ec25ab3856bb134",
+   "pixels": [
+    720,
+    450
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: nothing ticked; the plan line reads Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark-0.webp (2880 × 1800) at 720 × 450 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark-0.webp"
+  },
+  {
+   "file": "r/app-070-dark-0-960.webp",
+   "role": "screenshot",
+   "sha256": "f0dd1aea99833cfb7c52ba3e11e784bd5acfe209b95f18a513e0899810afc985",
+   "pixels": [
+    960,
+    600
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: nothing ticked; the plan line reads Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark-0.webp (2880 × 1800) at 960 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark-0.webp"
+  },
+  {
+   "file": "r/app-070-dark-0-1440.webp",
+   "role": "screenshot",
+   "sha256": "f4cd2a12c887f139ff74c891a884b7bc6228a66e98a42b3efd26367ce75add1a",
+   "pixels": [
+    1440,
+    900
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: nothing ticked; the plan line reads Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark-0.webp (2880 × 1800) at 1440 × 900 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark-0.webp"
+  },
+  {
+   "file": "r/app-070-dark-0-1620.webp",
+   "role": "screenshot",
+   "sha256": "1c4b12299a7ba940f481a38ce5775ff7e0d0e95f6a5dcdc693e0b7611daa49e5",
+   "pixels": [
+    1620,
+    1013
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: nothing ticked; the plan line reads Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark-0.webp (2880 × 1800) at 1620 × 1012 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark-0.webp"
+  },
+  {
+   "file": "r/app-070-dark-1-720.webp",
+   "role": "screenshot",
+   "sha256": "7f8d0dbddbe50e8813150e9be568a84407765dcc7a4de16fb68f779a720affc5",
+   "pixels": [
+    720,
+    450
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise ticked; the plan line reads Noise → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark-1.webp (2880 × 1800) at 720 × 450 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark-1.webp"
+  },
+  {
+   "file": "r/app-070-dark-1-960.webp",
+   "role": "screenshot",
+   "sha256": "4ddcd234d35a06ca9cdc47ec9fe272d1da9e11b65728eca0a04b224c51fc75fd",
+   "pixels": [
+    960,
+    600
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise ticked; the plan line reads Noise → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark-1.webp (2880 × 1800) at 960 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark-1.webp"
+  },
+  {
+   "file": "r/app-070-dark-1-1440.webp",
+   "role": "screenshot",
+   "sha256": "47e6c1bf531807d6a489bb8c8f96410395adff5771da070a4df468c087323e2c",
+   "pixels": [
+    1440,
+    900
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise ticked; the plan line reads Noise → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark-1.webp (2880 × 1800) at 1440 × 900 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark-1.webp"
+  },
+  {
+   "file": "r/app-070-dark-1-1620.webp",
+   "role": "screenshot",
+   "sha256": "c823a31ae21dce32ddb3f24f1dfd4d554a8aafa9bbcbaaafcd7af3e11470615a",
+   "pixels": [
+    1620,
+    1013
+   ],
+   "subject": "The LocalSR 0.7.0 candidate window, dark appearance: Noise ticked; the plan line reads Noise → Upscale 4×",
+   "photo": "Hermes Reisner (the roe deer frame shown in the window)",
+   "source": "LocalSR rc/0.7.0 at ff917a66, the desktop interface (Svelte) drawn in Chromium at 1440 × 900, device scale 2, through its end-to-end test harness. In the window: the roe deer photo of the RECONYX UltraFire XP9 trail camera (2020-10-31), cropped to 3:2 at 1600 × 1067.",
+   "derived": "Resized copy of app-070-dark-1.webp (2880 × 1800) at 1620 × 1012 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/app-070-dark-1.webp"
+  },
+  {
+   "file": "r/cat-best-512.webp",
+   "role": "result",
+   "sha256": "ebb73f15cee969a81435f3e87626eb873a4e590b6902722d76b50cacf0152547",
+   "pixels": [
+    512,
+    384
+   ],
+   "photo": "Ingo W. Dühring, Unsplash License",
+   "task": "Upscale ×4, Best",
+   "model": "RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "PyTorch fp32 through spandrel as in the app, AMD Radeon RX 9060 XT under Linux; median 0.1 s for 256 × 192 → 1024 × 768 with the model loaded (models/which)",
+   "subject": "A long-haired cat, reduced to 256 × 192 with no damage added",
+   "source": "compare/assets/longhair/localsr-best.webp (assets/examples/provenance.json, entry cat)",
+   "derived": "Resized copy of compare/assets/longhair/localsr-best.webp (1024 × 768) at 512 × 384 for the home page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "compare/assets/longhair/localsr-best.webp"
+  },
+  {
+   "file": "r/cat-best-768.webp",
+   "role": "result",
+   "sha256": "01816f6e13dafc0757e533fd36dd1a13bed602f5e4c2472e2e32ab88a7c2f5e6",
+   "pixels": [
+    768,
+    576
+   ],
+   "photo": "Ingo W. Dühring, Unsplash License",
+   "task": "Upscale ×4, Best",
+   "model": "RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0)",
+   "run": "PyTorch fp32 through spandrel as in the app, AMD Radeon RX 9060 XT under Linux; median 0.1 s for 256 × 192 → 1024 × 768 with the model loaded (models/which)",
+   "subject": "A long-haired cat, reduced to 256 × 192 with no damage added",
+   "source": "compare/assets/longhair/localsr-best.webp (assets/examples/provenance.json, entry cat)",
+   "derived": "Resized copy of compare/assets/longhair/localsr-best.webp (1024 × 768) at 768 × 576 for the home page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "compare/assets/longhair/localsr-best.webp"
+  },
+  {
+   "file": "r/noise-ceiling-738.webp",
+   "role": "result",
+   "sha256": "02d18b172e3f3c3c615b6a9fec223e98ae133e50c09faf6086baa3aa1ad23957",
+   "pixels": [
+    738,
+    423
+   ],
+   "subject": "Painted ceiling beams, Sony a6600 at ISO 6400",
+   "photo": "Hermes Reisner",
+   "source": "The 6000 × 4000 photo and result of the corridor run (assets/examples/provenance.json, entry corridor)",
+   "task": "Remove noise, same size",
+   "model": "SCUNet Color, real-image PSNR (Kai Zhang et al., Apache-2.0)",
+   "run": "LocalSR 0.2.1 packaged engine, MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 117.5 s for the whole 6000 × 4000 photo",
+   "derived": "Resized copy of noise-ceiling.webp (984 × 564) at 738 × 423 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/noise-ceiling.webp"
+  },
+  {
+   "file": "r/noise-ceiling-input-738.webp",
+   "role": "input",
+   "sha256": "1f5ae7cba1e6ec9f0a4754d332299913b9308a6d700b34785dc8d3b3feae783c",
+   "pixels": [
+    738,
+    423
+   ],
+   "subject": "Painted ceiling beams, Sony a6600 at ISO 6400",
+   "photo": "Hermes Reisner",
+   "source": "The 6000 × 4000 photo and result of the corridor run (assets/examples/provenance.json, entry corridor)",
+   "derived": "Resized copy of noise-ceiling-input.webp (984 × 564) at 738 × 423 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/noise-ceiling-input.webp"
+  },
+  {
+   "file": "r/night-batllo-360.webp",
+   "role": "result",
+   "sha256": "697abd5fdafc635b8400cfe7e5012c1d2ff589ab7845cfc9831a047f96bde719",
+   "pixels": [
+    360,
+    480
+   ],
+   "subject": "Casa Batlló at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Models film/media/showcase/best/83_barcelona_casa-batllo-at-night_2026-01-28.png",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)",
+   "derived": "Resized copy of night-batllo.webp (1536 × 2048) at 360 × 480 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/night-batllo.webp"
+  },
+  {
+   "file": "r/night-batllo-540.webp",
+   "role": "result",
+   "sha256": "1565d117c789d210a43b0c33eedc115e04b6267de69295801c1ce5c658ec1304",
+   "pixels": [
+    540,
+    720
+   ],
+   "subject": "Casa Batlló at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Models film/media/showcase/best/83_barcelona_casa-batllo-at-night_2026-01-28.png",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)",
+   "derived": "Resized copy of night-batllo.webp (1536 × 2048) at 540 × 720 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/night-batllo.webp"
+  },
+  {
+   "file": "r/night-batllo-720.webp",
+   "role": "result",
+   "sha256": "38f19a8aa7774c8752bd4824d7b3e91acaf9cfbb28b888e090663efcb6f00ab2",
+   "pixels": [
+    720,
+    960
+   ],
+   "subject": "Casa Batlló at night, Barcelona",
+   "photo": "Hermes Reisner",
+   "source": "Models film/media/showcase/best/83_barcelona_casa-batllo-at-night_2026-01-28.png",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "Output of the model in the localsr-train scorer on a Linux PC (CPU), same tiling as the scorer; not run in the LocalSR app (Models film/stills/README.md)",
+   "derived": "Resized copy of night-batllo.webp (1536 × 2048) at 720 × 960 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/night-batllo.webp"
+  },
+  {
+   "file": "r/wall-turbines-600.webp",
+   "role": "result",
+   "sha256": "7f83f1e92d5b06b90897e6e43a8fe4d8f61faf4869e07d3807864664c7b69b33",
+   "pixels": [
+    600,
+    400
+   ],
+   "subject": "Turbines at sunset, Costa de la Luz",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Turbines at sunset, Costa de la Luz, 2023-03-01 (hermesreisner.com wall photo 39_costa-de-la-luz_turbines-at-sunset_2023-03-01.jpg, 2560 × 1382 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-turbines.webp (1440 × 960) at 600 × 400 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-turbines.webp"
+  },
+  {
+   "file": "r/wall-turbines-900.webp",
+   "role": "result",
+   "sha256": "b350b98ab5cb0fbfbb378fb3316d5984cd8fc0e9715f46d2a19dfbac0808eda0",
+   "pixels": [
+    900,
+    600
+   ],
+   "subject": "Turbines at sunset, Costa de la Luz",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Turbines at sunset, Costa de la Luz, 2023-03-01 (hermesreisner.com wall photo 39_costa-de-la-luz_turbines-at-sunset_2023-03-01.jpg, 2560 × 1382 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-turbines.webp (1440 × 960) at 900 × 600 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-turbines.webp"
+  },
+  {
+   "file": "r/wall-turbines-1200.webp",
+   "role": "result",
+   "sha256": "b4ec928c9466d3552180c7694f66af8d02551428562f08fbe21f6e3310b20592",
+   "pixels": [
+    1200,
+    800
+   ],
+   "subject": "Turbines at sunset, Costa de la Luz",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Turbines at sunset, Costa de la Luz, 2023-03-01 (hermesreisner.com wall photo 39_costa-de-la-luz_turbines-at-sunset_2023-03-01.jpg, 2560 × 1382 copy)",
+   "task": "Upscale ×4",
+   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
+   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28",
+   "derived": "Resized copy of wall-turbines.webp (1440 × 960) at 1200 × 800 for the page's srcset: Lanczos, WebP quality 85; no other change. The provenance of the original applies.",
+   "variant_of": "assets/pro/wall-turbines.webp"
+  },
+  {
+   "file": "cat-input.webp",
+   "role": "input",
+   "sha256": "3915839627cbc778c8d4305d630acd979e57b7c3b7d866530709a7cec36baedd",
+   "pixels": [
+    256,
+    192
+   ],
+   "photo": "Ingo W. Dühring, Unsplash License",
+   "source": "assets/examples/cat-input.png (assets/examples/provenance.json, entry cat)",
+   "subject": "A long-haired cat, reduced to 256 × 192 with no damage added",
+   "derived": "The same pixels as assets/examples/cat-input.png (256 × 192), as lossless WebP (cwebp -lossless -z 9) because it is 65 KB instead of 103 KB; compared pixel by pixel: no difference.",
+   "variant_of": "assets/examples/cat-input.png"
+  }
+ ]
+}
