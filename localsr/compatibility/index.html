@@ -105,36 +105,36 @@
         <p>Memory is the computer’s RAM, or the graphics memory (VRAM), and on a Mac the unified memory. Large images are processed in tiles, and the <em>Safe memory</em> option makes the tiles smaller. Video adds the decoder, encoder and preview on top.</p>
         <div class="sr-two">
           <div><h3 class="k-h3">Upscaling and fixes</h3>
-            <div class="k-table-wrap"><table class="k-table"><thead><tr><th scope="col">Model</th><th scope="col" class="k-n">Memory while running</th></tr></thead><tbody>
-<tr><th scope="row">LocalSR Photo S (Quick)</th><td class="k-n">about 500 MB</td></tr>
-<tr><th scope="row">LocalSR Photo M</th><td class="k-n">about 700 MB</td></tr>
-<tr><th scope="row">SPAN ×4</th><td class="k-n">about 500 MB</td></tr>
-<tr><th scope="row">RealPLKSR NomosWebPhoto (Best)</th><td class="k-n">about 1.2 GB</td></tr>
-<tr><th scope="row">HAT-S ×4</th><td class="k-n">about 2 GB</td></tr>
-<tr><th scope="row">NAFNet SIDD (camera noise)</th><td class="k-n">about 4 GB</td></tr>
-<tr><th scope="row">HAT-L ×4</th><td class="k-n">about 6 GB</td></tr>
+            <div class="k-table-wrap"><table class="k-table k-tstack"><thead><tr><th scope="col">Model</th><th scope="col" class="k-n">Memory while running</th></tr></thead><tbody>
+<tr><th scope="row">LocalSR Photo S (Quick)</th><td class="k-n" data-label="Memory while running">about 500 MB</td></tr>
+<tr><th scope="row">LocalSR Photo M</th><td class="k-n" data-label="Memory while running">about 700 MB</td></tr>
+<tr><th scope="row">SPAN ×4</th><td class="k-n" data-label="Memory while running">about 500 MB</td></tr>
+<tr><th scope="row">RealPLKSR NomosWebPhoto (Best)</th><td class="k-n" data-label="Memory while running">about 1.2 GB</td></tr>
+<tr><th scope="row">HAT-S ×4</th><td class="k-n" data-label="Memory while running">about 2 GB</td></tr>
+<tr><th scope="row">NAFNet SIDD (camera noise)</th><td class="k-n" data-label="Memory while running">about 4 GB</td></tr>
+<tr><th scope="row">HAT-L ×4</th><td class="k-n" data-label="Memory while running">about 6 GB</td></tr>
             </tbody></table></div>
             <p class="k-meta">Catalogue estimates.</p></div>
           <div><h3 class="k-h3">Video models</h3>
-            <div class="k-table-wrap"><table class="k-table"><thead><tr><th scope="col">Model</th><th scope="col" class="k-n">Minimum</th></tr></thead><tbody>
-<tr><th scope="row">FlashVSR v1.1</th><td class="k-n">16 GB unified or 12 GB VRAM</td></tr>
-<tr><th scope="row">SeedVR2-3B</th><td class="k-n">16 GB unified or 16 GB VRAM</td></tr>
-<tr><th scope="row">SeedVR2-3B FP8</th><td class="k-n">24 GB unified or 12 GB VRAM</td></tr>
-<tr><th scope="row">RIFE 4.26 (interpolation)</th><td class="k-n">8 GB unified or 2 GB VRAM</td></tr>
+            <div class="k-table-wrap"><table class="k-table k-tstack"><thead><tr><th scope="col">Model</th><th scope="col" class="k-n">Minimum</th></tr></thead><tbody>
+<tr><th scope="row">FlashVSR v1.1</th><td class="k-n" data-label="Minimum">16 GB unified or 12 GB VRAM</td></tr>
+<tr><th scope="row">SeedVR2-3B</th><td class="k-n" data-label="Minimum">16 GB unified or 16 GB VRAM</td></tr>
+<tr><th scope="row">SeedVR2-3B FP8</th><td class="k-n" data-label="Minimum">24 GB unified or 12 GB VRAM</td></tr>
+<tr><th scope="row">RIFE 4.26 (interpolation)</th><td class="k-n" data-label="Minimum">8 GB unified or 2 GB VRAM</td></tr>
             </tbody></table></div>
             <p class="k-meta">16 GB of video memory does not guarantee that a SeedVR2 job fits. SeedVR2 FP8 on five 4K frames measured 9.9 GiB of GPU memory plus 10 GiB of system memory on a Radeon RX 9060 XT.</p></div>
         </div>
         <h3 class="k-h3">Edit with a prompt</h3>
         <p>These are starting profiles, not measured fit guarantees. Edit is one image at a time, at 512, 768 or 1024 px on the longest side (512 by default), and saves a new PNG.</p>
-        <div class="k-table-wrap" tabindex="0" role="region" aria-label="Memory needed for each edit model"><table class="k-table"><thead><tr><th scope="col">Edit model</th><th scope="col" class="k-n">Mac, unified memory</th><th scope="col" class="k-n">GPU memory</th></tr></thead><tbody>
-<tr><th scope="row">FLUX.2 klein 4B Q4_0 and Q8_0</th><td class="k-n">16 GB</td><td class="k-n">8 GB</td></tr>
-<tr><th scope="row">Mage-Flow-Edit-Turbo Q6_K</th><td class="k-n">16 GB</td><td class="k-n">8 GB</td></tr>
-<tr><th scope="row">Qwen Image Edit 2511 Q2_K</th><td class="k-n">24 GB</td><td class="k-n">8 GB</td></tr>
-<tr><th scope="row">Qwen Q3_K_S</th><td class="k-n">24 GB</td><td class="k-n">12 GB</td></tr>
-<tr><th scope="row">Qwen Q4_K_M</th><td class="k-n">32 GB</td><td class="k-n">16 GB</td></tr>
-<tr><th scope="row">Qwen Q5_K_M</th><td class="k-n">32 GB</td><td class="k-n">20 GB</td></tr>
-<tr><th scope="row">Qwen Q6_K</th><td class="k-n">36 GB</td><td class="k-n">20 GB</td></tr>
-<tr><th scope="row">Qwen Q8_0</th><td class="k-n">48 GB</td><td class="k-n">24 GB</td></tr>
+        <div class="k-table-wrap" tabindex="0" role="region" aria-label="Memory needed for each edit model"><table class="k-table k-tstack"><thead><tr><th scope="col">Edit model</th><th scope="col" class="k-n">Mac, unified memory</th><th scope="col" class="k-n">GPU memory</th></tr></thead><tbody>
+<tr><th scope="row">FLUX.2 klein 4B Q4_0 and Q8_0</th><td class="k-n" data-label="Mac, unified memory">16 GB</td><td class="k-n" data-label="GPU memory">8 GB</td></tr>
+<tr><th scope="row">Mage-Flow-Edit-Turbo Q6_K</th><td class="k-n" data-label="Mac, unified memory">16 GB</td><td class="k-n" data-label="GPU memory">8 GB</td></tr>
+<tr><th scope="row">Qwen Image Edit 2511 Q2_K</th><td class="k-n" data-label="Mac, unified memory">24 GB</td><td class="k-n" data-label="GPU memory">8 GB</td></tr>
+<tr><th scope="row">Qwen Q3_K_S</th><td class="k-n" data-label="Mac, unified memory">24 GB</td><td class="k-n" data-label="GPU memory">12 GB</td></tr>
+<tr><th scope="row">Qwen Q4_K_M</th><td class="k-n" data-label="Mac, unified memory">32 GB</td><td class="k-n" data-label="GPU memory">16 GB</td></tr>
+<tr><th scope="row">Qwen Q5_K_M</th><td class="k-n" data-label="Mac, unified memory">32 GB</td><td class="k-n" data-label="GPU memory">20 GB</td></tr>
+<tr><th scope="row">Qwen Q6_K</th><td class="k-n" data-label="Mac, unified memory">36 GB</td><td class="k-n" data-label="GPU memory">20 GB</td></tr>
+<tr><th scope="row">Qwen Q8_0</th><td class="k-n" data-label="Mac, unified memory">48 GB</td><td class="k-n" data-label="GPU memory">24 GB</td></tr>
 </tbody></table></div>
         <dl class="k-ledger">
           <div><dt>Default on a Mac</dt><dd>The best bundle whose estimated peak stays within 35 % of unified memory<small>FLUX.2 klein Q4_0 on 16 GB, Q8_0 on 24 to 32 GB, then Qwen Q3_K_S (36 GB), Q4_K_M (48), Q6_K (64) and Q8_0 (96).</small></dd></div>

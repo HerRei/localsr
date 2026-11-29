@@ -1279,3 +1279,8 @@ body.pp-demo .tour-actions .tour-quiet {
   .pp-table.k-tstack tbody tr > :not(:first-child){ display:flex; justify-content:space-between; align-items:baseline; gap:4px 16px; padding:3px 0; font-size:14px; text-align:right; white-space:normal; }
   .pp-table.k-tstack tbody tr > :not(:first-child)::before{ content:attr(data-label); flex:none; max-width:55%; text-align:left; font-family:var(--sans); font-size:14px; color:var(--secondary); }
 }
+
+/* ===== Phones, second pass ===== */
+@media (max-width:700px){
+  .pp-compare-figure .compare-pick select, .pp-compare-figure .compare-pick button{ min-height:44px; height:44px; }
+}

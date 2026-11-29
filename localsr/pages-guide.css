@@ -313,3 +313,10 @@
   .pd-toc nav .gd-toc-h, .pd-body p.k-label{ font-size:13px; letter-spacing:.06em; }
   .pd-body .k-table code{ font-size:13px; }
 }
+
+/* ===== Phones, second pass ===== */
+@media (max-width:700px){
+  .pd-body .k-table{ min-width:0; }
+  .pd-body .k-table.k-tstack tbody th{ white-space:normal; }
+  .pd-body .k-table.k-tstack code{ white-space:normal; overflow-wrap:anywhere; }
+}

@@ -397,3 +397,11 @@ html.k-live .k-row .k-num{ width:min(calc(var(--rh) * var(--nw, 1.05)), 86vw); }
 @media (max-width:700px){
   .k-rail button::before{ width:100%; transform-origin:0 50%; transform:scaleX(var(--pn, 0)); transition:transform 260ms linear; }
 }
+
+/* ===== Phones, second pass: what phoneaudit.cjs still listed ===== */
+@media (max-width:700px){
+  /* a value that mixes text with links, code or small print cannot sit beside its label: label above, value below */
+  .k-table.k-tstack tbody tr > :not(:first-child):has(a, small, code){ display:block; text-align:left; }
+  .k-table.k-tstack tbody tr > :not(:first-child):has(a, small, code)::before{ display:block; max-width:none; margin-bottom:2px; }
+  .k-table.k-tstack tbody tr > :not(:first-child) > a:only-child{ display:inline-flex; align-items:center; min-height:44px; }
+}

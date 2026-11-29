@@ -898,3 +898,11 @@
   .pd-table thead th, .pd-badge{ font-size:13px; letter-spacing:0; text-transform:none; }
   .pd-code-head, .pd-copy, kbd, code{ font-size:13px; }
 }
+
+/* ===== Phones, second pass ===== */
+@media (max-width:700px){
+  .pd-btn{ min-height:44px; }
+  .pd-body code, .pd-body kbd, .pd-code-head, .pd-copy{ font-size:13px; }
+  .pd-body .pd-faq-body code{ font-size:13px; }
+  td > a:only-child{ display:inline-flex; align-items:center; min-height:44px; }
+}

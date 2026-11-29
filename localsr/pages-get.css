@@ -98,3 +98,12 @@
 @media (max-width:700px){
   .sr-os dt, .dl-table td::before{ font-size:13px; letter-spacing:.06em; }
 }
+
+/* ===== Phones, second pass ===== */
+@media (max-width:700px){
+  .dl code, .sr-page code{ font-size:13px; }
+  .dl-parts .parts-list li{ padding:0; }
+  .dl-parts .parts-list a{ display:inline-flex; align-items:center; min-height:44px; }
+  .dl-parts .parts-list .quiet{ display:inline-flex; align-items:center; min-height:44px; }
+  .dl small a, .sr-page small a{ display:inline-flex; align-items:center; min-height:44px; }
+}
