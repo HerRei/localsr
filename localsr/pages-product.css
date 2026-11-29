@@ -1262,7 +1262,6 @@ body.pp-demo .tour-actions .tour-quiet {
   body.pp-demo{ display:block; min-height:0; }
   body.pp-demo > .pp-demo-main{ height:calc(100svh - 57px); min-height:520px; }
   .pm-intro .k-actions .btn{ background:var(--accent); border-color:transparent; color:var(--on-accent); }
-  .k-meta span{ white-space:nowrap; }                      /* the two halves of the phone page's meta line */
   .compare-pick select, .compare-pick button{ min-height:44px; }
   .pp-jump a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
   .pp-eyebrow, .pp-aside-title{ font-size:13px; letter-spacing:.06em; }
