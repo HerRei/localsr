@@ -67,11 +67,10 @@
   const previewParam = params.get('preview');
 
   function initTheme() {
-    const button = site.querySelector('[data-theme-toggle]');
+    const buttons = Array.from(site.querySelectorAll('[data-theme-toggle]'));
     const syncLabel = () => {
-      if (!button) return;
       const dark = site.classList.contains('t-dark');
-      button.setAttribute('aria-label', dark ? 'Switch to light appearance' : 'Switch to dark appearance');
+      for (const button of buttons) button.setAttribute('aria-label', dark ? 'Switch to light appearance' : 'Switch to dark appearance');
     };
     const setDark = (dark) => {
       site.classList.toggle('t-dark', dark);
@@ -81,7 +80,7 @@
     syncLabel();
 
     let userToggled = false;
-    if (button) {
+    for (const button of buttons) {
       button.addEventListener('click', () => {
         userToggled = true;
         setDark(!site.classList.contains('t-dark'));
@@ -257,6 +256,16 @@
       }
     }, { rootMargin: '200px 0px' });
     rows.forEach((item) => near.observe(item.row));
+    // A row's pictures stop being lazy well before the row is on screen: up to 860 px wide the row is then moved by
+    // a CSS animation, and lazy pictures inside a moving box keep the browser busy.
+    const soon = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        soon.unobserve(entry.target);
+        for (const img of entry.target.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager';
+      }
+    }, { rootMargin: '800px 0px' });
+    rows.forEach((item) => soon.observe(item.row));
     if (narrow.addEventListener) {
       narrow.addEventListener('change', () => {
         if (!running && rows.some((item) => item.near)) {
@@ -313,6 +322,22 @@
     });
   }
 
+  // Phones: pass the download link on (to the visitor's own computer, for example) through the system's share sheet.
+  function initShare() {
+    const button = site.querySelector('[data-share]');
+    if (!button) return;
+    const url = button.dataset.shareUrl || location.href;
+    const status = site.querySelector('[data-share-status]');
+    const canShare = typeof navigator.share === 'function';
+    if (!canShare && !(navigator.clipboard && navigator.clipboard.writeText)) return;
+    if (!canShare) button.textContent = 'Copy the download link';
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (canShare) { navigator.share({ title: 'LocalSR', text: 'LocalSR: free AI image and video upscaler for macOS, Windows and Linux', url }).catch(() => {}); return; }
+      copyText(url).then(() => { if (status) status.textContent = 'Link copied'; }).catch(() => {});
+    });
+  }
+
   function initPlatform() {
     const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
     const detected = platformOf(plat, navigator.maxTouchPoints || 0);
@@ -344,6 +369,7 @@
     initSteps,
     initWall,
     initCopy,
+    initShare,
     initPlatform,
     initPreview,
   ]) {
@@ -351,28 +377,41 @@
   }
 })();
 
-// The header stays at the top. Over the hero film it is transparent with light text; below the film it takes
-// the page's own colours. The small-screen menu closes on Escape and on a click outside it.
+// The header stays at the top. Over the dark opening (the hero film, and on phones the mobile app block above it)
+// it is transparent with light text; below it takes the page's own colours. Observers tell it where it is, so
+// nothing is measured while the page scrolls. The small-screen menu closes on Escape and on a tap outside it.
 (() => {
   'use strict';
   if (typeof document === 'undefined') return;
   const bar = document.querySelector('[data-hdr]');
   if (!bar) return;
-  const film = document.querySelector('.film');
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const past = film ? film.getBoundingClientRect().bottom < bar.offsetHeight + 8 : true;
-    bar.classList.toggle('over-film', !past);
-    bar.classList.toggle('is-stuck', past);
-    bar.classList.toggle('is-scrolled', scrollY > 24);
-  };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
-  update();
   const menu = bar.querySelector('details.hdr-menu');
   if (menu) {
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
-    document.addEventListener('click', (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    document.addEventListener('click', (event) => { if (menu.open && (!menu.contains(event.target) || event.target === menu)) menu.open = false; });
+  }
+  if (!('IntersectionObserver' in window)) { bar.classList.remove('over-film'); bar.classList.add('is-stuck'); return; }
+  const HEADER = 56;                       // --header-h
+  // over-film while a dark opening block (the film, the mobile app block) reaches below the bar; is-stuck otherwise
+  const dark = new Set();
+  const behind = new IntersectionObserver((entries) => {
+    for (const entry of entries) { if (entry.isIntersecting) dark.add(entry.target); else dark.delete(entry.target); }
+    bar.classList.toggle('over-film', dark.size > 0);
+    bar.classList.toggle('is-stuck', dark.size === 0);
+  }, { rootMargin: `-${HEADER + 8}px 0px 0px 0px` });
+  for (const block of document.querySelectorAll('.film, .mhero')) behind.observe(block);
+  // is-scrolled once the first 24 px of the page have left the screen
+  const top = document.createElement('i');
+  top.setAttribute('aria-hidden', 'true');
+  top.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none';
+  document.body.prepend(top);
+  new IntersectionObserver((entries) => { bar.classList.toggle('is-scrolled', !entries[entries.length - 1].isIntersecting); }).observe(top);
+  // is-past-get once the two store buttons of the mobile app block have gone up behind the bar (phones)
+  const stores = document.querySelector('.mhero [data-stores]');
+  if (stores) {
+    new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      bar.classList.toggle('is-past-get', !entry.isIntersecting && entry.boundingClientRect.height > 0 && entry.boundingClientRect.bottom < HEADER + 8);
+    }, { rootMargin: `-${HEADER}px 0px 0px 0px` }).observe(stores);
   }
 })();

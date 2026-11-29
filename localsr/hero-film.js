@@ -43,15 +43,22 @@
   const paused = () => userPaused || !onScreen;
 
   // Picture coordinates (0..1) -> stage percent. The pictures are drawn with object-fit: cover.
+  const small = matchMedia('(max-width: 700px)').matches;
+  // Where a line stands, in percent of the stage. On phones it is moved with transform (no layout), else with left/top.
+  const lineX = (el, p) => { if (small) { if (!box) measure(); el.style.transform = `translateX(${(p / 100 * box.w).toFixed(1)}px)`; } else el.style.left = p + '%'; };
+  const lineY = (el, p) => { if (small) { if (!box) measure(); el.style.transform = `translateY(${(p / 100 * box.h).toFixed(1)}px)`; } else el.style.top = p + '%'; };
+  let box = null;                        // the stage's size, measured once per chapter and on resize, never inside a frame
+  function measure() { const r = stage.getBoundingClientRect(); box = { w: r.width, h: Math.max(1, r.height) }; }
   function geom() {
-    const r = stage.getBoundingClientRect();
-    const sa = r.width / Math.max(1, r.height);
+    if (!box) measure();
+    const sa = box.w / box.h;
     const fit = (vis, f) => Math.min(Math.max(f - vis / 2, 0), 1 - vis);
     if (sa >= IA) { const vis = IA / sa; return { vx: 1, ox: 0, vy: vis, oy: fit(vis, focus[1]) }; }
     const vis = sa / IA;
     return { vx: vis, ox: fit(vis, focus[0]), vy: 1, oy: 0 };
   }
   function place() {
+    measure();
     const g = geom();
     const x = g.vx < 1 ? (g.ox / (1 - g.vx)) * 100 : 50, y = g.vy < 1 ? (g.oy / (1 - g.vy)) * 100 : 50;
     for (const el of [A, B, C, V, W]) el.style.objectPosition = `${x.toFixed(2)}% ${y.toFixed(2)}%`;
@@ -105,14 +112,18 @@
     cam.style.transform = `scale(${(push[0] + (push[1] - push[0]) * k).toFixed(4)})`;   // a slow move through every chapter
   }
 
+  // While the film is paused or off screen nothing asks for frames: the waiting steps are kept here and go on in wake().
+  let parked = [];
+  function wake() { const steps = parked; parked = []; for (const step of steps) frame(step); }
   // Time that stands still while the film is paused or off screen. A click on a chapter line cancels it.
   function tween(ms, fn) {
     return new Promise((resolve, reject) => {
-      let spent = 0, last = performance.now();
+      let spent = 0, last = -1;
       const step = (now) => {
         if (jump !== null) return reject(CANCEL);
-        const dt = Math.min(now - last, MAXDT); last = now;
-        if (!paused()) { spent += dt; tickClock(dt); }
+        if (paused()) { last = -1; parked.push(step); return; }
+        const dt = last < 0 ? 0 : Math.min(now - last, MAXDT); last = now;
+        spent += dt; tickClock(dt);
         const k = Math.min(1, spent / ms);
         fn(k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
         if (k < 1) frame(step); else resolve();
@@ -152,7 +163,7 @@
   async function wipe(el, R, ms) {         // inside a rectangle, from the left
     const [l, t, w, h] = pct(R);
     edge.style.top = c0(t) + '%'; edge.style.height = Math.min(100, h) + '%'; edge.classList.add('on');
-    try { await tween(ms, (k) => { clip(el, R, k); edge.style.left = (l + w * k) + '%'; }); }
+    try { await tween(ms, (k) => { clip(el, R, k); lineX(edge, l + w * k); }); }
     finally { edge.classList.remove('on'); }
   }
   // The whole frame, or only from `from` to `to` of the way: a line that stops short stays where it is.
@@ -165,10 +176,10 @@
       await tween(ms, (t) => {
         const k = from + (to - from) * t;
         el.style.clipPath = INSET[dir](k);
-        if (dir === 'r') edge.style.left = (100 * k) + '%';
-        else if (dir === 'l') edge.style.left = (100 - 100 * k) + '%';
-        else if (dir === 'd') hedge.style.top = (100 * k) + '%';
-        else { edge.style.left = (50 - 50 * k) + '%'; edge2.style.left = (50 + 50 * k) + '%'; }
+        if (dir === 'r') lineX(edge, 100 * k);
+        else if (dir === 'l') lineX(edge, 100 - 100 * k);
+        else if (dir === 'd') lineY(hedge, 100 * k);
+        else { lineX(edge, 50 - 50 * k); lineX(edge2, 50 + 50 * k); }
       });
       rests = to < 1;
     } finally { if (!rests) lines.forEach((e) => e.classList.remove('on')); }
@@ -213,16 +224,16 @@
     V.playbackRate = rate; V.currentTime = 0; V.classList.add('on');
     if (over) { W.playbackRate = rate; W.currentTime = 0; W.style.clipPath = INSET.r(0); W.classList.add('on'); }
     let done = false; V.addEventListener('ended', () => { done = true; }, { once: true });
-    const t0 = performance.now(); let last = t0, shown = 0;
+    let last = -1, shown = 0;
     const total = (V.duration || 3) * 1000 / rate;
     length = clock + total + tail;         // the progress line ends with the clip
     await new Promise((resolve, reject) => {
       const tick = (now) => {
         if (jump !== null) return reject(CANCEL);
-        if (done || now - t0 > 20000) return resolve();
-        const dt = Math.min(now - last, MAXDT); last = now;
-        if (paused()) { for (const v of [V, W]) if (!v.paused) v.pause(); }
-        else {
+        if (done || shown > 20000) return resolve();
+        if (paused()) { for (const v of [V, W]) if (!v.paused) v.pause(); last = -1; parked.push(tick); return; }
+        const dt = last < 0 ? 0 : Math.min(now - last, MAXDT); last = now;
+        {
           tickClock(dt); shown += dt;
           if (V.paused) V.play().catch(() => { done = true; });
           if (over) {
@@ -231,7 +242,7 @@
             const k = Math.min(1, Math.max(0, (shown / total - sweep[0]) / (sweep[1] - sweep[0])));
             const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
             W.style.clipPath = e >= 1 ? 'none' : INSET.r(e);
-            edge.style.top = '0'; edge.style.height = '100%'; edge.style.left = (100 * e) + '%';
+            edge.style.top = '0'; edge.style.height = '100%'; lineX(edge, 100 * e);
             edge.classList.toggle('on', k > 0 && k < 1);
           }
         }
@@ -255,7 +266,8 @@
     await wipe(B, HEAD, 400); await sleep(100);
     say('Noise removed, then colour. The colours are the model’s guess.');
     await wipe(C, HEAD, 560); await sleep(300);
-    await tween(600, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); lensPct(pct(R), true); });
+    if (small) lens.classList.add('out');
+    await tween(600, (k) => { const R = lerp(HEAD, FULL, k); clip(C, R, 1); if (!small) lensPct(pct(R), true); });
     lens.classList.add('out');
     await sleep(160);
     // LocalSR's own video colour: the model colours key frames, and the colour is held through the shot.
@@ -386,15 +398,15 @@
     userPaused = p;
     btn.classList.toggle('is-paused', p);
     btn.setAttribute('aria-label', p ? 'Play the film' : 'Pause the film');
-    if (!p) run();
+    if (!p) { run(); wake(); }
   }
   btn.addEventListener('click', () => setPaused(!userPaused));
   btn.hidden = false;
   rail.forEach((b, n) => b.addEventListener('click', () => {
     if (n >= CHAPTERS.length) return;
-    if (running) { jump = n; if (userPaused) setPaused(false); } else { index = n; setPaused(false); }
+    if (running) { jump = n; if (userPaused) setPaused(false); else wake(); } else { index = n; setPaused(false); }
   }));
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }, { threshold: 0.15 }).observe(stage);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; if (onScreen) wake(); }, { threshold: 0.15 }).observe(stage);
   let resizeTimer = 0;
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 120); });
 
@@ -405,6 +417,10 @@
     title.textContent = CHAPTERS[0].title;
     cap.textContent = 'A fox on a trail camera: noise removed, colour added (the model’s guess).';
     btn.classList.add('is-paused'); btn.setAttribute('aria-label', 'Play the film');
+  } else if ('IntersectionObserver' in window) {
+    // The film starts, and fetches its first clip, when it first comes near the screen (on phones it lies below the mobile app).
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); run(); } }, { rootMargin: '600px 0px' });
+    near.observe(stage);
   } else {
     run();
   }
