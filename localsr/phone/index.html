@@ -27,6 +27,7 @@
 </header>
 <!-- chrome:header:end -->
 <main id="main" class="k-page pm">
+<script>window.lsrStores=function(s){var r=s.previousElementSibling,u=navigator.userAgent||'',os=/Android/i.test(u)?'android':(/iPhone|iPad|iPod/.test(u)||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))?'ios':'',a=os&&r&&r.querySelector('[data-store="'+os+'"]');if(a)r.insertBefore(a,r.firstElementChild);};</script>
   <section class="k-hero k-dark pm-hero" data-k-player>
     <div class="pm-devices">
       <div class="pm-group">
@@ -43,11 +44,11 @@
         <p class="k-label">LocalSR Mobile · v1.0.0</p>
         <h1 class="k-title">Mobile app</h1>
         <p class="k-lead">The desktop idea, made small: pick photos and LocalSR upscales them 4× on the phone itself. No account, no network access, nothing uploaded.</p>
-        <div class="k-actions">
-          <a class="btn btn-primary btn-large" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">Get it on the App Store</a>
-          <a class="btn btn-large" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Download for Android · 28 MB</a>
-        </div>
-        <p class="k-meta">iOS 27 or later · Android 10 or later · Free, no in-app purchases</p>
+        <div class="k-actions" data-stores>
+          <a class="btn btn-primary btn-large" data-store="ios" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">Get it on the App Store</a>
+          <a class="btn btn-large" data-store="android" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Download for Android · 28 MB</a>
+        </div><script>lsrStores(document.currentScript)</script>
+        <p class="k-meta"><span>iOS 27 or later · Android 10 or later</span> <span>· Free, no in-app purchases</span></p>
       </div>
       <div class="pm-play">
         <div class="k-playline">
@@ -161,8 +162,8 @@
         </div>
       </div>
       <div class="pm-getgrid">
-        <div class="k-cards">
-          <article class="k-card" id="iphone" aria-labelledby="phone-iphone">
+        <div class="k-cards" data-stores>
+          <article class="k-card" data-store="ios" id="iphone" aria-labelledby="phone-iphone">
             <div class="k-card-top"><h3 id="phone-iphone">iPhone</h3><span class="k-tag">App Store</span></div>
             <dl class="k-ledger">
               <div><dt>Needs</dt><dd>iOS 27 or later</dd></div>
@@ -173,7 +174,7 @@
               <li>Free, no account, no in-app purchases.</li>
             </ul>
           </article>
-          <article class="k-card" id="android" aria-labelledby="phone-android">
+          <article class="k-card" data-store="android" id="android" aria-labelledby="phone-android">
             <div class="k-card-top"><h3 id="phone-android">Android</h3><span class="k-tag">APK</span></div>
             <dl class="k-ledger">
               <div><dt>Needs</dt><dd>Android 10 or later · phones</dd></div>
@@ -185,7 +186,7 @@
               <li><a href="https://herrei.itch.io/localsr">Also on itch.io</a></li>
             </ul>
           </article>
-        </div>
+        </div><script>lsrStores(document.currentScript)</script>
         <ul class="k-facts pm-notes">
           <li class="k-fact">
             <h3 class="k-h3">Installing the APK</h3>
