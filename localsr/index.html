@@ -104,46 +104,6 @@
     </section>
 
     <!-- after-film:start -->
-    <!-- How you use it: the app window, three steps -->
-    <section id="use" class="sec seam sf-ink" data-steps data-step="2">
-      <div class="wrap seam-in">
-        <div class="seam-text rv">
-          <span class="ty-label faint">How you use it · new in 0.7</span>
-          <h2 class="ty-h2">Tick what is wrong. LocalSR plans the rest.</h2>
-          <ol class="steps ty-body">
-            <li data-s="0">Nothing ticked. The plan line reads <strong>Upscale 4×</strong>.</li>
-            <li data-s="1">Tick Noise. The plan becomes <strong>Noise → Upscale 4×</strong>.</li>
-            <li data-s="2">Tick Colour as well: <strong>Noise → Colour → Upscale 4×</strong>. One button runs the plan.</li>
-          </ol>
-          <p class="ty-body muted">Pick fixes in a list, see the plan and output at a glance, and open settings where you need them. Each fix is repaired at the original size, before the photo is enlarged. Or keep the size and only repair.</p>
-          <a class="tlink" href="release-notes/">All changes in the release notes <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <figure class="seam-win rv i1" data-feature="panel-capture" data-state="shipped">
-          <div class="steps-pic">
-            <img class="st-0" src="assets/pro/app-070-dark-0.webp" srcset="assets/pro/r/app-070-dark-0-720.webp 720w, assets/pro/r/app-070-dark-0-960.webp 960w, assets/pro/r/app-070-dark-0-1440.webp 1440w, assets/pro/r/app-070-dark-0-1620.webp 1620w, assets/pro/app-070-dark-0.webp 2880w" sizes="(max-width: 860px) 100vw, (max-width: 1100px) 525px, (max-width: 1300px) 660px, 740px" width="2880" height="1800" alt="" loading="lazy" decoding="async">
-            <img class="st-1" src="assets/pro/app-070-dark-1.webp" srcset="assets/pro/r/app-070-dark-1-720.webp 720w, assets/pro/r/app-070-dark-1-960.webp 960w, assets/pro/r/app-070-dark-1-1440.webp 1440w, assets/pro/r/app-070-dark-1-1620.webp 1620w, assets/pro/app-070-dark-1.webp 2880w" sizes="(max-width: 860px) 100vw, (max-width: 1100px) 525px, (max-width: 1300px) 660px, 740px" width="2880" height="1800" alt="" loading="lazy" decoding="async">
-            <img class="st-2" src="assets/pro/app-070-dark.webp" srcset="assets/pro/r/app-070-dark-720.webp 720w, assets/pro/r/app-070-dark-960.webp 960w, assets/pro/r/app-070-dark-1440.webp 1440w, assets/pro/r/app-070-dark-1620.webp 1620w, assets/pro/app-070-dark.webp 2880w" sizes="(max-width: 860px) 100vw, (max-width: 1100px) 525px, (max-width: 1300px) 660px, 740px" width="2880" height="1800" alt="The LocalSR 0.7 window: a trail-camera photo of a roe deer in the viewer. In the Enhance panel on the right, Noise and Colour are ticked, the size is 4×, and the plan line reads Noise, Colour, Upscale 4×." loading="lazy" decoding="async">
-          </div>
-          <figcaption class="ty-small faint">The window of the 0.7.0 candidate. The pictures were taken from the interface on its own, with the engine behind it simulated.</figcaption>
-        </figure>
-      </div>
-      <div class="wrap seam-out">
-        <figure class="wt rv" style="--ar:2/1" data-feature="wall-deer" data-state="shipped">
-          <button type="button" class="wt-pic" aria-pressed="false" aria-label="A roe deer at night, trail camera. Show what went in">
-            <img class="wt-out" src="assets/pro/wall-deer.webp" srcset="assets/pro/r/wall-deer-640.webp 640w, assets/pro/r/wall-deer-960.webp 960w, assets/pro/r/wall-deer-1520.webp 1520w, assets/pro/wall-deer.webp 3040w" sizes="(max-width: 860px) 100vw, (max-width: 1100px) 525px, (max-width: 1300px) 660px, 740px" width="3040" height="1520" alt="A roe deer in a wood at night, with the noise removed, colour added by a model, and upscaled four times" loading="lazy" decoding="async">
-            <img class="wt-in" src="assets/pro/wall-deer-input.webp" srcset="assets/pro/r/wall-deer-input-640.webp 640w, assets/pro/r/wall-deer-input-960.webp 960w, assets/pro/wall-deer-input.webp 1520w" sizes="(max-width: 860px) 100vw, (max-width: 1100px) 525px, (max-width: 1300px) 660px, 740px" width="1520" height="760" alt="" loading="lazy" decoding="async">
-            <span class="chip wt-a">After · noise, colour, 4×</span><span class="chip wt-b">Before · the camera’s frame</span>
-          </button>
-          <figcaption class="wt-cap sr"><span class="ty-ui">A roe deer at night, trail camera</span><span class="ty-small muted">Remove noise, add colour, upscale ×4 · SCUNet, DDColor, RealPLKSR · The camera recorded infrared, so the colours are the model’s guess</span></figcaption>
-        </figure>
-        <div class="seam-text rv i1">
-          <span class="ty-label faint">The result of that plan</span>
-          <h3 class="ty-h3">A roe deer at night, on a trail camera.</h3>
-          <p class="ty-body muted">Noise removed with SCUNet Color, colour added with DDColor, then enlarged four times with RealPLKSR: the three steps of the plan line. The camera recorded infrared, so the colours are the model’s guess.</p>
-          <p class="ty-small faint">Point at the picture, or tap it, to see the camera’s frame.</p>
-        </div>
-      </div>
-    </section>
 
     <!-- Results you can check: the wall -->
     <section id="examples" class="sec wall-sec">
@@ -386,22 +346,11 @@
         <div class="also also-9 rv">
           <div><h3 class="ty-h4">Whole folders</h3><p>A folder or a queue, saved as a recipe. JPEG, PNG, WebP, TIFF, AVIF, camera RAW, and HEIC on a Mac.</p></div>
           <div><h3 class="ty-h4">Your own model files</h3><p>Load a model file you trust, for example from OpenModelDB, under Your own file. <a href="help/#custom-model">Watch the tutorial</a></p></div>
-          <div><h3 class="ty-h4">Preview on your photo <span class="tag-labs">New in 0.7</span></h3><p>See what the ticked fixes and the upscale will do on a square of your photo before you start, step by step. Try a second model on the same square.</p></div>
-          <div><h3 class="ty-h4">Dust and scratches <span class="tag-labs">New in 0.7</span></h3><p>Paint over a speck or a scratch, and LocalSR fills it from the picture around it before the other fixes. For small marks on even areas.</p></div>
-          <div><h3 class="ty-h4">Remove a background <span class="tag-labs">New in 0.7</span></h3><p>Makes everything behind the main subject transparent, with BiRefNet, a 444 MB download. Saved as PNG.</p></div>
-          <div><h3 class="ty-h4">Fix strength <span class="tag-labs">New in 0.7</span></h3><p>Blur, JPEG artifacts and Noise each have Full, Medium or Light, so more of the grain and texture can stay.</p></div>
-          <div><h3 class="ty-h4">Recipes and workflows <span class="tag-labs">New in 0.7</span></h3><p>A library of your recipes, and four ready workflows: Old scan, Low-light phone photo, Drawing or anime, Web image.</p></div>
-          <div><h3 class="ty-h4">Old and shaky video <span class="tag-labs">New in 0.7</span></h3><p>Deinterlace camcorder, TV and DVD video, steady a shaky clip (Labs), and make slow motion at 2× or 4×.</p></div>
-          <div><h3 class="ty-h4">Stop without losing work <span class="tag-labs">New in 0.7</span></h3><p>Stop a batch, and LocalSR keeps the photos that are already finished.</p></div>
         </div>
         <div class="stats new-stats rv">
           <div>
             <div class="ty-h2 num">5–11×</div>
             <p><strong>Less energy on a Mac’s Neural Engine.</strong> LocalSR’s own models, SPAN, Real-ESRGAN and the JPEG fix run there by default. Three jobs timed both ways on a MacBook Pro M1 Pro were 1.5 to 2.7 times as fast and used 5 to 11 times less energy than on the graphics chip: the JPEG fix on a 12 MP photo took 9.5 s and 48 J, against 26 s and 554 J. <a href="models/#neural-engine">The measurements</a></p>
-          </div>
-          <div>
-            <div class="ty-h2 num">1.26×</div>
-            <p><strong>Half precision, where it is safe.</strong> On the Apple GPU setting, Real-ESRGAN runs 1.26× as fast on a MacBook Pro M1 Pro, LocalSR’s own models 1.20×, SPAN 1.18×. A model switches only where its result matches full precision to 45 dB PSNR or better. HAT and PLKSR do not switch.</p>
           </div>
         </div>
       </div>
