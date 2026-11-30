@@ -1,0 +1,13 @@
+{
+  "name": "localsr-showcase-tests",
+  "private": true,
+  "type": "module",
+  "description": "Browser tests for localsr/showcase/. Not published; run against `npx -y serve -l 8715 localsr`.",
+  "scripts": {
+    "test": "playwright test",
+    "capture": "node capture.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

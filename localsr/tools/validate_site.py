@@ -77,6 +77,47 @@ class FeatureScan(HTMLParser):
                 break
 
 
+RUN_FIELDS = ("id", "input", "match", "fixed", "apply", "caption", "output", "events", "seconds", "device_label", "worker")
+
+
+def check_showcase(site, check):
+    """The Showcase page: every manifest file exists and matches its checksum, every run is complete."""
+    folder = site / "showcase" / "media"
+    manifest = json.loads((folder / "manifest.json").read_text())
+    check(not manifest.get("dev"), "showcase/media/manifest.json is a development fixture (dev: true), not a recording")
+    inputs = {i["id"]: i for i in manifest["inputs"]}
+    for item in list(manifest["inputs"]) + [r["output"] for r in manifest["runs"]]:
+        file = folder / item["file"]
+        check(file.is_file() and hashlib.sha256(file.read_bytes()).hexdigest() == item["sha256"], f"Showcase file missing or changed: {item['file']}")
+    provenance = folder / "provenance.json"
+    check(provenance.is_file(), "showcase/media/provenance.json is missing")
+    prov_runs = {r["id"]: r for r in json.loads(provenance.read_text()).get("runs", [])} if provenance.is_file() else {}
+    for run in manifest["runs"]:
+        check(all(field in run for field in RUN_FIELDS), f"Showcase run {run.get('id')} lacks fields of the manifest format")
+        check(run["input"] in inputs, f"Showcase run {run['id']}: unknown input")
+        events = folder / run["events"]
+        if events.is_file():
+            data = json.loads(events.read_text())
+            check(bool(data) and data[-1]["type"] == "job_completed", f"Showcase run {run['id']}: events do not end in job_completed")
+            check(not any("/Users/" in json.dumps(e["data"]) for e in data), f"Showcase run {run['id']}: a local path in the events")
+        else:
+            check(False, f"Showcase run file missing: {run['events']}")
+        if prov_runs:
+            check(run["id"] in prov_runs, f"Showcase run {run['id']} is not in provenance.json")
+    page = (site / "showcase" / "index.html").read_text()
+    bundle = next((site / "showcase" / "assets").glob("showcase-*.js"), None)
+    check(bundle is not None and manifest["app_version"] in bundle.read_text(), "Showcase: the manifest's app_version is not the built bundle's")
+    check("../count.js" in page, "Showcase page does not load count.js")
+    check(f"Recorded runs · <span data-runs-count>{len(manifest['runs'])}</span>" in page, "Showcase page: the run count in the line differs from the manifest (rebuild with finish_page.py)")
+    stub = (site / "demo" / "index.html").read_text()
+    check('rel="canonical" href="https://localsr.com/showcase/"' in stub and "url=https://localsr.com/showcase/" in stub, "demo/ must redirect to showcase/")
+    for needle in ("Guided tour", "/Users/", "missing from this build", "Loading the Best model"):
+        check(needle not in page, f"Showcase page contains forbidden text: {needle}")
+    release = json.loads((site / "release.json").read_text())["version"].lstrip("v")
+    if tuple(map(int, re.findall(r"\d+", release)[:3])) > tuple(map(int, re.findall(r"\d+", manifest["app_version"])[:3])):
+        print(f"warning: the showcase runs are from {manifest['app_version']}, the release is {release} (the ? note says so)")
+
+
 def main():
     publish = "--publish" in sys.argv[1:]
     site = Path(__file__).resolve().parents[1]
@@ -213,6 +254,7 @@ def main():
                 check(re.fullmatch(r"[a-f0-9]{64}", part["sha256"]) is not None and part["size_bytes"] > 0, "Download part needs its size and checksum")
         else:
             check(not url, "Unavailable artifact must not advertise a download URL")
+    check_showcase(site, check)
     subprocess.run([sys.executable, str(site / "tools/sync_release.py"), "--check"], check=True)
 
     if failures:

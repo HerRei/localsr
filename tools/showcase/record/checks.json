@@ -1,0 +1,20 @@
+{
+  "_general": [
+    "Every result was compared with its input at 1:1 (nearest-neighbour enlarged input beside the result, castle and star fields on landskron.png, painted beams and the orange patch on ceiling.png) and as a whole-picture overview: no colour shift, no tile seams, no repeated or invented objects in any run except where noted.",
+    "Takes 0, 1 and 2 of every run produced byte-identical result PNGs (same SHA-256), so the kept second take is the same picture as the first."
+  ],
+  "L-Q4": "1:1 vs input: stars and castle edge sharper and cleaner than the input, slightly softer and blockier star shapes than Best; no artefacts.",
+  "L-B4": "1:1 vs input: crisp stars and a clean castle edge, the sharpest of the three at 4x; no artefacts, colours as the input.",
+  "L-M4": "1:1 vs input: close to Best, a little softer in the faint stars; castle edge clean; no artefacts.",
+  "L-Q2": "1:1 vs input at 2x: clean, stars cleaner than the input; no artefacts.",
+  "L-B2": "1:1 vs input at 2x: clean and crisp, no artefacts.",
+  "L-M2": "1:1 vs input at 2x: clean, close to Best at 2x, no artefacts.",
+  "C-Q4": "1:1 vs input: the sensor noise is partly smoothed and the paint strokes read cleanly; mild smudging in the grain, no artefacts.",
+  "C-B4": "1:1 vs input: the ISO 6400 grain is kept and enlarged (the reference for the Noise comparison); no artefacts, colours as the input.",
+  "C-B4N": "1:1 against C-B4: the grain is gone, strokes and the orange patch keep their shape; the result is smooth and painterly with faint fur-like streaks along the strokes, no colour shift, looks better than C-B4. Fine for the showcase.",
+  "C-Q4N": "1:1 against C-B4N and the input: looks WRONG. The Quick noise model (RealPLKSR Denoise) flattens the whole ceiling into plastic, cartoon-like shapes with hard invented edges, a stray hair-like line beside the orange patch and a magenta fringe on a blue stroke. Left out of manifest.json (kept in excluded/).",
+  "C-Q2": "1:1 vs input at 2x: grain softened, strokes clean, no artefacts.",
+  "C-B2": "1:1 vs input at 2x: grain kept, no artefacts.",
+  "C-Q2N": "1:1 against C-B2N and the input at 2x: looks WRONG, same plastic, over-smoothed look and hard invented edges as C-Q4N. Left out of manifest.json (kept in excluded/).",
+  "C-B2N": "1:1 against C-B2 at 2x: grain gone, strokes intact, smooth painterly look as in C-B4N, no colour shift. This is the visitor's exact attempt (Best, 2x, Noise)."
+}

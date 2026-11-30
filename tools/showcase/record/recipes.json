@@ -1,0 +1,154 @@
+{
+  "photos": {
+    "landskron": {
+      "name": "landskron.png",
+      "file": "inputs/landskron.png"
+    },
+    "ceiling": {
+      "name": "ceiling.png",
+      "file": "inputs/ceiling.png"
+    }
+  },
+  "runs": [
+    {
+      "id": "L-Q4",
+      "photo": "landskron",
+      "quality": "Quick",
+      "fix": null,
+      "upscaler": "localsr_quick_x4_v1",
+      "scale": 4,
+      "ship_gate": true
+    },
+    {
+      "id": "L-B4",
+      "photo": "landskron",
+      "quality": "Best",
+      "fix": null,
+      "upscaler": "realplksr_nomoswebphoto_x4",
+      "scale": 4,
+      "ship_gate": true
+    },
+    {
+      "id": "L-M4",
+      "photo": "landskron",
+      "quality": "Your pick",
+      "fix": null,
+      "upscaler": "localsr_best_x4_v1",
+      "scale": 4,
+      "ship_gate": true
+    },
+    {
+      "id": "L-Q2",
+      "photo": "landskron",
+      "quality": "Quick",
+      "fix": null,
+      "upscaler": "localsr_quick_x4_v1",
+      "scale": 2,
+      "ship_gate": true
+    },
+    {
+      "id": "L-B2",
+      "photo": "landskron",
+      "quality": "Best",
+      "fix": null,
+      "upscaler": "realplksr_nomoswebphoto_x4",
+      "scale": 2,
+      "ship_gate": true
+    },
+    {
+      "id": "L-M2",
+      "photo": "landskron",
+      "quality": "Your pick",
+      "fix": null,
+      "upscaler": "localsr_best_x4_v1",
+      "scale": 2,
+      "ship_gate": false
+    },
+    {
+      "id": "C-Q4",
+      "photo": "ceiling",
+      "quality": "Quick",
+      "fix": null,
+      "upscaler": "localsr_quick_x4_v1",
+      "scale": 4,
+      "ship_gate": true
+    },
+    {
+      "id": "C-B4",
+      "photo": "ceiling",
+      "quality": "Best",
+      "fix": null,
+      "upscaler": "realplksr_nomoswebphoto_x4",
+      "scale": 4,
+      "ship_gate": true
+    },
+    {
+      "id": "C-B4N",
+      "photo": "ceiling",
+      "quality": "Best",
+      "fix": {
+        "fix": "noise",
+        "model_id": "nafnet_sidd_width64"
+      },
+      "upscaler": "realplksr_nomoswebphoto_x4",
+      "scale": 4,
+      "ship_gate": true
+    },
+    {
+      "id": "C-Q4N",
+      "photo": "ceiling",
+      "quality": "Quick",
+      "fix": {
+        "fix": "noise",
+        "model_id": "denoise_realplksr_1x"
+      },
+      "upscaler": "localsr_quick_x4_v1",
+      "scale": 4,
+      "ship_gate": false,
+      "exclude": "result looks wrong at 1:1 (plastic, over-smoothed, invented edges); see provenance check"
+    },
+    {
+      "id": "C-Q2",
+      "photo": "ceiling",
+      "quality": "Quick",
+      "fix": null,
+      "upscaler": "localsr_quick_x4_v1",
+      "scale": 2,
+      "ship_gate": false
+    },
+    {
+      "id": "C-B2",
+      "photo": "ceiling",
+      "quality": "Best",
+      "fix": null,
+      "upscaler": "realplksr_nomoswebphoto_x4",
+      "scale": 2,
+      "ship_gate": false
+    },
+    {
+      "id": "C-Q2N",
+      "photo": "ceiling",
+      "quality": "Quick",
+      "fix": {
+        "fix": "noise",
+        "model_id": "denoise_realplksr_1x"
+      },
+      "upscaler": "localsr_quick_x4_v1",
+      "scale": 2,
+      "ship_gate": false,
+      "exclude": "result looks wrong at 1:1 (plastic, over-smoothed, invented edges); see provenance check"
+    },
+    {
+      "id": "C-B2N",
+      "photo": "ceiling",
+      "quality": "Best",
+      "fix": {
+        "fix": "noise",
+        "model_id": "nafnet_sidd_width64"
+      },
+      "upscaler": "realplksr_nomoswebphoto_x4",
+      "scale": 2,
+      "ship_gate": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+/* What the showcase adds inside the interface. Loaded with the bundle; the page's own rules
+   (line, popovers, notes, frame) are in localsr/pages-product.css. */
+
+/* A setup with no recording: the main button says so. Not disabled, so it stays in the tab order and
+   a click or Enter opens the note. Explicit colours, not opacity, so the text keeps its contrast. */
+.status-bar .start[data-showcase-off] {
+  font-size: 0;
+  background: var(--chrome, #222);
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.22));
+  color: var(--secondary, #a3a3a3);
+  cursor: pointer;
+}
+
+.status-bar .start[data-showcase-off]::after {
+  content: 'Not recorded';
+  font-size: 12px;
+  color: var(--text, #ececec);
+}
+
+/* Edit with the fixed prompt. */
+.sc-fixed-prompt textarea.edit-prompt {
+  cursor: default;
+  color: var(--text);
+}
+
+.sc-fixed-prompt::after {
+  content: 'Fixed prompt in the showcase';
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--secondary);
+}

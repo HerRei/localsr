@@ -13,7 +13,7 @@ const opt = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? 
 const base = (args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--'))) || 'http://127.0.0.1:8715').replace(/\/$/, '');
 const runs = Number(opt('--runs', 1));
 const out = opt('--out', join(tmpdir(), 'localsr-speed'));
-const PAGES = { home: '/localsr/', download: '/localsr/download/', models: '/localsr/models/', phone: '/localsr/phone/', guide: '/localsr/guide/', compare: '/localsr/compare/' };
+const PAGES = { home: '/localsr/', download: '/localsr/download/', models: '/localsr/models/', phone: '/localsr/phone/', guide: '/localsr/guide/', compare: '/localsr/compare/', showcase: '/localsr/showcase/' };
 const chosen = (opt('--pages', Object.keys(PAGES).join(','))).split(',');
 const chrome = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 mkdirSync(out, { recursive: true });

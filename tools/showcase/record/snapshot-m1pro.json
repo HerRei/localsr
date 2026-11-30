@@ -1,0 +1,110 @@
+{
+ "engine": {
+  "protocol_version": 1,
+  "minimum_protocol_version": 1,
+  "engine_id": "localsr.pytorch-spandrel",
+  "engine_version": "0.6.4-beta",
+  "features": [
+   "image",
+   "image_multi_fix",
+   "checkpoint_sha256_consent",
+   "image_batch_v1",
+   "video_frame",
+   "camera_raw",
+   "cancellation",
+   "progressive_preview",
+   "benchmark_v1",
+   "image_edit",
+   "video_interpolation",
+   "video_audio_denoise",
+   "compare_regions",
+   "video_seedvr2",
+   "video_flashvsr",
+   "face_detection",
+   "face_aware"
+  ],
+  "model_formats": [
+   ".safetensors",
+   ".pth",
+   ".pt",
+   ".ckpt"
+  ],
+  "video_engines": [
+   "spandrel_image",
+   "seedvr2",
+   "flashvsr"
+  ]
+ },
+ "capabilities": {
+  "system_ram_total": 17179869184,
+  "system_ram_available": 6480543744,
+  "devices": [
+   {
+    "id": "mps",
+    "type": "mps",
+    "name": "Apple GPU (Metal)",
+    "total_memory": 12713115648,
+    "free_memory": 5508462182,
+    "supports_fp16": true,
+    "recommended_tile_sizes": [
+     64,
+     128,
+     192
+    ],
+    "is_integrated": true,
+    "neural_engine": true
+   },
+   {
+    "id": "cpu",
+    "type": "cpu",
+    "name": "CPU",
+    "total_memory": 17179869184,
+    "free_memory": 6480543744,
+    "supports_fp16": false,
+    "recommended_tile_sizes": [
+     64,
+     128
+    ],
+    "is_integrated": false
+   }
+  ],
+  "system_memory_pressure_percent": 32.0,
+  "system_memory_pressure_level": "low",
+  "system_compressed_memory": 2347352064,
+  "system_swap_total": 4294967296,
+  "system_swap_used": 2551709696,
+  "media": {
+   "system_codecs": {
+    "label": "macOS",
+    "decode": [
+     "h264",
+     "hevc",
+     "aac"
+    ],
+    "encode": [
+     "h264",
+     "hevc",
+     "prores",
+     "aac"
+    ],
+    "containers": [
+     "mp4",
+     "mov"
+    ]
+   },
+   "image_output": [
+    "heic"
+   ],
+   "external_ffmpeg": {
+    "detected": [
+     "/opt/homebrew/bin/ffmpeg"
+    ],
+    "candidates": [
+     "/opt/homebrew/bin/ffmpeg"
+    ]
+   }
+  },
+  "gpu_suggestion": null,
+  "npu_hint": null
+ }
+}

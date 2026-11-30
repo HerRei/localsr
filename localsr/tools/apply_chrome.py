@@ -17,18 +17,18 @@ SUN = '<svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidde
 GITHUB = "https://github.com/HerRei/local-upscale"
 # One name per page. These lists are the only place a navigation label is written.
 NAV = [("", "Overview"), ("models/", "Models"), ("guide/", "Docs"), ("help/", "Help"), ("phone/", "Mobile app")]
-MORE = [("download/", "Download"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes"), ("demo/", "Showcase"), ("privacy/", "Privacy")]
+MORE = [("download/", "Download"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes"), ("showcase/", "Showcase"), ("privacy/", "Privacy")]
 FOOT = [
-    ("Product", [("", "Overview"), ("download/", "Download"), ("phone/", "Mobile app"), ("demo/", "Showcase"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes")]),
+    ("Product", [("", "Overview"), ("download/", "Download"), ("phone/", "Mobile app"), ("showcase/", "Showcase"), ("compatibility/", "System requirements"), ("release-notes/", "Release notes")]),
     ("Docs", [("guide/", "User guide"), ("guide/edit/", "Edit with a prompt"), ("guide/video/", "Video"), ("models/", "Models"), ("models/which/", "Choose a model"), ("models/localsr/", "LocalSR’s own models"), ("help/#custom-model", "Add your own model"), ("about-the-image/", "About the examples")]),
     ("Help", [("help/#troubleshooting", "Troubleshooting"), ("help/#support", "Report a problem"), ("download/#verify", "Verify a download"), ("compare/", "LocalSR vs Upscayl")]),
     ("Project", [(GITHUB, "Source on GitHub"), ("privacy/", "Privacy"), ("terms/", "Terms and licence"), ("press/", "Press")]),
 ]
 # Which header item is marked on a page that is not itself in the header.
 PARENT = {"models/which/": "models/", "models/guide/": "models/", "compatibility/": "guide/", "release-notes/": "guide/",
-          "whats-new/": "guide/", "whats-new/0.4/": "guide/", "support/": "help/", "demo/": "", "compare/": "", "about-the-image/": ""}
+          "whats-new/": "guide/", "whats-new/0.4/": "guide/", "support/": "help/", "demo/": "", "showcase/": "", "compare/": "", "about-the-image/": ""}
 # Which extra stylesheet a page loads on top of pro-pages.css.
-GROUP = {"download": "product", "models": "product", "compare": "product", "phone": "product", "demo": "product"}
+GROUP = {"download": "product", "models": "product", "compare": "product", "phone": "product", "showcase": "product"}
 # Where a page sends the reader next, for pages that do not end with their own "Next" row.
 NEXT = {
     "download/": [("guide/#first-image", "Your first image", "The user guide, from the first photo on."), ("compatibility/", "System requirements", "Graphics cards, engines and fixes."), ("release-notes/", "Release notes", "What changed in each version.")],
@@ -165,7 +165,7 @@ def main():
                 text = marked_next.sub(lambda _m: row, text, count=1)
             else:
                 text = text.replace("</main>", row + "\n</main>", 1)
-        if not has_footer and here == "demo/":
+        if not has_footer and here == "showcase/":
             text = text.replace("</body>", block("footer", footer(up, here)) + "\n</body>", 1)
             has_footer = True
         page.write_text(text)
