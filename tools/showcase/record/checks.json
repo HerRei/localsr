@@ -1,7 +1,7 @@
 {
   "_general": [
     "Every result was compared with its input at 1:1 (nearest-neighbour enlarged input beside the result, castle and star fields on landskron.png, painted beams and the orange patch on ceiling.png) and as a whole-picture overview: no colour shift, no tile seams, no repeated or invented objects in any run except where noted.",
-    "Takes 0, 1 and 2 of every run produced byte-identical result PNGs (same SHA-256), so the kept second take is the same picture as the first."
+    "Takes 0, 1 and 2 of every run produced byte-identical result PNGs (same SHA-256), so the kept second take is the same picture as the first. For the edit (E-L) takes 1 and 2 were also byte-identical."
   ],
   "L-Q4": "1:1 vs input: stars and castle edge sharper and cleaner than the input, slightly softer and blockier star shapes than Best; no artefacts.",
   "L-B4": "1:1 vs input: crisp stars and a clean castle edge, the sharpest of the three at 4x; no artefacts, colours as the input.",
@@ -16,5 +16,6 @@
   "C-Q2": "1:1 vs input at 2x: grain softened, strokes clean, no artefacts.",
   "C-B2": "1:1 vs input at 2x: grain kept, no artefacts.",
   "C-Q2N": "1:1 against C-B2N and the input at 2x: looks WRONG, same plastic, over-smoothed look and hard invented edges as C-Q4N. Left out of manifest.json (kept in excluded/).",
-  "C-B2N": "1:1 against C-B2 at 2x: grain gone, strokes intact, smooth painterly look as in C-B4N, no colour shift. This is the visitor's exact attempt (Best, 2x, Noise)."
+  "C-B2N": "1:1 against C-B2 at 2x: grain gone, strokes intact, smooth painterly look as in C-B4N, no colour shift. This is the visitor's exact attempt (Best, 2x, Noise).",
+  "E-L": "Against the input shrunk to 512 × 288 and at 4x enlarged crops: the stars and the orange glow are kept, the castle tower stays where it was and keeps its shape, and the hill, the trees and the castle roofs are covered with snow as asked. The tower and the snow are lit brighter than the dark input would allow, so the foreground reads as a snowy night scene, and the trees are drawn anew (the input only shows black silhouettes). No colour cast in the sky, no seams, no duplicated objects; the whole picture looks like a plausible edit."
 }

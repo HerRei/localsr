@@ -11,6 +11,7 @@ import { setUp } from './tests/ui.mjs';
 const base = (process.argv[2] || 'http://localhost:8715').replace(/\/$/, '');
 const manifestPath = process.argv[3] || join(dirname(fileURLToPath(import.meta.url)), '../../localsr/showcase/media/manifest.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+const EDIT_KEYS = ['task', 'edit_model_id', 'edit_max_dimension', 'edit_steps', 'edit_seed'];
 const KEYS = ['task', 'quality', 'content', 'fixes', 'fix_stages', 'selected_model_id', 'output_scale', 'halo', 'allow_unsafe_pickle_model', 'enable_face_model', 'edit_model_id'];
 
 const browser = await chromium.launch();
@@ -21,10 +22,10 @@ async function settings() {
   return page.evaluate(() => window.__showcase.settings());
 }
 for (const run of manifest.runs) {
-  if (run.match.task === 'edit') continue;
   await setUp(page, manifest, run);
   const s = await settings();
-  run.apply = Object.fromEntries(KEYS.map((k) => [k, s[k]]));
+  // An edit's setup is the edit fields only; the upscale settings left over from the previous run do not belong to it.
+  run.apply = Object.fromEntries((run.match.task === 'edit' ? EDIT_KEYS : KEYS).map((k) => [k, s[k]]));
   const ok = await page.evaluate((id) => window.__showcase.current().run?.id === id, run.id);
   console.log(run.id, ok ? 'matches' : 'DOES NOT MATCH', JSON.stringify(run.apply));
 }

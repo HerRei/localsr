@@ -149,6 +149,17 @@
       "upscaler": "realplksr_nomoswebphoto_x4",
       "scale": 2,
       "ship_gate": false
+    },
+    {
+      "id": "E-L",
+      "photo": "landskron",
+      "task": "edit",
+      "edit_model_id": "flux2_klein_4b_q4_0",
+      "prompt": "Cover the hill, the trees and the castle roofs with snow. Keep the castle and the stars as they are.",
+      "max_dimension": 512,
+      "steps": 0,
+      "seed": 42,
+      "ship_gate": false
     }
   ]
 }

@@ -1,6 +1,7 @@
 """Install a folder of recordings into localsr/showcase/media/ and make the two detail pictures.
 
 usage: ingest.py <folder with manifest.json, provenance.json, inputs, results and run files>
+(a session provenance.json is turned into the public file; one that is already public is copied)
 
 Copies the files, checks every SHA-256 in the manifest, and writes detail-input.webp and detail-output.webp:
 the same 200 x 112 region of landskron.png, once enlarged four times with nearest-neighbour (as compare/ does)
@@ -36,7 +37,9 @@ dest.mkdir(parents=True)
 for path in sorted(set(files)):
     shutil.copy2(path, dest / path.name)
 
-if (src / "provenance.json").exists():
+if (src / "provenance.json").exists() and "left_out" in json.loads((src / "provenance.json").read_text()):
+    shutil.copy2(src / "provenance.json", dest / "provenance.json")  # already the public file (make_media.py --base)
+elif (src / "provenance.json").exists():
     import subprocess, sys as _sys
     subprocess.run([_sys.executable, str(Path(__file__).with_name("publish_provenance.py")), str(src / "provenance.json"), str(src / "manifest.json"), str(dest / "provenance.json")], check=True)
 

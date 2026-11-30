@@ -29,6 +29,12 @@ npx -y serve -l 8715 localsr &                                           # then,
 npm ci && npx playwright install chromium webkit firefox && npx playwright test
 ```
 
+A run recorded later (the prompt edit, E-L) is added to the published media instead of redoing every run:
+`record_runs.py <worker> <rec_dir> <take> E-L` (one `edit_job_request` against the packaged engine, with the
+model bundle already downloaded), then `make_media.py <rec_dir> 2 --base localsr/showcase/media` writes the old
+media plus the new run (and the published `provenance.json` with the run appended) into `<rec_dir>/out`, and
+`ingest.py <rec_dir>/out` installs it.
+
 Order for new recordings: `ingest.py`, `build.sh` (the page text counts the runs), `capture.mjs`,
 `make_about.py`, `validate_site.py`, the tests.
 

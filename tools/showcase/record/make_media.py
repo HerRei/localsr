@@ -1,17 +1,30 @@
 """Turn recorded takes into the showcase media (needs Pillow; run with the release venv).
 
-usage: make_media.py <rec_dir> [take=2]
+usage: make_media.py <rec_dir> [take=2] [--base <published media folder>]
 Reads raw/<id>/take<N>/ and tools/recipes.json, writes out/ (media, manifest.json, provenance.json).
+With --base, the runs already published in that folder (localsr/showcase/media/) are carried over
+unchanged and only the runs that have a raw/ folder here are added: out/ is then the old media plus the
+new runs, ready for ingest.py, and provenance.json is the published one with the new runs appended
+(publish_provenance.py --base). An edit run ("task": "edit" in recipes.json) is written like an upscale
+run; its manifest entry matches on model, photo, prompt and size.
 Run files hold the worker's events as recorded: `log` lines dropped, the output path replaced,
 nothing added. Frames of live_preview_frame are thinned only when a file passes 600 KB.
 """
-import hashlib, json, os, platform, re, subprocess, sys
+import hashlib, json, os, platform, re, shutil, subprocess, sys
 from PIL import Image
 
-rec = sys.argv[1]
-take = sys.argv[2] if len(sys.argv) > 2 else "2"
+args = sys.argv[1:]
+base_dir = None
+if "--base" in args:
+    i = args.index("--base")
+    base_dir = os.path.abspath(args[i + 1])
+    del args[i:i + 2]
+rec = args[0]
+take = args[1] if len(args) > 1 else "2"
 sys.path.insert(0, rec + "/src064/src")
 from localsr.core.model_catalog import CATALOG_BY_ID  # noqa: E402
+
+EDIT_CATALOG = {m["model_id"]: m for m in json.load(open(rec + "/src064/src/localsr/core/edit_catalog.json"))}
 
 out = rec + "/out"
 os.makedirs(out, exist_ok=True)
@@ -42,7 +55,14 @@ recorded_on = f"MacBook Pro, {mac['chip'].replace('Apple ', '')}, {mac['memory_g
 
 # Inputs -------------------------------------------------------------------------------------
 inputs = []
-for pid, p in recipes["photos"].items():
+prior = json.load(open(base_dir + "/manifest.json")) if base_dir else None
+if prior:
+    # the published folder is carried over file by file; its inputs and runs stay as they are
+    for f in os.listdir(base_dir):
+        if f not in ("manifest.json", "provenance.json") and not f.startswith("detail-"):
+            shutil.copy2(f"{base_dir}/{f}", f"{out}/{f}")
+    inputs = list(prior["inputs"])
+for pid, p in ([] if prior else recipes["photos"].items()):
     src = rec + "/" + p["file"]
     im = Image.open(src).convert("RGB")
     dst = f"{out}/{pid}.webp"
@@ -53,7 +73,7 @@ for pid, p in recipes["photos"].items():
                    "sha256": sha(dst), "source_png_sha256": sha(src)})
 
 # Runs ---------------------------------------------------------------------------------------
-runs, prov_runs, excluded = [], [], []
+runs, prov_runs, excluded = (list(prior["runs"]) if prior else []), [], []
 for r in recipes["runs"]:
     rid = r["id"]
     base = f"{rec}/raw/{rid}/take{take}"
@@ -65,6 +85,9 @@ for r in recipes["runs"]:
     req = json.load(open(base + "/request.json"))["data"]
     photo = recipes["photos"][r["photo"]]
     stem = f"{r['photo']}-{rid.split('-')[1].lower()}"
+    edit = r.get("task") == "edit"
+    if edit:
+        stem = f"{r['photo']}-edit"
     out_name = os.path.basename(meta["output"])
     shown_path = f"LocalSR Results/{out_name}"
 
@@ -119,21 +142,43 @@ for r in recipes["runs"]:
 
     pre = {m["type"]: m["data"] for m in meta["pre_messages"]}
     mps = next(d for d in pre["capabilities_info"]["devices"] if d["id"] == req["device"])
-    primary = CATALOG_BY_ID[r["upscaler"]]
-    stages = []
-    if r["fix"]:
-        fm = CATALOG_BY_ID[r["fix"]["model_id"]]
-        stages.append({"kind": "restore", "fix": r["fix"]["fix"], "model_id": fm.model_id, "label": label(fm.model_id)})
-    stages.append({"kind": "upscale", "model_id": primary.model_id, "label": label(primary.model_id)})
+    if edit:
+        em = EDIT_CATALOG[r["edit_model_id"]]
+        stages = [{"kind": "edit", "model_id": em["model_id"], "label": em["name"]}]
+        match = {"task": "edit", "model_id": em["model_id"], "prompt": req["prompt"],
+                 "max_dimension": req["max_dimension"], "steps": req["steps"], "seed": req["seed"]}
+        fixed = {}
+        caption = {"quality": "", "stages": stages, "prompt": req["prompt"], "max_dimension": req["max_dimension"]}
+        setup = {"task": "Edit", "model": em["model_id"], "prompt": req["prompt"]}
+        model_files = [{"model_id": em["model_id"], "role": f["role"], "file": f["filename"], "sha256": f["sha256"],
+                        "bytes": f["size_bytes"]} for f in em["files"]]
+        hidden = ("job_id", "image_path", "output_path", "bundle_dir", "runtime_path")
+        stages_as_sent = []
+    else:
+        primary = CATALOG_BY_ID[r["upscaler"]]
+        stages = []
+        if r["fix"]:
+            fm = CATALOG_BY_ID[r["fix"]["model_id"]]
+            stages.append({"kind": "restore", "fix": r["fix"]["fix"], "model_id": fm.model_id, "label": label(fm.model_id)})
+        stages.append({"kind": "upscale", "model_id": primary.model_id, "label": label(primary.model_id)})
+        match = {"task": "upscale", "model_id": primary.model_id, "output_scale": r["scale"],
+                 "fix_stages": [{"fix": r["fix"]["fix"], "model_id": r["fix"]["model_id"]}] if r["fix"] else []}
+        fixed = {"device": req["device"], "tile_size": req["tile_size"], "halo": req["halo"],
+                 "precision": req["precision"], "neural_engine": req["neural_engine"],
+                 "output_format": req["output_format"], "enable_face_model": False, "custom_model_path": ""}
+        caption = {"quality": r["quality"], "stages": stages, "scale": r["scale"]}
+        setup = {"quality": r["quality"], "scale": r["scale"], "fix": r["fix"], "upscaler": primary.model_id, "task": "Upscale"}
+        model_files = [{"model_id": m, "file": CATALOG_BY_ID[m].filename, "sha256": CATALOG_BY_ID[m].sha256,
+                        "bytes": CATALOG_BY_ID[m].size_bytes}
+                       for m in ([r["fix"]["model_id"]] if r["fix"] else []) + [primary.model_id]]
+        hidden = ("job_id", "image_path", "model_path", "output_path", "scratch_directory", "stages")
+        stages_as_sent = [{k: v for k, v in s.items() if k != "model_path"} for s in req["stages"]]
     entry = {
         "id": rid,
         "input": r["photo"],
-        "match": {"task": "upscale", "model_id": primary.model_id, "output_scale": r["scale"],
-                  "fix_stages": [{"fix": r["fix"]["fix"], "model_id": r["fix"]["model_id"]}] if r["fix"] else []},
-        "fixed": {"device": req["device"], "tile_size": req["tile_size"], "halo": req["halo"],
-                  "precision": req["precision"], "neural_engine": req["neural_engine"],
-                  "output_format": req["output_format"], "enable_face_model": False, "custom_model_path": ""},
-        "caption": {"quality": r["quality"], "stages": stages, "scale": r["scale"]},
+        "match": match,
+        "fixed": fixed,
+        "caption": caption,
         "output": {"file": f"{stem}.webp", "name": out_name, "width": png.width, "height": png.height, "sha256": sha(webp)},
         "events": run_file,
         "seconds": seconds,
@@ -145,13 +190,10 @@ for r in recipes["runs"]:
         entry["events"] = "excluded/" + entry["events"]
     (excluded if exclude else runs).append(entry)
     prov_runs.append({"excluded_from_manifest": exclude or None,
-        "id": rid, "photo": photo["name"], "setup": {"quality": r["quality"], "scale": r["scale"],
-            "fix": r["fix"], "upscaler": primary.model_id, "task": "Upscale"},
-        "model_files": [{"model_id": m, "file": CATALOG_BY_ID[m].filename, "sha256": CATALOG_BY_ID[m].sha256,
-                         "bytes": CATALOG_BY_ID[m].size_bytes}
-                        for m in ([r["fix"]["model_id"]] if r["fix"] else []) + [primary.model_id]],
-        "request_fields_as_sent": {k: v for k, v in req.items() if k not in ("job_id", "image_path", "model_path", "output_path", "scratch_directory", "stages")},
-        "stages_as_sent": [{k: v for k, v in s.items() if k != "model_path"} for s in req["stages"]],
+        "id": rid, "photo": photo["name"], "setup": setup,
+        "model_files": model_files,
+        "request_fields_as_sent": {k: v for k, v in req.items() if k not in hidden},
+        "stages_as_sent": stages_as_sent,
         "output_png_sha256": meta["output_sha256"], "output_webp_sha256": sha(webp),
         "run_file_bytes": len(text.encode()), "run_file_thinned": thinned,
         "events_kept": len(events), "event_counts": {t: sum(1 for e in events if e["type"] == t) for t in sorted({e["type"] for e in events})},
@@ -164,13 +206,14 @@ for r in recipes["runs"]:
         "check": checks.get(rid, "not checked"),
     })
 
-manifest = {"app_version": "0.6.4-beta", "recorded_on": recorded_on, "inputs": [{k: v for k, v in i.items() if k != "source_png_sha256"} for i in inputs], "runs": runs}
+manifest = {"app_version": "0.6.4-beta", "recorded_on": prior["recorded_on"] if prior else recorded_on, "inputs": [{k: v for k, v in i.items() if k != "source_png_sha256"} for i in inputs], "runs": runs}
 json.dump(manifest, open(out + "/manifest.json", "w"), indent=2, ensure_ascii=False)
 json.dump({**manifest, "runs": runs + excluded}, open(out + "/manifest.with-excluded.json", "w"), indent=2, ensure_ascii=False)
 
-handshake = json.load(open(f"{rec}/raw/{prov_runs[0]['id']}/take{take}/meta.json"))["pre_messages"]
-json.dump({m["type"]: m["data"] for m in handshake if m["type"] in ("engine_info", "capabilities_info")},
-          open(out + "/engine-handshake-m1pro.json", "w"), indent=2)
+if not prior:
+    handshake = json.load(open(f"{rec}/raw/{prov_runs[0]['id']}/take{take}/meta.json"))["pre_messages"]
+    json.dump({m["type"]: m["data"] for m in handshake if m["type"] in ("engine_info", "capabilities_info")},
+              open(out + "/engine-handshake-m1pro.json", "w"), indent=2)
 
 provenance = {
     "app": "LocalSR 0.6.4-beta (signed macOS build, packaged engine localsr-worker from build/release-0.6.4-beta/LocalSR.app)",
@@ -178,5 +221,13 @@ provenance = {
     "method": json.load(open(rec + "/tools/method.json")) if os.path.exists(rec + "/tools/method.json") else {},
     "inputs": inputs, "runs": prov_runs, "checks_general": checks.get("_general", []),
 }
-json.dump(provenance, open(out + "/provenance.json", "w"), indent=2, ensure_ascii=False)
+if prior:
+    # the published provenance plus the new runs: publish_provenance.py reads the session file of the new runs only
+    json.dump(provenance, open(out + "/provenance.session.json", "w"), indent=2, ensure_ascii=False)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "publish_provenance.py"),
+                    out + "/provenance.session.json", out + "/manifest.json", out + "/provenance.json",
+                    "--base", base_dir + "/provenance.json"], check=True)
+    os.remove(out + "/provenance.session.json")
+else:
+    json.dump(provenance, open(out + "/provenance.json", "w"), indent=2, ensure_ascii=False)
 print(len(runs), "runs written;", len(excluded), "excluded")

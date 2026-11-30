@@ -32,6 +32,16 @@ test('captions in the manifest equal the provenance entries', () => {
   for (const run of manifest.runs) {
     const entry = byId[run.id];
     assert.ok(entry, run.id);
+    if (run.match.task === 'edit') {
+      assert.equal(entry.setup.task, 'Edit', run.id);
+      assert.equal(entry.setup.model, run.match.model_id, run.id);
+      assert.equal(entry.setup.prompt, run.match.prompt, run.id);
+      assert.equal(entry.settings.max_dimension, run.match.max_dimension, run.id);
+      assert.equal(entry.settings.steps, run.match.steps, run.id);
+      assert.equal(entry.settings.seed, run.match.seed, run.id);
+      assert.equal(entry.result.width, run.output.width, run.id);
+      continue;
+    }
     assert.equal(entry.setup.upscaler, run.match.model_id, run.id);
     assert.equal(entry.setup.scale, run.match.output_scale, run.id);
     assert.equal(entry.setup.quality, run.caption.quality, run.id);

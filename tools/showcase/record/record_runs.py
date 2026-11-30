@@ -5,10 +5,16 @@ The job request is built the way the 0.6.4 desktop host builds it for a fresh in
 defaults in types.rs, halo = the model's recommended_halo as App.svelte resolveRecipe /
 selectPrimaryModel set it). Model facts (file, halo, sha) come from the 0.6.4 catalogue.
 
+An edit run ("task": "edit" in recipes.json) is one edit_job_request, built the way start_edit_checked
+(commands.rs) and startEdit (App.svelte) build it: the model's bundle folder, the editing program that
+ships inside the engine folder (_internal/edit/sd-cli), steps = the model's default (the window sends
+edit_steps || default_steps), seed = the UiSettings default 42, max_dimension = editSizeLimit (512 on a
+16 GB Mac), output name {stem}_localsr_edit_{first 8 of the job id}.png.
+
 usage: record_runs.py <worker> <rec_dir> <take> <run id>...
 Writes <rec_dir>/raw/<id>/take<N>/{request.json,events.jsonl,result.png,meta.json,stderr.log}.
 """
-import json, os, subprocess, sys, time, hashlib, shutil, platform
+import json, os, subprocess, sys, time, hashlib, shutil, platform, uuid
 
 worker, rec, take = sys.argv[1], sys.argv[2], sys.argv[3]
 ids = sys.argv[4:]
@@ -16,6 +22,7 @@ sys.path.insert(0, rec + "/src064/src")
 from localsr.core.model_catalog import CATALOG_BY_ID  # noqa: E402
 
 recipes = json.load(open(rec + "/tools/recipes.json"))
+EDIT_CATALOG = {m["model_id"]: m for m in json.load(open(rec + "/src064/src/localsr/core/edit_catalog.json"))}
 models_dir = rec + "/models"
 OUT_DIR_NAME = "LocalSR Results"
 
@@ -61,6 +68,26 @@ def build_request(recipe, job_id, image_path, output_path, scratch):
     }}
 
 
+def build_edit_request(recipe, job_id, image_path, output_path, worker_path):
+    """The edit_job_request start_edit_checked writes (data fields in the host's order)."""
+    model = EDIT_CATALOG[recipe["edit_model_id"]]
+    engine_root = os.path.dirname(worker_path)
+    return {"type": "edit_job_request", "data": {
+        "job_id": job_id,
+        "image_path": image_path,
+        "output_path": output_path,
+        "model_id": model["model_id"],
+        "bundle_dir": os.path.join(models_dir, model["family"]),   # model_root/<family>
+        "runtime_path": os.path.join(engine_root, "_internal/edit/sd-cli"),
+        "prompt": recipe["prompt"],
+        "device": "mps",                                          # editDevice: the Apple GPU
+        "max_dimension": recipe["max_dimension"],                 # min(edit_max_dimension 512, editSizeAllowed 512)
+        "steps": recipe.get("steps") or model["default_steps"],   # settings.edit_steps (0) || editModel.default_steps
+        "seed": recipe["seed"],                                   # UiSettings default 42
+        "accepted_terms": False,                                  # terms_acceptance_required is false for FLUX.2 klein
+    }}
+
+
 for rid in ids:
     recipe = next(r for r in recipes["runs"] if r["id"] == rid)
     photo = recipes["photos"][recipe["photo"]]
@@ -69,10 +96,15 @@ for rid in ids:
     os.makedirs(base + "/out", exist_ok=True)
     os.makedirs(base + "/work", exist_ok=True)
     stem = os.path.splitext(photo["name"])[0]
-    output = f"{base}/out/{stem}_upscaled_{recipe['scale']}x.png"   # output_ending(): "_upscaled_{scale}x.png"
     image = os.path.join(rec, photo["file"])
-    job_id = f"rec-{rid}-take{take}"
-    req = build_request(recipe, job_id, image, output, base + "/work")
+    if recipe.get("task") == "edit":
+        job_id = str(uuid.uuid4())
+        output = f"{base}/out/{stem}_localsr_edit_{job_id[:8]}.png"
+        req = build_edit_request(recipe, job_id, image, output, worker)
+    else:
+        output = f"{base}/out/{stem}_upscaled_{recipe['scale']}x.png"   # output_ending(): "_upscaled_{scale}x.png"
+        job_id = f"rec-{rid}-take{take}"
+        req = build_request(recipe, job_id, image, output, base + "/work")
     json.dump(req, open(base + "/request.json", "w"), indent=1)
     env = dict(os.environ, PYTHONUNBUFFERED="1", LOCALSR_MODEL_DIR=models_dir,
                LOCALSR_COREML_CACHE=rec + "/work/coreml-cache", LOCALSR_WORK_DIR=base + "/work")

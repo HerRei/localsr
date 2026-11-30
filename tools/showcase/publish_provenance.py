@@ -1,6 +1,9 @@
 """Write the public showcase/media/provenance.json from a recording session's provenance.
 
-usage: publish_provenance.py <session provenance.json> <manifest.json> <output provenance.json>
+usage: publish_provenance.py <session provenance.json> <manifest.json> <output provenance.json> [--base <published provenance.json>]
+
+With --base the session file holds only runs recorded later (the prompt edit): they are appended to the
+runs of the published file, the method note gains the edit, and "not recorded" is written again.
 
 The session file carries working notes (paths, tool names, who approved what). The public file keeps plain
 facts only: the app and the machine, the models with SHA-256, the settings each run was sent with, real times,
@@ -11,8 +14,14 @@ import re
 import sys
 from pathlib import Path
 
-session = json.loads(Path(sys.argv[1]).read_text())
-manifest = json.loads(Path(sys.argv[2]).read_text())
+argv = sys.argv[1:]
+base = None
+if "--base" in argv:
+    at = argv.index("--base")
+    base = json.loads(Path(argv[at + 1]).read_text())
+    del argv[at:at + 2]
+session = json.loads(Path(argv[0]).read_text())
+manifest = json.loads(Path(argv[1]).read_text())
 in_manifest = {r["id"]: r for r in manifest["runs"]}
 machine = session["machine"]
 
@@ -28,6 +37,22 @@ def plain(text):
 def kept(run):
     out = in_manifest[run["id"]]
     request = run["request_fields_as_sent"]
+    if run["setup"]["task"] == "Edit":
+        return {
+            "id": run["id"],
+            "photo": run["photo"],
+            "setup": run["setup"],
+            "model_files": run["model_files"],
+            "settings": {k: request[k] for k in ("device", "max_dimension", "steps", "seed", "accepted_terms")},
+            "result": {"file": out["output"]["file"], "name": out["output"]["name"], "width": out["output"]["width"], "height": out["output"]["height"], "sha256": out["output"]["sha256"], "png_sha256": run["output_png_sha256"]},
+            "seconds": out["seconds"],
+            "engine_seconds": round(run["worker_elapsed_seconds"], 3),
+            "load_average_before": run["load_average_before"],
+            "load_average_after": run["load_average_after"],
+            "recorded_at": run["recorded_at"],
+            "events": run["events_kept"],
+            "check": plain(run.get("check", "")),
+        }
     return {
         "id": run["id"],
         "photo": run["photo"],
@@ -71,5 +96,22 @@ public = {
         "The repeated recordings of every run produced byte-identical result files.",
     ],
 }
-Path(sys.argv[3]).write_text(json.dumps(public, indent=1, ensure_ascii=False) + "\n")
+if base:
+    # later runs (the prompt edit) are appended to the published file; its text is kept except where the edit changes it
+    edits = [kept(r) for r in session["runs"] if r["id"] in in_manifest]
+    assert edits and all(e["id"] not in {b["id"] for b in base["runs"]} for e in edits), "nothing new to add"
+    public = dict(base, runs=base["runs"] + edits)
+    method = dict(base["method"])
+    e = edits[0]
+    method["edit"] = (
+        f"The prompt edit is one job sent to the same engine with the settings the app proposes on a fresh install of an {manifest['recorded_on'].split(', ')[1]} Mac with {machine['memory_gb']} GB: "
+        "FLUX.2 klein 4B in the Q4_0 size, the size the app picks for 16 GB, at 512 pixels on the longest edge, 4 steps, seed 42, on the Apple GPU. "
+        "The editing program is the one that ships inside the app. The model files (diffusion model, text encoder, VAE) were downloaded with a script that follows the app's own download, from the addresses pinned in the app's catalogue, and checked against the SHA-256 and size listed with the run. "
+        "The prompt is fixed on the page. The edit was recorded twice with the same result file; the second take is shown. "
+        f"Its time of {e['seconds']} s includes loading the model files from disk (the first take took {session['runs'][-1]['other_takes']['1']} s) and was measured with a load average before the run of {e['load_average_before'][0]} / {e['load_average_before'][1]} / {e['load_average_before'][2]}; "
+        "the Mac was busy with other work."
+    )
+    method["not_recorded"] = base["method"]["not_recorded"].replace("A prompt edit is not recorded yet. ", "")
+    public["method"] = method
+Path(argv[2]).write_text(json.dumps(public, indent=1, ensure_ascii=False) + "\n")
 print("public provenance:", len(public["runs"]), "runs,", len(left_out), "left out")
