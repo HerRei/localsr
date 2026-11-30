@@ -715,6 +715,49 @@
     "enable_face_model": false,
     "edit_model_id": ""
    }
+  },
+  {
+   "id": "E-L",
+   "input": "landskron",
+   "match": {
+    "task": "edit",
+    "model_id": "flux2_klein_4b_q4_0",
+    "prompt": "Cover the hill, the trees and the castle roofs with snow. Keep the castle and the stars as they are.",
+    "max_dimension": 512,
+    "steps": 4,
+    "seed": 42
+   },
+   "fixed": {},
+   "caption": {
+    "quality": "",
+    "stages": [
+     {
+      "kind": "edit",
+      "model_id": "flux2_klein_4b_q4_0",
+      "label": "FLUX.2 klein 4B · Q4_0"
+     }
+    ],
+    "prompt": "Cover the hill, the trees and the castle roofs with snow. Keep the castle and the stars as they are.",
+    "max_dimension": 512
+   },
+   "output": {
+    "file": "landskron-edit.webp",
+    "name": "landskron_localsr_edit_7158a24d.png",
+    "width": 512,
+    "height": 288,
+    "sha256": "6f8165273129275b7343d52f7d44272e9ca6614903ec51787d2ef446cf3cbb12"
+   },
+   "events": "landskron-edit.run.json",
+   "seconds": 69.14,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "edit",
+    "edit_model_id": "flux2_klein_4b_q4_0",
+    "edit_max_dimension": 512,
+    "edit_steps": 0,
+    "edit_seed": 42
+   }
   }
  ]
 }

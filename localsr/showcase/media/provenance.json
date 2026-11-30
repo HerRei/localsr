@@ -15,7 +15,8 @@
   "events": "The run files hold the engine's own events. Log lines were dropped and the output path was replaced by a neutral folder name. Nothing was added: no tile pixels and no pauses. At playback, engine messages that read as work on the viewer's computer (reading a model, preparing the Neural Engine, time limits) are not shown, and a run longer than 20 seconds plays faster, with the real time in the status line.",
   "result_encoding": "Results are WebP at quality 90 copies of the PNG the engine wrote, without sharpening or colour change. The input photos are lossless WebP copies of the PNG files.",
   "halo": "Run N models sends the larger of the current overlap and the model's. RealPLKSR from a Quick base therefore runs with an overlap of 32 and not the 16 of the Best preset; the result differs by at most 6/255 per channel and looks identical.",
-  "not_recorded": "A prompt edit is not recorded yet. Video, Illustration, Blur, JPEG artifacts, Colour, faces, Same size and 3× are not recorded."
+  "not_recorded": "Video, Illustration, Blur, JPEG artifacts, Colour, faces, Same size and 3× are not recorded.",
+  "edit": "The prompt edit is one job sent to the same engine with the settings the app proposes on a fresh install of a M1 Pro Mac with 16 GB: FLUX.2 klein 4B in the Q4_0 size, the size the app picks for 16 GB, at 512 pixels on the longest edge, 4 steps, seed 42, on the Apple GPU. The editing program is the one that ships inside the app. The model files (diffusion model, text encoder, VAE) were downloaded with a script that follows the app's own download, from the addresses pinned in the app's catalogue, and checked against the SHA-256 and size listed with the run. The prompt is fixed on the page. The edit was recorded twice with the same result file; the second take is shown. Its time of 69.14 s includes loading the model files from disk (the first take took 89.198 s) and was measured with a load average before the run of 5.69 / 11.18 / 10.04; the Mac was busy with other work."
  },
  "inputs": [
   {
@@ -593,6 +594,68 @@
    "recorded_at": "2026-11-30 01:16:18",
    "events": 96,
    "check": "1:1 against C-B2 at 2x: grain gone, strokes intact, smooth painterly look as in C-B4N, no colour shift."
+  },
+  {
+   "id": "E-L",
+   "photo": "landskron.png",
+   "setup": {
+    "task": "Edit",
+    "model": "flux2_klein_4b_q4_0",
+    "prompt": "Cover the hill, the trees and the castle roofs with snow. Keep the castle and the stars as they are."
+   },
+   "model_files": [
+    {
+     "model_id": "flux2_klein_4b_q4_0",
+     "role": "diffusion",
+     "file": "flux-2-klein-4b-Q4_0.gguf",
+     "sha256": "d1023499ef3f2f82ff7c50e6778495195c1b6cc34835741778868428111f9ff4",
+     "bytes": 2460378560
+    },
+    {
+     "model_id": "flux2_klein_4b_q4_0",
+     "role": "text_encoder",
+     "file": "Qwen3-4B-Q4_K_M.gguf",
+     "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+     "bytes": 2497281312
+    },
+    {
+     "model_id": "flux2_klein_4b_q4_0",
+     "role": "vae",
+     "file": "flux2-vae.safetensors",
+     "sha256": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3",
+     "bytes": 336211292
+    }
+   ],
+   "settings": {
+    "device": "mps",
+    "max_dimension": 512,
+    "steps": 4,
+    "seed": 42,
+    "accepted_terms": false
+   },
+   "result": {
+    "file": "landskron-edit.webp",
+    "name": "landskron_localsr_edit_7158a24d.png",
+    "width": 512,
+    "height": 288,
+    "sha256": "6f8165273129275b7343d52f7d44272e9ca6614903ec51787d2ef446cf3cbb12",
+    "png_sha256": "62b705a3aa38fb2fd9538c4de5df68d88137e621de999bc1d750fed179c1a065"
+   },
+   "seconds": 69.14,
+   "engine_seconds": 69.014,
+   "load_average_before": [
+    5.69,
+    11.18,
+    10.04
+   ],
+   "load_average_after": [
+    14.41,
+    12.11,
+    10.46
+   ],
+   "recorded_at": "2026-11-30 09:04:05",
+   "events": 140,
+   "check": "Against the input shrunk to 512 × 288 and at 4x enlarged crops: the stars and the orange glow are kept, the castle tower stays where it was and keeps its shape, and the hill, the trees and the castle roofs are covered with snow as asked. The tower and the snow are lit brighter than the dark input would allow, so the foreground reads as a snowy night scene, and the trees are drawn anew (the input only shows black silhouettes). No colour cast in the sky, no seams, no duplicated objects; the whole picture looks like a plausible edit."
   }
  ],
  "left_out": [
