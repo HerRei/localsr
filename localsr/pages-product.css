@@ -1016,6 +1016,23 @@ body.pp-showcase #app > .app-shell {
   height: auto;
 }
 
+/* While the interface boots, the loading screen stays over the frame and the interface is not shown, so its
+   own defaults (a PC with an NVIDIA card, "Starting") never reach the visitor. */
+body.pp-showcase #app {
+  position: relative;
+}
+
+body.pp-showcase #app.sc-booting > .app-shell {
+  visibility: hidden;
+}
+
+body.pp-showcase #app.sc-booting > #sc-front {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--base);
+}
+
 @media (max-width: 919px) {
   body.pp-showcase > .pp-showcase-main {
     --sc-min: 560px;

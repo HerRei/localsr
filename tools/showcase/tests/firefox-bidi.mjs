@@ -137,9 +137,10 @@ ok(ph.sw <= ph.iw && ph.open <= ph.ih && ph.cap <= ph.ih, '390: first screen hol
 await page.screenshot({ path: join(SHOTS, 'firefox-first-390.png') });
 const al = await page.evaluate(async () => {
   const [a, b] = [...document.querySelectorAll('.sc-slider img')];
-  await Promise.all([a.decode(), b.decode()]);
+  const bmp = async (img) => createImageBitmap(await (await fetch(img.currentSrc)).blob());
+    const [ba, bb] = await Promise.all([bmp(a), bmp(b)]);
   const grab = (img) => { const c = document.createElement('canvas'); c.width = 100; c.height = 56; const g = c.getContext('2d', { willReadFrequently: true }); g.filter = 'blur(2px)'; g.drawImage(img, 0, 0, 100, 56); return g.getImageData(0, 0, 100, 56).data; };
-  const A = grab(a), B = grab(b); let best = null;
+  const A = grab(ba), B = grab(bb); let best = null;
   for (let dx = -4; dx <= 4; dx += 1) for (let dy = -4; dy <= 4; dy += 1) { let s = 0, n = 0; for (let y = 6; y < 50; y += 1) for (let x = 6; x < 94; x += 1) { const i = (y * 100 + x) * 4, j = ((y + dy) * 100 + (x + dx)) * 4; s += Math.abs(A[i] - B[j]) + Math.abs(A[i + 1] - B[j + 1]) + Math.abs(A[i + 2] - B[j + 2]); n += 3; } if (!best || s / n < best.m) best = { dx, dy, m: s / n }; }
   const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
   return { dx: best.dx, dy: best.dy, same: JSON.stringify(ra) === JSON.stringify(rb) };

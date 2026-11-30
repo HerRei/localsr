@@ -430,7 +430,8 @@ test('the interface follows the site theme, also after the switch is used', asyn
 async function alignment(page) {
   return page.evaluate(async () => {
     const [a, b] = [...document.querySelectorAll('.sc-slider img')];
-    await Promise.all([a.decode(), b.decode()]);
+    const bmp = async (img) => createImageBitmap(await (await fetch(img.currentSrc)).blob());
+    const [ba, bb] = await Promise.all([bmp(a), bmp(b)]);
     const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
     const grab = (img) => {
       const c = document.createElement('canvas');
@@ -440,7 +441,7 @@ async function alignment(page) {
       g.drawImage(img, 0, 0, 100, 56);
       return g.getImageData(0, 0, 100, 56).data;
     };
-    const A = grab(a), B = grab(b);
+    const A = grab(ba), B = grab(bb);
     let best = null;
     for (let dx = -4; dx <= 4; dx += 1) for (let dy = -4; dy <= 4; dy += 1) {
       let s = 0, n = 0;
@@ -501,4 +502,31 @@ test('demo/ is a redirect stub: meta refresh, canonical and a visible link', asy
   await page.route('https://localsr.com/showcase/', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>live showcase</title>' }));
   await page.goto('/demo/');
   await page.waitForURL('https://localsr.com/showcase/', { timeout: 10000 });
+});
+
+test('slow load: the visitor never sees the app before the host state is ready', async ({ page, browserName }) => {
+  // Delay the manifest and the bundle, so the app would render its own defaults if it were mounted early.
+  await page.route('**/media/manifest.json', async (route) => { await new Promise((r) => setTimeout(r, 2500)); await route.continue(); });
+  await page.route('**/assets/showcase-*.js', async (route) => { await new Promise((r) => setTimeout(r, 1000)); await route.continue(); });
+  if (browserName === 'chromium') {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 400, downloadThroughput: (400 * 1024) / 8, uploadThroughput: (400 * 1024) / 8 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  }
+  await page.addInitScript(() => {
+    window.__seen = [];
+    const words = ['NVIDIA', 'RTX 4070', 'Opening the trusted desktop control plane', 'No media selected', 'Add media to begin', 'Not now'];
+    const look = () => { const t = document.body ? document.body.innerText : ''; for (const w of words) if (t.includes(w) && !window.__seen.includes(w)) window.__seen.push(w); };
+    // Once per painted frame (a mutation callback runs before the page's own next step and would see unpainted states).
+    const frame = () => { look(); requestAnimationFrame(frame); };
+    requestAnimationFrame(frame);
+  });
+  await page.goto('/showcase/');
+  await expect(page.locator('.sc-slider')).toBeVisible();
+  await page.waitForSelector('.app-shell', { timeout: 45000 });
+  await page.waitForFunction(() => window.__showcase && window.__showcase.status().title !== 'Ready');
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.__seen)).toEqual([]);
+  expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/NVIDIA|GeForce|Not now/);
+  expect((await status(page)).title).toBe('Recorded run');
 });
