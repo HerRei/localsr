@@ -7,6 +7,6 @@
   "events": "worker events as recorded: log lines dropped, job_completed.output_path replaced by LocalSR Results/{name}, nothing added or edited; no file needed thinning (largest 130 KB)",
   "result_encoding": "WebP quality 90, method 6, no sharpening or colour change; inputs lossless WebP (checked pixel-identical to the PNG)",
   "timing": "seconds = wall time from sending job_request to receiving job_completed, on a shared Mac under other load (load average about 6 to 10 during the second take; see each run's load_average_before/after)",
-  "not_recorded": "E-L (prompt edit): FLUX.2 klein 4B was not downloaded, it waits for the owner's go",
+  "not_recorded": "E-L (prompt edit): FLUX.2 klein 4B was not downloaded, not recorded yet",
   "halo_probe": "Run N models (Try others) sends halo = max(current halo, model halo) (commands.rs trial_candidates), so RealPLKSR from a Quick or Your-pick base runs at halo 32, not the 16 of L-B4. Probe on landskron.png, Best 4x, halo 32 (raw/L-B4h32): result differs from L-B4 by at most 6/255 per channel (mean 0.07/255, no pixel above 8), visually identical; not part of the manifest."
 }
