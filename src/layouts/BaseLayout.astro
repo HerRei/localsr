@@ -1,0 +1,116 @@
+---
+import '../styles/pro.css';
+import '../styles/modern-enhancements.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import CompareLightbox from '../components/CompareLightbox.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'LocalSR · Free AI image and video upscaler for Mac, Windows and Linux',
+  description = 'Free, open-source AI image and video upscaler that runs offline on Mac, Windows and Linux. Upscale, denoise, unblur and restore old photos and videos. No account, no upload, no watermark.',
+  canonical = 'https://localsr.com/',
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'LocalSR',
+  description:
+    'Free, open-source AI image and video upscaler that runs offline on your own computer: upscaling, noise and blur removal, JPEG repair, colour for black-and-white photos and editing with a text prompt.',
+  applicationCategory: 'MultimediaApplication',
+  applicationSubCategory: 'Image and video upscaler',
+  operatingSystem: 'macOS 14 or later, Windows 10 or 11, Linux',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  license: 'https://opensource.org/license/mit',
+  url: 'https://localsr.com/',
+  downloadUrl: 'https://localsr.com/download/',
+  image: 'https://localsr.com/assets/og.png',
+  sameAs: ['https://github.com/HerRei/local-upscale'],
+  author: { '@type': 'Person', name: 'Hermes Reisner', url: 'https://hermesreisner.com/' },
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/host-grotesk-latin.woff2" crossorigin />
+  <link
+    rel="preload"
+    as="image"
+    media="(max-width: 700px) and (pointer: coarse)"
+    imagesrcset="/assets/phone/r/01_zoom-330.webp 330w, /assets/phone/r/01_zoom-500.webp 500w, /assets/phone/01_zoom.webp 660w"
+    imagesizes="52vw"
+    fetchpriority="high"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LocalSR" />
+  <meta property="og:title" content="LocalSR: free AI upscaler for photos and video, on your own computer" />
+  <meta property="og:description" content="Free and open source for macOS, Windows and Linux. Works offline: no account, nothing uploaded." />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content="https://localsr.com/assets/og.png" />
+  <meta property="og:image:alt" content="LocalSR. Upscale and restore photos, on your own computer. Free for macOS, Windows and Linux." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://localsr.com/assets/og.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script src="/pro.js?v=5" defer></script>
+  <script src="/hero-film.js?v=5" defer></script>
+</head>
+<body>
+<div id="top" class="site t-light a-ink m-static no-js">
+<script is:inline>
+(function(){
+  var s = document.currentScript.parentElement;
+  var q = new URLSearchParams(location.search).get('theme');
+  s.classList.remove('no-js');
+  var d = q ? q === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  if (d) {
+    s.classList.remove('t-light');
+    s.classList.add('t-dark');
+    document.documentElement.dataset.theme = 'dark';
+  } else {
+    document.documentElement.dataset.theme = 'light';
+  }
+  window.lsrStores = function(sc) {
+    var r = sc.previousElementSibling;
+    var u = navigator.userAgent || '';
+    var os = /Android/i.test(u)
+      ? 'android'
+      : (/iPhone|iPad|iPod/.test(u) || (/Mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1))
+        ? 'ios'
+        : '';
+    var a = os && r && r.querySelector('[data-store="' + os + '"]');
+    if (a) r.insertBefore(a, r.firstElementChild);
+  };
+})();
+</script>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<SiteHeader variant="home" />
+
+<main id="main">
+  <slot />
+</main>
+
+<SiteFooter variant="home" />
+</div>
+<CompareLightbox />
+<script src="/count.js" defer></script>
+</body>
+</html>

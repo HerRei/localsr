@@ -1,0 +1,43 @@
+---
+import { getHomePlatforms } from '../data/site';
+
+const platforms = getHomePlatforms();
+---
+<div class="platforms">
+  {platforms.map((p) => (
+    <article
+      class="platform"
+      data-platform={p.os}
+      data-size={p.sizeLabel}
+      aria-labelledby={`download-${p.os}`}
+    >
+      <h3 id={`download-${p.os}`}>{p.title}</h3>
+      <p class="platform-req">{p.requirements}</p>
+      <p>{p.summary}</p>
+      <a
+        class="btn btn-primary download-link"
+        data-download={p.os}
+        href={p.primaryUrl}
+        aria-label={p.primaryAria}
+      >
+        {p.primaryLabel}
+      </a>
+      {p.notes.length > 0 && (
+        <ul class="platform-more">
+          {p.notes.map((n) => (
+            <li>
+              {n.href ? (
+                <>
+                  <a href={n.href}>{n.linkLabel}</a>
+                  {n.suffix ?? ''}
+                </>
+              ) : (
+                n.text
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  ))}
+</div>

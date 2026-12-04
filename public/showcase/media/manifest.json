@@ -1,0 +1,720 @@
+{
+ "app_version": "0.6.4-beta",
+ "recorded_on": "MacBook Pro, M1 Pro, 16 GB, macOS 27.2 (26B123)",
+ "inputs": [
+  {
+   "id": "landskron",
+   "name": "landskron.png",
+   "file": "landskron.webp",
+   "width": 800,
+   "height": 450,
+   "sha256": "ee19f1d662d787ae2c783a2ab32e27d32a9d893d53e42e362814fb839d0a2764"
+  },
+  {
+   "id": "ceiling",
+   "name": "ceiling.png",
+   "file": "ceiling.webp",
+   "width": 752,
+   "height": 564,
+   "sha256": "9878530543598ce115ebc4035778cf74166e5295765faf974205624987c051b8"
+  }
+ ],
+ "runs": [
+  {
+   "id": "L-Q4",
+   "input": "landskron",
+   "match": {
+    "task": "upscale",
+    "model_id": "localsr_quick_x4_v1",
+    "output_scale": 4,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 32,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Quick",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "localsr_quick_x4_v1",
+      "label": "LocalSR Photo S"
+     }
+    ],
+    "scale": 4
+   },
+   "output": {
+    "file": "landskron-q4.webp",
+    "name": "landskron_upscaled_4x.png",
+    "width": 3200,
+    "height": 1800,
+    "sha256": "187cb14d69d36334f89ba0ea965cd1b4d7b4cfc2be0ac1861a0b835763ae537f"
+   },
+   "events": "landskron-q4.run.json",
+   "seconds": 1.02,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "quick",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "localsr_quick_x4_v1",
+    "output_scale": 4,
+    "halo": 32,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "L-B4",
+   "input": "landskron",
+   "match": {
+    "task": "upscale",
+    "model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 4,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 16,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Best",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "realplksr_nomoswebphoto_x4",
+      "label": "RealPLKSR ×4 NomosWebPhoto"
+     }
+    ],
+    "scale": 4
+   },
+   "output": {
+    "file": "landskron-b4.webp",
+    "name": "landskron_upscaled_4x.png",
+    "width": 3200,
+    "height": 1800,
+    "sha256": "41f58d64d3f17c1c8ebc502957cfe3e269beb4f58a2f8141c18dbde38db93fac"
+   },
+   "events": "landskron-b4.run.json",
+   "seconds": 4.28,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "best",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 4,
+    "halo": 16,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "L-M4",
+   "input": "landskron",
+   "match": {
+    "task": "upscale",
+    "model_id": "localsr_best_x4_v1",
+    "output_scale": 4,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 32,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Your pick",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "localsr_best_x4_v1",
+      "label": "LocalSR Photo M"
+     }
+    ],
+    "scale": 4
+   },
+   "output": {
+    "file": "landskron-m4.webp",
+    "name": "landskron_upscaled_4x.png",
+    "width": 3200,
+    "height": 1800,
+    "sha256": "97e095f81fe6e979bbe2cf7f74de6bfcb365d2690c6cd8916141245caf14daa2"
+   },
+   "events": "landskron-m4.run.json",
+   "seconds": 1.31,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "custom",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "localsr_best_x4_v1",
+    "output_scale": 4,
+    "halo": 32,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "L-Q2",
+   "input": "landskron",
+   "match": {
+    "task": "upscale",
+    "model_id": "localsr_quick_x4_v1",
+    "output_scale": 2,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 32,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Quick",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "localsr_quick_x4_v1",
+      "label": "LocalSR Photo S"
+     }
+    ],
+    "scale": 2
+   },
+   "output": {
+    "file": "landskron-q2.webp",
+    "name": "landskron_upscaled_2x.png",
+    "width": 1600,
+    "height": 900,
+    "sha256": "ddabc31bd1b7ebebf5ff304b0ad4877157a823195a4a906de3940957cd645c69"
+   },
+   "events": "landskron-q2.run.json",
+   "seconds": 0.77,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "quick",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "localsr_quick_x4_v1",
+    "output_scale": 2,
+    "halo": 32,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "L-B2",
+   "input": "landskron",
+   "match": {
+    "task": "upscale",
+    "model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 2,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 16,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Best",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "realplksr_nomoswebphoto_x4",
+      "label": "RealPLKSR ×4 NomosWebPhoto"
+     }
+    ],
+    "scale": 2
+   },
+   "output": {
+    "file": "landskron-b2.webp",
+    "name": "landskron_upscaled_2x.png",
+    "width": 1600,
+    "height": 900,
+    "sha256": "b7912c21b015fa2a2716642df2f7f6cc6ca8f8c727dcb55c1b29f9275eec758c"
+   },
+   "events": "landskron-b2.run.json",
+   "seconds": 4.03,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "best",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 2,
+    "halo": 16,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "L-M2",
+   "input": "landskron",
+   "match": {
+    "task": "upscale",
+    "model_id": "localsr_best_x4_v1",
+    "output_scale": 2,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 32,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Your pick",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "localsr_best_x4_v1",
+      "label": "LocalSR Photo M"
+     }
+    ],
+    "scale": 2
+   },
+   "output": {
+    "file": "landskron-m2.webp",
+    "name": "landskron_upscaled_2x.png",
+    "width": 1600,
+    "height": 900,
+    "sha256": "f0562777bfe30500cee5efb756b6100becc3f01bd85c764bedb4cee2b43cd298"
+   },
+   "events": "landskron-m2.run.json",
+   "seconds": 1.07,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "custom",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "localsr_best_x4_v1",
+    "output_scale": 2,
+    "halo": 32,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "C-Q4",
+   "input": "ceiling",
+   "match": {
+    "task": "upscale",
+    "model_id": "localsr_quick_x4_v1",
+    "output_scale": 4,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 32,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Quick",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "localsr_quick_x4_v1",
+      "label": "LocalSR Photo S"
+     }
+    ],
+    "scale": 4
+   },
+   "output": {
+    "file": "ceiling-q4.webp",
+    "name": "ceiling_upscaled_4x.png",
+    "width": 3008,
+    "height": 2256,
+    "sha256": "54138e185468d3b59df075a4354ad8cd0fd805a819382a6c30f6da18e1ab6283"
+   },
+   "events": "ceiling-q4.run.json",
+   "seconds": 1.19,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "quick",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "localsr_quick_x4_v1",
+    "output_scale": 4,
+    "halo": 32,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "C-B4",
+   "input": "ceiling",
+   "match": {
+    "task": "upscale",
+    "model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 4,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 16,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Best",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "realplksr_nomoswebphoto_x4",
+      "label": "RealPLKSR ×4 NomosWebPhoto"
+     }
+    ],
+    "scale": 4
+   },
+   "output": {
+    "file": "ceiling-b4.webp",
+    "name": "ceiling_upscaled_4x.png",
+    "width": 3008,
+    "height": 2256,
+    "sha256": "f052fa13207d19bd4a894978770333417832c56b172a72bf8a36a0c3cbc52675"
+   },
+   "events": "ceiling-b4.run.json",
+   "seconds": 4.62,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "best",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 4,
+    "halo": 16,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "C-B4N",
+   "input": "ceiling",
+   "match": {
+    "task": "upscale",
+    "model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 4,
+    "fix_stages": [
+     {
+      "fix": "noise",
+      "model_id": "nafnet_sidd_width64"
+     }
+    ]
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 16,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Best",
+    "stages": [
+     {
+      "kind": "restore",
+      "fix": "noise",
+      "model_id": "nafnet_sidd_width64",
+      "label": "NAFNet SIDD Width64"
+     },
+     {
+      "kind": "upscale",
+      "model_id": "realplksr_nomoswebphoto_x4",
+      "label": "RealPLKSR ×4 NomosWebPhoto"
+     }
+    ],
+    "scale": 4
+   },
+   "output": {
+    "file": "ceiling-b4n.webp",
+    "name": "ceiling_upscaled_4x.png",
+    "width": 3008,
+    "height": 2256,
+    "sha256": "7b37f4b82cd6e309a4166b37f6876b68900b09dc92001c1e933439c2cc9e8b02"
+   },
+   "events": "ceiling-b4n.run.json",
+   "seconds": 9.94,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "best",
+    "content": "photo",
+    "fixes": [
+     "noise"
+    ],
+    "fix_stages": [
+     {
+      "fix": "noise",
+      "model_id": "nafnet_sidd_width64"
+     }
+    ],
+    "selected_model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 4,
+    "halo": 16,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "C-Q2",
+   "input": "ceiling",
+   "match": {
+    "task": "upscale",
+    "model_id": "localsr_quick_x4_v1",
+    "output_scale": 2,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 32,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Quick",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "localsr_quick_x4_v1",
+      "label": "LocalSR Photo S"
+     }
+    ],
+    "scale": 2
+   },
+   "output": {
+    "file": "ceiling-q2.webp",
+    "name": "ceiling_upscaled_2x.png",
+    "width": 1504,
+    "height": 1128,
+    "sha256": "39239b68d3eab8e50c9c4b6acffa9e493ca28c1802e543482d91c4709b9d87ef"
+   },
+   "events": "ceiling-q2.run.json",
+   "seconds": 0.82,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "quick",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "localsr_quick_x4_v1",
+    "output_scale": 2,
+    "halo": 32,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "C-B2",
+   "input": "ceiling",
+   "match": {
+    "task": "upscale",
+    "model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 2,
+    "fix_stages": []
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 16,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Best",
+    "stages": [
+     {
+      "kind": "upscale",
+      "model_id": "realplksr_nomoswebphoto_x4",
+      "label": "RealPLKSR ×4 NomosWebPhoto"
+     }
+    ],
+    "scale": 2
+   },
+   "output": {
+    "file": "ceiling-b2.webp",
+    "name": "ceiling_upscaled_2x.png",
+    "width": 1504,
+    "height": 1128,
+    "sha256": "c00e0b859e1bef77e1515d799eb9d0552bb6052fed85d3cdbd8ee975831aa444"
+   },
+   "events": "ceiling-b2.run.json",
+   "seconds": 4.32,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "best",
+    "content": "photo",
+    "fixes": [],
+    "fix_stages": [],
+    "selected_model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 2,
+    "halo": 16,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  },
+  {
+   "id": "C-B2N",
+   "input": "ceiling",
+   "match": {
+    "task": "upscale",
+    "model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 2,
+    "fix_stages": [
+     {
+      "fix": "noise",
+      "model_id": "nafnet_sidd_width64"
+     }
+    ]
+   },
+   "fixed": {
+    "device": "mps",
+    "tile_size": 256,
+    "halo": 16,
+    "precision": "fp32",
+    "neural_engine": true,
+    "output_format": "png",
+    "enable_face_model": false,
+    "custom_model_path": ""
+   },
+   "caption": {
+    "quality": "Best",
+    "stages": [
+     {
+      "kind": "restore",
+      "fix": "noise",
+      "model_id": "nafnet_sidd_width64",
+      "label": "NAFNet SIDD Width64"
+     },
+     {
+      "kind": "upscale",
+      "model_id": "realplksr_nomoswebphoto_x4",
+      "label": "RealPLKSR ×4 NomosWebPhoto"
+     }
+    ],
+    "scale": 2
+   },
+   "output": {
+    "file": "ceiling-b2n.webp",
+    "name": "ceiling_upscaled_2x.png",
+    "width": 1504,
+    "height": 1128,
+    "sha256": "cb1123bbe095b8da9cdf5e1a13df883153486935c739ae72abf56c65a115ebfc"
+   },
+   "events": "ceiling-b2n.run.json",
+   "seconds": 9.97,
+   "device_label": "Apple GPU (Metal)",
+   "worker": "localsr.pytorch-spandrel 0.6.4-beta",
+   "apply": {
+    "task": "upscale",
+    "quality": "best",
+    "content": "photo",
+    "fixes": [
+     "noise"
+    ],
+    "fix_stages": [
+     {
+      "fix": "noise",
+      "model_id": "nafnet_sidd_width64"
+     }
+    ],
+    "selected_model_id": "realplksr_nomoswebphoto_x4",
+    "output_scale": 2,
+    "halo": 16,
+    "allow_unsafe_pickle_model": false,
+    "enable_face_model": false,
+    "edit_model_id": ""
+   }
+  }
+ ]
+}

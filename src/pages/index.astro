@@ -1,0 +1,1002 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CreatorStudio from '../components/CreatorStudio.astro';
+import DownloadCards from '../components/DownloadCards.astro';
+import { RELEASE, formatReleaseDate } from '../data/site';
+
+const releaseDateHuman = formatReleaseDate(RELEASE.date);
+
+interface RescueFrame {
+  title: string;
+  sub: string;
+  pill: string;
+  after: string;
+  before: string;
+  beforeLabel: string;
+  afterLabel: string;
+  meta: string;
+  alt: string;
+}
+
+interface RescueCase {
+  id: string;
+  tag: string;
+  title: string;
+  desc: string;
+  frames: RescueFrame[];
+}
+
+const RESCUE_CASES: RescueCase[] = [
+  {
+    id: 'faces',
+    tag: 'Portraits',
+    title: 'Faces & Portraits',
+    desc: 'Brings back natural detail in eyes, glasses, and skin on group-photo crops and old scans.',
+    frames: [
+      {
+        title: 'Event Group Crop · Clear Glasses',
+        sub: '4× larger',
+        pill: 'Group crop · 4×',
+        after: '/assets/pro/face-group-glasses.webp',
+        before: '/assets/pro/face-group-glasses-input.webp',
+        beforeLabel: 'Before · 1:1 group crop (460 × 345)',
+        afterLabel: 'After · 4× + Faces',
+        meta: 'Unscaled 460 × 345 1:1 crop from an 8-person event photo (Zainab Sultan at PAAFF, photo by LR.127, CC BY 4.0) · RealPLKSR 4× + LocalSR Faces · 1840 × 1380 on M1 Pro',
+        alt: 'Unscaled 1:1 group-photo crop of a smiling woman in clear glasses, enlarged four times and restored with LocalSR Faces',
+      },
+      {
+        title: 'Gottfried Keller, Zürich (1885)',
+        sub: 'Archival scan · 2×',
+        pill: '1885 scan · 2×',
+        after: '/assets/pro/face-keller.webp',
+        before: '/assets/pro/face-keller-input.webp',
+        beforeLabel: 'Before · Unscaled 1885 scan (688 × 516)',
+        afterLabel: 'After · 2× + Faces',
+        meta: 'Gottfried Keller (1885), photo by Johannes Ganz (1821–1886) · Zentralbibliothek Zürich (Public Domain) · unscaled 688 × 516 crop to 1376 × 1032 with RealPLKSR 2× + LocalSR Faces',
+        alt: '1885 Zurich portrait of Swiss writer Gottfried Keller by Johannes Ganz, enlarged from the unscaled archival scan and restored with LocalSR Faces',
+      },
+      {
+        title: 'Back Row · Soft Focus',
+        sub: '4× larger',
+        pill: 'Back-row crop · 4×',
+        after: '/assets/pro/face-group-backrow.webp',
+        before: '/assets/pro/face-group-backrow-input.webp',
+        beforeLabel: 'Before · 1:1 back-row crop (480 × 360)',
+        afterLabel: 'After · 4× + Faces',
+        meta: 'Unscaled 480 × 360 1:1 crop from the back row of an event group photo (Thomas Steinborn at PAAFF, photo by LR.127, CC BY 4.0) · RealPLKSR 4× + LocalSR Faces · 3.0 s on M1 Pro',
+        alt: 'Unscaled back-row group-photo crop of a bearded man slightly out of focus, enlarged four times and restored with LocalSR Faces',
+      },
+      {
+        title: 'Event Portrait · Natural Skin',
+        sub: '4× larger',
+        pill: 'Group crop · 4×',
+        after: '/assets/pro/face-group-bob.webp',
+        before: '/assets/pro/face-group-bob-input.webp',
+        beforeLabel: 'Before · 1:1 group crop (480 × 360)',
+        afterLabel: 'After · 4× + Faces',
+        meta: 'Unscaled 480 × 360 1:1 crop from an 8-person event photo (Nani Shin at PAAFF, photo by LR.127, CC BY 4.0) · RealPLKSR 4× + LocalSR Faces · preserves real laugh lines without plastic smoothing',
+        alt: 'Unscaled group-photo crop of a smiling woman with silver-blonde waves and earrings, enlarged four times and restored with LocalSR Faces',
+      },
+      {
+        title: 'Event Portrait · Tortoiseshell Frames',
+        sub: '4× larger',
+        pill: 'Group crop · 4×',
+        after: '/assets/pro/face-group-tortoise.webp',
+        before: '/assets/pro/face-group-tortoise-input.webp',
+        beforeLabel: 'Before · 1:1 group crop (480 × 360)',
+        afterLabel: 'After · 4× + Faces',
+        meta: 'Unscaled 480 × 360 1:1 crop from an 8-person event photo (Sonia Mak at PAAFF, photo by LR.127, CC BY 4.0) · RealPLKSR 4× + LocalSR Faces · 3.1 s on M1 Pro',
+        alt: 'Unscaled group-photo crop of a woman wearing tortoiseshell glasses, enlarged four times and restored with LocalSR Faces',
+      },
+    ],
+  },
+  {
+    id: 'tiny-4x',
+    tag: 'Upscaling',
+    title: 'Small Photos, 4× Larger',
+    desc: 'Turns small web copies and tight crops into crisp, print-ready files on your Mac or PC.',
+    frames: [
+      {
+        title: 'Oeschinensee, Kandersteg',
+        sub: '1440 × 960',
+        pill: '360 × 240 → 4×',
+        after: '/assets/pro/wall-oeschinensee.webp',
+        before: '/assets/pro/wall-oeschinensee-input.jpg',
+        beforeLabel: 'Before · 360 × 240',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB, CC0-trained) · 360 × 240 → 1440 × 960 · 485 ms/MP on M1 Pro ANE',
+        alt: 'Turquoise alpine lake Oeschinensee from above, upscaled four times with LocalSR Photo M',
+      },
+      {
+        title: 'The Jungfrau from Interlaken',
+        sub: '1440 × 960',
+        pill: '360 × 240 → 4×',
+        after: '/assets/pro/wall-jungfrau.webp',
+        before: '/assets/pro/wall-jungfrau-input.jpg',
+        beforeLabel: 'Before · 360 × 240',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB, CC0-trained) · 360 × 240 → 1440 × 960 · Swiss Bernese Alps',
+        alt: 'Snow-covered Jungfrau peak framed between dark mountain valleys, upscaled four times',
+      },
+      {
+        title: 'Foroglio Waterfall, Ticino',
+        sub: '1440 × 960',
+        pill: '360 × 240 → 4×',
+        after: '/assets/pro/wall-waterfall.webp',
+        before: '/assets/pro/wall-waterfall-input.jpg',
+        beforeLabel: 'Before · 360 × 240',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 360 × 240 → 1440 × 960 · spray, boulders & forest foliage',
+        alt: 'Foroglio waterfall plunging into misty boulders and green Ticino forest, upscaled four times',
+      },
+      {
+        title: 'Sea Cliffs at Sagres, Portugal',
+        sub: '1440 × 960',
+        pill: '360 × 240 → 4×',
+        after: '/assets/pro/wall-cliffs.webp',
+        before: '/assets/pro/wall-cliffs-input.jpg',
+        beforeLabel: 'Before · 360 × 240',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 360 × 240 → 1440 × 960 · Atlantic swell & limestone cliff strata',
+        alt: 'Turquoise Atlantic waves breaking against sheer sea cliffs at Sagres, upscaled four times',
+      },
+    ],
+  },
+  {
+    id: 'night-noise',
+    tag: 'Low light',
+    title: 'Night & High-ISO Noise',
+    desc: 'Clears heavy sensor grain in dark scenes while keeping pinpoint stars, wood grain, and reflections.',
+    frames: [
+      {
+        title: 'Starlit Sand Dune',
+        sub: 'Noise removed',
+        pill: 'ISO 10,000',
+        after: '/assets/pro/film/night-after.webp',
+        before: '/assets/pro/film/night-before.webp',
+        beforeLabel: 'Before · ISO 10,000 grain',
+        afterLabel: 'After · Denoised',
+        meta: 'iPhone 15 Pro night frame at ISO 10,000 · denoised locally with SCUNet Color (Apache-2.0) · stars preserved',
+        alt: 'Night sand dune under stars at ISO 10,000 with colour noise removed by SCUNet Color',
+      },
+      {
+        title: 'Painted Ceiling Beams',
+        sub: 'Sony RAW · 1×',
+        pill: 'ISO 6,400',
+        after: '/assets/examples/corridor-result.webp',
+        before: '/assets/examples/corridor-input.png',
+        beforeLabel: 'Before · ISO 6,400 raw noise',
+        afterLabel: 'After · Denoised',
+        meta: 'Sony a6600 at ISO 6,400 · denoised at 1:1 with SCUNet Color (Apache-2.0) on MacBook Pro M1 Pro',
+        alt: 'Painted historic ceiling beams shot at ISO 6,400 with sensor noise removed cleanly',
+      },
+      {
+        title: 'Woljeonggyo Bridge at Night',
+        sub: '4× larger',
+        pill: 'Night · 4×',
+        after: '/assets/pro/wall-bridge.webp',
+        before: '/assets/pro/wall-bridge-input.jpg',
+        beforeLabel: 'Before · 360 × 240',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 360 × 240 → 1440 × 960 · night architecture & water reflection in Gyeongju',
+        alt: 'Illuminated wooden Woljeonggyo bridge reflected in dark water at night, upscaled four times',
+      },
+      {
+        title: 'Málaga Harbour at Night',
+        sub: '4× larger',
+        pill: 'Night · 4×',
+        after: '/assets/pro/wall-malaga.webp',
+        before: '/assets/pro/wall-malaga-input.jpg',
+        beforeLabel: 'Before · 360 × 240',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 360 × 240 → 1440 × 960 · city lights & bullring from Gibralfaro',
+        alt: 'Málaga harbour and illuminated bullring at night, upscaled four times with LocalSR Photo M',
+      },
+    ],
+  },
+  {
+    id: 'archival-colour',
+    tag: 'Restoration',
+    title: 'Old Scans & B&W Colour',
+    desc: 'Cleans compression blocks on faded scans and trail-camera clips, enlarges, and restores colour.',
+    frames: [
+      {
+        title: 'Basel Mittlere Brücke (1913)',
+        sub: 'Cleaned & coloured',
+        pill: '1913 postcard',
+        after: '/assets/pro/film/scan-colour.webp',
+        before: '/assets/pro/film/scan.webp',
+        beforeLabel: 'Before · Compressed 1913 scan',
+        afterLabel: 'After · Cleaned & coloured',
+        meta: 'Swiss National Library (1913, Public Domain) · FBCNN Color → DDColor-L → RealPLKSR 2× on M1 Pro',
+        alt: '1913 Basel Mittlere Brücke archival postcard cleaned of JPEG blocks and colourised with LocalSR',
+      },
+      {
+        title: 'Roe Deer in Night Forest',
+        sub: 'Coloured · 4×',
+        pill: 'Trail camera',
+        after: '/assets/pro/wall-deer.webp',
+        before: '/assets/pro/wall-deer-input.webp',
+        beforeLabel: 'Before · Infrared B&W',
+        afterLabel: 'After · Coloured & 4×',
+        meta: 'RECONYX infrared trail camera · SCUNet denoise → DDColor → RealPLKSR 4× on M1 Pro',
+        alt: 'Roe deer in a night forest captured on an infrared trail camera, denoised, coloured and enlarged',
+      },
+      {
+        title: '1860s Veteran & Wife Ambrotype',
+        sub: 'Wet-plate · 2×',
+        pill: '1860s ambrotype',
+        after: '/assets/pro/face-ambrotype-couple.webp',
+        before: '/assets/pro/face-ambrotype-couple-input.webp',
+        beforeLabel: 'Before · Unscaled 1860s plate (2000 × 1500)',
+        afterLabel: 'After · 2× + Faces',
+        meta: 'Un vétéran et sa femme (1860s hand-tinted ambrotype, Public Domain) · unscaled 2000 × 1500 wet-plate scan to 4000 × 3000 with RealPLKSR 2× + LocalSR Faces restoring both faces',
+        alt: '1860s hand-tinted ambrotype portrait of an elderly veteran in a top hat beside his wife in a lace bonnet, enlarged twice and restored with LocalSR Faces',
+      },
+      {
+        title: 'Night Fox on Trail Camera',
+        sub: 'Video colour',
+        pill: 'Infrared clip',
+        after: '/assets/pro/film/fox-colour.webp',
+        before: '/assets/pro/film/fox-camera.webp',
+        beforeLabel: 'Before · Noisy IR frame',
+        afterLabel: 'After · Denoised & coloured',
+        meta: 'RECONYX UltraFire XP9 infrared clip · SCUNet Color + DDColor video colour propagation on M1 Pro',
+        alt: 'Red fox on an infrared trail camera denoised with SCUNet and colourised with DDColor',
+      },
+    ],
+  },
+  {
+    id: 'blur-motion',
+    tag: 'Sharpness',
+    title: 'Motion Blur & Telephoto',
+    desc: 'Steadies handheld camera shake and pulls feather, wing, and fur detail out of distant shots.',
+    frames: [
+      {
+        title: 'The Temple Bar, Dublin',
+        sub: 'Unblurred',
+        pill: 'Camera shake',
+        after: '/assets/pro/film/pub.webp',
+        before: '/assets/pro/film/pub-blurred.webp',
+        beforeLabel: 'Before · Motion blur',
+        afterLabel: 'After · Unblurred',
+        meta: 'Handheld camera-shake blur repaired locally with NAFNet GoPro Deblur (MIT) on MacBook Pro M1 Pro',
+        alt: 'Red facade and flower baskets of The Temple Bar in Dublin restored from motion blur',
+      },
+      {
+        title: 'Westlicher Scheckenfalter',
+        sub: '12 MP output',
+        pill: 'Phone crop · 4×',
+        after: '/assets/examples/butterfly-result.webp',
+        before: '/assets/examples/butterfly-input.png',
+        beforeLabel: 'Before · Phone crop',
+        afterLabel: 'After · 4×',
+        meta: '768 × 1024 phone photo → 3072 × 4096 with RealPLKSR ×4 NomosWebPhoto · 9.2 s on M1 Pro',
+        alt: 'Spotted fritillary butterfly on a flower, upscaled four times with crisp wing scales',
+      },
+      {
+        title: 'Alpine Ibex on Cliff',
+        sub: '4× larger',
+        pill: '240 × 320 → 4×',
+        after: '/assets/pro/wall-chamois.webp',
+        before: '/assets/pro/wall-chamois-input.jpg',
+        beforeLabel: 'Before · 240 × 320',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 240 × 320 → 960 × 1280 · fur, horns & alpine grass',
+        alt: 'Alpine ibex grazing on a steep rocky mountain ledge, upscaled four times',
+      },
+      {
+        title: 'Mountain Wind Turbines',
+        sub: '4× larger',
+        pill: '360 × 240 → 4×',
+        after: '/assets/pro/wall-turbines.webp',
+        before: '/assets/pro/wall-turbines-input.jpg',
+        beforeLabel: 'Before · 360 × 240',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 360 × 240 → 1440 × 960 · fine rotor blades against sky without haloing',
+        alt: 'Wind turbines along a mountain crest against clouds, upscaled four times',
+      },
+    ],
+  },
+  {
+    id: 'architecture-detail',
+    tag: 'Fine detail',
+    title: 'Architecture & Type',
+    desc: 'Keeps carved stonework, brushwork, and repeating lines crisp without harsh sharpening halos.',
+    frames: [
+      {
+        title: 'Red Lanterns & Calligraphy',
+        sub: '4× larger',
+        pill: '240 × 320 → 4×',
+        after: '/assets/pro/wall-lanterns.webp',
+        before: '/assets/pro/wall-lanterns-input.jpg',
+        beforeLabel: 'Before · 240 × 320',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 240 × 320 → 960 × 1280 · hanging lanterns & brush calligraphy',
+        alt: 'Rows of red lanterns and hanging calligraphy strips in an old courtyard, upscaled four times',
+      },
+      {
+        title: 'Sagrada Família at Night',
+        sub: '4× larger',
+        pill: '240 × 320 → 4×',
+        after: '/assets/pro/wall-sagrada.webp',
+        before: '/assets/pro/wall-sagrada-input.jpg',
+        beforeLabel: 'Before · 240 × 320',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 240 × 320 → 960 × 1280 · carved stone spires in Barcelona',
+        alt: 'Illuminated Sagrada Família spires at night in Barcelona, upscaled four times',
+      },
+      {
+        title: 'Ornate Facade, Barcelona',
+        sub: '4× larger',
+        pill: '240 × 320 → 4×',
+        after: '/assets/pro/wall-palau.webp',
+        before: '/assets/pro/wall-palau-input.jpg',
+        beforeLabel: 'Before · 240 × 320',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 240 × 320 → 960 × 1280 · mosaic columns & stonework',
+        alt: 'Ornate tiled architectural facade in Barcelona, upscaled four times with LocalSR Photo M',
+      },
+      {
+        title: 'Gyeongju Wooden Pavilion',
+        sub: '4× larger',
+        pill: '240 × 320 → 4×',
+        after: '/assets/pro/wall-pavilion.webp',
+        before: '/assets/pro/wall-pavilion-input.jpg',
+        beforeLabel: 'Before · 240 × 320',
+        afterLabel: 'After · 4×',
+        meta: 'LocalSR Photo M (8.1 MB) · 240 × 320 → 960 × 1280 · painted eaves & timber joinery',
+        alt: 'Traditional painted Korean wooden pavilion at night, upscaled four times',
+      },
+    ],
+  },
+];
+---
+<BaseLayout>
+  <!-- Phone-first mobile app hero (shown on narrow coarse-pointer devices per pro.css) -->
+  <section id="mobile" class="mhero t-dark" aria-labelledby="mobile-title">
+    <div class="wrap">
+      <h2 id="mobile-title" class="mhero-title">LocalSR Mobile</h2>
+      <p class="mhero-lead">Upscale photos 4× on the phone itself. No account, no network access, nothing uploaded.</p>
+      <div class="stores" data-stores>
+        <a class="store" data-store="ios" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store"><span class="store-os">iPhone</span><span class="store-get">App Store</span></a>
+        <a class="store" data-store="android" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB"><span class="store-os">Android</span><span class="store-get">.apk · 28 MB</span></a>
+      </div><script is:inline>lsrStores(document.currentScript)</script>
+      <p class="mhero-meta num"><span>iOS 27 or later · Android 10 or later</span> <span>· Free, no in-app purchases</span></p>
+      <a class="tlink mhero-desk" href="#overview">LocalSR for desktop <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+    </div>
+    <div class="mshots">
+      <div class="mshots-in">
+        <div class="mphone mphone-side mphone-l"><img src="/assets/phone/03_batch.webp" srcset="/assets/phone/r/03_batch-330.webp 330w, /assets/phone/03_batch.webp 660w" sizes="42vw" width="660" height="1434" alt="" loading="lazy" decoding="async" /></div>
+        <div class="mphone mphone-side mphone-r"><img src="/assets/phone/02_compare.webp" srcset="/assets/phone/r/02_compare-330.webp 330w, /assets/phone/r/02_compare-500.webp 500w, /assets/phone/02_compare.webp 660w" sizes="42vw" width="660" height="1434" alt="" loading="lazy" decoding="async" /></div>
+        <div class="mphone mphone-main"><img src="/assets/phone/01_zoom.webp" srcset="/assets/phone/r/01_zoom-330.webp 330w, /assets/phone/r/01_zoom-500.webp 500w, /assets/phone/01_zoom.webp 660w" sizes="52vw" width="660" height="1434" alt="LocalSR Mobile on an iPhone, zoomed into a restaurant menu: the original text is blurry on the left and sharp on the right" loading="lazy" decoding="async" /></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="mfacts">
+        <li><span class="mfact-n num">48 MP</span><p><strong>From a 12 MP photo.</strong> In 1.8 s on an iPhone 17 Pro and 6.6 s on an iPhone 11 Pro, with Best.</p></li>
+        <li><span class="mfact-n num">20</span><p><strong>Photos at once.</strong> Pick up to 20 and LocalSR works through them one after another.</p></li>
+        <li><span class="mfact-n num">0</span><p><strong>Network requests.</strong> No account, no analytics, no ads. The Android app does not hold the internet permission.</p></li>
+      </ul>
+      <a class="tlink mhero-more" href="/phone/">About the phone app <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+    </div>
+  </section>
+
+  <!-- Original LocalSR Hero Film -->
+  <section id="overview" class="hero film-hero">
+    <div class="film" data-film>
+      <div class="film-stage" role="img" aria-label="A short silent film of LocalSR results, one part for each thing it does: colour for a trail-camera fox, a small photo enlarged four times, a low-resolution face clip enlarged and restored, an animated clip enlarged, a blurred photo repaired, an old scan restored, a photo edited with a prompt, a night photo without its noise, and a video clip enlarged.">
+        <div class="film-cam">
+          <img class="film-l film-a" src="/assets/pro/film/fox-camera.webp" width="1600" height="833" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%" />
+          <img class="film-l film-b" src="/assets/pro/film/fox-denoised.webp" width="1600" height="833" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
+          <img class="film-l film-c" src="/assets/pro/film/fox-colour.webp" width="1600" height="833" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
+          <video class="film-l film-v" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <video class="film-l film-w" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <span class="film-edge"></span><span class="film-edge film-edge2"></span><span class="film-hedge"></span>
+          <span class="film-lens out"></span>
+        </div>
+        <div class="film-prompt" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z" /></svg><span class="film-prompt-t"></span><i></i></div>
+        <div class="film-fade"></div>
+      </div>
+      <noscript><style>.film-c{ clip-path:none !important; } .film-title{ display:none; }</style></noscript>
+      <div class="wrap film-over t-dark">
+        <div class="film-main">
+          <div class="film-lead">
+            <p class="film-title" aria-hidden="true">Add colour</p>
+            <div class="film-side">
+              <button type="button" class="film-pause" aria-label="Pause the film" hidden><span></span></button>
+              <p class="film-cap num">A fox on a trail camera: noise removed, colour added (the model’s guess).</p>
+            </div>
+          </div>
+          <div class="film-promise">
+            <h1 class="film-h1">Upscale and restore photos and video, on your own computer.</h1>
+            <p>Free. No account. Nothing uploaded.</p>
+            <a class="btn btn-primary btn-lg" href="#download"><span class="cta-desk">Download free</span><span class="cta-phone">Desktop downloads</span></a>
+          </div>
+        </div>
+        <div class="film-rail" role="group" aria-label="Parts of the film">
+          <button type="button" aria-current="true">Colour</button>
+          <button type="button" aria-current="false">Upscale</button>
+          <button type="button" aria-current="false">Faces</button>
+          <button type="button" aria-current="false">Anime</button>
+          <button type="button" aria-current="false">Unblur</button>
+          <button type="button" aria-current="false">Old photos</button>
+          <button type="button" aria-current="false">Edit</button>
+          <button type="button" aria-current="false">Noise</button>
+          <button type="button" aria-current="false">Video</button>
+        </div>
+        <div class="film-note">
+          <p class="ty-small num">For macOS, Windows and Linux. Version <span data-version>{RELEASE.version}</span>.</p>
+          <div class="hero-links">
+            <a class="tlink" href="/compatibility/">System requirements <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <a class="tlink" href="/release-notes/">Release notes <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <a class="tlink" href="/showcase/">Showcase <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Core Pillars -->
+  <div class="spec-ribbon" aria-label="LocalSR highlights">
+    <div class="wrap spec-ribbon-grid">
+      <div class="spec-cell">
+        <span class="spec-val num">Up to 4× larger</span>
+        <span class="spec-sub">Camera RAW, 16-bit DNG, photos, and video</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val">Private by design</span>
+        <span class="spec-sub">Runs offline on your device. Nothing uploaded.</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val num">5–11× less energy</span>
+        <span class="spec-sub">Native Apple Silicon &amp; Neural Engine support</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val">Fast on what you own</span>
+        <span class="spec-sub">Smooth on M1 Macs, Windows PCs, and iPhones</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Act 1: Flagship Darkroom Master Photography Studio (Thomas Sbampato & Javier Rupérez) -->
+  <CreatorStudio />
+
+  <!-- Act 2: Six Named Rescue Cases — Each card rotates through real photos of that exact rescue case -->
+  <section id="gallery" class="mosaic-sec" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div>
+          <span class="ty-label faint eyebrow">Every kind of shot</span>
+          <h2 id="gallery-title" class="ty-h2">Rescue the shots you couldn’t retake.</h2>
+          <p class="ty-lead">Hover any photo to see the original, step through examples with <strong>‹ / ›</strong>, or click to compare full screen.</p>
+        </div>
+        <div class="mosaic-head-tools">
+          <a class="tlink" href="/models/">All 31 models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a class="tlink" href="/about-the-image/">About the examples <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </div>
+      </div>
+
+      <div class="rc-grid" data-mosaic-grid>
+        {RESCUE_CASES.map((rc) => {
+          const item = rc.frames[0];
+          return (
+            <article class="rc-card sd-reveal" data-rc-card>
+              <header class="rc-head">
+                <div class="rc-head-main">
+                  <div class="rc-head-top">
+                    <span class="rc-kicker num">{rc.tag}</span>
+                    <div class="rc-ctrl">
+                      <span class="rc-count num" data-rc-count>1 / {rc.frames.length}</span>
+                      <button type="button" class="rc-step-btn" data-rc-prev aria-label={`Previous ${rc.title} example`}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+                      </button>
+                      <button type="button" class="rc-step-btn" data-rc-next aria-label={`Next ${rc.title} example`}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <h3 class="rc-title">{rc.title}</h3>
+                  <p class="rc-desc">{rc.desc}</p>
+                </div>
+              </header>
+
+              <button
+                type="button"
+                class="m-tile rc-tile"
+                data-pool={JSON.stringify(rc.frames)}
+                data-lb-after={item.after}
+                data-lb-before={item.before}
+                data-lb-title={item.title}
+                data-lb-meta={item.meta}
+                data-lb-before-label={item.beforeLabel}
+                data-lb-after-label={item.afterLabel}
+                aria-label={`Open full-screen before and after comparison for ${item.title}`}
+              >
+                <img class="m-img m-img-a" src={item.after} alt={item.alt} loading="lazy" decoding="async" />
+                <img class="m-img m-img-b" alt="" loading="lazy" decoding="async" />
+                <img class="m-img m-img-in" src={item.before} alt="" loading="lazy" decoding="async" />
+                <span class="m-scrim" aria-hidden="true"></span>
+                <span class="m-top-bar" aria-hidden="true">
+                  <span class="m-pill" data-m-pill>{item.pill}</span>
+                  <span class="m-open-pill">Compare ⤢</span>
+                </span>
+                <span class="m-cap">
+                  <strong data-m-title>{item.title}</strong>
+                  <span data-m-sub>{item.sub}</span>
+                </span>
+              </button>
+            </article>
+          );
+        })}
+
+        <!-- Full-width Pro Photography Workflow Strip -->
+        <div class="cap-workflow sd-reveal" aria-label="Pro photography workflow">
+          <div class="cap-wf-item">
+            <span class="cap-wf-k">RAW &amp; 16-bit DNG</span>
+            <span class="cap-wf-v">Keep every stop of light</span>
+            <span class="cap-wf-p">Open camera RAW files directly and export Linear DNGs ready for Lightroom, Capture One, or darktable.</span>
+          </div>
+          <div class="cap-wf-item">
+            <span class="cap-wf-k">Pro workflow</span>
+            <span class="cap-wf-v">Lightroom &amp; Photoshop</span>
+            <span class="cap-wf-p">Send photos straight from Lightroom Classic or Photoshop and bring the finished layer right back.</span>
+          </div>
+          <div class="cap-wf-item">
+            <span class="cap-wf-k">Live preview</span>
+            <span class="cap-wf-v">Compare before you export</span>
+            <span class="cap-wf-p">Drop a preview square anywhere on a photo to compare two models side by side in seconds.</span>
+          </div>
+          <div class="cap-wf-item">
+            <span class="cap-wf-k">Smart finishing</span>
+            <span class="cap-wf-v">Faces, cutouts &amp; text</span>
+            <span class="cap-wf-p">Restores portraits naturally, removes backgrounds cleanly, softens glass reflections, and keeps small text crisp.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Rescue Case Choreographer: each card starts on a random example from its own rescue case,
+    // shows a live <progress> countdown bar, supports manual ‹ / › stepping, and syncs data-lb-* for CompareLightbox.
+    const mosaicGrid = document.querySelector<HTMLElement>('[data-mosaic-grid]');
+    if (mosaicGrid) {
+      const cards = Array.from(mosaicGrid.querySelectorAll<HTMLElement>('[data-rc-card]'));
+      interface PoolFrame {
+        title: string;
+        sub: string;
+        pill: string;
+        after: string;
+        before: string;
+        beforeLabel: string;
+        afterLabel: string;
+        meta: string;
+        alt: string;
+      }
+
+      interface CardState {
+        card: HTMLElement;
+        tile: HTMLButtonElement;
+        countEl: HTMLElement | null;
+        frames: PoolFrame[];
+        idx: number;
+        showingB: boolean;
+        hovered: boolean;
+        stepping: boolean;
+        elapsed: number;
+        duration: number;
+      }
+
+      const syncCardDom = (st: CardState, frame: PoolFrame, updateImgA: boolean) => {
+        if (updateImgA) {
+          const imgA = st.tile.querySelector<HTMLImageElement>('.m-img-a');
+          if (imgA) {
+            imgA.src = frame.after;
+            imgA.alt = frame.alt;
+          }
+        }
+        const imgIn = st.tile.querySelector<HTMLImageElement>('.m-img-in');
+        if (imgIn) imgIn.src = frame.before;
+
+        st.tile.dataset.lbAfter = frame.after;
+        st.tile.dataset.lbBefore = frame.before;
+        st.tile.dataset.lbTitle = frame.title;
+        st.tile.dataset.lbMeta = frame.meta;
+        st.tile.dataset.lbBeforeLabel = frame.beforeLabel;
+        st.tile.dataset.lbAfterLabel = frame.afterLabel;
+        st.tile.setAttribute('aria-label', `Open full-screen before and after comparison for ${frame.title}`);
+
+        const pillEl = st.tile.querySelector<HTMLElement>('[data-m-pill]');
+        const titleEl = st.tile.querySelector<HTMLElement>('[data-m-title]');
+        const subEl = st.tile.querySelector<HTMLElement>('[data-m-sub]');
+        if (pillEl) pillEl.textContent = frame.pill;
+        if (titleEl) titleEl.textContent = frame.title;
+        if (subEl) subEl.textContent = frame.sub;
+        if (st.countEl) st.countEl.textContent = `${st.idx + 1} / ${st.frames.length}`;
+      };
+
+      const states: CardState[] = [];
+      cards.forEach((card, cardIdx) => {
+        const tile = card.querySelector<HTMLButtonElement>('.m-tile[data-pool]');
+        if (!tile) return;
+        let frames: PoolFrame[] = [];
+        try {
+          frames = JSON.parse(tile.dataset.pool || '[]');
+        } catch {}
+        if (!frames.length) return;
+
+        // Randomize starting photo on every load
+        const startIdx = frames.length > 1 ? Math.floor(Math.random() * frames.length) : 0;
+        const duration = 5200 + (cardIdx % 3) * 650;
+        // Stagger initial progress phases across cards so all 6 don't switch at the exact same instant
+        const initialElapsed = Math.round(((cardIdx * 0.27) % 0.78) * duration);
+        const st: CardState = {
+          card,
+          tile,
+          countEl: card.querySelector<HTMLElement>('[data-rc-count]'),
+          frames,
+          idx: startIdx,
+          showingB: false,
+          hovered: false,
+          stepping: false,
+          elapsed: initialElapsed,
+          duration,
+        };
+        syncCardDom(st, frames[startIdx], startIdx > 0);
+        states.push(st);
+      });
+
+      const stepCard = async (st: CardState, delta: number, manual: boolean) => {
+        if (st.stepping || st.frames.length < 2) return;
+        st.stepping = true;
+        try {
+          const nextIdx = (st.idx + delta + st.frames.length) % st.frames.length;
+          const next = st.frames[nextIdx];
+          const imgA = st.tile.querySelector<HTMLImageElement>('.m-img-a');
+          const imgB = st.tile.querySelector<HTMLImageElement>('.m-img-b');
+          if (!imgA || !imgB) return;
+
+          const incoming = st.showingB ? imgA : imgB;
+          incoming.src = next.after;
+          incoming.alt = next.alt;
+          try {
+            if (incoming.decode) await incoming.decode();
+          } catch {}
+          if (!manual && st.hovered) return;
+
+          st.idx = nextIdx;
+          st.showingB = !st.showingB;
+          st.tile.classList.toggle('is-alt', st.showingB);
+          st.elapsed = 0;
+          syncCardDom(st, next, false);
+        } finally {
+          st.stepping = false;
+        }
+      };
+
+      for (const st of states) {
+        st.card.addEventListener('pointerenter', () => { st.hovered = true; });
+        st.card.addEventListener('pointerleave', () => { st.hovered = false; });
+        st.card.addEventListener('focusin', () => { st.hovered = true; });
+        st.card.addEventListener('focusout', () => { st.hovered = false; });
+        st.card.querySelector<HTMLButtonElement>('[data-rc-prev]')?.addEventListener('click', () => {
+          void stepCard(st, -1, true);
+        });
+        st.card.querySelector<HTMLButtonElement>('[data-rc-next]')?.addEventListener('click', () => {
+          void stepCard(st, 1, true);
+        });
+      }
+
+      if (window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches) {
+        let inView = false;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(
+            (entries) => {
+              inView = entries.some((e) => e.isIntersecting);
+            },
+            { threshold: 0.12 }
+          ).observe(mosaicGrid);
+        }
+
+        window.setInterval(() => {
+          const lbOpen = Boolean((document.getElementById('compare-lightbox') as HTMLDialogElement | null)?.open);
+          if (!inView || lbOpen || document.hidden) return;
+          for (const st of states) {
+            if (st.hovered || st.stepping || st.frames.length < 2) continue;
+            st.elapsed += 400;
+            if (st.elapsed >= st.duration) {
+              st.elapsed = 0;
+              void stepCard(st, 1, false);
+            }
+          }
+        }, 400);
+      }
+    }
+  </script>
+
+  <!-- Act 3: Real-World Speed (Click any plate to compare 1:1!) -->
+  <section id="examples" class="sec sf-tint" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div>
+          <span class="ty-label faint eyebrow">Real-world speed</span>
+          <h2 id="examples-title" class="ty-h2">Fast on the computer on your desk.</h2>
+          <p class="ty-lead">Measured on everyday photos and full 24 MP camera RAWs, with no extra sharpening added afterwards. Click any photo to compare full screen.</p>
+        </div>
+        <a class="tlink" href="/compare/">LocalSR vs Upscayl <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      </div>
+
+      <div class="bench-grid" id="viewer">
+        <figure class="bench-card wt sd-reveal" data-feature="example-tiny" data-state="shipped">
+          <div class="bench-stat">
+            <span class="bench-num num">0.1 s</span>
+            <span class="bench-unit">Desktop PC · 4× upscale</span>
+          </div>
+          <button
+            type="button"
+            class="wt-pic"
+            data-lb-after="/compare/assets/longhair/localsr-best.webp"
+            data-lb-before="/assets/pro/cat-input.webp"
+            data-lb-title="Long-haired cat — 256 × 192 → 1024 × 768"
+            data-lb-meta="RealPLKSR ×4 NomosWebPhoto · Linux PC, Radeon RX 9060 XT · 0.1 s"
+            data-lb-before-label="Before · 256 × 192"
+            data-lb-after-label="After · Best 4× (0.1 s)"
+            aria-label="Open full-screen comparison for long-haired cat"
+          >
+            <img class="wt-out" src="/compare/assets/longhair/localsr-best.webp" srcset="/assets/pro/r/cat-best-512.webp 512w, /assets/pro/r/cat-best-768.webp 768w, /compare/assets/longhair/localsr-best.webp 1024w" sizes="(max-width: 960px) 92vw, 30vw" width="1024" height="768" alt="A long-haired cat, upscaled four times from a 256 by 192 pixel picture" loading="lazy" decoding="async" />
+            <img class="wt-in" src="/assets/pro/cat-input.webp" width="256" height="192" alt="" loading="lazy" decoding="async" />
+            <span class="chip wt-a">After · 4×</span><span class="chip wt-b">256 × 192</span>
+            <span class="wt-open-badge" aria-hidden="true">Compare ⤢</span>
+          </button>
+          <figcaption class="wt-cap">
+            <span class="ty-ui">Small web photo to 1024 × 768</span>
+            <span class="ty-small muted">256 × 192 enlarged 4× with Best</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bench-card wt sd-reveal" data-feature="example-iso" data-state="shipped">
+          <div class="bench-stat">
+            <span class="bench-num num">117 s</span>
+            <span class="bench-unit">MacBook Pro M1 Pro · 24 MP RAW</span>
+          </div>
+          <button
+            type="button"
+            class="wt-pic"
+            data-lb-after="/assets/pro/noise-ceiling.webp"
+            data-lb-before="/assets/pro/noise-ceiling-input.webp"
+            data-lb-title="Painted ceiling beams — Full 24 MP ISO 6400"
+            data-lb-meta="SCUNet Color · Sony a6600 6000 × 4000 unchanged · MacBook Pro M1 Pro, 117.5 s"
+            data-lb-before-label="Before · ISO 6400"
+            data-lb-after-label="After · SCUNet Denoise"
+            aria-label="Open full-screen comparison for ISO 6400 ceiling beams"
+          >
+            <img class="wt-out" src="/assets/pro/noise-ceiling.webp" srcset="/assets/pro/r/noise-ceiling-738.webp 738w, /assets/pro/noise-ceiling.webp 984w" sizes="(max-width: 960px) 92vw, 30vw" width="984" height="564" alt="Painted ceiling beams photographed at ISO 6400, with the noise removed" loading="lazy" decoding="async" />
+            <img class="wt-in" src="/assets/pro/noise-ceiling-input.webp" srcset="/assets/pro/r/noise-ceiling-input-738.webp 738w, /assets/pro/noise-ceiling-input.webp 984w" sizes="(max-width: 960px) 92vw, 30vw" width="984" height="564" alt="" loading="lazy" decoding="async" />
+            <span class="chip wt-a">After · denoised</span><span class="chip wt-b">ISO 6400</span>
+            <span class="wt-open-badge" aria-hidden="true">Compare ⤢</span>
+          </button>
+          <figcaption class="wt-cap">
+            <span class="ty-ui">Full-resolution ISO 6,400 denoise</span>
+            <span class="ty-small muted">6000 × 4000 Sony RAW cleaned at full size</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bench-card wt sd-reveal" data-feature="example-night" data-state="shipped">
+          <div class="bench-stat">
+            <span class="bench-num num">27 s</span>
+            <span class="bench-unit">MacBook Pro M1 Pro · 12 MP</span>
+          </div>
+          <button
+            type="button"
+            class="wt-pic"
+            data-lb-after="/assets/pro/night-batllo.webp"
+            data-lb-before="/assets/pro/night-batllo-input.webp"
+            data-lb-title="Casa Batlló at Night — 4× Photo M"
+            data-lb-meta="LocalSR Photo M (8.1 MB, CC0-trained) · 384 × 512 → 1536 × 2048"
+            data-lb-before-label="Before · 384 × 512"
+            data-lb-after-label="After · Photo M 4×"
+            aria-label="Open full-screen comparison for Casa Batlló at night"
+          >
+            <img class="wt-out" src="/assets/pro/night-batllo.webp" srcset="/assets/pro/r/night-batllo-360.webp 360w, /assets/pro/r/night-batllo-540.webp 540w, /assets/pro/r/night-batllo-720.webp 720w, /assets/pro/night-batllo.webp 1536w" sizes="(max-width: 960px) 92vw, 30vw" width="1536" height="2048" style="--pos: 50% 34%" alt="Casa Batlló in Barcelona at night, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async" />
+            <img class="wt-in" src="/assets/pro/night-batllo-input.webp" width="384" height="512" style="--pos: 50% 34%" alt="" loading="lazy" decoding="async" />
+            <span class="chip wt-a">After · 4×</span><span class="chip wt-b">384 × 512</span>
+            <span class="wt-open-badge" aria-hidden="true">Compare ⤢</span>
+          </button>
+          <figcaption class="wt-cap">
+            <span class="ty-ui">Night architecture, 4× larger</span>
+            <span class="ty-small muted">Casa Batlló upscaled 4× on the Neural Engine</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 4: Models & Everyday Hardware -->
+  <section id="models" class="sec" aria-labelledby="models-title">
+    <div class="wrap">
+      <div class="g12" style="align-items: start; row-gap: 18px">
+        <div class="c1-5">
+          <span class="ty-label faint eyebrow">Built-in models</span>
+          <h2 id="models-title" class="ty-h2">Picked for the job automatically.</h2>
+          <p class="ty-lead" style="margin-top: 6px">Quick and Best handle everyday photos right away — or choose from 31 open models for portraits, old scans, animation, and video. LocalSR’s own models are trained purely on public-domain CC0 photography.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 12px">
+            <a class="tlink" href="/models/">Explore all 31 models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <a class="tlink" href="/models/which/">Help me choose <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+        </div>
+        <div class="c7-12 mcards">
+          <article class="card-raised mcard sd-reveal">
+            <div class="mcard-top"><h3 class="ty-h3">Photo S</h3><span class="ty-small muted num">2.5 MB download</span></div>
+            <p class="mcard-note">Quick preset. Instant everyday upscaling on the Apple Neural Engine and older laptops.</p>
+          </article>
+          <article class="card-raised mcard sd-reveal">
+            <div class="mcard-top"><h3 class="ty-h3">Photo M</h3><span class="ty-small muted num">8.1 MB download</span></div>
+            <p class="mcard-note">Balanced preset. Richer texture on landscapes, architecture, and night photography.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Everyday Hardware Bento Grid -->
+      <div id="hardware" class="hw-bento-wrap">
+        <div class="hw-bento-head">
+          <div>
+            <span class="ty-label faint">Compatibility</span>
+            <h3 class="hw-bento-title">Made for the devices you already own.</h3>
+          </div>
+          <a class="tlink" href="/compatibility/#cards">System requirements <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </div>
+
+        <div class="hw-bento">
+          <article class="hw-card sd-reveal">
+            <div class="hw-card-top"><span class="hw-os">Mac</span><span class="hw-year">macOS 14+</span></div>
+            <h4 class="hw-name">Apple Silicon M1 &amp; newer</h4>
+            <p class="hw-detail">Runs directly on the Neural Engine — using <strong>5–11× less energy</strong> than GPU upscaling so your MacBook stays cool and quiet.</p>
+            <span class="hw-foot">M1, M2, M3 &amp; M4 Macs</span>
+          </article>
+
+          <article class="hw-card sd-reveal">
+            <div class="hw-card-top"><span class="hw-os">Windows</span><span class="hw-year">Win 10 / 11</span></div>
+            <h4 class="hw-name">Modern &amp; older PCs alike</h4>
+            <p class="hw-detail">Accelerates automatically on NVIDIA, AMD, and Intel graphics — including older laptops and integrated GPUs from the past decade.</p>
+            <span class="hw-foot">NVIDIA, AMD &amp; Intel graphics</span>
+          </article>
+
+          <article class="hw-card sd-reveal">
+            <div class="hw-card-top"><span class="hw-os">Linux</span><span class="hw-year">AppImage</span></div>
+            <h4 class="hw-name">Desktop GPUs, NPUs &amp; CPU</h4>
+            <p class="hw-detail">Supports AMD, Intel, and NVIDIA graphics out of the box, with a lightweight CPU fallback when no dedicated graphics card is present.</p>
+            <span class="hw-foot">Ubuntu 22.04+ &amp; modern 64-bit distros</span>
+          </article>
+
+          <article class="hw-card sd-reveal">
+            <div class="hw-card-top"><span class="hw-os">iPhone &amp; Android</span><span class="hw-year">Mobile</span></div>
+            <h4 class="hw-name">48 MP in your pocket</h4>
+            <p class="hw-detail">Enlarges a 12 MP photo to 48 MP in seconds right on your phone. Batch up to 20 photos at once with zero network access.</p>
+            <span class="hw-foot">iPhone 11 Pro+ · Android 10+</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 5: Privacy & Independent Ethos -->
+  <section id="privacy" class="sec sf-tint" aria-labelledby="stays">
+    <div class="wrap ethos-grid">
+      <div class="ethos-col">
+        <span class="ty-label faint">Privacy</span>
+        <h2 id="stays" class="ty-h2">Your photos stay on your computer.</h2>
+        <p class="ty-lead">Once a model is downloaded, LocalSR works completely offline. There is no cloud queue, no account to create, and nothing uploaded.</p>
+        <ul class="sends">
+          <li><strong>Offline processing</strong><span>Photos and videos stay in local memory and save straight to your disk.</span></li>
+          <li><strong>Verified downloads</strong><span>Models download once over HTTPS and are verified automatically before they run.</span></li>
+          <li><strong>No tracking or ads</strong><span>Only an optional, anonymous launch count — no identifiers, cookies, or analytics.</span></li>
+          <li><strong>You’re in control</strong><span>Update checks and launch counts can be turned off anytime. <a href="/privacy/">Privacy details</a></span></li>
+        </ul>
+        <details class="proof-disclosure">
+          <summary>
+            <span>See the offline verification test</span>
+            <span class="plus" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span>
+          </summary>
+          <div class="proof-disclosure-body">
+            <p class="ty-small muted">One photo was upscaled twice on the same Mac: once normally, and once with all network access blocked at the OS firewall. Both runs produced the exact same file, byte for byte.</p>
+            <div class="cq-table-wrap" tabindex="0" role="region" aria-label="Offline verification runs">
+              <table>
+                <thead>
+                  <tr><th scope="col">Run</th><th scope="col">Network</th><th scope="col" class="r">Time</th><th scope="col">SHA-256 of the result</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">First run</th><td data-label="Network">Allowed</td><td data-label="Time" class="r num">9.2 s</td><td data-label="SHA-256" class="h ty-mono">29e18560…70512008</td></tr>
+                  <tr><th scope="row">Second run</th><td data-label="Network">All access denied</td><td data-label="Time" class="r num">10.0 s</td><td data-label="SHA-256" class="h ty-mono">29e18560…70512008</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div id="price" class="ethos-col">
+        <span class="ty-label faint">Independent &amp; open source</span>
+        <h2 class="ty-h2">Free. No subscription, ever.</h2>
+        <figure class="ethos-quote-card sd-reveal">
+          <blockquote>“For a long time I upscaled pictures with the HAT-L models, but only through the terminal. At some point I wanted a proper app for it, and most of what I found was subscription-based, really complicated or outdated.”</blockquote>
+          <figcaption class="ethos-quote-foot">
+            <span class="ethos-maker">
+              <span class="avatar">H</span>
+              <span class="ty-small muted"><a href="https://hermesreisner.com/">Hermes Reisner</a>, creator of LocalSR</span>
+            </span>
+            <span class="ty-small faint num">3,500+ downloads · 200+ GitHub stars</span>
+          </figcaption>
+        </figure>
+        <p class="ty-body muted">No trial, no credits, no watermarks, and no paid tier. LocalSR is open source under the MIT licence, and every model shows its licence clearly before you download it.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px 22px">
+          <a class="tlink" href="https://github.com/HerRei/local-upscale">Source on GitHub <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a class="tlink" href="/compare/">LocalSR vs Upscayl <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 6: Downloads & Exclusive Native FAQ -->
+  <section id="download" class="sec" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="dl-head">
+        <h2 id="download-title" class="ty-h2">Download</h2>
+        <p class="ty-lead"><span data-version>{RELEASE.version}</span>. Released <time datetime={RELEASE.date}>{releaseDateHuman}</time>. <a href="/release-notes/">Release notes</a> · <a href="/compatibility/">System requirements</a> · <a href="/download/">All downloads and install notes</a></p>
+      </div>
+      <p class="dl-phone"><span>The desktop app is for macOS, Windows and Linux.</span> <button type="button" class="btn btn-secondary" data-share data-share-url="https://localsr.com/download/" hidden>Send the link to your computer</button><span class="sr" aria-live="polite" data-share-status></span></p>
+
+      <DownloadCards />
+
+      <div class="os-notes">
+        <div><h3 class="ty-h4">On a Mac</h3><p>Open the DMG and drag LocalSR onto the Applications folder. It updates itself.</p></div>
+        <div><h3 class="ty-h4">On Windows</h3><p>Installs for your account without admin rights and updates itself. Unsigned installer: choose <em>More info</em> → <em>Run anyway</em> in SmartScreen.</p></div>
+        <div><h3 class="ty-h4">On Linux</h3><p>Run <code class="ty-mono">chmod +x</code> on the AppImage, then launch. Offers desktop menu integration and updates itself.</p></div>
+      </div>
+
+      <nav class="dl-links" aria-label="More downloads"><a href="/download/#parts">Offline installers</a><a href="/SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a></nav>
+
+      <div class="extras">
+        <div id="phone" class="card-tint sf-tint mobile-card">
+          <img src="/assets/phone/02_compare.webp" srcset="/assets/phone/r/02_compare-330.webp 330w, /assets/phone/r/02_compare-500.webp 500w, /assets/phone/02_compare.webp 660w" sizes="132px" width="660" height="1434" alt="LocalSR Mobile comparing a photo before and after on a phone" loading="lazy" decoding="async" />
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h3 class="ty-h4">LocalSR Mobile 1.0.0</h3>
+            <p class="ty-body muted">Android and iPhone. Upscales photos 4× on the phone itself with zero network access.</p>
+            <div data-stores style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+              <a class="btn btn-secondary" data-store="android" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Android · .apk · 28 MB</a>
+              <a class="btn btn-secondary" data-store="ios" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">iPhone · App Store</a>
+            </div><script is:inline>lsrStores(document.currentScript)</script>
+            <a class="tlink" href="/phone/">About the phone app <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+        </div>
+
+        <div class="card-tint sf-tint" style="display: flex; flex-direction: column; justify-content: center">
+          <p class="ty-body muted">On a Mac with Homebrew:</p>
+          <div class="codechip">
+            <code class="ty-mono" data-copy-text>brew install --cask herrei/tap/localsr</code>
+            <button type="button" class="iconbtn copybtn" data-copy aria-label="Copy the Homebrew command">
+              <svg class="ic-copy" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+              <svg class="ic-tick" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10" /></svg>
+            </button>
+          </div>
+          <span class="sr" aria-live="polite" data-copy-status></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Native exclusive <details name="faq"> accordion -->
+  <section id="faq" class="sec pt0 cv-section" aria-labelledby="faq-title">
+    <div class="wrap g12" style="row-gap: 18px">
+      <h2 id="faq-title" class="ty-h2 c1-4">Questions</h2>
+      <div class="c5-12 faq-list">
+        <details name="faq"><summary>Does it work offline?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">Yes. Once a model is downloaded, LocalSR upscales and repairs without a network connection, and nothing you open is uploaded. The update check and the anonymous count can be turned off. <a href="/privacy/">Privacy</a> lists the connections it makes.</p></details>
+        <details name="faq"><summary>Is it an alternative to Topaz or Upscayl?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">For many jobs, yes. Like Upscayl, LocalSR is free and open source. Like Topaz Gigapixel and Topaz Video, it works on photos and video and runs on your own computer. <a href="/compare/">LocalSR vs Upscayl</a> puts both on the same photos.</p></details>
+        <details name="faq"><summary>Will it run on my older laptop or graphics card?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">Yes. Photo S needs ~500 MB of memory and runs on Apple M1 Macs (2020), older NVIDIA GTX 10-series and Intel UHD 620 / Haswell GPUs via DirectML on Windows, Intel Skylake+ via OpenVINO on Linux, or on any 64-bit CPU as fallback. <a href="/compatibility/">System requirements</a> lists every card.</p></details>
+        <details name="faq"><summary>Can it recover the original detail?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">Super-resolution estimates plausible detail. It cannot guarantee the recovery of information that was lost. Inspect small text, faces and fine patterns carefully.</p></details>
+        <details name="faq"><summary>What does beta mean here?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">Features can still change. The Mac build is tested the most. Keep your originals.</p></details>
+        <details name="faq"><summary>Are the models included?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">No. Each model downloads when you first choose it, so the app stays small. LocalSR checks every download against its expected size and SHA-256 checksum.</p></details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

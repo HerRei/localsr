@@ -1,0 +1,99 @@
+---
+import '../styles/styles.css';
+import '../styles/pro-pages.css';
+import '../styles/modern-enhancements.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import CompareLightbox from '../components/CompareLightbox.astro';
+
+import docsCss from '../styles/pages-docs.css?inline';
+import productCss from '../styles/pages-product.css?inline';
+import getCss from '../styles/pages-get.css?inline';
+import guideCss from '../styles/pages-guide.css?inline';
+import helpCss from '../styles/pages-help.css?inline';
+import modelsCss from '../styles/pages-models.css?inline';
+
+export type CssBundleKey = 'docs' | 'product' | 'get' | 'guide' | 'help' | 'models';
+
+const CSS_MAP: Record<CssBundleKey, string> = {
+  docs: docsCss,
+  product: productCss,
+  get: getCss,
+  guide: guideCss,
+  help: helpCss,
+  models: modelsCss,
+};
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  css?: CssBundleKey[];
+  bodyClass?: string;
+  bodyId?: string;
+  scripts?: string[];
+  jsonLd?: string[];
+  extraHead?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  css = ['docs'],
+  bodyClass,
+  bodyId = 'top',
+  scripts = [],
+  jsonLd = [],
+  extraHead = '',
+} = Astro.props;
+
+const extraCssText = css.map((k) => CSS_MAP[k]).join('\n');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/host-grotesk-latin.woff2" crossorigin />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  {extraCssText && <style is:inline set:html={extraCssText} />}
+  {extraHead && <Fragment set:html={extraHead} />}
+  {jsonLd.map((ld) => <script type="application/ld+json" set:html={ld} />)}
+  <script is:inline>
+  (function(){
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'dark' || q === 'light') {
+      document.documentElement.dataset.theme = q;
+    } else if (window.matchMedia) {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      document.documentElement.dataset.theme = mq.matches ? 'dark' : 'light';
+      if (mq.addEventListener) {
+        mq.addEventListener('change', function(e) {
+          if (!document.documentElement.hasAttribute('data-user-theme')) {
+            document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+          }
+        });
+      }
+    }
+  })();
+  </script>
+  <script src="/pro-chrome.js" defer></script>
+</head>
+<body id={bodyId} class={bodyClass}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader variant="subpage" />
+  <slot />
+  <SiteFooter variant="subpage" />
+  <CompareLightbox />
+  {scripts.map((src) => <script src={src} defer></script>)}
+  <script src="/site.js" defer></script>
+  <script src="/count.js" defer></script>
+</body>
+</html>

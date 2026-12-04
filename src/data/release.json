@@ -1,0 +1,253 @@
+{
+  "version": "v0.6.4-beta",
+  "date": "2026-11-30",
+  "repository": "HerRei/local-upscale",
+  "release_url": "https://herrei.github.io/localsr/release-notes/",
+  "download_host": "https://github.com",
+  "platforms": [
+    {
+      "id": "macos",
+      "name": "macOS",
+      "requirements": "Apple Silicon · macOS 14+",
+      "backend": "Neural Engine · MPS · CPU fallback",
+      "extension": ".dmg",
+      "filename": "LocalSR-v0.6.4-beta-macOS-arm64.dmg",
+      "size_bytes": 530600925,
+      "sha256": "5929b887aa56b4189ef0083d816627fe86db21f4eb361585c759b4d152dc367e",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-macOS-arm64.dmg",
+      "version": "v0.6.4-beta"
+    },
+    {
+      "id": "windows",
+      "name": "Windows",
+      "requirements": "Windows 10 / 11 · x86-64",
+      "backend": "CPU backend · unsigned installer",
+      "extension": ".exe",
+      "filename": "LocalSR-v0.6.4-beta-Windows-CPU-x86_64.exe",
+      "size_bytes": 193204647,
+      "sha256": "0bf6856ea41239444c9261a82b6a592364b494094717e0762a8d9f01962f88f4",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Windows-CPU-x86_64.exe",
+      "version": "v0.6.4-beta"
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "requirements": "Linux · x86-64 · glibc 2.35+ (Ubuntu 22.04+)",
+      "backend": "CPU backend · AppImage",
+      "extension": ".AppImage",
+      "filename": "LocalSR-v0.6.4-beta-Linux-CPU-x86_64.AppImage",
+      "size_bytes": 571546104,
+      "sha256": "39562e799cae046a3748c26e2f666bdb436530e850ed9572aa5aaa8d6a6564de",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-CPU-x86_64.AppImage",
+      "version": "v0.6.4-beta"
+    }
+  ],
+  "archives": [
+    {
+      "id": "linux-deb",
+      "name": "Linux",
+      "label": "Debian and Ubuntu package (.deb)",
+      "requirements": "Ubuntu 22.04+ or Debian 12+ · x86-64",
+      "backend": "CPU backend · .deb",
+      "extension": ".deb",
+      "filename": "LocalSR-v0.6.4-beta-Linux-CPU-amd64.deb",
+      "available": true,
+      "version": "v0.6.4-beta",
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-CPU-amd64.deb",
+      "size_bytes": 334127016,
+      "sha256": "82e056bf6b0f30ccff90c99450bdd89cc7f4cdd1e0b378d58489231084e9a5a0"
+    },
+    {
+      "id": "linux-rocm",
+      "name": "Linux",
+      "label": "AMD ROCm edition",
+      "requirements": "Linux · x86-64 · glibc 2.35+ · Radeon supported by ROCm 7.2, amdgpu driver",
+      "backend": "ROCm backend · AppImage",
+      "extension": ".AppImage",
+      "filename": "LocalSR-v0.6.4-beta-Linux-ROCm-x86_64.AppImage",
+      "available": true,
+      "version": "v0.6.4-beta",
+      "parts": [
+        {
+          "size_bytes": 1992294400,
+          "sha256": "e846a627ac0a06d35a821ff0ec4fd386b37253f244680c139db8037f4b5fef29",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-ROCm-x86_64.AppImage.part-0001"
+        },
+        {
+          "size_bytes": 1992294400,
+          "sha256": "12ee51560f27369a767ee14f4a444f588c326bfc7cfa39260d89d4910dfc1a3b",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-ROCm-x86_64.AppImage.part-0002"
+        },
+        {
+          "size_bytes": 1992294400,
+          "sha256": "6ff70edff5f01ac6e25d75cd197b9fb51a430e4eb45b6b961da6daef678d9b94",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-ROCm-x86_64.AppImage.part-0003"
+        },
+        {
+          "size_bytes": 628718072,
+          "sha256": "b8496e2bc06392a32cb877f8aeb7b0951fc5a8fad27cb9ed0216304548ca03ca",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-ROCm-x86_64.AppImage.part-0004"
+        }
+      ],
+      "size_bytes": 6605601272,
+      "sha256": "8ee5d78d36b2f11b14e21a7e980da0975251961663220b6e6984e590e33ed1db",
+      "download_url": "https://localsr.com/download/#parts",
+      "offline": true
+    },
+    {
+      "id": "windows-cuda",
+      "name": "Windows",
+      "label": "NVIDIA CUDA edition",
+      "requirements": "Windows 10 / 11 · x86-64 · NVIDIA GPU with a CUDA 12.6 driver",
+      "backend": "CUDA backend · unsigned installer",
+      "extension": ".exe",
+      "filename": "LocalSR-v0.6.4-beta-Windows-CUDA-x86_64.exe",
+      "available": true,
+      "version": "v0.6.4-beta",
+      "size_bytes": 6349981,
+      "sha256": "1082fcb10c7b940a5ca94cf0e149b7b53c102332a2b0892e85cffefcf0e0f3db",
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Windows-CUDA-x86_64.exe",
+      "engine_parts": [
+        {
+          "size_bytes": 1992294400,
+          "sha256": "21cd494e1fb96e2944e8faf93b915f7f0b333884d88ef176520cc518a51b2322",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0001"
+        },
+        {
+          "size_bytes": 1503866534,
+          "sha256": "60a6c71f781845150d16be8ca67a4722763b0b498a5e257430498f51fabb6ff0",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0002"
+        }
+      ],
+      "offline": true
+    },
+    {
+      "id": "linux-cuda",
+      "name": "Linux",
+      "label": "NVIDIA CUDA edition",
+      "requirements": "Linux · x86-64 · glibc 2.35+ · NVIDIA GPU with a CUDA 12.6 driver",
+      "backend": "CUDA backend · AppImage",
+      "extension": ".AppImage",
+      "filename": "LocalSR-v0.6.4-beta-Linux-CUDA-x86_64.AppImage",
+      "available": true,
+      "version": "v0.6.4-beta",
+      "parts": [
+        {
+          "size_bytes": 1992294400,
+          "sha256": "14f688211cfbcba02549ac0bbc72d478f27ba365fdc81b7a774a83702e850ddd",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-CUDA-x86_64.AppImage.part-0001"
+        },
+        {
+          "size_bytes": 1987508728,
+          "sha256": "bd79caf1e331e88c6df210897ed550d4df368c7dbe8cfc6cef918911488c2585",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-CUDA-x86_64.AppImage.part-0002"
+        }
+      ],
+      "size_bytes": 3979803128,
+      "sha256": "8384927bc97fac1e5822ba9943f2037e3c0cef2a498a72b7c6f670df6a344e3b",
+      "download_url": "https://localsr.com/download/#parts",
+      "offline": true
+    },
+    {
+      "id": "windows-directml",
+      "name": "Windows",
+      "label": "DirectML edition",
+      "requirements": "Windows 10 / 11 · x86-64 · DirectX 12 GPU",
+      "backend": "DirectML backend · unsigned installer",
+      "extension": ".exe",
+      "filename": "LocalSR-v0.6.4-beta-Windows-DirectML-x86_64.exe",
+      "available": true,
+      "version": "v0.6.4-beta",
+      "size_bytes": 259909750,
+      "sha256": "31c48ee7e99229dfb946fd334bebdb5f2dbc21d1234d08b61bb050c6c53b08b4",
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Windows-DirectML-x86_64.exe",
+      "offline": true
+    }
+  ],
+  "sources_note": "Corresponding source, build instructions and license notices are published with each package on GitHub Releases, with a copy on the maintainer’s Mac mini.",
+  "sources": [
+    {
+      "id": "sources-030",
+      "name": "Source and notices",
+      "version": "v0.6.4-beta",
+      "filename": "LocalSR-v0.6.4-beta-source-and-notices.tar.gz",
+      "size_bytes": 295739937,
+      "sha256": "8b613d832abf5669fa16b6804fe98b23fc70c2909334ab1f2aace1decf572675",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-source-and-notices.tar.gz"
+    },
+    {
+      "id": "sources-030-linux",
+      "name": "Source and notices",
+      "version": "v0.6.4-beta",
+      "filename": "LocalSR-v0.6.4-beta-Linux-CPU-source-and-notices.tar.gz",
+      "size_bytes": 757603579,
+      "sha256": "8c2d94ba3778db4a5f501487aa71251a16176e89c965ea8fc275763f1bd1f449",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-CPU-source-and-notices.tar.gz"
+    },
+    {
+      "id": "sources-030-windows",
+      "name": "Source and notices",
+      "version": "v0.6.4-beta",
+      "filename": "LocalSR-v0.6.4-beta-Windows-CPU-source-and-notices.tar.gz",
+      "size_bytes": 247383718,
+      "sha256": "0f5d784487a02deeb69fd5e984a0c559638d25f2a43677562f2f5a9f6b9195da",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Windows-CPU-source-and-notices.tar.gz"
+    },
+    {
+      "id": "sources-030-linux-rocm",
+      "name": "Source and notices",
+      "version": "v0.6.4-beta",
+      "filename": "LocalSR-v0.6.4-beta-Linux-ROCm-source-and-notices.tar.gz",
+      "size_bytes": 1029324752,
+      "sha256": "56b055a4f0eacaf1377d0aaa5a47bab1f0b05a99ead12cd54970cfcd7485cd9e",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-ROCm-source-and-notices.tar.gz"
+    },
+    {
+      "id": "sources-030-linux-cuda",
+      "name": "Source and notices",
+      "version": "v0.6.4-beta",
+      "filename": "LocalSR-v0.6.4-beta-Linux-CUDA-source-and-notices.tar.gz",
+      "size_bytes": 759738407,
+      "sha256": "c1f95ab77c20de2672608b4cd2d2908761dc1327e8c5382fc21ebaefb819e756",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-CUDA-source-and-notices.tar.gz"
+    },
+    {
+      "id": "sources-030-windows-cuda",
+      "name": "Source and notices",
+      "version": "v0.6.4-beta",
+      "filename": "LocalSR-v0.6.4-beta-Windows-CUDA-source-and-notices.tar.gz",
+      "size_bytes": 247383593,
+      "sha256": "19be13583165ac79bf9503a83c6383bc6a6947ec739e4cc6e687cb0c01213cd3",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Windows-CUDA-source-and-notices.tar.gz"
+    },
+    {
+      "id": "sources-030-windows-directml",
+      "name": "Source and notices",
+      "version": "v0.6.4-beta",
+      "filename": "LocalSR-v0.6.4-beta-Windows-DirectML-source-and-notices.tar.gz",
+      "size_bytes": 247394199,
+      "sha256": "7262f9bf5a429531fe89e11eb662c8d17cb018c5318b97d0e80245a9dd45ad9b",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Windows-DirectML-source-and-notices.tar.gz"
+    },
+    {
+      "id": "sources-linux-cpu-deb",
+      "name": "Source and notices",
+      "version": "v0.6.4-beta",
+      "filename": "LocalSR-v0.6.4-beta-Linux-CPU-deb-source-and-notices.tar.gz",
+      "size_bytes": 380260980,
+      "sha256": "ebae97c089036f2f2b89486e7f8f1ba63b57f7efd05990b6bed9d28b32bfab72",
+      "available": true,
+      "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.6.4-beta/LocalSR-v0.6.4-beta-Linux-CPU-deb-source-and-notices.tar.gz"
+    }
+  ]
+}

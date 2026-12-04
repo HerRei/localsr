@@ -1,0 +1,60 @@
+---
+import BrandMark from './BrandMark.astro';
+import { FOOTER_COLUMNS, RELEASE } from '../data/site';
+
+interface Props {
+  variant: 'home' | 'subpage';
+}
+
+const { variant } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+{variant === 'home' ? (
+  <footer class="sf-tint foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="brand"><BrandMark /><span>LocalSR</span></span>
+          <p class="ty-small faint">Free AI image and video upscaler, on your computer.</p>
+        </div>
+        {FOOTER_COLUMNS.map((col) => (
+          <nav class="foot-col" aria-label={col.title}>
+            <span class="ty-label faint">{col.title}</span>
+            {col.links.map((link) => (
+              <a class="foot-a" href={link.href}>{link.label}</a>
+            ))}
+          </nav>
+        ))}
+      </div>
+      <div class="foot-bottom ty-small faint num">
+        <span>LocalSR <span data-version>{RELEASE.version}</span> · MIT licence</span>
+        <span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span>
+      </div>
+    </div>
+  </footer>
+) : (
+  <footer class="pf">
+    <div class="wrap">
+      <div class="pf-grid">
+        <div class="pf-brand">
+          <span class="ph-brand"><BrandMark /><span>LocalSR</span></span>
+          <p>Free AI image and video upscaler, on your computer.</p>
+        </div>
+        {FOOTER_COLUMNS.map((col) => (
+          <nav class="pf-col" aria-label={col.title}>
+            <span class="pf-h">{col.title}</span>
+            {col.links.map((link) => (
+              <a href={link.href} aria-current={link.href === pathname ? 'page' : undefined}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        ))}
+      </div>
+      <div class="pf-bottom">
+        <span>LocalSR {RELEASE.version} · MIT licence</span>
+        <span>A project by <a href="https://hermesreisner.com/">Hermes Reisner</a></span>
+      </div>
+    </div>
+  </footer>
+)}

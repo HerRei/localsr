@@ -1,0 +1,923 @@
+---
+import { Picture } from 'astro:assets';
+import { FEATURED_CREATORS } from '../data/creators';
+
+const ALL_PLATES = FEATURED_CREATORS.flatMap((creator) =>
+  creator.plates.map((plate) => ({
+    ...plate,
+    creatorId: creator.id,
+    creatorName: creator.name,
+  }))
+);
+
+const totalCreators = FEATURED_CREATORS.length;
+const totalPlates = ALL_PLATES.length;
+const defaultCreatorId = FEATURED_CREATORS[0].id;
+const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
+const specialties = Array.from(new Set(FEATURED_CREATORS.map((c) => c.specialty)));
+const pad2 = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="photographers" class="studio-sec" aria-labelledby="studio-title">
+  <div class="wrap">
+    <div class="studio-head">
+      <div>
+        <span class="ty-label faint eyebrow">Featured photographers</span>
+        <h2 id="studio-title" class="studio-title">See every detail come back.</h2>
+      </div>
+      <p class="studio-lead">
+        Independent photographers shared full-resolution masters to test LocalSR. Drag the divider to compare a small web copy — or a distant telephoto crop — against the 4× result.
+      </p>
+    </div>
+
+    <div class="cr-studio" data-creator-studio data-active-creator={defaultCreatorId} data-active-plate={defaultPlateId}>
+      <!-- Side-by-Side Darkroom Workspace: Left 3:2 Optical Canvas + Right Fixed-Height Inspector -->
+      <div class="cr-workspace">
+        <!-- Left Column: Uncropped 3:2 (1440 × 960) Split Optical Stage -->
+        <div class="cr-canvas-col">
+          <div class="c-panels">
+            {ALL_PLATES.map((plate) => {
+              const isDefault = plate.id === defaultPlateId;
+              return (
+                <div
+                  class="c-panel"
+                  id={`panel-${plate.id}`}
+                  role="tabpanel"
+                  aria-label={`${plate.title} by ${plate.creatorName}`}
+                  hidden={!isDefault ? 'until-found' : undefined}
+                  data-plate-panel={plate.id}
+                  data-panel-creator={plate.creatorId}
+                >
+                  <figure class="c-card">
+                    <div
+                      class="c-stage cr-stage-3x2"
+                      data-split-stage
+                      data-default-zx={plate.zoomOrigin.x}
+                      data-default-zy={plate.zoomOrigin.y}
+                      style={`--split: 48%; --zoom-target: ${plate.zoomScale}; --zx: ${plate.zoomOrigin.x}; --zy: ${plate.zoomOrigin.y};`}
+                    >
+                      <Picture
+                        src={plate.afterImg}
+                        formats={['avif']}
+                        fallbackFormat="webp"
+                        widths={[960, 1440, plate.afterImg.width]}
+                        sizes="(max-width: 960px) 94vw, min(64vw, 900px)"
+                        alt={plate.afterAlt}
+                        class="c-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="c-before-wrap" style="position: absolute; inset: 0;">
+                        <Picture
+                          src={plate.beforeImg}
+                          formats={['avif']}
+                          fallbackFormat="webp"
+                          widths={[plate.beforeImg.width]}
+                          sizes="(max-width: 960px) 94vw, min(64vw, 900px)"
+                          alt=""
+                          class="c-img"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <span class="chip c-chip-l num">{plate.beforeBadge}</span>
+                      <div class="c-hud-r">
+                        <span class="chip num">{plate.afterBadge}</span>
+                        <button
+                          type="button"
+                          class="c-zoom-btn"
+                          data-zoom-toggle
+                          data-zoom-label="Zoom"
+                          aria-pressed="false"
+                        >
+                          Zoom
+                        </button>
+                        <button
+                          type="button"
+                          class="c-zoom-btn"
+                          data-lb-after={`/assets/creators/${plate.id}-after.webp`}
+                          data-lb-before={`/assets/creators/${plate.id}-before.webp`}
+                          data-lb-title={`${plate.title} — © ${plate.creatorName}`}
+                          data-lb-meta={plate.lightboxMeta}
+                          data-lb-before-label={`Before · ${plate.beforeBadge}`}
+                          data-lb-after-label={plate.afterBadge}
+                          data-lb-zoom-scale={String(plate.zoomScale)}
+                          data-lb-zx={plate.zoomOrigin.x}
+                          data-lb-zy={plate.zoomOrigin.y}
+                          aria-label={`Open full-screen comparison for ${plate.title} by ${plate.creatorName}`}
+                        >
+                          Expand ⤢
+                        </button>
+                      </div>
+                      {plate.pipBox && (
+                        <div class="c-pip" aria-hidden="true">
+                          <Picture
+                            src={plate.contextImg}
+                            formats={['avif']}
+                            fallbackFormat="webp"
+                            widths={[240, 480]}
+                            sizes="120px"
+                            alt={plate.contextAlt}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span class="c-pip-box" style={plate.pipBox}></span>
+                        </div>
+                      )}
+                      <div class="c-divider" aria-hidden="true">
+                        <span class="c-knob">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6" /></svg>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="c-foot-bar cr-foot-compact">
+                      <div class="c-slider-row">
+                        <span class="c-slider-lbl" aria-hidden="true">Before</span>
+                        <input
+                          class="c-range"
+                          type="range"
+                          min="0"
+                          max="100"
+                          value="48"
+                          aria-label={`Before and after split for ${plate.title}`}
+                          aria-valuetext="48% original, 52% LocalSR result"
+                          data-split-range
+                        />
+                        <span class="c-slider-lbl" aria-hidden="true">After</span>
+                      </div>
+                      <figcaption class="c-specs">
+                        <span><strong>{plate.title}</strong></span>
+                        <span>{plate.captionNote}</span>
+                      </figcaption>
+                    </div>
+                  </figure>
+                </div>
+              );
+            })}
+          </div>
+
+          <div class="cr-autoplay-bar" data-cycle-wrap>
+            <span class="cr-autoplay-lbl" id="cr-cycle-lbl">Next photo</span>
+            <progress
+              class="lsr-progress cr-cycle-progress"
+              max="1000"
+              value="0"
+              aria-labelledby="cr-cycle-lbl"
+              data-cycle-progress
+            ></progress>
+            <button
+              type="button"
+              class="cr-autoplay-btn num"
+              data-cycle-toggle
+              aria-pressed="false"
+              aria-label="Pause automatic photo rotation"
+            >
+              Pause
+            </button>
+            <button
+              type="button"
+              class="cr-autoplay-btn num"
+              data-cycle-next
+              aria-label="Show next photograph now"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Fixed-Height Darkroom Inspector (Active Credit + Frames + Scrollable N-Photographer Switcher) -->
+        <aside class="cr-inspector" aria-label="Photographer inspector and roster">
+          <!-- 1. Inspector Top Bar: Index + Prev/Next + Open Directory -->
+          <div class="cr-insp-top">
+            <span class="cr-insp-kicker num">
+              Photographer <strong data-creator-index>1 of {totalCreators}</strong>
+            </span>
+            <div class="cr-insp-ctrl">
+              <button type="button" class="cr-arrow" data-creator-prev aria-label="Previous photographer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
+              <button type="button" class="cr-arrow" data-creator-next aria-label="Next photographer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+              </button>
+              <button type="button" class="cr-all-btn" data-open-dir aria-label="Browse all photographers">
+                All ({totalCreators})
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Active Photographer Attribution Dossier + Their Frames -->
+          <div class="cr-insp-active">
+            {FEATURED_CREATORS.map((creator, cIdx) => (
+              <div
+                class="cr-active-pane"
+                data-creator-dock={creator.id}
+                hidden={cIdx !== 0 ? true : undefined}
+              >
+                <div class="cr-bio">
+                  <div class="cr-bio-head">
+                    <h3 class="cr-bio-name">{creator.name}</h3>
+                    <span class="cr-bio-loc">{creator.specialty} · {creator.location}</span>
+                  </div>
+                  <p class="cr-bio-text">{creator.blurb}</p>
+                  <div class="cr-bio-links">
+                    {creator.links.map((link) => (
+                      <a class="tlink" href={link.href} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="cr-plates-col">
+                  <span class="cr-plates-lbl">Photographs</span>
+                  <div class="cr-plate-grid" role="tablist" aria-label={`Frames by ${creator.name}`} data-plate-tablist={creator.id}>
+                    {creator.plates.map((plate, pIdx) => {
+                      const isActive = cIdx === 0 && pIdx === 0;
+                      return (
+                        <button
+                          type="button"
+                          class="cr-plate-tile"
+                          id={`tab-${plate.id}`}
+                          role="tab"
+                          aria-selected={isActive ? 'true' : 'false'}
+                          aria-controls={`panel-${plate.id}`}
+                          tabindex={pIdx === 0 ? '0' : '-1'}
+                          data-select-plate={plate.id}
+                          data-plate-creator={creator.id}
+                        >
+                          <span class="cr-plate-pic">
+                            <Picture
+                              src={plate.contextImg}
+                              formats={['avif']}
+                              fallbackFormat="webp"
+                              widths={[180, 360]}
+                              sizes="160px"
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </span>
+                          <span class="cr-plate-caption">
+                            <span class="cr-plate-title">{plate.shortTitle}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- 3. Scrollable Compact Roster List (handles 2 to 50+ photographers without changing panel height) -->
+          <div class="cr-roster-box">
+            <div class="cr-roster-head">
+              <span class="cr-plates-lbl">Photographers</span>
+              <span class="cr-roster-sub num">{totalCreators} photographers · {totalPlates} photos</span>
+            </div>
+            <div class="cr-roster-list" role="listbox" aria-label="Select photographer" data-creator-roster>
+              {FEATURED_CREATORS.map((creator, cIdx) => {
+                const lead = creator.plates[0];
+                return (
+                  <button
+                    type="button"
+                    class="cr-row"
+                    role="option"
+                    aria-selected={cIdx === 0 ? 'true' : 'false'}
+                    data-select-creator={creator.id}
+                    data-first-plate={lead.id}
+                    data-creator-num={pad2(cIdx + 1)}
+                  >
+                    <span class="cr-row-idx num">{pad2(cIdx + 1)}</span>
+                    <Picture
+                      src={lead.contextImg}
+                      formats={['avif']}
+                      fallbackFormat="webp"
+                      widths={[80, 160]}
+                      sizes="32px"
+                      alt=""
+                      class="cr-row-ava"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="cr-row-main">
+                      <span class="cr-row-name">{creator.name}</span>
+                      <span class="cr-row-spec">{creator.specialty} · {creator.location}</span>
+                    </span>
+                    <span class="cr-row-cnt num">{creator.plates.length}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Native <details> Expandable Contact-Sheet Directory (scales to 20–50+ photographers with genre filter + search + Cmd+F support) -->
+      <details class="cr-dir" data-creator-dir>
+        <summary class="cr-dir-summary">
+          <span class="cr-dir-sum-l">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+            <strong>Browse all featured photographers</strong>
+            <span class="cr-dir-badge num" data-dir-total>{totalCreators} photographers · {totalPlates} photos</span>
+          </span>
+          <span class="cr-dir-sum-r">
+            <span class="cr-dir-hint">Filter by genre or search</span>
+            <span class="cr-dir-chevron" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+            </span>
+          </span>
+        </summary>
+
+        <div class="cr-dir-body">
+          <div class="cr-dir-toolbar">
+            <div class="cr-dir-pills" role="group" aria-label="Filter photographers by genre">
+              <button type="button" class="cr-filter-pill" data-dir-genre="all" aria-pressed="true">
+                All ({totalCreators})
+              </button>
+              {specialties.map((spec) => (
+                <button type="button" class="cr-filter-pill" data-dir-genre={spec} aria-pressed="false">
+                  {spec}
+                </button>
+              ))}
+            </div>
+            <div class="cr-dir-search-wrap">
+              <input
+                type="search"
+                class="cr-dir-search"
+                data-dir-search
+                placeholder="Search photographer, location, camera…"
+                aria-label="Search featured photographers"
+              />
+              <span class="cr-dir-match num" data-dir-count>{totalCreators} / {totalCreators}</span>
+            </div>
+          </div>
+
+          <div class="cr-dir-grid" data-dir-grid>
+            {FEATURED_CREATORS.map((creator, cIdx) => {
+              const searchBlob = [
+                creator.name,
+                creator.specialty,
+                creator.location,
+                creator.blurb,
+                ...creator.plates.map((p) => `${p.title} ${p.captionNote}`),
+              ]
+                .join(' ')
+                .toLowerCase();
+              return (
+                <article
+                  class={`cr-dir-card ${cIdx === 0 ? 'is-selected' : ''}`}
+                  data-dir-card={creator.id}
+                  data-genre={creator.specialty}
+                  data-search={searchBlob}
+                >
+                  <div class="cr-dir-card-head">
+                    <div>
+                      <h4 class="cr-dir-name">{creator.name}</h4>
+                      <p class="cr-dir-meta">{creator.specialty} · {creator.location}</p>
+                    </div>
+                    <span class="cr-dir-idx num">#{pad2(cIdx + 1)}</span>
+                  </div>
+
+                  <div class="cr-dir-thumbs">
+                    {creator.plates.map((plate) => (
+                      <button
+                        type="button"
+                        class="cr-dir-thumb-btn"
+                        data-dir-pick-plate={plate.id}
+                        aria-label={`Inspect ${plate.title} by ${creator.name}`}
+                      >
+                        <Picture
+                          src={plate.contextImg}
+                          formats={['avif']}
+                          fallbackFormat="webp"
+                          widths={[180, 360]}
+                          sizes="140px"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span class="cr-dir-thumb-lbl">{plate.shortTitle}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div class="cr-dir-links">
+                    {creator.links.map((link) => (
+                      <a class="tlink" href={link.href} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <p class="cr-dir-empty" data-dir-empty hidden>No photographers match that filter.</p>
+        </div>
+      </details>
+
+      <p class="studio-provenance">
+        All photographs © their respective photographers, shown with permission. Unedited LocalSR 4× outputs run locally on Mac. <a href="/about-the-image/#creators">About the examples</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const studioRoot = document.querySelector<HTMLElement>('[data-creator-studio]');
+  if (studioRoot) {
+    const roster = studioRoot.querySelector<HTMLElement>('[data-creator-roster]');
+    const docks = Array.from(studioRoot.querySelectorAll<HTMLElement>('[data-creator-dock]'));
+    const panels = Array.from(studioRoot.querySelectorAll<HTMLElement>('[data-plate-panel]'));
+    const prevBtn = studioRoot.querySelector<HTMLButtonElement>('[data-creator-prev]');
+    const nextBtn = studioRoot.querySelector<HTMLButtonElement>('[data-creator-next]');
+    const indexReadout = studioRoot.querySelector<HTMLElement>('[data-creator-index]');
+    const openDirBtn = studioRoot.querySelector<HTMLButtonElement>('[data-open-dir]');
+    const dirDetails = studioRoot.querySelector<HTMLDetailsElement>('[data-creator-dir]');
+    const dirSearch = studioRoot.querySelector<HTMLInputElement>('[data-dir-search]');
+    const dirCount = studioRoot.querySelector<HTMLElement>('[data-dir-count]');
+    const dirEmpty = studioRoot.querySelector<HTMLElement>('[data-dir-empty]');
+    const cycleProgress = studioRoot.querySelector<HTMLProgressElement>('[data-cycle-progress]');
+    const cycleToggle = studioRoot.querySelector<HTMLButtonElement>('[data-cycle-toggle]');
+    const cycleNextBtn = studioRoot.querySelector<HTMLButtonElement>('[data-cycle-next]');
+    const cycleLbl = studioRoot.querySelector<HTMLElement>('#cr-cycle-lbl');
+
+    const getCreatorRows = () =>
+      Array.from(studioRoot.querySelectorAll<HTMLButtonElement>('[data-select-creator]'));
+    const getPlateTabs = () =>
+      Array.from(studioRoot.querySelectorAll<HTMLButtonElement>('[data-select-plate]'));
+    const getDirCards = () =>
+      Array.from(studioRoot.querySelectorAll<HTMLElement>('[data-dir-card]'));
+
+    let userInteracted = false;
+    let demoRaf = 0;
+    let cycleElapsedMs = 0;
+    let manualPaused = false;
+
+    const resetCycleTimer = () => {
+      cycleElapsedMs = 0;
+      if (cycleProgress) cycleProgress.value = 0;
+    };
+
+    const cancelDemo = () => {
+      userInteracted = true;
+      if (demoRaf) {
+        cancelAnimationFrame(demoRaf);
+        demoRaf = 0;
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const section = studioRoot.closest('section') ?? studioRoot;
+      const preloader = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            preloader.disconnect();
+            for (const img of studioRoot.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) {
+              img.loading = 'eager';
+            }
+          }
+        },
+        { rootMargin: '900px 0px' }
+      );
+      preloader.observe(section);
+    }
+
+    const selectPlate = (plateId: string, focusPlate = false, manual = true) => {
+      if (manual) {
+        cancelDemo();
+        resetCycleTimer();
+      }
+      const plateTabs = getPlateTabs();
+      const creatorRows = getCreatorRows();
+      const targetTab = plateTabs.find((t) => t.dataset.selectPlate === plateId);
+      if (!targetTab) return;
+      const creatorId = targetTab.dataset.plateCreator || '';
+
+      studioRoot.dataset.activeCreator = creatorId;
+      studioRoot.dataset.activePlate = plateId;
+
+      let activeIdx = 0;
+      creatorRows.forEach((row, idx) => {
+        const active = row.dataset.selectCreator === creatorId;
+        if (active) activeIdx = idx;
+        row.setAttribute('aria-selected', String(active));
+      });
+
+      if (indexReadout) {
+        indexReadout.textContent = `${activeIdx + 1} of ${creatorRows.length}`;
+      }
+
+      for (const dock of docks) {
+        dock.hidden = dock.dataset.creatorDock !== creatorId;
+      }
+
+      for (const pt of plateTabs) {
+        const sameCreator = pt.dataset.plateCreator === creatorId;
+        const selected = pt.dataset.selectPlate === plateId;
+        pt.setAttribute('aria-selected', String(selected));
+        if (sameCreator) pt.tabIndex = selected ? 0 : -1;
+      }
+
+      for (const panel of panels) {
+        if (panel.dataset.platePanel === plateId) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      }
+
+      for (const card of getDirCards()) {
+        card.classList.toggle('is-selected', card.dataset.dirCard === creatorId);
+      }
+
+      if (focusPlate) targetTab.focus();
+    };
+
+    const selectCreator = (creatorId: string, scrollRow = false) => {
+      const creatorRows = getCreatorRows();
+      const row = creatorRows.find((r) => r.dataset.selectCreator === creatorId);
+      if (!row) return;
+      const firstPlate = row.dataset.firstPlate;
+      if (firstPlate) selectPlate(firstPlate, false);
+      if (scrollRow) {
+        row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    roster?.addEventListener('click', (event) => {
+      const btn = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-select-creator]');
+      if (btn?.dataset.selectCreator) selectCreator(btn.dataset.selectCreator);
+    });
+
+    roster?.addEventListener('keydown', (event) => {
+      const creatorRows = getCreatorRows();
+      const current = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-select-creator]');
+      if (!current) return;
+      const idx = creatorRows.indexOf(current);
+      let next = -1;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (idx + 1) % creatorRows.length;
+      else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (idx - 1 + creatorRows.length) % creatorRows.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = creatorRows.length - 1;
+      if (next >= 0 && creatorRows[next].dataset.selectCreator) {
+        event.preventDefault();
+        creatorRows[next].focus();
+        selectCreator(creatorRows[next].dataset.selectCreator!, true);
+      }
+    });
+
+    const stepCreator = (delta: number) => {
+      const creatorRows = getCreatorRows();
+      const activeId = studioRoot.dataset.activeCreator;
+      const idx = Math.max(0, creatorRows.findIndex((t) => t.dataset.selectCreator === activeId));
+      const next = (idx + delta + creatorRows.length) % creatorRows.length;
+      const nextId = creatorRows[next]?.dataset.selectCreator;
+      if (nextId) selectCreator(nextId, true);
+    };
+    prevBtn?.addEventListener('click', () => stepCreator(-1));
+    nextBtn?.addEventListener('click', () => stepCreator(1));
+
+    openDirBtn?.addEventListener('click', () => {
+      if (!dirDetails) return;
+      dirDetails.open = !dirDetails.open;
+      if (dirDetails.open) {
+        dirDetails.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        dirSearch?.focus({ preventScroll: true });
+      }
+    });
+
+    // Directory filtering & frame picking
+    let activeGenre = 'all';
+    const applyDirFilter = () => {
+      const cards = getDirCards();
+      const q = (dirSearch?.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const gOk = activeGenre === 'all' || card.dataset.genre === activeGenre;
+        const sOk = !q || (card.dataset.search || '').includes(q);
+        const visible = gOk && sOk;
+        card.hidden = !visible;
+        if (visible) shown++;
+      }
+      if (dirCount) dirCount.textContent = `${shown} / ${cards.length}`;
+      if (dirEmpty) dirEmpty.hidden = shown > 0;
+    };
+
+    studioRoot.addEventListener('click', (event) => {
+      const pill = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-dir-genre]');
+      if (pill) {
+        activeGenre = pill.dataset.dirGenre || 'all';
+        for (const p of studioRoot.querySelectorAll<HTMLButtonElement>('[data-dir-genre]')) {
+          p.setAttribute('aria-pressed', String(p === pill));
+        }
+        applyDirFilter();
+        return;
+      }
+
+      const pick = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-dir-pick-plate]');
+      if (pick?.dataset.dirPickPlate) {
+        const pid = pick.dataset.dirPickPlate;
+        selectPlate(pid);
+        const expand = studioRoot.querySelector<HTMLButtonElement>(`#panel-${pid} [data-lb-after]`);
+        expand?.click();
+      }
+    });
+
+    dirSearch?.addEventListener('input', applyDirFilter);
+
+    for (const dock of docks) {
+      const pList = dock.querySelector<HTMLElement>('[data-plate-tablist]');
+      if (!pList) continue;
+
+      pList.addEventListener('click', (event) => {
+        const btn = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-select-plate]');
+        if (!btn?.dataset.selectPlate) return;
+        const pid = btn.dataset.selectPlate;
+        const alreadyActive = studioRoot.dataset.activePlate === pid;
+        selectPlate(pid);
+        if (alreadyActive) {
+          studioRoot.querySelector<HTMLButtonElement>(`#panel-${pid} [data-lb-after]`)?.click();
+        }
+      });
+
+      pList.addEventListener('keydown', (event) => {
+        const localTabs = Array.from(pList.querySelectorAll<HTMLButtonElement>('[data-select-plate]'));
+        const current = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-select-plate]');
+        if (!current) return;
+        const idx = localTabs.indexOf(current);
+        let next = -1;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (idx + 1) % localTabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (idx - 1 + localTabs.length) % localTabs.length;
+        if (next >= 0 && localTabs[next].dataset.selectPlate) {
+          event.preventDefault();
+          selectPlate(localTabs[next].dataset.selectPlate!, true);
+        }
+      });
+    }
+
+    for (const panel of panels) {
+      panel.addEventListener('beforematch', () => {
+        if (panel.dataset.platePanel) selectPlate(panel.dataset.platePanel);
+      });
+    }
+
+    // Split inspection stages + live telemetry + 2x Zoom toggle
+    const splitSetters = new Map<string, (pct: number) => void>();
+    const cards = Array.from(studioRoot.querySelectorAll<HTMLElement>('.c-card'));
+    cards.forEach((card) => {
+      const panel = card.closest<HTMLElement>('[data-plate-panel]');
+      const pid = panel?.dataset.platePanel || '';
+      const stage = card.querySelector<HTMLElement>('[data-split-stage]');
+      const range = card.querySelector<HTMLInputElement>('[data-split-range]');
+      const readout = card.querySelector<HTMLElement>('[data-split-readout]');
+      const zoomBtn = card.querySelector<HTMLButtonElement>('[data-zoom-toggle]');
+      if (!stage || !range) return;
+
+      const scaleTag = stage.dataset.scaleLabel || '4×';
+      const setSplit = (pct: number) => {
+        const v = Math.min(100, Math.max(0, Math.round(pct * 10) / 10));
+        stage.style.setProperty('--split', `${v}%`);
+        range.value = String(Math.round(v));
+        range.style.setProperty('--control-value', String(v));
+        const left = Math.round(v);
+        range.setAttribute('aria-valuetext', `${left}% original, ${100 - left}% LocalSR result`);
+        if (readout) readout.textContent = `${left}% IN · ${100 - left}% ${scaleTag}`;
+      };
+
+      if (pid) splitSetters.set(pid, setSplit);
+      setSplit(Number(range.value) || 48);
+
+      range.addEventListener('input', () => {
+        cancelDemo();
+        setSplit(Number(range.value));
+      });
+
+      if (zoomBtn) {
+        const baseLabel = zoomBtn.dataset.zoomLabel || '3× Zoom';
+        zoomBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          cancelDemo();
+          const zoomed = zoomBtn.getAttribute('aria-pressed') !== 'true';
+          zoomBtn.setAttribute('aria-pressed', String(zoomed));
+          zoomBtn.textContent = zoomed ? '1× Fit' : baseLabel;
+          stage.classList.toggle('is-zoomed', zoomed);
+          stage.style.setProperty('--zx', stage.dataset.defaultZx || '50%');
+          stage.style.setProperty('--zy', stage.dataset.defaultZy || '50%');
+          for (const im of stage.querySelectorAll<HTMLImageElement>('.c-img')) {
+            im.sizes = zoomed ? '260vw' : '(max-width: 960px) 94vw, min(64vw, 900px)';
+          }
+        });
+      }
+
+      const expandBtn = card.querySelector<HTMLButtonElement>('[data-lb-after]');
+      let pointerDown = false;
+      let dragged = false;
+      let startX = 0;
+      let startY = 0;
+      let startedOnDivider = false;
+
+      const updateFromClientX = (clientX: number) => {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        setSplit(((clientX - rect.left) / rect.width) * 100);
+      };
+
+      stage.addEventListener('pointerdown', (event) => {
+        if ((event.target as Element | null)?.closest('button')) return;
+        if (event.button && event.button !== 0) return;
+        cancelDemo();
+        pointerDown = true;
+        dragged = false;
+        startX = event.clientX;
+        startY = event.clientY;
+        startedOnDivider = Boolean((event.target as Element | null)?.closest('.c-divider'));
+        stage.setPointerCapture?.(event.pointerId);
+        if (startedOnDivider) {
+          dragged = true;
+          stage.classList.add('is-dragging');
+          updateFromClientX(event.clientX);
+        }
+      });
+
+      stage.addEventListener('pointermove', (event) => {
+        if (stage.classList.contains('is-zoomed') && !pointerDown) {
+          const rect = stage.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const x = Math.min(88, Math.max(12, ((event.clientX - rect.left) / rect.width) * 100));
+            const y = Math.min(88, Math.max(12, ((event.clientY - rect.top) / rect.height) * 100));
+            stage.style.setProperty('--zx', `${x.toFixed(1)}%`);
+            stage.style.setProperty('--zy', `${y.toFixed(1)}%`);
+          }
+        }
+        if (!pointerDown) return;
+        if (!dragged && Math.hypot(event.clientX - startX, event.clientY - startY) > 5) {
+          dragged = true;
+          stage.classList.add('is-dragging');
+        }
+        if (dragged) updateFromClientX(event.clientX);
+      });
+
+      const finishPointer = (allowOpen: boolean) => {
+        if (!pointerDown) return;
+        const wasDrag = dragged;
+        pointerDown = false;
+        dragged = false;
+        stage.classList.remove('is-dragging');
+        if (allowOpen && !wasDrag && !startedOnDivider && expandBtn) {
+          // Plain click on the photo opens the full-screen comparison lightbox
+          expandBtn.click();
+        }
+      };
+
+      stage.addEventListener('pointerup', () => finishPointer(true));
+      stage.addEventListener('pointercancel', () => finishPointer(false));
+    });
+
+    // Build randomized interleaved plate sequence across photographers so every page load
+    // starts with a fresh random photograph and alternates cleanly between creators.
+    const shuffle = <T,>(arr: T[]): T[] => {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const byCreator = new Map<string, string[]>();
+    for (const pt of getPlateTabs()) {
+      const cid = pt.dataset.plateCreator || '';
+      const pid = pt.dataset.selectPlate || '';
+      if (!cid || !pid) continue;
+      if (!byCreator.has(cid)) byCreator.set(cid, []);
+      byCreator.get(cid)!.push(pid);
+    }
+    const creatorPools = shuffle(Array.from(byCreator.values())).map((pool) => shuffle(pool));
+    const cycleOrder: string[] = [];
+    const maxLen = Math.max(0, ...creatorPools.map((p) => p.length));
+    for (let round = 0; round < maxLen; round++) {
+      for (const pool of creatorPools) {
+        if (pool[round]) cycleOrder.push(pool[round]);
+      }
+    }
+
+    // Pick a random starting photograph immediately on load
+    if (cycleOrder.length > 0) {
+      selectPlate(cycleOrder[0], false, false);
+    }
+
+    const stepNextPlate = (manual = false) => {
+      if (cycleOrder.length < 2) return;
+      const cur = studioRoot.dataset.activePlate || cycleOrder[0];
+      const idx = cycleOrder.indexOf(cur);
+      const nextPid = cycleOrder[(idx + 1) % cycleOrder.length];
+      selectPlate(nextPid, false, manual);
+      resetCycleTimer();
+    };
+
+    cycleNextBtn?.addEventListener('click', () => stepNextPlate(true));
+
+    cycleToggle?.addEventListener('click', () => {
+      manualPaused = !manualPaused;
+      cycleToggle.setAttribute('aria-pressed', String(manualPaused));
+      cycleToggle.textContent = manualPaused ? 'Resume' : 'Pause';
+      cycleToggle.setAttribute(
+        'aria-label',
+        manualPaused ? 'Resume automatic photo rotation' : 'Pause automatic photo rotation'
+      );
+      if (cycleLbl) cycleLbl.textContent = manualPaused ? 'Paused' : 'Next photo';
+    });
+
+    // Gentle intro split-sweep + live <progress> countdown across all featured plates
+    const prefersMotion = window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches;
+    if (!prefersMotion && cycleProgress) {
+      manualPaused = true;
+      if (cycleToggle) {
+        cycleToggle.setAttribute('aria-pressed', 'true');
+        cycleToggle.textContent = 'Resume';
+      }
+      if (cycleLbl) cycleLbl.textContent = 'Paused';
+    }
+
+    if (prefersMotion && 'IntersectionObserver' in window) {
+      const initialPid = studioRoot.dataset.activePlate || cycleOrder[0] || '';
+      const activePanel = studioRoot.querySelector<HTMLElement>(`[data-plate-panel="${initialPid}"]`);
+      const activeStage = activePanel?.querySelector<HTMLElement>('[data-split-stage]');
+      const activeSetSplit = splitSetters.get(initialPid);
+      if (activeStage && activeSetSplit) {
+        const sweepObs = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((e) => e.isIntersecting) || userInteracted) return;
+            sweepObs.disconnect();
+            const start = performance.now();
+            const duration = 1400;
+            const step = (now: number) => {
+              if (userInteracted) return;
+              const t = Math.min(1, (now - start) / duration);
+              const offset = Math.sin(t * Math.PI * 2) * 17 * (1 - t * 0.25);
+              activeSetSplit(48 + offset);
+              if (t < 1) {
+                demoRaf = requestAnimationFrame(step);
+              } else {
+                activeSetSplit(48);
+                demoRaf = 0;
+              }
+            };
+            demoRaf = requestAnimationFrame(step);
+          },
+          { threshold: 0.45 }
+        );
+        sweepObs.observe(activeStage);
+      }
+    }
+
+    if (cycleOrder.length > 1 && 'IntersectionObserver' in window) {
+      const CYCLE_MS = 5600;
+      let inView = false;
+      let hovered = false;
+      const canvasCol = studioRoot.querySelector<HTMLElement>('.cr-stage') ?? studioRoot.querySelector<HTMLElement>('.cr-canvas-col') ?? studioRoot;
+      canvasCol.addEventListener('pointerenter', () => { hovered = true; });
+      canvasCol.addEventListener('pointerleave', () => { hovered = false; });
+
+      new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((e) => e.isIntersecting);
+        },
+        { threshold: 0.2 }
+      ).observe(studioRoot);
+
+      let lastTick = performance.now();
+      const tickCycle = (now: number) => {
+        const dt = Math.min(120, Math.max(0, now - lastTick));
+        lastTick = now;
+
+        const activeStageZoomed = Boolean(
+          studioRoot.querySelector('.c-panel:not([hidden]) .c-stage.is-zoomed, .c-panel:not([hidden]) .c-stage.is-dragging')
+        );
+        const lbOpen = Boolean((document.getElementById('compare-lightbox') as HTMLDialogElement | null)?.open);
+        const paused = manualPaused || !inView || hovered || activeStageZoomed || lbOpen || document.hidden;
+
+        if (!manualPaused && cycleLbl) {
+          cycleLbl.textContent = hovered || activeStageZoomed ? 'Hold · inspecting' : 'Next photo';
+        }
+
+        if (!paused) {
+          cycleElapsedMs += dt;
+          if (cycleElapsedMs >= CYCLE_MS) {
+            stepNextPlate(false);
+          } else if (cycleProgress) {
+            cycleProgress.value = Math.round((cycleElapsedMs / CYCLE_MS) * 1000);
+          }
+        }
+        requestAnimationFrame(tickCycle);
+      };
+      requestAnimationFrame(tickCycle);
+    }
+  }
+</script>

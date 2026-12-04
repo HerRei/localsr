@@ -1,0 +1,768 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+import { MODEL_GROUPS, LICENCE_ROWS_HTML } from '../../data/modelsLibrary';
+
+const shippedGroups = MODEL_GROUPS.filter((g) => !g.held);
+const totalShipped = shippedGroups.reduce((acc, g) => acc + g.rows.length, 0);
+const aneCount = shippedGroups.reduce((acc, g) => acc + g.rows.filter((r) => r.ane).length, 0);
+
+const TASK_CARDS = [
+  {
+    title: 'Small or soft photo',
+    metric: '188 ms/MP',
+    preview: {
+      before: '/assets/pro/wall-oeschinensee-input.jpg',
+      after: '/assets/pro/wall-oeschinensee.webp',
+      badgeA: 'Photo M · 4×',
+      badgeB: '360 × 240',
+      meta: 'Oeschinensee, Kandersteg · LocalSR Photo M (8.1 MB) · 360 × 240 → 1440 × 960',
+    },
+    picks: [
+      { tag: 'Quick', solid: true, text: 'LocalSR Photo S (2.5 MB)' },
+      { tag: 'Best', solid: true, text: 'RealPLKSR ×4 NomosWebPhoto' },
+    ],
+    note: 'Quick runs on a Mac’s Neural Engine in a fifth of a second per megapixel. Best extracts finer texture at higher cost.',
+    links: [
+      { label: 'Photo S', href: '#m-photo-s' },
+      { label: 'NomosWebPhoto', href: '#m-best' },
+      { label: 'Clean photo tests', href: '/models/which/#clean' },
+    ],
+  },
+  {
+    title: 'Faces & historical portraits',
+    metric: '0.7.0 · Apache-2.0',
+    preview: {
+      before: '/assets/pro/wall-keller-input.webp',
+      after: '/assets/pro/wall-keller.webp',
+      badgeA: 'Best 2× + Faces',
+      badgeB: '688 × 860 PD',
+      pos: '50% 30%',
+      meta: 'Gottfried Keller (1885), photo by Johannes Ganz · Zentralbibliothek Zürich (Public Domain) · unscaled 688 × 860 scan → 1376 × 1720 with RealPLKSR 2× + LocalSR Faces (Apache-2.0)',
+    },
+    picks: [
+      { tag: 'Faces', solid: true, text: 'LocalSR Faces (aligned 512 px NAFNet)' },
+      { tag: 'Best', solid: false, text: 'RealPLKSR ×4 → Faces step (85%)' },
+    ],
+    note: 'Detects each face locally on CPU, restores eyes, spectacles and skin texture without FFHQ or identity drift, and leaves everything outside the face untouched.',
+    links: [
+      { label: 'Own models', href: '#own' },
+      { label: 'NomosWebPhoto', href: '#m-best' },
+    ],
+  },
+  {
+    title: 'Landscapes & camera RAW',
+    metric: '16-bit DNG',
+    preview: {
+      before: '/assets/pro/wall-jungfrau-input.jpg',
+      after: '/assets/pro/wall-jungfrau.webp',
+      badgeA: 'Photo M · 4×',
+      badgeB: '360 × 240',
+      meta: 'The Jungfrau from Interlaken · LocalSR Photo M (8.1 MB) · 360 × 240 → 1440 × 960',
+    },
+    picks: [
+      { tag: 'Best', solid: true, text: 'RealPLKSR ×4 NomosWebPhoto' },
+      { tag: 'Quick', solid: true, text: 'LocalSR Photo S (2.5 MB)' },
+    ],
+    note: 'Opens CR2, CR3, NEF, ARW, RAF and DNG directly — with 16-bit Linear DNG export arriving in 0.7.0.',
+    links: [
+      { label: 'Photo S', href: '#m-photo-s' },
+      { label: 'Photo M', href: '#m-photo-m' },
+    ],
+  },
+  {
+    title: 'Noise & high-ISO grain',
+    metric: 'ISO 10,000',
+    preview: {
+      before: '/assets/pro/film/night-before.webp',
+      after: '/assets/pro/film/night-after.webp',
+      badgeA: 'SCUNet Color',
+      badgeB: 'ISO 10,000',
+      meta: 'Starlit sand dune (ISO 10,000) · SCUNet Color (Apache-2.0) · stars preserved',
+    },
+    picks: [
+      { tag: 'Noise', solid: true, text: 'RealPLKSR Denoise / SCUNet' },
+      { tag: 'Heavy', solid: false, text: 'DAT2 ×4 RealWebPhoto v4' },
+    ],
+    note: 'SCUNet strips heavy ISO chroma noise while keeping stars and texture. On noisy web copies, DAT2 beat Best on 27 of 29 shots.',
+    links: [
+      { label: 'Noise models', href: '#denoise' },
+      { label: 'DAT2 v4', href: '#m-dat2-realwebphoto' },
+      { label: 'Noisy tests', href: '/models/which/#noise' },
+    ],
+  },
+  {
+    title: 'Camera-shake motion blur',
+    metric: '28 / 29 wins',
+    preview: {
+      before: '/assets/pro/film/pub-blurred.webp',
+      after: '/assets/pro/film/pub.webp',
+      badgeA: 'NAFNet Deblur',
+      badgeB: 'Motion blur',
+      meta: 'The Temple Bar, Dublin · NAFNet GoPro Deblur (MIT) · 28/29 blurred test wins',
+    },
+    picks: [
+      { tag: 'Blur', solid: true, text: 'NAFNet GoPro Deblur → upscale' },
+    ],
+    note: 'Closer to ground truth than Best alone on 28 of 29 blurred shots. Automatically skipped on line art, screentones and sharp photos.',
+    links: [
+      { label: 'NAFNet Deblur', href: '#m-nafnet-deblur' },
+      { label: 'Blur tests', href: '/models/which/#blur' },
+    ],
+  },
+  {
+    title: 'Old scans & B&W colour',
+    metric: '1913 Archive',
+    preview: {
+      before: '/assets/pro/film/scan.webp',
+      after: '/assets/pro/film/scan-colour.webp',
+      badgeA: 'FBCNN + DDColor',
+      badgeB: '1913 Scan',
+      meta: 'Basel Mittlere Brücke, 1913 (Swiss National Library) · FBCNN + 4× + DDColor',
+    },
+    picks: [
+      { tag: 'JPEG', solid: true, text: 'FBCNN Color (48 J on ANE)' },
+      { tag: 'Colour', solid: true, text: 'DDColor (luminance-preserving)' },
+    ],
+    note: 'Strips JPEG blocking before 4× enlargement, then adds plausible chroma while leaving the original detail untouched.',
+    links: [
+      { label: 'FBCNN Color', href: '#m-fbcnn' },
+      { label: 'DDColor', href: '#m-ddcolor' },
+    ],
+  },
+  {
+    title: 'Night architecture',
+    metric: '485 ms/MP',
+    preview: {
+      before: '/assets/pro/wall-bridge-input.jpg',
+      after: '/assets/pro/wall-bridge.webp',
+      badgeA: 'Photo M · 4×',
+      badgeB: '360 × 240',
+      meta: 'Woljeonggyo Bridge at Night, Gyeongju · LocalSR Photo M (8.1 MB) · 360 × 240 → 1440 × 960',
+    },
+    picks: [
+      { tag: 'Library', solid: false, text: 'LocalSR Photo M (8.1 MB)' },
+      { tag: 'Lettering', solid: false, text: 'DAT2 ×4 BHI Real (19/24 wins)' },
+    ],
+    note: 'Photo M handles glowing night highlights and reflections cleanly; choose DAT2 BHI Real for tiny signage and masonry.',
+    links: [
+      { label: 'Photo M', href: '#m-photo-m' },
+      { label: 'DAT2 BHI Real', href: '#m-dat2-bhi' },
+    ],
+  },
+  {
+    title: 'Edit with a text prompt',
+    metric: '4 steps · local',
+    preview: {
+      before: '/assets/pro/film/edit-before.webp',
+      after: '/assets/pro/film/edit-after.webp',
+      badgeA: 'Qwen Edit',
+      badgeB: 'Original May',
+      meta: 'Beatenberg above Lake Thun · "Make it a snowy winter day" · Qwen Image Edit (local)',
+    },
+    picks: [
+      { tag: 'Experimental', solid: false, text: 'FLUX.2 klein 4B (16 GB Mac)' },
+      { tag: 'Larger', solid: false, text: 'Qwen Image Edit 2511 (24 GB+)' },
+    ],
+    note: 'The only place you type a prompt. Bundles include a local language model — nothing leaves your machine.',
+    links: [
+      { label: 'Edit bundles', href: '#editing' },
+      { label: 'Edit guide', href: '/guide/edit/' },
+    ],
+  },
+  {
+    title: 'Anime, video & speech',
+    metric: '3.6 fps ANE',
+    preview: {
+      before: '/assets/models/river-input.jpg',
+      after: '/assets/models/river-photo-s.webp',
+      badgeA: 'Photo S · 4×',
+      badgeB: '512 × 288',
+      meta: 'Glacier river, Kandersteg · LocalSR Photo S (2.5 MB) · 512 × 288 → 2048 × 1152',
+    },
+    picks: [
+      { tag: 'Anime', solid: true, text: 'Real-ESRGAN Anime / HFA2k' },
+      { tag: 'Video', solid: false, text: 'SPAN · FlashVSR · SeedVR2 · RIFE' },
+    ],
+    note: 'Switch Content to Illustration for crisp anime & manga. SPAN runs 720p video 4× at 3.6 fps on Apple Neural Engine.',
+    links: [
+      { label: 'Illustration', href: '#anime' },
+      { label: 'Video & audio', href: '#video' },
+    ],
+  },
+];
+
+const FILTER_PILLS = [
+  { key: 'all', label: `All (${totalShipped})` },
+  { key: 'preset', label: 'Presets' },
+  { key: 'ane', label: `Neural Engine (${aneCount})` },
+  { key: 'upscale', label: 'Photos' },
+  { key: 'anime', label: 'Illustration' },
+  { key: 'denoise', label: 'Noise' },
+  { key: 'deblur-jpeg', label: 'Blur & JPEG' },
+  { key: 'colour', label: 'Colour' },
+  { key: 'video', label: 'Video & Audio' },
+  { key: 'editing', label: 'Prompt Edit' },
+];
+---
+<SubpageLayout
+  title="AI upscaling models for photos, anime and video · LocalSR"
+  description="Every upscaling, denoising and deblurring model LocalSR can run: which to take first, what each is for and not for, download size, memory, author and licence, and what you may do with the results."
+  canonical="https://localsr.com/models/"
+  css={['product', 'models']}
+  scripts={['/models/models.js']}
+>
+  <main id="main" class="k-page mm">
+    <!-- Iconic 5-band full-bleed Nuremberg bridge model comparison hero -->
+    <section class="k-hero k-dark mm-hero">
+      <div class="mm-stage" data-mm-stage>
+        <div class="mm-stage-in">
+          <img
+            src="/assets/models/bridge-strip.webp"
+            srcset="/assets/models/r/bridge-strip-720.webp 720w, /assets/models/r/bridge-strip-1024.webp 1024w, /assets/models/r/bridge-strip-1600.webp 1600w, /assets/models/bridge-strip.webp 2048w"
+            sizes="100vw"
+            width="2048"
+            height="1152"
+            alt="A stone bridge and its reflection in a river, in five vertical bands: enlarged by Photo S, by Photo M, the small copy as it went in, enlarged by HAT-S and by the Best model"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="mm-bands" role="group" aria-label="The whole picture from one model">
+            <button type="button" class="mm-band" aria-pressed="false">
+              <img src="/assets/models/bridge-photo-s.webp" srcset="/assets/models/r/bridge-photo-s-720.webp 720w, /assets/models/r/bridge-photo-s-1024.webp 1024w, /assets/models/r/bridge-photo-s-1600.webp 1600w, /assets/models/bridge-photo-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <span class="mm-band-name">Photo S</span>
+              <span class="mm-band-sub">Quick · 2.5 MB · 188 ms/MP</span>
+            </button>
+            <button type="button" class="mm-band" aria-pressed="false">
+              <img src="/assets/models/bridge-photo-m.webp" srcset="/assets/models/r/bridge-photo-m-720.webp 720w, /assets/models/r/bridge-photo-m-1024.webp 1024w, /assets/models/r/bridge-photo-m-1600.webp 1600w, /assets/models/bridge-photo-m.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <span class="mm-band-name">Photo M</span>
+              <span class="mm-band-sub">8.1 MB · 485 ms/MP</span>
+            </button>
+            <button type="button" class="mm-band mm-band-copy" aria-pressed="false">
+              <img src="/assets/models/bridge-copy.webp" srcset="/assets/models/r/bridge-copy-720.webp 720w, /assets/models/r/bridge-copy-1024.webp 1024w, /assets/models/r/bridge-copy-1600.webp 1600w, /assets/models/bridge-copy.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" decoding="async" />
+              <span class="mm-band-name">The copy</span>
+              <span class="mm-band-sub">512 × 288 input</span>
+            </button>
+            <button type="button" class="mm-band" aria-pressed="false">
+              <img src="/assets/models/bridge-hat-s.webp" srcset="/assets/models/r/bridge-hat-s-720.webp 720w, /assets/models/r/bridge-hat-s-1024.webp 1024w, /assets/models/r/bridge-hat-s-1600.webp 1600w, /assets/models/bridge-hat-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <span class="mm-band-name">HAT-S</span>
+              <span class="mm-band-sub">81.1 MB · Transformer</span>
+            </button>
+            <button type="button" class="mm-band" aria-pressed="false">
+              <img src="/assets/models/bridge-best.webp" srcset="/assets/models/r/bridge-best-720.webp 720w, /assets/models/r/bridge-best-1024.webp 1024w, /assets/models/r/bridge-best-1600.webp 1600w, /assets/models/bridge-best.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <span class="mm-band-name">Best</span>
+              <span class="mm-band-sub">NomosWebPhoto · 29.7 MB</span>
+            </button>
+          </div>
+        </div>
+        <div class="mm-stage-fade"></div>
+      </div>
+      <div class="wrap k-hero-over">
+        <h1 class="k-title">Models</h1>
+        <p class="k-lead">31 specialised neural networks — each trained for one concrete job, SHA-256 pinned, and run completely offline. None is a chatbot; only Edit takes a prompt.</p>
+        <div class="k-actions">
+          <a class="btn btn-primary btn-large" href="#library">Browse all 31 models</a>
+          <a class="btn btn-large" href="#pick">Pick by damage</a>
+          <a class="btn btn-large" href="/models/which/">Measured comparisons</a>
+        </div>
+        <p class="k-meta">Hover or tap any band above for the full 2048 × 1152 output from that model. 512 × 288 copy of a Nuremberg stone bridge, run 4× on an M1 Pro, ungraded.</p>
+      </div>
+    </section>
+
+    <!-- Sticky Pro-App Sub-Navigation Bar -->
+    <div class="ms-subbar" aria-label="Models sections">
+      <div class="wrap ms-subbar-in">
+        <nav class="ms-subnav" aria-label="On this page">
+          <a href="#pick">Task Matrix</a>
+          <a href="#own">Photo S &amp; M</a>
+          <a href="#neural-engine">Benchmarks</a>
+          <a href="#library">Model Bench ({totalShipped})</a>
+          <a href="#licenses">Licences</a>
+          <a href="#own-files">Custom .safetensors</a>
+        </nav>
+        <div class="ms-subbar-meta">
+          <a class="k-link" href="/models/which/">Measured by damage</a>
+          <a class="k-link" href="/models/localsr/">Training notes</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dense 3-Column Pro Task Matrix -->
+    <section class="ms-sec" id="pick">
+      <div class="wrap">
+        <div class="ms-head">
+          <div>
+            <p class="k-label">Task matrix</p>
+            <h2>Start from what is wrong with the frame.</h2>
+            <p class="ms-sub">Every recommendation below is backed by measured runs on damaged test sets. Click any model to jump straight to its pinned spec sheet.</p>
+          </div>
+          <a class="k-link" href="/models/which/">Side-by-side damage tests</a>
+        </div>
+
+        <div class="ms-task-grid">
+          {TASK_CARDS.map((card) => (
+            <article class="ms-task-card has-pic sd-reveal">
+              <button
+                type="button"
+                class="cap-pic ms-task-pic"
+                data-lb-after={card.preview.after}
+                data-lb-before={card.preview.before}
+                data-lb-title={card.title}
+                data-lb-meta={card.preview.meta}
+                data-lb-before-label={`Before · ${card.preview.badgeB}`}
+                data-lb-after-label={`After · ${card.preview.badgeA}`}
+                aria-label={`Open full-screen before and after comparison for ${card.title}`}
+              >
+                <img src={card.preview.after} alt={`${card.title} after LocalSR`} loading="lazy" decoding="async" style={card.preview.pos ? `object-position: ${card.preview.pos}` : undefined} />
+                <img class="cap-in" src={card.preview.before} alt="" fetchpriority="low" loading="lazy" decoding="async" style={card.preview.pos ? `object-position: ${card.preview.pos}` : undefined} />
+                <span class="cap-badge-a">{card.preview.badgeA}</span>
+                <span class="cap-badge-b">{card.preview.badgeB}</span>
+                <span class="wt-open-badge" aria-hidden="true">Compare ⤢</span>
+              </button>
+              <div class="ms-task-inner">
+                <div class="ms-task-top">
+                  <h3>{card.title}</h3>
+                  <span class="ms-metric-pill">{card.metric}</span>
+                </div>
+                <div class="ms-task-picks">
+                  {card.picks.map((p) => (
+                    <p>
+                      <span class={p.solid ? 'k-tag k-tag-solid' : 'k-tag'}>{p.tag}</span>
+                      <span>{p.text}</span>
+                    </p>
+                  ))}
+                </div>
+                <p class="ms-task-note">{card.note}</p>
+                <div class="ms-task-links">
+                  {card.links.map((l) => <a class="k-link" href={l.href}>{l.label}</a>)}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="k-note" style="margin-top: 16px">
+          <strong>Reconstructions</strong>
+          <p>Super-resolution networks invent plausible detail. Edges, text, eyes and skin can look sharp and still differ from the real scene. LocalSR never overwrites your original.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LocalSR's Own Models (Dark Studio Showcase) -->
+    <section class="ms-sec k-dark" id="own">
+      <div class="wrap">
+        <div class="ms-head">
+          <div>
+            <p class="k-label">LocalSR’s own models · CC0 training data</p>
+            <h2>Photo S and Photo M, trained from scratch.</h2>
+            <p class="ms-sub">Trained by Hermes Reisner exclusively on public-domain (CC0) photographs, with zero third-party weights inside. Released under CC BY 4.0.</p>
+          </div>
+          <a class="k-link" href="/models/localsr/">How they were trained &amp; tested</a>
+        </div>
+
+        <div class="mm-own">
+          <figure class="k-tile" style="--ar:16/9">
+            <button type="button" class="k-pic" aria-pressed="false" aria-label="A glacier river, Kandersteg. Show what went in">
+              <img
+                class="k-out"
+                src="/assets/models/river-photo-s.webp"
+                srcset="/assets/models/r/river-photo-s-720.webp 720w, /assets/models/r/river-photo-s-1024.webp 1024w, /assets/models/r/river-photo-s-1440.webp 1440w, /assets/models/river-photo-s.webp 2048w"
+                sizes="(max-width: 860px) 100vw, (max-width: 1100px) 560px, 710px"
+                width="2048"
+                height="1152"
+                alt="A milky glacier river between spruce woods and a gravel bank, enlarged four times by LocalSR Photo S"
+                loading="lazy"
+                decoding="async"
+              />
+              <img class="k-in" src="/assets/models/river-input.jpg" width="512" height="288" alt="" loading="lazy" decoding="async" />
+              <span class="k-chip k-a">Photo S · 4×</span><span class="k-chip k-b">Input · 512 × 288</span>
+            </button>
+            <figcaption class="k-cap">
+              <strong>A glacier river, Kandersteg</strong>
+              <span>512 × 288 → 2048 × 1152 with Photo S on an M1 Pro. Hover or tap for input. Not graded.</span>
+            </figcaption>
+          </figure>
+
+          <div class="mm-own-cards">
+            <article class="k-card">
+              <div class="k-card-top"><h3>LocalSR Photo S</h3><span class="k-tag k-tag-solid">Quick preset</span></div>
+              <p>Compact everyday photo upscaler built to run entirely on Apple’s Neural Engine and low-RAM laptops.</p>
+              <dl class="k-ledger">
+                <div><dt>Download</dt><dd>2.5 MB</dd></div>
+                <div><dt>Memory</dt><dd>~500 MB RAM</dd></div>
+                <div><dt>Parameters</dt><dd>0.62 million</dd></div>
+                <div><dt>M1 Pro ANE</dt><dd>188 ms / megapixel</dd></div>
+              </dl>
+            </article>
+            <article class="k-card">
+              <div class="k-card-top"><h3>LocalSR Photo M</h3><span class="k-tag">In library</span></div>
+              <p>Trained with an added lens-blur regime for detailed photos and soft camera optics.</p>
+              <dl class="k-ledger">
+                <div><dt>Download</dt><dd>8.1 MB</dd></div>
+                <div><dt>Memory</dt><dd>~700 MB RAM</dd></div>
+                <div><dt>Parameters</dt><dd>2.03 million</dd></div>
+                <div><dt>M1 Pro ANE</dt><dd>485 ms / megapixel (vs 909 ms GPU)</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Neural Engine Speed & Energy Benchmarks -->
+    <section class="ms-sec k-tint" id="neural-engine">
+      <div class="wrap">
+        <div class="ms-head">
+          <div>
+            <p class="k-label">Measured on Apple Silicon M1 Pro (2021)</p>
+            <h2>5–11× less energy on the Neural Engine.</h2>
+            <p class="ms-sub">Photo S, Photo M, SPAN, Real-ESRGAN and FBCNN default to Core ML on the Neural Engine — faster than PyTorch on the GPU while leaving the graphics chip free.</p>
+          </div>
+          <a class="k-link" href="/compatibility/#engines">Engine selection &amp; older GPUs</a>
+        </div>
+
+        <!-- Visual Comparison Bars (zero JS chart library) -->
+        <div class="ms-bars-grid">
+          <article class="ms-bar-card sd-reveal">
+            <div class="ms-bar-head">
+              <strong>FBCNN · 12 MP JPEG fix</strong>
+              <span class="ms-bar-gain">11.5× less energy</span>
+            </div>
+            <div class="ms-bar-row">
+              <div class="ms-bar-meta"><span>Neural Engine</span><strong>48 J · 9.5 s</strong></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 9%"></div></div>
+            </div>
+            <div class="ms-bar-row">
+              <div class="ms-bar-meta"><span>Apple GPU (FP32)</span><span>554 J · 26.0 s</span></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill is-muted" style="inline-size: 100%"></div></div>
+            </div>
+          </article>
+
+          <article class="ms-bar-card sd-reveal">
+            <div class="ms-bar-head">
+              <strong>SPAN ×4 · 1024 × 768</strong>
+              <span class="ms-bar-gain">6.6× less energy</span>
+            </div>
+            <div class="ms-bar-row">
+              <div class="ms-bar-meta"><span>Neural Engine</span><strong>1.1 J · 0.32 s</strong></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 15%"></div></div>
+            </div>
+            <div class="ms-bar-row">
+              <div class="ms-bar-meta"><span>Apple GPU (FP32)</span><span>7.3 J · 0.49 s</span></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill is-muted" style="inline-size: 100%"></div></div>
+            </div>
+          </article>
+
+          <article class="ms-bar-card sd-reveal">
+            <div class="ms-bar-head">
+              <strong>Real-ESRGAN Anime ×4</strong>
+              <span class="ms-bar-gain">5.0× less energy</span>
+            </div>
+            <div class="ms-bar-row">
+              <div class="ms-bar-meta"><span>Neural Engine</span><strong>14 J · 1.5 s</strong></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 20%"></div></div>
+            </div>
+            <div class="ms-bar-row">
+              <div class="ms-bar-meta"><span>Apple GPU (FP32)</span><span>70 J · 3.3 s</span></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill is-muted" style="inline-size: 100%"></div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cq-table-wrap" tabindex="0" role="region" aria-label="Time and energy on the Neural Engine and graphics chip">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Job</th>
+                <th scope="col">Model</th>
+                <th scope="col" class="k-n">Time (ANE)</th>
+                <th scope="col" class="k-n">Time (GPU)</th>
+                <th scope="col" class="k-n">Energy (ANE)</th>
+                <th scope="col" class="k-n">Energy (GPU)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Enlarge 1024 × 768 four times</th>
+                <td data-label="Model">SPAN ×4 NomosUni</td>
+                <td class="k-n" data-label="Time (ANE)">0.32 s</td>
+                <td class="k-n" data-label="Time (GPU)">0.49 s</td>
+                <td class="k-n" data-label="Energy (ANE)">1.1 J</td>
+                <td class="k-n" data-label="Energy (GPU)">7.3 J</td>
+              </tr>
+              <tr>
+                <th scope="row">Enlarge 1024 × 768 four times</th>
+                <td data-label="Model">Real-ESRGAN ×4 Anime</td>
+                <td class="k-n" data-label="Time (ANE)">1.5 s</td>
+                <td class="k-n" data-label="Time (GPU)">3.3 s</td>
+                <td class="k-n" data-label="Energy (ANE)">14 J</td>
+                <td class="k-n" data-label="Energy (GPU)">70 J</td>
+              </tr>
+              <tr>
+                <th scope="row">Remove JPEG damage, 12 MP</th>
+                <td data-label="Model">FBCNN Color</td>
+                <td class="k-n" data-label="Time (ANE)">9.5 s</td>
+                <td class="k-n" data-label="Time (GPU)">26.0 s</td>
+                <td class="k-n" data-label="Energy (ANE)">48 J</td>
+                <td class="k-n" data-label="Energy (GPU)">554 J</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="ml-read" style="margin-top: 12px">
+          Measured on a MacBook Pro M1 Pro on 24 October 2026 (including tiling &amp; stitching). LocalSR verifies each model’s first tile on your Mac (≥45 dB PSNR vs PyTorch) before keeping Core ML. Video: a 15 s 720 × 1280 iPhone clip ran 4× in 2 min 8 s (3.6 fps) with SPAN on the Neural Engine.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Filterable Full Model Bench (all 31 shipped models + held BiRefNet) -->
+    <section class="ms-sec" id="library">
+      <div class="wrap">
+        <div class="ms-head">
+          <div>
+            <p class="k-label">Complete model bench · {totalShipped} shipped</p>
+            <h2>Every model, with the same pinned facts.</h2>
+            <p class="ms-sub">Filter by task or hardware, search by name or licence, or click any row to inspect memory footprint, supported accelerators, and exact SHA-256 hash.</p>
+          </div>
+          <button type="button" class="mm-all" data-mm-all aria-pressed="false" hidden>Open all</button>
+        </div>
+
+        <div class="ms-bench-bar" data-bench-bar>
+          <div class="ms-filters" role="group" aria-label="Filter models by category">
+            {FILTER_PILLS.map((pill, idx) => (
+              <button
+                type="button"
+                class="ms-pill"
+                data-filter-key={pill.key}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
+          <div class="ms-bench-tools">
+            <label class="sr" for="ms-search">Filter models</label>
+            <input
+              id="ms-search"
+              type="search"
+              class="ms-search"
+              placeholder="Filter name, author, licence…"
+              data-bench-search
+              autocomplete="off"
+            />
+            <span class="ms-count" data-bench-count aria-live="polite">{totalShipped} / {totalShipped}</span>
+          </div>
+        </div>
+
+        <div data-bench-groups>
+          {MODEL_GROUPS.map((group) => (
+            <div
+              class="mm-group"
+              id={group.id}
+              data-group-id={group.id}
+              data-feature={group.held ? 'models-background' : undefined}
+              data-state={group.held ? 'held' : undefined}
+              data-hold={group.held ? 'In 0.7.0, not released yet' : undefined}
+              hidden={group.held || undefined}
+            >
+              <div class="mm-group-head">
+                <h3 class="k-h3">{group.title}</h3>
+                <p>{group.desc}</p>
+              </div>
+              <div class="mm-cols" aria-hidden="true">
+                <span>Model</span><span>For</span><span>Author</span><span class="mm-n">Scale</span><span class="mm-n">Download</span><span>Licence</span>
+              </div>
+              {group.rows.map((row) => (
+                <details
+                  class="mm-row"
+                  id={row.id}
+                  data-row-group={row.group}
+                  data-row-ane={row.ane ? '1' : '0'}
+                  data-row-preset={row.preset ? '1' : '0'}
+                  data-row-search={row.search}
+                >
+                  <summary set:html={row.summaryHtml} />
+                  <div class="mm-sheet" set:html={row.sheetHtml} />
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <p class="ms-empty" data-bench-empty hidden>No models match that filter. Clear the search or pick “All”.</p>
+
+        <p class="mm-helpers">
+          Download sizes and memory are the figures of the app’s catalogue. One helper is not in the picker: the YuNet face detector (232,589 bytes, MIT, Shiqi Yu · OpenCV Zoo). De-flicker for video uses no model.
+        </p>
+      </div>
+    </section>
+
+    <!-- Licences (Container-Query Responsive Table) -->
+    <section class="ms-sec k-tint" id="licenses">
+      <div class="wrap">
+        <div class="ms-head">
+          <div>
+            <p class="k-label">Licences</p>
+            <h2>The app is MIT. Every downloaded model allows commercial use.</h2>
+          </div>
+          <a class="k-link" href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">LocalSR’s MIT licence</a>
+        </div>
+
+        <div class="mm-answer" style="margin-bottom: 18px">
+          <h3>May I publish or sell what I upscale?</h3>
+          <div>
+            <p><strong>Yes.</strong> Every model LocalSR downloads allows commercial use, and a model’s licence covers the weights — not your photographs or videos. Most models ask for author credit (listed below). The two face companions are the sole exception: their rights are unresolved, so LocalSR does not download them.</p>
+          </div>
+        </div>
+
+        <div class="cq-table-wrap" tabindex="0" role="region" aria-label="Licences by model">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Licence</th>
+                <th scope="col">Models</th>
+                <th scope="col">Commercial use</th>
+                <th scope="col">Credit to author</th>
+              </tr>
+            </thead>
+            <tbody set:html={LICENCE_ROWS_HTML} />
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHA-256 Verification & Bring Your Own Model -->
+    <section class="ms-sec">
+      <div class="wrap">
+        <div class="k-cols">
+          <div class="k-stack" id="verify">
+            <p class="k-label">Downloads</p>
+            <h2 class="k-h2">Every file is SHA-256 pinned.</h2>
+            <div class="k-prose">
+              <p>Before each release, LocalSR pins every model’s exact HTTPS URL, byte count and SHA-256 hash. Files are verified before they become selectable, protecting against partial or altered downloads.</p>
+            </div>
+          </div>
+          <div class="k-stack" id="own-files">
+            <p class="k-label">Your own model files</p>
+            <h2 class="k-h2">Load any Spandrel checkpoint.</h2>
+            <ul class="mm-three">
+              <li><strong>Formats.</strong> Any <code>.safetensors</code> supported by Spandrel 0.4.2, plus NERVE and HEART files.</li>
+              <li><strong>Safety check.</strong> Pickle files (<code>.pth</code>, <code>.pt</code>, <code>.ckpt</code>) can execute code on load, so LocalSR asks for explicit one-time confirmation per file.</li>
+              <li><strong>Custom picker group.</strong> Rename imported models and keep them organised alongside built-in presets.</li>
+            </ul>
+            <a class="k-link" href="/help/#custom-model">Add your own model, step by step</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap mm-next">
+      <nav class="pn" aria-label="Next">
+        <span class="pn-label">Next</span>
+        <div class="pn-grid">
+          <a class="pn-card" href="/models/which/"><span class="pn-title">Choose a model</span><span class="pn-desc">Measured results by kind of damage.</span></a>
+          <a class="pn-card" href="/models/localsr/"><span class="pn-title">LocalSR’s own models</span><span class="pn-desc">How Photo S and Photo M were trained and tested.</span></a>
+          <a class="pn-card" href="/compatibility/"><span class="pn-title">System requirements</span><span class="pn-desc">Older GPUs, memory limits and engines.</span></a>
+        </div>
+      </nav>
+    </div>
+  </main>
+</SubpageLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-bench-bar]');
+  const groupsWrap = document.querySelector<HTMLElement>('[data-bench-groups]');
+  if (bar && groupsWrap) {
+    const pills = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-filter-key]'));
+    const searchInput = bar.querySelector<HTMLInputElement>('[data-bench-search]');
+    const countEl = bar.querySelector<HTMLElement>('[data-bench-count]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-bench-empty]');
+    const groups = Array.from(groupsWrap.querySelectorAll<HTMLElement>('.mm-group')).filter(
+      (g) => g.dataset.state !== 'held'
+    );
+    const allRows = groups.flatMap((g) => Array.from(g.querySelectorAll<HTMLDetailsElement>('details.mm-row')));
+    const total = allRows.length;
+
+    let activeKey = 'all';
+    let query = '';
+
+    const applyFilter = () => {
+      const q = query.trim().toLowerCase();
+      let shown = 0;
+
+      for (const group of groups) {
+        const rows = Array.from(group.querySelectorAll<HTMLDetailsElement>('details.mm-row'));
+        let groupShown = 0;
+        for (const row of rows) {
+          const matchesPill =
+            activeKey === 'all' ||
+            (activeKey === 'preset' && row.dataset.rowPreset === '1') ||
+            (activeKey === 'ane' && row.dataset.rowAne === '1') ||
+            row.dataset.rowGroup === activeKey;
+          const matchesQuery = !q || (row.dataset.rowSearch || '').includes(q);
+          const visible = matchesPill && matchesQuery;
+          row.hidden = !visible;
+          if (visible) {
+            groupShown++;
+            shown++;
+          }
+        }
+        group.hidden = groupShown === 0;
+      }
+
+      if (countEl) countEl.textContent = `${shown} / ${total}`;
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    };
+
+    const setFilter = (key: string) => {
+      activeKey = key;
+      for (const p of pills) {
+        p.setAttribute('aria-pressed', String(p.dataset.filterKey === key));
+      }
+      applyFilter();
+    };
+
+    for (const pill of pills) {
+      pill.addEventListener('click', () => setFilter(pill.dataset.filterKey || 'all'));
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value;
+        applyFilter();
+      });
+    }
+
+    // Ensure deep links (#m-...) always clear filters if the target model is hidden
+    const revealHashTarget = () => {
+      const id = location.hash.slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (target && target.matches('details.mm-row') && target.hidden) {
+        query = '';
+        if (searchInput) searchInput.value = '';
+        setFilter('all');
+        (target as HTMLDetailsElement).open = true;
+        target.scrollIntoView({ block: 'start' });
+      }
+    };
+    window.addEventListener('hashchange', revealHashTarget);
+    revealHashTarget();
+  }
+
+  // Touch/click toggle for all visual Task Matrix Before/After preview cards
+  const capBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cap-toggle]'));
+  for (const btn of capBtns) {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('aria-pressed') !== 'true';
+      for (const other of capBtns) {
+        if (other !== btn) other.setAttribute('aria-pressed', 'false');
+      }
+      btn.setAttribute('aria-pressed', String(next));
+    });
+    btn.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') btn.setAttribute('aria-pressed', 'false');
+    });
+    btn.addEventListener('blur', () => btn.setAttribute('aria-pressed', 'false'));
+  }
+</script>
