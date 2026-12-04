@@ -264,12 +264,11 @@ body{margin:0}
   .film-side{ margin-top:12px; } .film-cap{ font-size:15px; min-height:2.8em; }
   .film-rail{ order:2; gap:5px; } .film-rail button{ font-size:0; padding:0; height:16px; } .film-rail button::before, .film-rail button::after{ height:3px; border-radius:1.5px; }
   .film-promise{ order:3; flex-direction:column; align-items:flex-start; gap:6px; border-top:1px solid rgba(255,255,255,.22); padding-top:14px; } .film-promise .btn{ order:0; margin-top:8px; } .film-h1{ order:0; font-size:15.5px; }
-  .film-note{ order:4; } .film-note .hero-links{ display:none; }
+  .film-note{ order:4; }
   .film-prompt{ bottom:14%; font-size:14px; padding:9px 12px; }
 }
 .hero-text{ grid-column:1 / 6; max-width:470px; display:flex; flex-direction:column; gap:28px; }
 .hero-more{ display:flex; flex-direction:column; gap:12px; }
-.hero-links{ display:flex; flex-wrap:wrap; gap:8px 24px; }
 .hero-media{ grid-column:6 / 13; }
 .hero-frame{ aspect-ratio:5 / 4; --lx:22%; --ly:16%; --lw:58%; --lh:68%; animation:fadein var(--d-slower) var(--e-settle) 120ms both; }
 .hero-imgs{ position:absolute; inset:0; animation:settle var(--d-slower) var(--e-settle) 120ms both; }
@@ -792,7 +791,6 @@ body{margin:0}
   .site .film-promise a.btn{ background:transparent; border-color:var(--line-strong); color:var(--text); }
   .cta-desk{ display:none; } .cta-phone{ display:inline; }
   .film-note{ order:7; margin:12px var(--gutter) 0; flex-direction:column; align-items:flex-start; gap:2px; }
-  .film-note .hero-links{ display:flex; gap:0 24px; }
 
   /* download: say who the files are for, and offer to pass the link on */
   .dl-phone{ display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-top:20px; font-size:16px; line-height:1.5; color:var(--text-muted); }

@@ -258,13 +258,12 @@ const FILTER_PILLS = [
       </div>
       <div class="wrap k-hero-over">
         <h1 class="k-title">Models</h1>
-        <p class="k-lead">31 specialised neural networks — each trained for one concrete job, SHA-256 pinned, and run completely offline. None is a chatbot; only Edit takes a prompt.</p>
+        <p class="k-lead">31 specialised neural networks, each trained for one job, SHA-256 pinned and run completely offline. None is a chatbot; only Edit takes a prompt.</p>
         <div class="k-actions">
           <a class="btn btn-primary btn-large" href="#library">Browse all 31 models</a>
           <a class="btn btn-large" href="#pick">Pick by damage</a>
-          <a class="btn btn-large" href="/models/which/">Measured comparisons</a>
         </div>
-        <p class="k-meta">Hover or tap any band above for the full 2048 × 1152 output from that model. 512 × 288 copy of a Nuremberg stone bridge, run 4× on an M1 Pro, ungraded.</p>
+        <p class="k-meta">Hover or tap a band to see that model’s 4× result of a 512 × 288 copy (Nuremberg, M1 Pro, ungraded).</p>
       </div>
     </section>
 
@@ -291,7 +290,6 @@ const FILTER_PILLS = [
       <div class="wrap">
         <div class="ms-head">
           <div>
-            <p class="k-label">Task matrix</p>
             <h2>Start from what is wrong with the frame.</h2>
             <p class="ms-sub">Every recommendation below is backed by measured runs on damaged test sets. Click any model to jump straight to its pinned spec sheet.</p>
           </div>
@@ -352,7 +350,6 @@ const FILTER_PILLS = [
       <div class="wrap">
         <div class="ms-head">
           <div>
-            <p class="k-label">LocalSR’s own models · CC0 training data</p>
             <h2>Photo S and Photo M, trained from scratch.</h2>
             <p class="ms-sub">Trained by Hermes Reisner exclusively on public-domain (CC0) photographs, with zero third-party weights inside. Released under CC BY 4.0.</p>
           </div>
@@ -413,7 +410,6 @@ const FILTER_PILLS = [
       <div class="wrap">
         <div class="ms-head">
           <div>
-            <p class="k-label">Measured on Apple Silicon M1 Pro (2021)</p>
             <h2>5–11× less energy on the Neural Engine.</h2>
             <p class="ms-sub">Photo S, Photo M, SPAN, Real-ESRGAN and FBCNN default to Core ML on the Neural Engine — faster than PyTorch on the GPU while leaving the graphics chip free.</p>
           </div>
@@ -520,7 +516,6 @@ const FILTER_PILLS = [
       <div class="wrap">
         <div class="ms-head">
           <div>
-            <p class="k-label">Complete model bench · {totalShipped} shipped</p>
             <h2>Every model, with the same pinned facts.</h2>
             <p class="ms-sub">Filter by task or hardware, search by name or licence, or click any row to inspect memory footprint, supported accelerators, and exact SHA-256 hash.</p>
           </div>
@@ -602,7 +597,6 @@ const FILTER_PILLS = [
       <div class="wrap">
         <div class="ms-head">
           <div>
-            <p class="k-label">Licences</p>
             <h2>The app is MIT. Every downloaded model allows commercial use.</h2>
           </div>
           <a class="k-link" href="https://github.com/HerRei/local-upscale/blob/main/LICENSE">LocalSR’s MIT licence</a>
@@ -636,14 +630,12 @@ const FILTER_PILLS = [
       <div class="wrap">
         <div class="k-cols">
           <div class="k-stack" id="verify">
-            <p class="k-label">Downloads</p>
             <h2 class="k-h2">Every file is SHA-256 pinned.</h2>
             <div class="k-prose">
               <p>Before each release, LocalSR pins every model’s exact HTTPS URL, byte count and SHA-256 hash. Files are verified before they become selectable, protecting against partial or altered downloads.</p>
             </div>
           </div>
           <div class="k-stack" id="own-files">
-            <p class="k-label">Your own model files</p>
             <h2 class="k-h2">Load any Spandrel checkpoint.</h2>
             <ul class="mm-three">
               <li><strong>Formats.</strong> Any <code>.safetensors</code> supported by Spandrel 0.4.2, plus NERVE and HEART files.</li>

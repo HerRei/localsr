@@ -2464,6 +2464,202 @@
    "subject": "A long-haired cat, reduced to 256 × 192 with no damage added",
    "derived": "The same pixels as assets/examples/cat-input.png (256 × 192), as lossless WebP (cwebp -lossless -z 9) because it is 65 KB instead of 103 KB; compared pixel by pixel: no difference.",
    "variant_of": "assets/examples/cat-input.png"
+  },
+  {
+   "file": "face-terrace-wirerim-input.webp",
+   "role": "input",
+   "sha256": "e2e6e4136bdd58d78e49cb81af10a994081ffba05e2e902d6bc87d55ed24e882",
+   "pixels": [
+    480,
+    360
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "Gemini-Face-Candidates_2026-12-04/originals/02_outdoor_terrace_friends.jpg",
+   "subject": "Street Café · Wire-Rim Glasses",
+   "derived": "Unscaled 1:1 crop (110,320,480,360) from 1200 × 896 synthetic test scene (Nano Banana 2), saved as lossless WebP."
+  },
+  {
+   "file": "face-terrace-wirerim.webp",
+   "role": "result",
+   "sha256": "45e0959333a4b9b595fe334bf1e386d65f0a44335817547b854cdf289377a2e8",
+   "pixels": [
+    1920,
+    1440
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "assets/pro/face-terrace-wirerim-input.webp",
+   "subject": "Street Café · Wire-Rim Glasses",
+   "task": "Upscale ×4 + Restore faces",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth, CC BY 4.0) + LocalSR Faces (faces_a_nafnet32_s1.safetensors, Apache-2.0, strength 0.70)",
+   "run": "LocalSR-070-rc face pipeline on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS fp32), 2.33 s, 2026-12-04; saved as WebP quality 92 without sharpening or colour grade."
+  },
+  {
+   "file": "face-lobby-tortoise-input.webp",
+   "role": "input",
+   "sha256": "a0f26bc3e5d9814aaf6cd2eeb7cc8d1b6ffcb5cebdc3f4ccc5d71c25f15a5ffc",
+   "pixels": [
+    480,
+    360
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "Gemini-Face-Candidates_2026-12-04/originals/01_film_festival_lobby.jpg",
+   "subject": "Festival Lobby · Tortoiseshell Frames",
+   "derived": "Unscaled 1:1 crop (80,260,480,360) from 1200 × 896 synthetic test scene (Nano Banana 2), saved as lossless WebP."
+  },
+  {
+   "file": "face-lobby-tortoise.webp",
+   "role": "result",
+   "sha256": "b7f35812d8ed54802f1514a3a660c3e5e765fd3bb7cbbd173831aea2b957f9ba",
+   "pixels": [
+    1920,
+    1440
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "assets/pro/face-lobby-tortoise-input.webp",
+   "subject": "Festival Lobby · Tortoiseshell Frames",
+   "task": "Upscale ×4 + Restore faces",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth, CC BY 4.0) + LocalSR Faces (faces_a_nafnet32_s1.safetensors, Apache-2.0, strength 0.70)",
+   "run": "LocalSR-070-rc face pipeline on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS fp32), 3.25 s, 2026-12-04; saved as WebP quality 92 without sharpening or colour grade."
+  },
+  {
+   "file": "face-lobby-backrow-input.webp",
+   "role": "input",
+   "sha256": "df2416605365ae1997df66e71ccffa9064a26131fdc206943a21b1dd6c22802b",
+   "pixels": [
+    440,
+    330
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "Gemini-Face-Candidates_2026-12-04/originals/01_film_festival_lobby.jpg",
+   "subject": "Back Row · Soft Focus",
+   "derived": "Unscaled 1:1 crop (380,195,440,330) from 1200 × 896 synthetic test scene (Nano Banana 2), saved as lossless WebP."
+  },
+  {
+   "file": "face-lobby-backrow.webp",
+   "role": "result",
+   "sha256": "3f2a5ed08661b127dd6f0fb4564ff0edf565596f444d2a28a83ec8ad3ffcd956",
+   "pixels": [
+    1760,
+    1320
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "assets/pro/face-lobby-backrow-input.webp",
+   "subject": "Back Row · Soft Focus",
+   "task": "Upscale ×4 + Restore faces",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth, CC BY 4.0) + LocalSR Faces (faces_a_nafnet32_s1.safetensors, Apache-2.0, strength 0.70)",
+   "run": "LocalSR-070-rc face pipeline on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS fp32), 2.20 s, 2026-12-04; saved as WebP quality 92 without sharpening or colour grade."
+  },
+  {
+   "file": "face-garden-grandparents-input.webp",
+   "role": "input",
+   "sha256": "c7e2d139de3346e7ef375376c49644d240ff8d5265cedd003b96e3a0854edc77",
+   "pixels": [
+    440,
+    330
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "Gemini-Face-Candidates_2026-12-04/originals/03_family_garden_gathering.jpg",
+   "subject": "Garden Snapshot · Grandparents",
+   "derived": "Unscaled 1:1 crop (210,195,440,330) from 1200 × 896 synthetic test scene (Nano Banana 2), saved as lossless WebP."
+  },
+  {
+   "file": "face-garden-grandparents.webp",
+   "role": "result",
+   "sha256": "5490975fe3fc5bb459cc6728b77b2bfaca38ebcc4c2ef7333eb5d58c0a9ec1f4",
+   "pixels": [
+    1760,
+    1320
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "assets/pro/face-garden-grandparents-input.webp",
+   "subject": "Garden Snapshot · Grandparents",
+   "task": "Upscale ×4 + Restore faces",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth, CC BY 4.0) + LocalSR Faces (faces_a_nafnet32_s1.safetensors, Apache-2.0, strength 0.70)",
+   "run": "LocalSR-070-rc face pipeline on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS fp32), 2.52 s, 2026-12-04; saved as WebP quality 92 without sharpening or colour grade."
+  },
+  {
+   "file": "face-auditorium-speakers-input.webp",
+   "role": "input",
+   "sha256": "b822d439609206037028cc1eb43da84b75636bed0638a4410a1e7342bad36013",
+   "pixels": [
+    560,
+    420
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "Gemini-Face-Candidates_2026-12-04/originals/08_conference_panel_crop.jpg",
+   "subject": "Auditorium Stage · Distant Speakers",
+   "derived": "Unscaled 1:1 crop (320,250,560,420) from 1200 × 896 synthetic test scene (Nano Banana 2), saved as lossless WebP."
+  },
+  {
+   "file": "face-auditorium-speakers.webp",
+   "role": "result",
+   "sha256": "ea702fb2d210af9820569bb45b831069fb86f962730268e7d1ae344ea0b1b38c",
+   "pixels": [
+    2240,
+    1680
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "assets/pro/face-auditorium-speakers-input.webp",
+   "subject": "Auditorium Stage · Distant Speakers",
+   "task": "Upscale ×4 + Restore faces",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth, CC BY 4.0) + LocalSR Faces (faces_a_nafnet32_s1.safetensors, Apache-2.0, strength 0.70)",
+   "run": "LocalSR-070-rc face pipeline on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS fp32), 3.18 s, 2026-12-04; saved as WebP quality 92 without sharpening or colour grade."
+  },
+  {
+   "file": "face-watchmaker-glasses-input.webp",
+   "role": "input",
+   "sha256": "e19f61bb5ca6e9ae0acdef4a983e5cc0f6d1069be7a9da11c41dfafc74c90fdc",
+   "pixels": [
+    360,
+    268
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "Gemini-Face-Candidates_2026-12-04/originals/04_watchmaker_window_light.jpg",
+   "subject": "Watchmaker · Reading Glasses",
+   "derived": "Full 1200 × 896 synthetic test portrait (Nano Banana 2) resized to 360 × 268 JPEG q68 web thumbnail, saved as lossless WebP."
+  },
+  {
+   "file": "face-watchmaker-glasses.webp",
+   "role": "result",
+   "sha256": "c3f7d31a6b4f0a17fa21f2c0a948ec1c11ae93bac904502aec7702106ccf0ce4",
+   "pixels": [
+    1440,
+    1072
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "assets/pro/face-watchmaker-glasses-input.webp",
+   "subject": "Watchmaker · Reading Glasses",
+   "task": "Upscale ×4 + Restore faces",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth, CC BY 4.0) + LocalSR Faces (faces_a_nafnet32_s1.safetensors, Apache-2.0, strength 0.70)",
+   "run": "LocalSR-070-rc face pipeline on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS fp32), 1.64 s, 2026-12-04; saved as WebP quality 92 without sharpening or colour grade."
+  },
+  {
+   "file": "face-botanist-acetate-input.webp",
+   "role": "input",
+   "sha256": "aa0064070413b5d85a855850f23ad811f59721df2fe16c6d319418656cea5c6f",
+   "pixels": [
+    360,
+    268
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "Gemini-Face-Candidates_2026-12-04/originals/06_botanist_clear_glasses.jpg",
+   "subject": "Glasshouse · Clear Acetate Frames",
+   "derived": "Full 1200 × 896 synthetic test portrait (Nano Banana 2) resized to 360 × 268 JPEG q68 web thumbnail, saved as lossless WebP."
+  },
+  {
+   "file": "face-botanist-acetate.webp",
+   "role": "result",
+   "sha256": "79b20dfc0225b69acb1948cad535adab15a4cca3c6b090444c5f78bbd8449c70",
+   "pixels": [
+    1440,
+    1072
+   ],
+   "photo": "Synthetic test scene (Google Gemini Nano Banana 2), 2026-12-04",
+   "source": "assets/pro/face-botanist-acetate-input.webp",
+   "subject": "Glasshouse · Clear Acetate Frames",
+   "task": "Upscale ×4 + Restore faces",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth, CC BY 4.0) + LocalSR Faces (faces_a_nafnet32_s1.safetensors, Apache-2.0, strength 0.70)",
+   "run": "LocalSR-070-rc face pipeline on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS fp32), 1.40 s, 2026-12-04; saved as WebP quality 92 without sharpening or colour grade."
   }
  ]
 }

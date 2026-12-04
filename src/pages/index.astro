@@ -31,18 +31,18 @@ const RESCUE_CASES: RescueCase[] = [
     id: 'faces',
     tag: 'Portraits',
     title: 'Faces & Portraits',
-    desc: 'Brings back natural detail in eyes, glasses, and skin on group-photo crops and old scans.',
+    desc: 'Brings back natural detail in eyes, glasses, and skin on group-photo crops, small web thumbnails, and old scans.',
     frames: [
       {
-        title: 'Event Group Crop · Clear Glasses',
+        title: 'Street Café · Wire-Rim Glasses',
         sub: '4× larger',
         pill: 'Group crop · 4×',
-        after: '/assets/pro/face-group-glasses.webp',
-        before: '/assets/pro/face-group-glasses-input.webp',
-        beforeLabel: 'Before · 1:1 group crop (460 × 345)',
+        after: '/assets/pro/face-terrace-wirerim.webp',
+        before: '/assets/pro/face-terrace-wirerim-input.webp',
+        beforeLabel: 'Before · 1:1 group crop (480 × 360)',
         afterLabel: 'After · 4× + Faces',
-        meta: 'Unscaled 460 × 345 1:1 crop from an 8-person event photo (Zainab Sultan at PAAFF, photo by LR.127, CC BY 4.0) · RealPLKSR 4× + LocalSR Faces · 1840 × 1380 on M1 Pro',
-        alt: 'Unscaled 1:1 group-photo crop of a smiling woman in clear glasses, enlarged four times and restored with LocalSR Faces',
+        meta: 'Unscaled 480 × 360 1:1 crop from a synthetic 4-person café test scene (Gemini) · RealPLKSR 4× + LocalSR Faces (0.70) · 1920 × 1440 in 2.3 s on M1 Pro',
+        alt: 'Unscaled 1:1 group-photo crop of a smiling woman with natural coils and thin wire-rim glasses, enlarged four times and restored with LocalSR Faces',
       },
       {
         title: 'Gottfried Keller, Zürich (1885)',
@@ -56,37 +56,70 @@ const RESCUE_CASES: RescueCase[] = [
         alt: '1885 Zurich portrait of Swiss writer Gottfried Keller by Johannes Ganz, enlarged from the unscaled archival scan and restored with LocalSR Faces',
       },
       {
+        title: 'Festival Lobby · Tortoiseshell Frames',
+        sub: '4× larger',
+        pill: 'Group crop · 4×',
+        after: '/assets/pro/face-lobby-tortoise.webp',
+        before: '/assets/pro/face-lobby-tortoise-input.webp',
+        beforeLabel: 'Before · 1:1 group crop (480 × 360)',
+        afterLabel: 'After · 4× + Faces',
+        meta: 'Unscaled 480 × 360 1:1 crop from a synthetic 5-person lobby test scene (Gemini) · RealPLKSR 4× + LocalSR Faces (0.70) · preserves real laugh lines without plastic smoothing',
+        alt: 'Unscaled group-photo crop of a laughing woman wearing tortoiseshell glasses, enlarged four times and restored with LocalSR Faces',
+      },
+      {
+        title: 'Garden Snapshot · Grandparents',
+        sub: '4× larger',
+        pill: '6-person crop · 4×',
+        after: '/assets/pro/face-garden-grandparents.webp',
+        before: '/assets/pro/face-garden-grandparents-input.webp',
+        beforeLabel: 'Before · 1:1 snapshot crop (440 × 330)',
+        afterLabel: 'After · 4× + Faces',
+        meta: 'Unscaled 440 × 330 1:1 crop from a synthetic 6-person garden test photo (Gemini, 26–29 px eye distance) · RealPLKSR 4× + LocalSR Faces (0.70) · 1760 × 1320 in 2.5 s on M1 Pro',
+        alt: 'Unscaled crop of grandparents in glasses from a six-person garden snapshot, enlarged four times and restored with LocalSR Faces',
+      },
+      {
+        title: 'Auditorium Stage · Distant Speakers',
+        sub: '4× larger',
+        pill: 'Stage crop · 4×',
+        after: '/assets/pro/face-auditorium-speakers.webp',
+        before: '/assets/pro/face-auditorium-speakers-input.webp',
+        beforeLabel: 'Before · 1:1 stage crop (560 × 420)',
+        afterLabel: 'After · 4× + Faces',
+        meta: 'Unscaled 560 × 420 1:1 crop from a synthetic auditorium test frame (Gemini, 22 & 29 px eye distances) · RealPLKSR 4× + LocalSR Faces (0.70) · 2240 × 1680 in 3.2 s on M1 Pro',
+        alt: 'Unscaled distant auditorium stage crop of two speakers at tabletop microphones, enlarged four times and restored with LocalSR Faces',
+      },
+      {
         title: 'Back Row · Soft Focus',
         sub: '4× larger',
         pill: 'Back-row crop · 4×',
-        after: '/assets/pro/face-group-backrow.webp',
-        before: '/assets/pro/face-group-backrow-input.webp',
-        beforeLabel: 'Before · 1:1 back-row crop (480 × 360)',
+        after: '/assets/pro/face-lobby-backrow.webp',
+        before: '/assets/pro/face-lobby-backrow-input.webp',
+        beforeLabel: 'Before · 1:1 back-row crop (440 × 330)',
         afterLabel: 'After · 4× + Faces',
-        meta: 'Unscaled 480 × 360 1:1 crop from the back row of an event group photo (Thomas Steinborn at PAAFF, photo by LR.127, CC BY 4.0) · RealPLKSR 4× + LocalSR Faces · 3.0 s on M1 Pro',
-        alt: 'Unscaled back-row group-photo crop of a bearded man slightly out of focus, enlarged four times and restored with LocalSR Faces',
+        meta: 'Unscaled 440 × 330 1:1 back-row crop from a synthetic event test scene (Gemini, 31 px eye distance) · RealPLKSR 4× + LocalSR Faces (0.70) · 2.2 s on M1 Pro',
+        alt: 'Unscaled out-of-focus back-row crop from a group scene, enlarged four times and restored with LocalSR Faces',
       },
       {
-        title: 'Event Portrait · Natural Skin',
+        title: 'Watchmaker · Reading Glasses',
         sub: '4× larger',
-        pill: 'Group crop · 4×',
-        after: '/assets/pro/face-group-bob.webp',
-        before: '/assets/pro/face-group-bob-input.webp',
-        beforeLabel: 'Before · 1:1 group crop (480 × 360)',
+        pill: '360 px copy · 4×',
+        after: '/assets/pro/face-watchmaker-glasses.webp',
+        before: '/assets/pro/face-watchmaker-glasses-input.webp',
+        beforeLabel: 'Before · 360 × 268 web thumbnail',
         afterLabel: 'After · 4× + Faces',
-        meta: 'Unscaled 480 × 360 1:1 crop from an 8-person event photo (Nani Shin at PAAFF, photo by LR.127, CC BY 4.0) · RealPLKSR 4× + LocalSR Faces · preserves real laugh lines without plastic smoothing',
-        alt: 'Unscaled group-photo crop of a smiling woman with silver-blonde waves and earrings, enlarged four times and restored with LocalSR Faces',
+        meta: '360 × 268 JPEG web thumbnail of a synthetic portrait test (Gemini) · RealPLKSR 4× + LocalSR Faces (0.70) · 1440 × 1072 in 1.6 s on M1 Pro',
+        alt: 'Older watchmaker glancing over wire reading glasses by a workbench window, enlarged four times from a 360-pixel web thumbnail with LocalSR Faces',
       },
       {
-        title: 'Event Portrait · Tortoiseshell Frames',
+        title: 'Glasshouse · Clear Acetate Frames',
         sub: '4× larger',
-        pill: 'Group crop · 4×',
-        after: '/assets/pro/face-group-tortoise.webp',
-        before: '/assets/pro/face-group-tortoise-input.webp',
-        beforeLabel: 'Before · 1:1 group crop (480 × 360)',
+        pill: '360 px copy · 4×',
+        after: '/assets/pro/face-botanist-acetate.webp',
+        before: '/assets/pro/face-botanist-acetate-input.webp',
+        beforeLabel: 'Before · 360 × 268 web thumbnail',
         afterLabel: 'After · 4× + Faces',
-        meta: 'Unscaled 480 × 360 1:1 crop from an 8-person event photo (Sonia Mak at PAAFF, photo by LR.127, CC BY 4.0) · RealPLKSR 4× + LocalSR Faces · 3.1 s on M1 Pro',
-        alt: 'Unscaled group-photo crop of a woman wearing tortoiseshell glasses, enlarged four times and restored with LocalSR Faces',
+        meta: '360 × 268 JPEG web thumbnail of a synthetic portrait test (Gemini) · RealPLKSR 4× + LocalSR Faces (0.70) · 1440 × 1072 in 1.4 s on M1 Pro',
+        alt: 'Portrait in clear acetate eyeglasses inside a fern glasshouse, enlarged four times from a 360-pixel web thumbnail with LocalSR Faces',
       },
     ],
   },
@@ -427,11 +460,6 @@ const RESCUE_CASES: RescueCase[] = [
         </div>
         <div class="film-note">
           <p class="ty-small num">For macOS, Windows and Linux. Version <span data-version>{RELEASE.version}</span>.</p>
-          <div class="hero-links">
-            <a class="tlink" href="/compatibility/">System requirements <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-            <a class="tlink" href="/release-notes/">Release notes <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-            <a class="tlink" href="/showcase/">Showcase <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          </div>
         </div>
       </div>
     </div>
@@ -467,9 +495,8 @@ const RESCUE_CASES: RescueCase[] = [
     <div class="wrap">
       <div class="sec-head sec-head-row">
         <div>
-          <span class="ty-label faint eyebrow">Every kind of shot</span>
           <h2 id="gallery-title" class="ty-h2">Rescue the shots you couldn’t retake.</h2>
-          <p class="ty-lead">Hover any photo to see the original, step through examples with <strong>‹ / ›</strong>, or click to compare full screen.</p>
+          <p class="ty-lead">Hover a photo to see the original. Click it to compare full screen.</p>
         </div>
         <div class="mosaic-head-tools">
           <a class="tlink" href="/models/">All 31 models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -483,22 +510,19 @@ const RESCUE_CASES: RescueCase[] = [
           return (
             <article class="rc-card sd-reveal" data-rc-card>
               <header class="rc-head">
-                <div class="rc-head-main">
-                  <div class="rc-head-top">
-                    <span class="rc-kicker num">{rc.tag}</span>
-                    <div class="rc-ctrl">
-                      <span class="rc-count num" data-rc-count>1 / {rc.frames.length}</span>
-                      <button type="button" class="rc-step-btn" data-rc-prev aria-label={`Previous ${rc.title} example`}>
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
-                      </button>
-                      <button type="button" class="rc-step-btn" data-rc-next aria-label={`Next ${rc.title} example`}>
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
-                      </button>
-                    </div>
-                  </div>
+                <div class="rc-head-top">
                   <h3 class="rc-title">{rc.title}</h3>
-                  <p class="rc-desc">{rc.desc}</p>
+                  <div class="rc-ctrl">
+                    <span class="rc-count num" data-rc-count>1 / {rc.frames.length}</span>
+                    <button type="button" class="rc-step-btn" data-rc-prev aria-label={`Previous ${rc.title} example`}>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+                    </button>
+                    <button type="button" class="rc-step-btn" data-rc-next aria-label={`Next ${rc.title} example`}>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+                    </button>
+                  </div>
                 </div>
+                <p class="rc-desc">{rc.desc}</p>
               </header>
 
               <button
@@ -530,25 +554,21 @@ const RESCUE_CASES: RescueCase[] = [
           );
         })}
 
-        <!-- Full-width Pro Photography Workflow Strip -->
+        <!-- Workflow strip -->
         <div class="cap-workflow sd-reveal" aria-label="Pro photography workflow">
           <div class="cap-wf-item">
-            <span class="cap-wf-k">RAW &amp; 16-bit DNG</span>
             <span class="cap-wf-v">Keep every stop of light</span>
             <span class="cap-wf-p">Open camera RAW files directly and export Linear DNGs ready for Lightroom, Capture One, or darktable.</span>
           </div>
           <div class="cap-wf-item">
-            <span class="cap-wf-k">Pro workflow</span>
             <span class="cap-wf-v">Lightroom &amp; Photoshop</span>
             <span class="cap-wf-p">Send photos straight from Lightroom Classic or Photoshop and bring the finished layer right back.</span>
           </div>
           <div class="cap-wf-item">
-            <span class="cap-wf-k">Live preview</span>
             <span class="cap-wf-v">Compare before you export</span>
             <span class="cap-wf-p">Drop a preview square anywhere on a photo to compare two models side by side in seconds.</span>
           </div>
           <div class="cap-wf-item">
-            <span class="cap-wf-k">Smart finishing</span>
             <span class="cap-wf-v">Faces, cutouts &amp; text</span>
             <span class="cap-wf-p">Restores portraits naturally, removes backgrounds cleanly, softens glass reflections, and keeps small text crisp.</span>
           </div>
@@ -720,7 +740,6 @@ const RESCUE_CASES: RescueCase[] = [
     <div class="wrap">
       <div class="sec-head sec-head-row">
         <div>
-          <span class="ty-label faint eyebrow">Real-world speed</span>
           <h2 id="examples-title" class="ty-h2">Fast on the computer on your desk.</h2>
           <p class="ty-lead">Measured on everyday photos and full 24 MP camera RAWs, with no extra sharpening added afterwards. Click any photo to compare full screen.</p>
         </div>
@@ -817,9 +836,8 @@ const RESCUE_CASES: RescueCase[] = [
     <div class="wrap">
       <div class="g12" style="align-items: start; row-gap: 18px">
         <div class="c1-5">
-          <span class="ty-label faint eyebrow">Built-in models</span>
           <h2 id="models-title" class="ty-h2">Picked for the job automatically.</h2>
-          <p class="ty-lead" style="margin-top: 6px">Quick and Best handle everyday photos right away — or choose from 31 open models for portraits, old scans, animation, and video. LocalSR’s own models are trained purely on public-domain CC0 photography.</p>
+          <p class="ty-lead" style="margin-top: 6px">Quick and Best handle everyday photos right away, or choose from 31 open models for portraits, old scans, animation, and video. LocalSR’s own models are trained purely on public-domain CC0 photography.</p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 12px">
             <a class="tlink" href="/models/">Explore all 31 models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
             <a class="tlink" href="/models/which/">Help me choose <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -841,7 +859,6 @@ const RESCUE_CASES: RescueCase[] = [
       <div id="hardware" class="hw-bento-wrap">
         <div class="hw-bento-head">
           <div>
-            <span class="ty-label faint">Compatibility</span>
             <h3 class="hw-bento-title">Made for the devices you already own.</h3>
           </div>
           <a class="tlink" href="/compatibility/#cards">System requirements <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
@@ -851,29 +868,25 @@ const RESCUE_CASES: RescueCase[] = [
           <article class="hw-card sd-reveal">
             <div class="hw-card-top"><span class="hw-os">Mac</span><span class="hw-year">macOS 14+</span></div>
             <h4 class="hw-name">Apple Silicon M1 &amp; newer</h4>
-            <p class="hw-detail">Runs directly on the Neural Engine — using <strong>5–11× less energy</strong> than GPU upscaling so your MacBook stays cool and quiet.</p>
-            <span class="hw-foot">M1, M2, M3 &amp; M4 Macs</span>
+            <p class="hw-detail">Runs on the Neural Engine, using <strong>5–11× less energy</strong> than GPU upscaling, so your MacBook stays cool and quiet.</p>
           </article>
 
           <article class="hw-card sd-reveal">
             <div class="hw-card-top"><span class="hw-os">Windows</span><span class="hw-year">Win 10 / 11</span></div>
             <h4 class="hw-name">Modern &amp; older PCs alike</h4>
-            <p class="hw-detail">Accelerates automatically on NVIDIA, AMD, and Intel graphics — including older laptops and integrated GPUs from the past decade.</p>
-            <span class="hw-foot">NVIDIA, AMD &amp; Intel graphics</span>
+            <p class="hw-detail">Accelerates automatically on NVIDIA, AMD, and Intel graphics, including older laptops and integrated GPUs from the past decade.</p>
           </article>
 
           <article class="hw-card sd-reveal">
-            <div class="hw-card-top"><span class="hw-os">Linux</span><span class="hw-year">AppImage</span></div>
+            <div class="hw-card-top"><span class="hw-os">Linux</span><span class="hw-year">Ubuntu 22.04+</span></div>
             <h4 class="hw-name">Desktop GPUs, NPUs &amp; CPU</h4>
             <p class="hw-detail">Supports AMD, Intel, and NVIDIA graphics out of the box, with a lightweight CPU fallback when no dedicated graphics card is present.</p>
-            <span class="hw-foot">Ubuntu 22.04+ &amp; modern 64-bit distros</span>
           </article>
 
           <article class="hw-card sd-reveal">
-            <div class="hw-card-top"><span class="hw-os">iPhone &amp; Android</span><span class="hw-year">Mobile</span></div>
+            <div class="hw-card-top"><span class="hw-os">iPhone &amp; Android</span><span class="hw-year">iPhone 11 Pro+ · Android 10+</span></div>
             <h4 class="hw-name">48 MP in your pocket</h4>
             <p class="hw-detail">Enlarges a 12 MP photo to 48 MP in seconds right on your phone. Batch up to 20 photos at once with zero network access.</p>
-            <span class="hw-foot">iPhone 11 Pro+ · Android 10+</span>
           </article>
         </div>
       </div>
@@ -884,13 +897,12 @@ const RESCUE_CASES: RescueCase[] = [
   <section id="privacy" class="sec sf-tint" aria-labelledby="stays">
     <div class="wrap ethos-grid">
       <div class="ethos-col">
-        <span class="ty-label faint">Privacy</span>
         <h2 id="stays" class="ty-h2">Your photos stay on your computer.</h2>
         <p class="ty-lead">Once a model is downloaded, LocalSR works completely offline. There is no cloud queue, no account to create, and nothing uploaded.</p>
         <ul class="sends">
           <li><strong>Offline processing</strong><span>Photos and videos stay in local memory and save straight to your disk.</span></li>
           <li><strong>Verified downloads</strong><span>Models download once over HTTPS and are verified automatically before they run.</span></li>
-          <li><strong>No tracking or ads</strong><span>Only an optional, anonymous launch count — no identifiers, cookies, or analytics.</span></li>
+          <li><strong>No tracking or ads</strong><span>Only an optional, anonymous launch count: no identifiers, cookies or analytics.</span></li>
           <li><strong>You’re in control</strong><span>Update checks and launch counts can be turned off anytime. <a href="/privacy/">Privacy details</a></span></li>
         </ul>
         <details class="proof-disclosure">
@@ -916,7 +928,6 @@ const RESCUE_CASES: RescueCase[] = [
       </div>
 
       <div id="price" class="ethos-col">
-        <span class="ty-label faint">Independent &amp; open source</span>
         <h2 class="ty-h2">Free. No subscription, ever.</h2>
         <figure class="ethos-quote-card sd-reveal">
           <blockquote>“For a long time I upscaled pictures with the HAT-L models, but only through the terminal. At some point I wanted a proper app for it, and most of what I found was subscription-based, really complicated or outdated.”</blockquote>
@@ -942,7 +953,7 @@ const RESCUE_CASES: RescueCase[] = [
     <div class="wrap">
       <div class="dl-head">
         <h2 id="download-title" class="ty-h2">Download</h2>
-        <p class="ty-lead"><span data-version>{RELEASE.version}</span>. Released <time datetime={RELEASE.date}>{releaseDateHuman}</time>. <a href="/release-notes/">Release notes</a> · <a href="/compatibility/">System requirements</a> · <a href="/download/">All downloads and install notes</a></p>
+        <p class="ty-lead"><span data-version>{RELEASE.version}</span>, released <time datetime={RELEASE.date}>{releaseDateHuman}</time>.</p>
       </div>
       <p class="dl-phone"><span>The desktop app is for macOS, Windows and Linux.</span> <button type="button" class="btn btn-secondary" data-share data-share-url="https://localsr.com/download/" hidden>Send the link to your computer</button><span class="sr" aria-live="polite" data-share-status></span></p>
 
@@ -954,7 +965,7 @@ const RESCUE_CASES: RescueCase[] = [
         <div><h3 class="ty-h4">On Linux</h3><p>Run <code class="ty-mono">chmod +x</code> on the AppImage, then launch. Offers desktop menu integration and updates itself.</p></div>
       </div>
 
-      <nav class="dl-links" aria-label="More downloads"><a href="/download/#parts">Offline installers</a><a href="/SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a></nav>
+      <nav class="dl-links" aria-label="More downloads"><a href="/download/">All downloads and install notes</a><a href="/release-notes/">Release notes</a><a href="/compatibility/">System requirements</a><a href="/SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a></nav>
 
       <div class="extras">
         <div id="phone" class="card-tint sf-tint mobile-card">

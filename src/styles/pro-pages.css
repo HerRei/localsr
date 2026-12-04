@@ -40,6 +40,30 @@
   --link:#f4f4f5; --code-bg:#18181b; --shadow:0 1px 0 rgba(255,255,255,.04); color-scheme:dark;
 }
 :root[data-theme="light"]{ color-scheme:light; }
+/* The home page tokens, mapped onto these pages, so components from modern-enhancements.css
+   (models page cards, filters, compare badges) get their borders, muted text, shadows and timing here too. */
+:root{
+  --bg:var(--base); --bg-raised:var(--raised); --bg-tint:var(--panel); --media-bg:#101012;
+  --text-muted:var(--secondary); --text-faint:var(--tertiary);
+  --line:var(--border); --line-strong:var(--border-strong); --fill-hover:var(--hover);
+  --media-rim:rgba(17,17,19,.07);
+  --sh-sm:0 1px 2px rgba(17,17,19,.06); --sh-md:0 2px 4px rgba(17,17,19,.06), 0 12px 28px rgba(17,17,19,.10);
+  --sh-knob:0 1px 2px rgba(0,0,0,.20), 0 4px 12px rgba(0,0,0,.25);
+  --r-sm:10px; --r-md:14px; --r-full:999px;
+  --d-fast:200ms; --d-base:320ms; --e-out:cubic-bezier(0.165, 0.84, 0.44, 1); --hw:550;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --media-rim:rgba(255,255,255,.09);
+    --sh-sm:0 0 0 1px rgba(255,255,255,.06); --sh-md:0 0 0 1px rgba(255,255,255,.08), 0 12px 28px rgba(0,0,0,.5);
+    --sh-knob:0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --media-rim:rgba(255,255,255,.09);
+  --sh-sm:0 0 0 1px rgba(255,255,255,.06); --sh-md:0 0 0 1px rgba(255,255,255,.08), 0 12px 28px rgba(0,0,0,.5);
+  --sh-knob:0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.5);
+}
 html{ scroll-padding-top:76px; }
 body{ background:var(--base); color:var(--body); font-family:var(--sans); }
 h1, h2, h3, h4{ font-weight:550; letter-spacing:-0.012em; color:var(--text); }
