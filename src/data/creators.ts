@@ -22,6 +22,74 @@ import eagleAfter from '../assets/creators/eagle-after.webp';
 import eagleBefore from '../assets/creators/eagle-before.webp';
 import eagleContext from '../assets/creators/eagle-context.webp';
 
+import malojaAfter from '../assets/creators/maloja-after.webp';
+import malojaBefore from '../assets/creators/maloja-before.webp';
+import malojaContext from '../assets/creators/maloja-context.webp';
+
+import beachAfter from '../assets/creators/beach-after.webp';
+import beachBefore from '../assets/creators/beach-before.webp';
+import beachContext from '../assets/creators/beach-context.webp';
+
+import zurichAfter from '../assets/creators/zurich-after.webp';
+import zurichBefore from '../assets/creators/zurich-before.webp';
+import zurichContext from '../assets/creators/zurich-context.webp';
+
+import kingfisherAfter from '../assets/creators/kingfisher-after.webp';
+import kingfisherBefore from '../assets/creators/kingfisher-before.webp';
+import kingfisherContext from '../assets/creators/kingfisher-context.webp';
+
+import redfoxAfter from '../assets/creators/redfox-after.webp';
+import redfoxBefore from '../assets/creators/redfox-before.webp';
+import redfoxContext from '../assets/creators/redfox-context.webp';
+
+import heronAfter from '../assets/creators/heron-after.webp';
+import heronBefore from '../assets/creators/heron-before.webp';
+import heronContext from '../assets/creators/heron-context.webp';
+
+import octopusAfter from '../assets/creators/octopus-after.webp';
+import octopusBefore from '../assets/creators/octopus-before.webp';
+import octopusContext from '../assets/creators/octopus-context.webp';
+
+import seahorseAfter from '../assets/creators/seahorse-after.webp';
+import seahorseBefore from '../assets/creators/seahorse-before.webp';
+import seahorseContext from '../assets/creators/seahorse-context.webp';
+
+import jellyfishAfter from '../assets/creators/jellyfish-after.webp';
+import jellyfishBefore from '../assets/creators/jellyfish-before.webp';
+import jellyfishContext from '../assets/creators/jellyfish-context.webp';
+
+import paranalAfter from '../assets/creators/paranal-after.webp';
+import paranalBefore from '../assets/creators/paranal-before.webp';
+import paranalContext from '../assets/creators/paranal-context.webp';
+
+import lasillaAfter from '../assets/creators/lasilla-after.webp';
+import lasillaBefore from '../assets/creators/lasilla-before.webp';
+import lasillaContext from '../assets/creators/lasilla-context.webp';
+
+import vltAfter from '../assets/creators/vlt-after.webp';
+import vltBefore from '../assets/creators/vlt-before.webp';
+import vltContext from '../assets/creators/vlt-context.webp';
+
+import chinookAfter from '../assets/creators/chinook-after.webp';
+import chinookBefore from '../assets/creators/chinook-before.webp';
+import chinookContext from '../assets/creators/chinook-context.webp';
+
+import f16After from '../assets/creators/f16-after.webp';
+import f16Before from '../assets/creators/f16-before.webp';
+import f16Context from '../assets/creators/f16-context.webp';
+
+import patrouilleAfter from '../assets/creators/patrouille-after.webp';
+import patrouilleBefore from '../assets/creators/patrouille-before.webp';
+import patrouilleContext from '../assets/creators/patrouille-context.webp';
+
+export type ShowcaseMode = 'cc-by-standin' | 'hybrid-6' | 'approved-3';
+
+// Switch homepage showcase mode in one place:
+// - 'cc-by-standin': 4 pure CC BY 4.0 stand-in sets (12 plates, zero permission wait)
+// - 'hybrid-6':      3 directly approved photographers + 3 CC BY 4.0 stand-in sets (18 plates)
+// - 'approved-3':    3 directly approved photographers only (Thomas, Javier, Patrick)
+export const DEFAULT_SHOWCASE_MODE: ShowcaseMode = 'cc-by-standin';
+
 export interface CreatorLink {
   label: string;
   href: string;
@@ -31,10 +99,14 @@ export interface CreatorPlate {
   id: string;
   title: string;
   shortTitle: string;
+  creditName?: string;
   beforeBadge: string;
   afterBadge: string;
   captionNote: string;
   lightboxMeta: string;
+  sourceHref?: string;
+  licenseLabel?: string;
+  licenseHref?: string;
   zoomScale: number;
   afterAlt: string;
   contextAlt: string;
@@ -50,12 +122,13 @@ export interface FeaturedCreator {
   name: string;
   specialty: string;
   location: string;
+  licenseBadge?: string;
   blurb: string;
   links: CreatorLink[];
   plates: CreatorPlate[];
 }
 
-export const FEATURED_CREATORS: FeaturedCreator[] = [
+export const APPROVED_CREATORS: FeaturedCreator[] = [
   {
     id: 'thomas',
     name: 'Thomas Sbampato',
@@ -187,4 +260,399 @@ export const FEATURED_CREATORS: FeaturedCreator[] = [
       },
     ],
   },
+  {
+    id: 'patrick',
+    name: 'Patrick Federi',
+    specialty: 'Aerial & landscape',
+    location: 'Zürich, Switzerland',
+    blurb:
+      'Swiss photographer and UX design lead in Zürich capturing graphic alpine pass roads, snow-covered cityscapes, coastal geometry from above, and sailing.',
+    links: [
+      { label: 'federi.com', href: 'https://federi.com/photography' },
+      { label: '@pfederi', href: 'https://www.instagram.com/pfederi/' },
+    ],
+    plates: [
+      {
+        id: 'maloja',
+        title: 'Maloja Pass switchbacks, Graubünden',
+        shortTitle: 'Maloja Pass',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 2.6 s on Mac · From 46 MP aerial master',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 46.5 MP aerial master) · RealPLKSR ×4 · 2.6 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Top-down aerial view of the Maloja Pass hairpin road winding through green pine forest by Patrick Federi, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame aerial photograph of Maloja Pass road by Patrick Federi',
+        zoomOrigin: { x: '45%', y: '46%' },
+        afterImg: malojaAfter,
+        beforeImg: malojaBefore,
+        contextImg: malojaContext,
+      },
+      {
+        id: 'beach',
+        title: 'Laigueglia beach from above, Italy',
+        shortTitle: 'Laigueglia beach',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 2.6 s on Mac · From 79 MP aerial master',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 79.5 MP aerial master) · RealPLKSR ×4 · 2.6 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Top-down aerial view of white beach cabanas, raked sand, and red rescue catamaran in Laigueglia by Patrick Federi, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame aerial photograph of Laigueglia beach by Patrick Federi',
+        zoomOrigin: { x: '68%', y: '20%' },
+        afterImg: beachAfter,
+        beforeImg: beachBefore,
+        contextImg: beachContext,
+      },
+      {
+        id: 'zurich',
+        title: 'Winter snow over Zürich',
+        shortTitle: 'Zürich in snow',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 0.7 s on Mac · From 12 MP aerial master',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 11.9 MP aerial master) · LocalSR Photo S ×4 · 0.7 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Daytime aerial view of snow-blanketed rooftops, railway tracks, and Lake Zürich by Patrick Federi, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame winter aerial photograph of Zürich by Patrick Federi',
+        zoomOrigin: { x: '52%', y: '72%' },
+        afterImg: zurichAfter,
+        beforeImg: zurichBefore,
+        contextImg: zurichContext,
+      },
+    ],
+  },
 ];
+
+export const CC_BY_STANDIN_CREATORS: FeaturedCreator[] = [
+  {
+    id: 'alexis',
+    name: 'Alexis Lours',
+    specialty: 'Wildlife & birds',
+    location: 'Île-de-France, France',
+    licenseBadge: 'CC BY 4.0',
+    blurb:
+      'French wildlife photographer documenting European birds and mammals around wetlands and woodland edges in Île-de-France, published at full resolution under Creative Commons CC BY 4.0.',
+    links: [
+      { label: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/User:Alexis_Lours' },
+      { label: 'Flickr', href: 'https://www.flickr.com/photos/alexislours/' },
+    ],
+    plates: [
+      {
+        id: 'kingfisher',
+        title: 'Common kingfisher on willow branch',
+        shortTitle: 'Common kingfisher',
+        creditName: 'Alexis Lours (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 2.2 s on Mac · From 24 MP photo',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 5993 × 3995 original, © Alexis Lours, CC BY 4.0) · RealPLKSR ×4 · 2.2 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Common_Kingfisher_2025_09_28_03.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Female common kingfisher perched on a branch by Alexis Lours (CC BY 4.0), resized to 540 by 360 and enlarged four times with LocalSR',
+        contextAlt: 'Common kingfisher photograph by Alexis Lours (CC BY 4.0)',
+        zoomOrigin: { x: '38%', y: '36%' },
+        afterImg: kingfisherAfter,
+        beforeImg: kingfisherBefore,
+        contextImg: kingfisherContext,
+      },
+      {
+        id: 'redfox',
+        title: 'Red fox drinking at lakeshore',
+        shortTitle: 'Red fox at lake',
+        creditName: 'Alexis Lours (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 1.9 s on Mac · From 26 MP photo',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 6291 × 4194 original, © Alexis Lours, CC BY 4.0) · RealPLKSR ×4 · 1.9 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Red_Fox_drinking_from_a_lake_in_Gennevilliers,_France.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Red fox drinking from calm lake water by Alexis Lours (CC BY 4.0), resized to 540 by 360 and enlarged four times with LocalSR',
+        contextAlt: 'Red fox at lakeshore by Alexis Lours (CC BY 4.0)',
+        zoomOrigin: { x: '66%', y: '48%' },
+        afterImg: redfoxAfter,
+        beforeImg: redfoxBefore,
+        contextImg: redfoxContext,
+      },
+      {
+        id: 'heron',
+        title: 'Grey heron perched in morning light',
+        shortTitle: 'Grey heron',
+        creditName: 'Alexis Lours (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 0.2 s on Mac · LocalSR Photo S',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 5145 × 3430 original, © Alexis Lours, CC BY 4.0) · LocalSR Photo S ×4 · 0.2 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Grey_heron_2022_04_03_03.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Grey heron perched on a branch by Alexis Lours (CC BY 4.0), resized to 540 by 360 and enlarged four times with LocalSR Photo S',
+        contextAlt: 'Grey heron photograph by Alexis Lours (CC BY 4.0)',
+        zoomOrigin: { x: '47%', y: '24%' },
+        afterImg: heronAfter,
+        beforeImg: heronBefore,
+        contextImg: heronContext,
+      },
+    ],
+  },
+  {
+    id: 'holger',
+    name: 'Holger Krisp',
+    specialty: 'Underwater & marine',
+    location: 'Baden-Württemberg, Germany',
+    licenseBadge: 'CC BY 4.0',
+    blurb:
+      'German underwater and nature macro photographer capturing Mediterranean octopuses, seahorses, jellyfish, and amphibians, released openly on Wikimedia Commons under CC BY 4.0.',
+    links: [
+      { label: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/User:Holleday' },
+    ],
+    plates: [
+      {
+        id: 'octopus',
+        title: 'Common octopus over Ligurian seabed',
+        shortTitle: 'Common octopus',
+        creditName: 'Holger Krisp (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 1.9 s on Mac · From 11 MP underwater shot',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 4000 × 2667 original, © Holger Krisp, CC BY 4.0) · RealPLKSR ×4 · 1.9 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Gew%C3%B6hnlicher_Krake_Octopus_vulgaris_1.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Common octopus Octopus vulgaris on rocky gravel in Moneglia by Holger Krisp (CC BY 4.0), resized to 540 by 360 and enlarged four times with LocalSR',
+        contextAlt: 'Common octopus underwater photograph by Holger Krisp (CC BY 4.0)',
+        zoomOrigin: { x: '52%', y: '48%' },
+        afterImg: octopusAfter,
+        beforeImg: octopusBefore,
+        contextImg: octopusContext,
+      },
+      {
+        id: 'seahorse',
+        title: 'Long-snouted seahorse in seagrass',
+        shortTitle: 'Spiny seahorse',
+        creditName: 'Holger Krisp (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 1.9 s on Mac · From 11 MP underwater shot',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 4000 × 2667 original, © Holger Krisp, CC BY 4.0) · RealPLKSR ×4 · 1.9 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Langschn%C3%A4uziges_Seepferdchen_Hippocampus_guttulatus_1.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Long-snouted seahorse Hippocampus guttulatus underwater by Holger Krisp (CC BY 4.0), resized to 540 by 360 and enlarged four times with LocalSR',
+        contextAlt: 'Long-snouted seahorse photograph by Holger Krisp (CC BY 4.0)',
+        zoomOrigin: { x: '48%', y: '42%' },
+        afterImg: seahorseAfter,
+        beforeImg: seahorseBefore,
+        contextImg: seahorseContext,
+      },
+      {
+        id: 'jellyfish',
+        title: 'Mauve stinger jellyfish in open water',
+        shortTitle: 'Mauve stinger',
+        creditName: 'Holger Krisp (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 0.2 s on Mac · LocalSR Photo S',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 4000 × 2667 original, © Holger Krisp, CC BY 4.0) · LocalSR Photo S ×4 · 0.2 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Leuchtqualle_Pelagia_noctiluca_1.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Translucent mauve stinger jellyfish Pelagia noctiluca by Holger Krisp (CC BY 4.0), resized to 540 by 360 and enlarged four times with LocalSR Photo S',
+        contextAlt: 'Mauve stinger jellyfish photograph by Holger Krisp (CC BY 4.0)',
+        zoomOrigin: { x: '62%', y: '46%' },
+        afterImg: jellyfishAfter,
+        beforeImg: jellyfishBefore,
+        contextImg: jellyfishContext,
+      },
+    ],
+  },
+  {
+    id: 'yuri',
+    name: 'Yuri Beletsky',
+    specialty: 'Nightscapes & astro',
+    location: 'Atacama, Chile',
+    licenseBadge: 'CC BY 4.0',
+    blurb:
+      'Astronomer and nightscape photographer in Chile’s Atacama Desert capturing the southern Milky Way, airglow, and adaptive-optics laser guide stars at Paranal and La Silla (credited with ESO under CC BY 4.0).',
+    links: [
+      { label: 'ESO archive', href: 'https://www.eso.org/public/images/' },
+      { label: '@yuribeletsky', href: 'https://www.instagram.com/yuribeletsky/' },
+    ],
+    plates: [
+      {
+        id: 'paranal',
+        title: 'Laser guide star at the Galactic Centre',
+        shortTitle: 'Paranal laser star',
+        creditName: 'Y. Beletsky / ESO (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 1.8 s on Mac · Credit: Y. Beletsky / ESO',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 4000 × 2665 original, © Y. Beletsky / ESO, CC BY 4.0) · RealPLKSR ×4 · 1.8 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Shooting_a_laser_at_the_Galactic_Centre_(potw1045a).jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'VLT Unit Telescope 4 shooting a laser guide star toward the Milky Way centre at Paranal by Yuri Beletsky / ESO (CC BY 4.0), enlarged four times with LocalSR',
+        contextAlt: 'Paranal laser guide star nightscape by Yuri Beletsky / ESO (CC BY 4.0)',
+        zoomOrigin: { x: '50%', y: '46%' },
+        afterImg: paranalAfter,
+        beforeImg: paranalBefore,
+        contextImg: paranalContext,
+      },
+      {
+        id: 'lasilla',
+        title: 'Milky Way above La Silla 3.6-metre dome',
+        shortTitle: 'La Silla Milky Way',
+        creditName: 'ESO / Y. Beletsky (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 1.9 s on Mac · Credit: ESO / Y. Beletsky',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 5472 × 3648 original, © ESO / Y. Beletsky, CC BY 4.0) · RealPLKSR ×4 · 1.9 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Home_of_a_Planet_Hunter_(lasilla-yuri).jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Milky Way arching over the ESO 3.6-metre telescope dome at La Silla by ESO / Yuri Beletsky (CC BY 4.0), enlarged four times with LocalSR',
+        contextAlt: 'La Silla Milky Way nightscape by ESO / Yuri Beletsky (CC BY 4.0)',
+        zoomOrigin: { x: '52%', y: '44%' },
+        afterImg: lasillaAfter,
+        beforeImg: lasillaBefore,
+        contextImg: lasillaContext,
+      },
+      {
+        id: 'vlt',
+        title: 'Southern Milky Way over the VLT platform',
+        shortTitle: 'VLT platform',
+        creditName: 'Y. Beletsky (LCO) / ESO (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 0.2 s on Mac · LocalSR Photo S',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 3840 × 2550 original, © Y. Beletsky (LCO) / ESO, CC BY 4.0) · LocalSR Photo S ×4 · 0.2 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Milky_Way_illuminating_the_VLT_platform_(uhd_yuri_ut4_cc).jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Southern Milky Way illuminating a Very Large Telescope enclosure by Yuri Beletsky (LCO) / ESO (CC BY 4.0), enlarged four times with LocalSR Photo S',
+        contextAlt: 'Very Large Telescope platform under the Milky Way by Yuri Beletsky / ESO (CC BY 4.0)',
+        zoomOrigin: { x: '56%', y: '52%' },
+        afterImg: vltAfter,
+        beforeImg: vltBefore,
+        contextImg: vltContext,
+      },
+    ],
+  },
+  {
+    id: 'julian',
+    name: 'Julian Herzog',
+    specialty: 'Aviation & telephoto',
+    location: 'Stuttgart, Germany',
+    licenseBadge: 'CC BY 4.0',
+    blurb:
+      'German aviation and action photographer capturing low-level military flypasts in the Welsh Mach Loop and European airshow formations, published under Creative Commons CC BY 4.0.',
+    links: [
+      { label: 'julian-herzog.com', href: 'https://julian-herzog.com/' },
+      { label: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/User:Julian_Herzog' },
+    ],
+    plates: [
+      {
+        id: 'chinook',
+        title: 'RAF Chinook HC.6 in the Mach Loop, Wales',
+        shortTitle: 'Mach Loop Chinook',
+        creditName: 'Julian Herzog (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 1.9 s on Mac · From 13 MP telephoto shot',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 4479 × 2990 original, © Julian Herzog, CC BY 4.0) · RealPLKSR ×4 · 1.9 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:ZK558_Boeing_Chinook_HC.6_RAF_Corris_Corner_2018_01.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'RAF Boeing Chinook HC.6 banking low through Corris Corner in the Mach Loop by Julian Herzog (CC BY 4.0), enlarged four times with LocalSR',
+        contextAlt: 'RAF Chinook HC.6 in the Mach Loop by Julian Herzog (CC BY 4.0)',
+        zoomOrigin: { x: '46%', y: '58%' },
+        afterImg: chinookAfter,
+        beforeImg: chinookBefore,
+        contextImg: chinookContext,
+      },
+      {
+        id: 'f16',
+        title: 'Danish F-16AM banking with wingtip vapour',
+        shortTitle: 'Danish F-16AM',
+        creditName: 'Julian Herzog (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 2.1 s on Mac · From 10 MP airshow shot',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 3960 × 2475 original, © Julian Herzog, CC BY 4.0) · RealPLKSR ×4 · 2.1 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:RDAF_General_Dynamics_F-16AM_Fighting_Falcon_E-006_Royal_International_Air_Tattoo_2024_01.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Royal Danish Air Force F-16AM Fighting Falcon banking with wingtip vapour trails by Julian Herzog (CC BY 4.0), enlarged four times with LocalSR',
+        contextAlt: 'Danish F-16AM Fighting Falcon photograph by Julian Herzog (CC BY 4.0)',
+        zoomOrigin: { x: '48%', y: '52%' },
+        afterImg: f16After,
+        beforeImg: f16Before,
+        contextImg: f16Context,
+      },
+      {
+        id: 'patrouille',
+        title: 'Patrouille Suisse F-5E Tiger II takeoff',
+        shortTitle: 'Patrouille Suisse',
+        creditName: 'Julian Herzog (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 0.2 s on Mac · LocalSR Photo S',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (resized from 4096 × 2304 original, © Julian Herzog, CC BY 4.0) · LocalSR Photo S ×4 · 0.2 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Patrouille_Suisse_Northrop_F-5E_Tiger_II_ILA_Berlin_2016_13.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Swiss Air Force Patrouille Suisse Northrop F-5E Tiger II in red and white livery by Julian Herzog (CC BY 4.0), enlarged four times with LocalSR Photo S',
+        contextAlt: 'Patrouille Suisse Northrop F-5E Tiger II by Julian Herzog (CC BY 4.0)',
+        zoomOrigin: { x: '76%', y: '48%' },
+        afterImg: patrouilleAfter,
+        beforeImg: patrouilleBefore,
+        contextImg: patrouilleContext,
+      },
+    ],
+  },
+];
+
+// 6-Creator Hybrid: 3 directly approved photographers + 3 open-genre CC BY 4.0 stand-ins (Underwater, Nightscapes, Aviation)
+export const HYBRID_6_CREATORS: FeaturedCreator[] = [
+  ...APPROVED_CREATORS,
+  CC_BY_STANDIN_CREATORS[1], // Holger Krisp — Underwater & marine (CC BY 4.0)
+  CC_BY_STANDIN_CREATORS[2], // Yuri Beletsky — Nightscapes & astro (CC BY 4.0)
+  CC_BY_STANDIN_CREATORS[3], // Julian Herzog — Aviation & telephoto (CC BY 4.0)
+];
+
+export function getCreatorsForMode(mode: ShowcaseMode = DEFAULT_SHOWCASE_MODE): FeaturedCreator[] {
+  if (mode === 'cc-by-standin') return CC_BY_STANDIN_CREATORS;
+  if (mode === 'hybrid-6') return HYBRID_6_CREATORS;
+  return APPROVED_CREATORS;
+}
+
+export const FEATURED_CREATORS: FeaturedCreator[] = getCreatorsForMode(DEFAULT_SHOWCASE_MODE);

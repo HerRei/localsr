@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CreatorStudio from '../components/CreatorStudio.astro';
+---
+
+<BaseLayout title="Local Preview — 6-Creator Hybrid Showcase · LocalSR">
+  <div class="pv-banner" role="note">
+    <div class="wrap pv-banner-in">
+      <span>
+        <strong>Local comparison preview (`hybrid-6`):</strong> 3 directly approved photographers (Thomas Sbampato, Javier Rupérez, Patrick Federi) + 3 open `CC BY 4.0` stand-in sets (Underwater, Nightscapes, Aviation).
+      </span>
+      <a href="/#photographers">View pure CC BY 4.0 stand-in on `/`</a>
+    </div>
+  </div>
+
+  <div class="spec-ribbon" aria-label="LocalSR highlights">
+    <div class="wrap spec-ribbon-grid">
+      <div class="spec-cell">
+        <span class="spec-val">Built for pro workflows</span>
+        <span class="spec-sub">16-bit RAW, Linear DNG, Lightroom &amp; Photoshop</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val">Private by design</span>
+        <span class="spec-sub">Runs offline on your device. Nothing uploaded.</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val num">5–11× less energy</span>
+        <span class="spec-sub">Native Apple Silicon &amp; Neural Engine support</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val">Fast on what you own</span>
+        <span class="spec-sub">Smooth on M1 Macs, Windows PCs, and iPhones</span>
+      </div>
+    </div>
+  </div>
+
+  <CreatorStudio mode="hybrid-6" layout="header-pills" />
+</BaseLayout>
+
+<style>
+  .pv-banner {
+    background: var(--bg-tint);
+    border-block-end: 1px solid var(--line);
+    padding-block: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .pv-banner-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .pv-banner strong {
+    color: var(--text);
+  }
+  .pv-banner a {
+    color: var(--text);
+    font-weight: 550;
+  }
+</style>

@@ -1,8 +1,20 @@
 ---
 import { Picture } from 'astro:assets';
-import { FEATURED_CREATORS } from '../data/creators';
+import {
+  DEFAULT_SHOWCASE_MODE,
+  getCreatorsForMode,
+  type ShowcaseMode,
+} from '../data/creators';
 
-const ALL_PLATES = FEATURED_CREATORS.flatMap((creator) =>
+interface Props {
+  mode?: ShowcaseMode;
+  layout?: 'sidebar' | 'header-pills';
+}
+
+const { mode = DEFAULT_SHOWCASE_MODE, layout = 'sidebar' } = Astro.props;
+const creators = getCreatorsForMode(mode);
+
+const ALL_PLATES = creators.flatMap((creator) =>
   creator.plates.map((plate) => ({
     ...plate,
     creatorId: creator.id,
@@ -10,33 +22,92 @@ const ALL_PLATES = FEATURED_CREATORS.flatMap((creator) =>
   }))
 );
 
-const defaultCreatorId = FEATURED_CREATORS[0].id;
-const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
+const defaultCreatorId = creators[0].id;
+const defaultPlateId = creators[0].plates[0].id;
+
+const COPY_BY_MODE: Record<ShowcaseMode, { heading: string; lead: string }> = {
+  'cc-by-standin': {
+    heading: 'Tested on real photography.',
+    lead: 'Openly licensed wildlife, underwater, nightscape, and aviation photographs (CC BY 4.0), reduced to 540 × 360 web copies and enlarged 4× locally on Mac. Drag the divider to compare the small input with the LocalSR output.',
+  },
+  'hybrid-6': {
+    heading: 'Tested on real photography.',
+    lead: 'Wildlife, extreme macro, aerial, underwater, nightscape, and aviation test frames — combining RAW and 16-bit masters shared with written permission and openly licensed CC BY 4.0 photographs. Drag the divider to compare a small copy or crop with the 4× output.',
+  },
+  'approved-3': {
+    heading: 'Tested on professional shots.',
+    lead: 'Working wildlife, macro, and aerial photographers shared full-resolution RAW and 16-bit masters to put LocalSR to the test. Drag the divider to compare a small web copy or telephoto crop with the 4× output.',
+  },
+};
+
+const activeCopy = COPY_BY_MODE[mode];
 ---
 
 <section id="photographers" class="studio-sec" aria-labelledby="studio-title">
   <div class="wrap">
     <div class="studio-head">
       <div>
-        <h2 id="studio-title" class="studio-title">See every detail come back.</h2>
+        <h2 id="studio-title" class="studio-title">{activeCopy.heading}</h2>
       </div>
-      <p class="studio-lead">
-        Independent photographers shared full-resolution originals to test LocalSR. Drag the divider to compare a small web copy or a distant telephoto crop with the 4× result.
-      </p>
+      <p class="studio-lead">{activeCopy.lead}</p>
     </div>
 
-    <div class="cr-studio" data-creator-studio data-active-creator={defaultCreatorId} data-active-plate={defaultPlateId}>
+    <div
+      class="cr-studio"
+      data-creator-studio
+      data-studio-mode={mode}
+      data-active-creator={defaultCreatorId}
+      data-active-plate={defaultPlateId}
+    >
+      {layout === 'header-pills' && (
+        <div class="cr-header-roster" role="listbox" aria-label="Select photographer" data-creator-roster>
+          {creators.map((creator, cIdx) => {
+            const lead = creator.plates[0];
+            return (
+              <button
+                type="button"
+                class="cr-roster-pill"
+                role="option"
+                aria-selected={cIdx === 0 ? 'true' : 'false'}
+                data-select-creator={creator.id}
+                data-first-plate={lead.id}
+              >
+                <Picture
+                  src={lead.contextImg}
+                  formats={['avif']}
+                  fallbackFormat="webp"
+                  widths={[80, 160]}
+                  sizes="32px"
+                  alt=""
+                  class="cr-row-ava"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="cr-row-main">
+                  <span class="cr-row-name">{creator.name}</span>
+                  <span class="cr-row-spec">
+                    {creator.specialty}
+                    {creator.licenseBadge ? ` · ${creator.licenseBadge}` : ` · ${creator.location}`}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div class="cr-workspace">
         <div class="cr-canvas-col">
           <div class="c-panels">
             {ALL_PLATES.map((plate) => {
               const isDefault = plate.id === defaultPlateId;
+              const lbAuthor = plate.creditName ?? plate.creatorName;
               return (
                 <div
                   class="c-panel"
                   id={`panel-${plate.id}`}
                   role="tabpanel"
-                  aria-label={`${plate.title} by ${plate.creatorName}`}
+                  aria-labelledby={`tab-${plate.id}`}
                   hidden={!isDefault ? 'until-found' : undefined}
                   data-plate-panel={plate.id}
                   data-panel-creator={plate.creatorId}
@@ -81,7 +152,7 @@ const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
                           class="c-zoom-btn"
                           data-lb-after={`/assets/creators/${plate.id}-after.webp`}
                           data-lb-before={`/assets/creators/${plate.id}-before.webp`}
-                          data-lb-title={`${plate.title} — © ${plate.creatorName}`}
+                          data-lb-title={`${plate.title} — © ${lbAuthor}`}
                           data-lb-meta={plate.lightboxMeta}
                           data-lb-before-label={`Before · ${plate.beforeBadge}`}
                           data-lb-after-label={plate.afterBadge}
@@ -131,6 +202,13 @@ const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
                       <figcaption class="c-specs">
                         <span><strong>{plate.title}</strong></span>
                         <span>{plate.captionNote}</span>
+                        {plate.sourceHref && plate.licenseLabel && plate.licenseHref && (
+                          <span class="c-spec-lic">
+                            <a href={plate.sourceHref} target="_blank" rel="noopener noreferrer">Source</a>
+                            {' · '}
+                            <a href={plate.licenseHref} target="_blank" rel="noopener noreferrer">{plate.licenseLabel}</a>
+                          </span>
+                        )}
                       </figcaption>
                     </div>
                   </figure>
@@ -139,52 +217,61 @@ const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
             })}
           </div>
         </div>
+
         <aside class="cr-inspector" aria-label="Photographers">
-          <div class="cr-roster-box">
-            <div class="cr-roster-list" role="listbox" aria-label="Select photographer" data-creator-roster>
-              {FEATURED_CREATORS.map((creator, cIdx) => {
-                const lead = creator.plates[0];
-                return (
-                  <button
-                    type="button"
-                    class="cr-row"
-                    role="option"
-                    aria-selected={cIdx === 0 ? 'true' : 'false'}
-                    data-select-creator={creator.id}
-                    data-first-plate={lead.id}
-                  >
-                    <Picture
-                      src={lead.contextImg}
-                      formats={['avif']}
-                      fallbackFormat="webp"
-                      widths={[80, 160]}
-                      sizes="32px"
-                      alt=""
-                      class="cr-row-ava"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span class="cr-row-main">
-                      <span class="cr-row-name">{creator.name}</span>
-                      <span class="cr-row-spec">{creator.specialty} · {creator.location}</span>
-                    </span>
-                  </button>
-                );
-              })}
+          {layout === 'sidebar' && (
+            <div class="cr-roster-box">
+              <div class="cr-roster-list" role="listbox" aria-label="Select photographer" data-creator-roster>
+                {creators.map((creator, cIdx) => {
+                  const lead = creator.plates[0];
+                  return (
+                    <button
+                      type="button"
+                      class="cr-row"
+                      role="option"
+                      aria-selected={cIdx === 0 ? 'true' : 'false'}
+                      data-select-creator={creator.id}
+                      data-first-plate={lead.id}
+                    >
+                      <Picture
+                        src={lead.contextImg}
+                        formats={['avif']}
+                        fallbackFormat="webp"
+                        widths={[80, 160]}
+                        sizes="32px"
+                        alt=""
+                        class="cr-row-ava"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="cr-row-main">
+                        <span class="cr-row-name">{creator.name}</span>
+                        <span class="cr-row-spec">
+                          {creator.specialty} · {creator.location}
+                          {creator.licenseBadge ? ` · ${creator.licenseBadge}` : ''}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           <div class="cr-insp-active">
-            {FEATURED_CREATORS.map((creator, cIdx) => (
+            {creators.map((creator, cIdx) => (
               <div
                 class="cr-active-pane"
                 data-creator-dock={creator.id}
                 hidden={cIdx !== 0 ? true : undefined}
               >
                 <div class="cr-bio">
-                  <div class="cr-bio-head">
+                  <div class:list={[layout === 'header-pills' ? 'cr-bio-head-visible' : 'cr-bio-head']}>
                     <h3 class="cr-bio-name">{creator.name}</h3>
-                    <span class="cr-bio-loc">{creator.specialty} · {creator.location}</span>
+                    <span class="cr-bio-loc">
+                      {creator.specialty} · {creator.location}
+                      {creator.licenseBadge ? ` · ${creator.licenseBadge}` : ''}
+                    </span>
                   </div>
                   <p class="cr-bio-text">{creator.blurb}</p>
                   <div class="cr-bio-links">
@@ -208,7 +295,6 @@ const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
                           id={`tab-${plate.id}`}
                           role="tab"
                           aria-selected={isActive ? 'true' : 'false'}
-                          aria-controls={`panel-${plate.id}`}
                           tabindex={pIdx === 0 ? '0' : '-1'}
                           data-select-plate={plate.id}
                           data-plate-creator={creator.id}
@@ -239,16 +325,30 @@ const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
         </aside>
       </div>
 
-      <p class="studio-provenance">
-        All photographs © their respective photographers, shown with permission. Unedited LocalSR 4× outputs run locally on Mac. <a href="/about-the-image/#creators">About the examples</a>
-      </p>
+      {mode === 'cc-by-standin' && (
+        <p class="studio-provenance">
+          Photographs © their respective authors, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> and modified for comparison (resized from the full-resolution originals to 540 × 360 test inputs and enlarged 4× locally on Mac with LocalSR; photographer credits do not imply endorsement). <a href="/about-the-image/#creators">Example notes &amp; sources</a> · <a href="mailto:hermes.reisner@gmail.com?subject=LocalSR%20photographer%20showcase">Share your photography</a>
+        </p>
+      )}
+      {mode === 'hybrid-6' && (
+        <p class="studio-provenance">
+          Photographs © their respective authors — either shared directly with written permission or used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> and modified for comparison (resized to 540 × 360 test inputs and enlarged 4× locally on Mac; CC BY credits do not imply endorsement). <a href="/about-the-image/#creators">Example notes &amp; sources</a> · <a href="mailto:hermes.reisner@gmail.com?subject=LocalSR%20photographer%20showcase">Share your photography</a>
+        </p>
+      )}
+      {mode === 'approved-3' && (
+        <p class="studio-provenance">
+          All photographs © their respective photographers, shown with written permission. Unedited LocalSR 4× outputs run locally on Mac. <a href="/about-the-image/#creators">Photographer test notes</a> · <a href="mailto:hermes.reisner@gmail.com?subject=LocalSR%20photographer%20showcase">Share your photography</a>
+        </p>
+      )}
     </div>
   </div>
 </section>
 
 <script>
-  const studioRoot = document.querySelector<HTMLElement>('[data-creator-studio]');
-  if (studioRoot) {
+  for (const studioRoot of document.querySelectorAll<HTMLElement>('[data-creator-studio]')) {
+    if (studioRoot.dataset.studioBound === 'true') continue;
+    studioRoot.dataset.studioBound = 'true';
+
     const roster = studioRoot.querySelector<HTMLElement>('[data-creator-roster]');
     const docks = Array.from(studioRoot.querySelectorAll<HTMLElement>('[data-creator-dock]'));
     const panels = Array.from(studioRoot.querySelectorAll<HTMLElement>('[data-plate-panel]'));
@@ -365,14 +465,13 @@ const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
       });
     }
 
-    for (const panel of panels) {
-      panel.addEventListener('beforematch', () => {
-        if (panel.dataset.platePanel) selectPlate(panel.dataset.platePanel);
-      });
-    }
+    studioRoot.addEventListener('beforematch', (event) => {
+      const matchedPanel = (event.target as Element | null)?.closest<HTMLElement>('[data-plate-panel]');
+      if (matchedPanel?.dataset.platePanel) {
+        selectPlate(matchedPanel.dataset.platePanel);
+      }
+    });
 
-    // Before/after split: drag the divider with a pointer or move the range with the keyboard.
-    // A plain click on the photo opens the full-screen comparison.
     const splitSetters = new Map<string, (pct: number) => void>();
     for (const card of studioRoot.querySelectorAll<HTMLElement>('.c-card')) {
       const pid = card.closest<HTMLElement>('[data-plate-panel]')?.dataset.platePanel || '';
@@ -447,13 +546,11 @@ const defaultPlateId = FEATURED_CREATORS[0].plates[0].id;
       stage.addEventListener('pointercancel', () => finishPointer(false));
     }
 
-    // Start on a random photograph, so every photographer gets the first look now and then
     if (plateTabs.length > 0) {
       const first = plateTabs[Math.floor(Math.random() * plateTabs.length)].dataset.selectPlate;
       if (first) selectPlate(first, false, false);
     }
 
-    // One gentle sweep of the divider the first time the photo comes into view
     const prefersMotion = window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches;
     if (prefersMotion && 'IntersectionObserver' in window) {
       const initialPid = studioRoot.dataset.activePlate || '';

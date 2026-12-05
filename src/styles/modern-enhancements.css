@@ -1759,6 +1759,74 @@ img.document-image,
   white-space: nowrap;
 }
 
+.cr-bio-head-visible {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cr-header-roster {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-block-end: 16px;
+}
+
+.cr-roster-pill {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  margin: 0;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font: 500 12.5px/1.2 'Host Grotesk', system-ui, sans-serif;
+  cursor: pointer;
+  text-align: left;
+  min-inline-size: 0;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.cr-roster-pill picture {
+  display: block;
+  inline-size: 30px;
+  block-size: 30px;
+  flex: none;
+}
+
+.cr-roster-pill:hover {
+  background: var(--fill-hover);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.cr-roster-pill[aria-selected="true"] {
+  background: var(--bg-tint);
+  border-color: var(--text);
+  color: var(--text);
+  box-shadow: var(--sh-sm);
+}
+
+.cr-roster-pill:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1160px) {
+  .cr-header-roster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .cr-header-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .cr-bio-name {
   margin: 0;
   font-size: 16.5px;
@@ -1833,6 +1901,23 @@ img.document-image,
   border-color: var(--text);
   color: var(--text);
   box-shadow: var(--sh-sm);
+}
+
+.cr-plate-tile[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  border-block-end: 2px solid currentColor;
+}
+
+.c-spec-lic a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.c-spec-lic a:hover {
+  color: var(--text);
 }
 
 .cr-plate-pic {
