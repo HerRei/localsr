@@ -1,5 +1,5 @@
 {
- "note": "What the Models page says about each catalogue entry beyond the catalogue's own facts. Every sentence has a source in the app (catalogue description, CHANGELOG, KNOWN_LIMITATIONS, docs/models, docs/platforms) or in the model repository. Read by tools/build_models.py. \"sum\" is the one-line use shown in the closed row.",
+ "note": "What the Models page says about each catalogue entry beyond the catalogue's own facts. Every sentence has a source in the app (catalogue description, CHANGELOG 0.7.0, docs/models, docs/model-licenses.md, KNOWN_LIMITATIONS) or in the model repository. Read by tools/build_models.py. \"sum\" is the one-line use shown in the closed row; a row with \"family\" is one model that comes in sizes. \"not_listed\" names catalogue entries that get no row of their own.",
  "groups": [
   {
    "id": "upscale",
@@ -83,7 +83,7 @@
      "id": "hat_s_x4",
      "slug": "hat-s",
      "tags": [],
-     "for": "The lightest official HAT variant, for laptops and smaller graphics cards.",
+     "for": "The lightest official HAT variant. It fits laptops and smaller graphics cards, but takes about seven times as long as Real-ESRGAN ×4.",
      "runs": "Mac: Apple GPU.",
      "sum": "Lighter HAT for laptops and small graphics cards"
     },
@@ -102,7 +102,8 @@
      "for": "Sharpest on lettering, masonry and clean photos. No preset picks it: choose it in the library.",
      "not": "Foliage and fur can come out soft. On an M1 Pro it takes about ten times as long as Best: around 73 seconds per megapixel of input.",
      "runs": "Mac: Apple GPU.",
-     "sum": "Lettering, buildings and clean photos, very slow"
+     "sum": "Lettering, buildings and clean photos, very slow",
+     "speed": "Roughly twenty times slower than Best, according to the catalogue; around 73 seconds per megapixel of input on an M1 Pro."
     },
     {
      "id": "realwebphoto_v4_dat2_x4",
@@ -111,7 +112,30 @@
      "for": "For photos that were resized, compressed and noisy before upscaling, such as web and phone copies. No preset picks it: choose it in the library.",
      "not": "On an M1 Pro it takes about ten times as long as Best: around 73 seconds per megapixel of input.",
      "runs": "Mac: Apple GPU.",
-     "sum": "Noisy, compressed web and phone photos, very slow"
+     "sum": "Noisy, compressed web and phone photos, very slow",
+     "speed": "Roughly twelve times slower than Best, according to the catalogue; around 73 seconds per megapixel of input on an M1 Pro."
+    },
+    {
+     "family": "kandinsky_imagesr_2",
+     "slug": "kandinsky-imagesr",
+     "name": "Kandinsky ImageSR 2.0",
+     "tags": [
+      "Labs"
+     ],
+     "task": "Upscale or enhance",
+     "scale": "Same size, 2× or 4×",
+     "scale_short": "1–4×",
+     "author_short": "Kandinsky Lab",
+     "sum": "Redraws a photo in one step, much slower",
+     "for": "Redraws a photo in one step, without a prompt: at the same size with more detail, or enlarged 2× or 4×. Creativity has three stops: Faithful, Balanced (the start) and Creative. It is listed under Generative · Labs in the Model library.",
+     "not": "It adds fine detail of its own (hairs, skin, fabric), made up to fit the photo and not recovered from it. At 4× it redraws faces at every stop, so they are not the real people, and at Creative they look older. At Creative, damaged lettering can turn into other letters (in one test \"903-A\" became \"9035A\"); the Text step keeps the photo's own lettering. Quick and Best never choose it. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video.",
+     "speed": "On a 16 GB M1 Pro (Q8): about 1 minute for a 1 MP photo at the same size, 3 minutes at 2× and 13 minutes at 4×. Much slower than the other upscalers.",
+     "runs": "Mac: Apple GPU (16 GB of memory for Q8, 24 GB for BF16). NVIDIA and AMD graphics cards (10 GB for Q8, 16 GB for BF16). Not the CPU.",
+     "licence_note": "The transformer is MIT; the VAE, from FLUX.1-schnell, is Apache-2.0.",
+     "size_labels": {
+      "kandinsky_imagesr_2_q8": "Q8",
+      "kandinsky_imagesr_2_bf16": "BF16"
+     }
     }
    ]
   },
@@ -126,7 +150,7 @@
      "tags": [
       "Quick"
      ],
-     "for": "What Quick uses for illustrations. A compact network for anime and drawings: crisp lines and flat colour, in a fraction of the time of the photo models.",
+     "for": "What Quick uses for illustrations. A compact network for anime and drawings: crisp lines and flat colour, at about the speed of Real-ESRGAN ×4.",
      "runs": "Mac: Neural Engine. Runs on the Intel NPU too.",
      "sum": "Fast anime and illustration, clean lines and flat colour"
     },
@@ -162,9 +186,9 @@
      "id": "denoise_realplksr_1x",
      "slug": "realplksr-denoise",
      "tags": [],
-     "for": "Fast, light denoising for photos.",
+     "for": "A denoising model trained on Nomosv2 to clean up noisy photos. It shares statistics across tiles, so noisy photos show no tone steps at tile borders.",
      "runs": "Mac: Apple GPU, through Core ML.",
-     "sum": "Fast photo denoising"
+     "sum": "Noisy photos"
     },
     {
      "id": "scunet_color_real_psnr",
@@ -200,6 +224,15 @@
      "sum": "Camera-shake blur"
     },
     {
+     "id": "nafnet_reds_deblur",
+     "slug": "nafnet-reds-deblur",
+     "tags": [],
+     "task": "Blur fix",
+     "sum": "Blur from camera or subject movement",
+     "for": "A second model for the Blur fix, beside NAFNet GoPro Deblur. A single-image motion deblurring model trained on video frames.",
+     "not": "It tends to leave a sharp picture alone and adds less texture than GoPro Deblur, which is stronger on a clean straight streak."
+    },
+    {
      "id": "fbcnn_color",
      "slug": "fbcnn",
      "tags": [],
@@ -229,7 +262,6 @@
    "id": "background",
    "title": "Background",
    "sub": "Cut the subject out of a photo.",
-   "held": true,
    "models": [
     {
      "id": "birefnet_general",
@@ -239,6 +271,58 @@
      "runs": "On DirectML, OpenVINO and NPU devices it runs on the CPU.",
      "memory": "–",
      "sum": "Background removal"
+    }
+   ]
+  },
+  {
+   "id": "repair",
+   "title": "Repair and light",
+   "sub": "Fills for Dust & scratches and Remove objects, brighter dark photos, and glass reflections out.",
+   "models": [
+    {
+     "id": "migan",
+     "slug": "migan",
+     "tags": [],
+     "task": "Fill painted marks",
+     "sum": "Fills wider marks and removed objects",
+     "for": "Fills the wider marks you paint in Dust & scratches by continuing what is around them. It is the GAN fill of Remove objects, at 512 px. Thin marks are filled without it."
+    },
+    {
+     "id": "cidnet_lowlight",
+     "slug": "hvi-cidnet",
+     "tags": [
+      "Labs"
+     ],
+     "task": "Low light",
+     "sum": "Brightens dark photos",
+     "for": "Brightens photos taken in too little light, for the Low light fix. It looks at a reduced copy of the whole photo once and carries brightness and colour back to full size, so it works without tiles.",
+     "not": "Photos only, not video. Brightening brings out some grain: tick Noise if it shows.",
+     "speed": "A 12 MP photo takes about 1.6 seconds on an M1 Pro and about 7 seconds on its CPU.",
+     "memory": "About 7.8 GB of graphics memory; a Mac with 16 GB of memory or more",
+     "runs": "Mac: Apple GPU. Graphics cards. On DirectML and OpenVINO devices it runs on the CPU."
+    },
+    {
+     "family": "windowseat-reflection",
+     "slug": "windowseat",
+     "name": "WindowSeat Reflections",
+     "tags": [
+      "Labs"
+     ],
+     "task": "Remove glass reflections",
+     "scale": "Same size",
+     "author_short": "HUAWEI Bayer Lab",
+     "steps": "1 per photo tile",
+     "sum": "Reflections out of photos taken through glass",
+     "for": "Removes what a pane of glass reflects in a photo taken through it: a shop window, a car window, a museum case or a picture frame. It needs no prompt. It comes in three sizes, chosen in the Reflections row.",
+     "not": "Small can leave part of a strong reflection. A photo of a reflection itself, in a mirror or on water, is left mostly as it is. Where a reflection was removed the picture is softer, and the brightness changes a little. Photos only. Mac and Linux only for now: Windows builds do not yet offer it, and Large is not offered on a Mac.",
+     "speed": "About 11 to 15 seconds per tile on a 16 GB RX 9060 XT and about 2 minutes 40 seconds per tile on a 16 GB M1 Pro. Most photos take two tiles.",
+     "runs": "A graphics card with 8 GB (Small), 12 GB (Medium) or 16 GB (Large), or a Mac with 16 GB (Small and Medium).",
+     "licence_note": "An add-on for Qwen-Image-Edit-2509 (Apache-2.0), merged into the model by LocalSR.",
+     "size_labels": {
+      "windowseat_q4": "Large (Q4)",
+      "windowseat_q3": "Medium (Q3)",
+      "windowseat_q2": "Small (Q2)"
+     }
     }
    ]
   },
@@ -260,29 +344,43 @@
      "sum": "Video upscaling over several frames at once"
     },
     {
-     "id": "seedvr2_3b",
+     "family": "seedvr2_3b",
      "slug": "seedvr2",
+     "name": "SeedVR2-3B",
      "tags": [
       "Labs"
      ],
+     "task": "Video",
      "scale": "4×",
-     "for": "Video restoration for powerful hardware.",
-     "not": "A job can take hours or days, and 16 GB does not guarantee that a clip fits. SDR output only.",
-     "runs": "Apple silicon (Metal) and AMD graphics (ROCm). A CUDA engine for NVIDIA is available. Not on DirectML.",
-     "sum": "Video restoration for powerful hardware"
+     "sum": "Video restoration for powerful hardware",
+     "for": "Video restoration for powerful hardware, in three sizes. Light is the smallest download and needs the least memory, and gave the same result as Full detail in our tests.",
+     "not": "A job can take hours or days, and a smaller download does not guarantee that a clip fits. SDR output only.",
+     "speed": "3B Light at 1080p: about 93 seconds per new frame on a 16 GB M1 Pro (6.6 to 7.2 GiB) and about 22 seconds on a 16 GB RX 9060 XT. Single measurements on short test clips. On AMD cards the first run at a new size compiles GPU kernels for several minutes.",
+     "runs": "Light and Full detail: Apple silicon (Metal), AMD graphics (ROCm) and NVIDIA (CUDA). Compact (FP8): only AMD graphics with ROCm, or NVIDIA CUDA. Not on DirectML.",
+     "size_labels": {
+      "seedvr2_3b": "Full detail (FP16)",
+      "seedvr2_3b_fp8": "Compact (FP8)",
+      "seedvr2_3b_q4": "Light (Q4)"
+     }
     },
     {
-     "id": "seedvr2_3b_fp8",
-     "slug": "seedvr2-fp8",
+     "family": "seedvr2_7b",
+     "slug": "seedvr2-7b",
+     "name": "SeedVR2-7B",
      "tags": [
       "Labs"
      ],
+     "task": "Video",
      "scale": "4×",
-     "for": "The same model in a smaller file.",
-     "not": "A job can still take hours or days. SDR output only.",
-     "runs": "Only on AMD graphics with ROCm, or on the CUDA engine for NVIDIA.",
-     "memory": "A 12 GB graphics card",
-     "sum": "The same model in a smaller file"
+     "sum": "The larger SeedVR2 model, in two sizes",
+     "for": "The larger SeedVR2 model as 4.8 GB Q4 downloads. Sharp is ByteDance's crisper checkpoint of the same model; both need the same memory.",
+     "not": "A job can take hours or days. SDR output only. On a 29-frame test clip the 7B and the 3B looked nearly the same and Sharp had slightly crisper edges, so the larger download and memory bought little there. On a 16 GB M1 Pro both ran out of memory at 1080p; LocalSR lists 24 GB as the smallest Mac and no 24 GB Mac was measured.",
+     "speed": "On a 16 GB RX 9060 XT at 1080p: about 22 seconds per new frame, 5.8 GiB of graphics memory and 11.3 GiB of system memory. On a 16 GB M1 Pro at 1280 × 720: about 51 seconds per new frame.",
+     "runs": "NVIDIA (CUDA), AMD (ROCm) and Apple (Metal) graphics.",
+     "size_labels": {
+      "seedvr2_7b_q4": "Balanced (Q4)",
+      "seedvr2_7b_sharp_q4": "High detail (Sharp Q4)"
+     }
     },
     {
      "id": "rife_4_26",
@@ -346,8 +444,16 @@
       "Experimental"
      ],
      "scale": "Same size",
-     "for": "The larger edit model, in six sizes for different amounts of memory.",
-     "sum": "The larger edit model, in six sizes"
+     "for": "The larger edit model, in {n_sizes} sizes for different amounts of memory. Quality has two settings: Quick (4 steps, with the 850 MB Lightning add-on) takes about a ninth of the time of Best (the model's own 40 steps). Small is our own quantisation of the same model, with the same picture quality in our blind comparison and about 0.5 GB less memory than Compact.",
+     "sum": "The larger edit model, in seven sizes",
+     "speed": "Quick: 24 seconds instead of 161 on a 16 GB graphics card, and 2.3 minutes instead of 20.6 on a 16 GB Mac.",
+     "steps": "40 per edit (Best), 4 with the add-on (Quick)",
+     "size_labels": {
+      "qwen_edit_2511_q2_k": "Compact (Q2_K)",
+      "qwen_edit_2511_small": "Small (Q2_K mix)"
+     },
+     "addon_label": "Quick add-on",
+     "addon_text": "Lightning 4-step LoRA by LightX2V"
     },
     {
      "family": "mage-flow-edit-turbo",
@@ -358,7 +464,7 @@
      ],
      "scale": "Same size",
      "for": "A fast edit model, four steps per edit. Optional: LocalSR never picks it by itself.",
-     "runs_extra": "On a Mac it runs on the CPU, about 1.5 minutes at 512 pixels; on NVIDIA and AMD graphics it uses the graphics card.",
+     "runs_extra": "It runs on the CPU on every computer, because its GPU output was wrong on an AMD card. It uses system memory instead of graphics memory, so an edit takes longer; on a Mac about 1.5 minutes at 512 pixels.",
      "sum": "A fast edit model, optional",
      "licence_note": "Its text encoder is Apache-2.0."
     }
@@ -366,34 +472,41 @@
   },
   {
    "id": "faces",
-   "title": "Face companions",
-   "sub": "Two fine-tunes that LocalSR lists and does not download.",
+   "title": "Faces and text",
+   "sub": "Helpers for the Finish steps Faces and Text, which run after the enlargement.",
    "models": [
     {
-     "id": "hat_s_x4_face",
-     "slug": "hat-s-face",
+     "id": "localsr_faces_x1",
+     "slug": "localsr-faces",
      "tags": [
       "Labs"
      ],
-     "for": "A face companion for HAT-S, fine-tuned for this project.",
-     "not": "LocalSR does not download it: the rights to its training data and weights are unresolved. It can verify a copy you supply. The Faces option left the fix list in 0.6.0.",
-     "runs": "Mac: Apple GPU.",
-     "sum": "Face companion for HAT-S; bring your own file",
-     "licence_label": "Rights unresolved",
-     "no_source": true
+     "task": "Faces step",
+     "sum": "Restores faces in the Faces step",
+     "for": "Restores the faces of a photo for the Faces step in Finish. A NAFNet of width 32 trained on public-domain portraits and Z-Image-Turbo synthetic faces. It looks at each face on its own, aligned in a 512 px square, and its change is pasted back with the strength you set (70 % at first).",
+     "not": "Not for HDR video: Faces runs on SDR video only."
     },
     {
-     "id": "hat_l_x4_face",
-     "slug": "hat-l-face",
-     "tags": [
-      "Labs"
-     ],
-     "for": "A face companion for HAT-L, fine-tuned for this project.",
-     "not": "LocalSR does not download it: the rights to its training data and weights are unresolved. It can verify a copy you supply. The Faces option left the fix list in 0.6.0.",
-     "runs": "Mac: Apple GPU.",
-     "sum": "Face companion for HAT-L; bring your own file",
-     "licence_label": "Rights unresolved",
-     "no_source": true
+     "id": "face_landmarker_bundle",
+     "slug": "face-landmarker",
+     "tags": [],
+     "task": "Find faces",
+     "scale": "–",
+     "sum": "Finds faces for the Faces step",
+     "for": "A small CPU face detector and landmarks (BlazeFace and a 478-point face mesh) that find and align the faces for the Faces step. Downloaded on first use.",
+     "not": "It replaces the YuNet detector of earlier builds, whose training data had non-commercial terms.",
+     "runs": "The CPU."
+    },
+    {
+     "id": "ppocrv4_text_detector",
+     "slug": "ppocr-text",
+     "tags": [],
+     "task": "Find text",
+     "scale": "–",
+     "sum": "Finds lines of text for the Text step",
+     "for": "A small CPU detector that finds the lines of text in a photo for the Text step in Finish (Labs). After the main model, that step puts the photo's own lettering back, enlarged by plain resampling. Downloaded on first use.",
+     "not": "The Text step stays off at Same size and for a resize-only target.",
+     "runs": "The CPU."
     }
    ]
   }

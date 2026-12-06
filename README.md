@@ -56,3 +56,12 @@ After 0.7.0 the release tool must learn this layout (`public/release.json`, `pub
 Still open after the release: the window pictures under `public/assets/pro/app-070-dark*.webp` were
 made before the release from the interface code with a stand-in engine (see the press page); replace
 them with captures of the released app.
+
+## Models page
+
+`src/data/modelsLibrary.ts` is generated. Facts (sizes, hashes, licences, memory) come from the app's
+catalogues: `python3 tools/models/export_models.py <LocalSR app checkout>` writes
+`tools/models/catalog.json`. What each model is for and where it runs is hand-written in
+`tools/models/notes.json`. `python3 tools/build_models.py` writes the page data (it refuses a catalogue
+entry without a note); `--check` fails when they are out of step. Copy both JSON files to
+`public/models/` as well, where they are served. On release day, export from the released tag.

@@ -1,5 +1,5 @@
 {
- "source": "LocalSR app, rc/0.7.0 at c43131e4: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
+ "source": "LocalSR app, HEAD at 821c7da9: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
  "models": [
   {
    "model_id": "hat_s_x4",
@@ -10,8 +10,8 @@
    "license_name": "Apache-2.0",
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
    "source_url": "https://github.com/XPixelGroup/HAT",
-   "description": "The lightest official HAT variant. Best default for laptops and smaller GPUs.",
-   "role": "Lighter HAT for laptops and small GPUs",
+   "description": "The lightest official HAT variant. Fits laptops and smaller GPUs, but takes about seven times as long as Real-ESRGAN ×4.",
+   "role": "Clean photos, on laptops and small GPUs",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -27,35 +27,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
-   "kind": "image"
-  },
-  {
-   "model_id": "hat_s_x4_face",
-   "name": "HAT-S ×4 Face — Restoration",
-   "display_name": "HAT-S ×4 Face",
-   "architecture": "HAT",
-   "author": "HerRei / XPixel Group",
-   "license_name": "Checkpoint rights unverified",
-   "license_url": "",
-   "source_url": "https://github.com/HerRei/HAT",
-   "description": "Face-specialized HAT-S checkpoint with unresolved training-data/weight rights. LocalSR can verify a user-supplied copy but does not auto-download it.",
-   "role": "Face companion for HAT-S; bring your own checkpoint",
-   "stage": "face_restore",
-   "fixes": [],
-   "content": [
-    "face",
-    "photo"
-   ],
-   "native_scale": 4,
-   "size_bytes": 40484805,
-   "sha256": "92277daf002214307bea6f1e06b4fa745acdb7690728a0a9a619076e7bc8d7f2",
-   "filename": "base_95k_interp_a0p1.pth",
-   "vram_estimate_mb": 2000,
-   "support_tier": "labs",
-   "commercial_use_allowed": null,
-   "attribution_required": true,
-   "automated_download_allowed": false,
-   "preset_eligible": true,
+   "family": "hat",
+   "variant": "Small",
    "kind": "image"
   },
   {
@@ -68,7 +41,7 @@
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
    "source_url": "https://github.com/XPixelGroup/HAT",
    "description": "The largest official HAT variant. Highest cost; intended for capable hardware.",
-   "role": "Highest fidelity on clean sources; slow",
+   "role": "Clean photos, closest to the source",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -84,35 +57,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
-   "kind": "image"
-  },
-  {
-   "model_id": "hat_l_x4_face",
-   "name": "HAT-L ×4 Face — Restoration",
-   "display_name": "HAT-L ×4 Face",
-   "architecture": "HAT",
-   "author": "HerRei / XPixel Group",
-   "license_name": "Checkpoint rights unverified",
-   "license_url": "",
-   "source_url": "https://github.com/HerRei/HAT",
-   "description": "Face-specialized HAT-L checkpoint blended for enhanced facial restoration while preserving clean-image fidelity. LocalSR can verify a user-supplied copy but does not auto-download it.",
-   "role": "Face companion for HAT-L; bring your own checkpoint",
-   "stage": "face_restore",
-   "fixes": [],
-   "content": [
-    "face",
-    "photo"
-   ],
-   "native_scale": 4,
-   "size_bytes": 165676233,
-   "sha256": "8a5548208310fcc7195abd4e1cf17ed87faaf3e5c38e2edeb63a45ac5b9c2af4",
-   "filename": "hat_l_x4_face_task4.pth",
-   "vram_estimate_mb": 6000,
-   "support_tier": "labs",
-   "commercial_use_allowed": null,
-   "attribution_required": true,
-   "automated_download_allowed": false,
-   "preset_eligible": true,
+   "family": "hat",
+   "variant": "Large",
    "kind": "image"
   },
   {
@@ -124,8 +70,8 @@
    "license_name": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://github.com/Phhofm/models",
-   "description": "A very fast, lightweight denoising model trained on Nomosv2 to rapidly clean up noisy photos.",
-   "role": "Fast photo denoising",
+   "description": "A denoising model trained on Nomosv2 to clean up noisy photos.",
+   "role": "Noisy photos",
    "stage": "restore",
    "fixes": [
     "noise"
@@ -143,6 +89,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -155,7 +103,7 @@
    "license_url": "https://opensource.org/license/mit",
    "source_url": "https://github.com/megvii-research/NAFNet",
    "description": "The official NAFNet Width64 checkpoint trained for real camera noise in SIDD. Highest-fidelity denoising preset, but substantially larger and slower to download.",
-   "role": "Strongest camera-noise removal; large download",
+   "role": "Strong camera noise",
    "stage": "restore",
    "fixes": [
     "noise"
@@ -173,6 +121,8 @@
    "attribution_required": false,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -185,7 +135,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://github.com/Phhofm/models/releases/tag/4xHFA2k",
    "description": "23-block ESRGAN ×4 upscaler trained on high-frequency anime frames (HFA2k) with light JPEG and blur degradations. Keeps flat colours, paper whites, QR codes, and crisp line art.",
-   "role": "Best anime and illustration; keeps colours and fine lines",
+   "role": "Anime and illustration; keeps fine lines",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -201,6 +151,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -213,7 +165,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://huggingface.co/Phips/4xHFA2k_ludvae_realplksr_dysample",
    "description": "Experimental anime-frame upscaler. It can soften fine lines and screentones, darken white paper, and reduce colour saturation.",
-   "role": "Anime and illustration · high quality",
+   "role": "Anime frames; can soften fine lines",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -229,6 +181,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -241,7 +195,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://github.com/HerRei/localsr-models",
    "description": "Compact ×4 photo upscaler (PULSE, 0.62M parameters) trained on CC0 photos. Runs entirely on Apple's Neural Engine.",
-   "role": "Fast everyday photos; Neural Engine and tiny download",
+   "role": "Everyday photos",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -257,6 +211,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "localsr_photo",
+   "variant": "Small",
    "kind": "image"
   },
   {
@@ -269,7 +225,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://github.com/HerRei/localsr-models",
    "description": "×4 photo upscaler (PULSE, 2.03M parameters) trained on CC0 photos including a camera lens-blur regime. Runs entirely on Apple's Neural Engine.",
-   "role": "Detailed photos and soft camera shots; Neural Engine",
+   "role": "Detailed photos and soft camera shots",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -285,6 +241,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "localsr_photo",
+   "variant": "Medium",
    "kind": "image"
   },
   {
@@ -297,7 +255,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://github.com/Phhofm/models",
    "description": "Ultra-lightweight SPAN photo upscaler used by the Quick Start preset.",
-   "role": "Fast everyday photos; seconds even on CPU",
+   "role": "Everyday photos, also without a GPU",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -313,6 +271,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -325,7 +285,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://huggingface.co/Phips/4xNomosWebPhoto_RealPLKSR",
    "description": "High-fidelity RealPLKSR photo upscaler used by the Best Quality preset.",
-   "role": "Best photo detail; trained on real-world JPEG damage",
+   "role": "Photo detail, also from compressed JPEGs",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -341,6 +301,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -353,7 +315,7 @@
    "license_url": "https://opensource.org/license/bsd-3-clause",
    "source_url": "https://github.com/xinntao/Real-ESRGAN",
    "description": "Official native 2× Real-ESRGAN checkpoint for general photos. It avoids the extra downsampling required by 4× checkpoints when a true 2× result is wanted.",
-   "role": "Native 2× for modest enlargements",
+   "role": "Photos at 2×, for modest enlargements",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -369,6 +331,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -381,7 +345,7 @@
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
    "source_url": "https://github.com/jiaxi-jiang/FBCNN",
    "description": "Official blind JPEG artifact-removal checkpoint. This is a 1× restoration model, not a super-resolution model, and can be chained before upscaling.",
-   "role": "Removes JPEG blocking before upscaling",
+   "role": "JPEG blocks, before enlarging",
    "stage": "deblock",
    "fixes": [
     "jpeg"
@@ -399,6 +363,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -411,7 +377,7 @@
    "license_url": "https://opensource.org/license/mit",
    "source_url": "https://github.com/megvii-research/NAFNet",
    "description": "Single-image camera motion deblurring model",
-   "role": "Camera motion deblurring",
+   "role": "Blur from camera movement",
    "stage": "restore",
    "fixes": [
     "blur"
@@ -429,6 +395,40 @@
    "attribution_required": false,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
+   "kind": "image"
+  },
+  {
+   "model_id": "nafnet_reds_deblur",
+   "name": "NAFNet REDS Deblur",
+   "display_name": "NAFNet REDS Deblur",
+   "architecture": "NAFNet",
+   "author": "Liangyu Chen et al. / megvii-research",
+   "license_name": "MIT",
+   "license_url": "https://opensource.org/license/mit",
+   "source_url": "https://github.com/megvii-research/NAFNet",
+   "description": "Single-image motion deblurring model trained on video frames. Tends to leave a sharp picture alone and adds less texture than GoPro Deblur, which is stronger on a clean straight streak.",
+   "role": "Blur from camera or subject movement",
+   "stage": "restore",
+   "fixes": [
+    "blur"
+   ],
+   "content": [
+    "photo"
+   ],
+   "native_scale": 1,
+   "size_bytes": 271756689,
+   "sha256": "175fe8b3cdf3abedfbc87769779c3d9f491e05bb2e73ea9d627883f90a4b2df3",
+   "filename": "NAFNet-REDS-width64.pth",
+   "vram_estimate_mb": 1500,
+   "support_tier": "supported",
+   "commercial_use_allowed": true,
+   "attribution_required": false,
+   "automated_download_allowed": true,
+   "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -441,7 +441,7 @@
    "license_url": "https://opensource.org/license/bsd-3-clause",
    "source_url": "https://github.com/xinntao/Real-ESRGAN",
    "description": "Official Real-ESRGAN ×4 checkpoint trained on synthetic real-world degradations. Robust on photos with unknown blur, noise and compression; smoother than the RealPLKSR Best model on fine texture.",
-   "role": "The classic real-world photo upscaler; robust on unknown damage",
+   "role": "Mixed damage; smoother on fine texture",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -457,6 +457,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -468,8 +470,8 @@
    "license_name": "BSD-3-Clause",
    "license_url": "https://opensource.org/license/bsd-3-clause",
    "source_url": "https://github.com/xinntao/Real-ESRGAN",
-   "description": "Official compact Real-ESRGAN ×4 checkpoint for anime and illustration: six RRDB blocks, so it runs in a fraction of the time of the photo models while keeping line art crisp.",
-   "role": "Fast anime and illustration upscaler; clean lines and flat colour",
+   "description": "Official compact Real-ESRGAN ×4 checkpoint for anime and illustration: six RRDB blocks and about the speed of Real-ESRGAN ×4, while keeping line art crisp.",
+   "role": "Anime and line art; clean, flat colour",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -485,6 +487,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -497,7 +501,7 @@
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
    "source_url": "https://github.com/JingyunLiang/SwinIR",
    "description": "Official SwinIR-M real-world ×4 checkpoint (BSRGAN degradation, GAN fine-tuned). A well-understood transformer between SPAN and HAT in cost; strong on real photographs with mixed blur and compression.",
-   "role": "Transformer upscaler trained on real-world degradation; sharp, slower",
+   "role": "Photos with mixed blur and compression",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -513,6 +517,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -525,7 +531,7 @@
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
    "source_url": "https://github.com/cszn/SCUNet",
    "description": "Official SCUNet colour checkpoint trained for blind real-image denoising. It handles mixed camera noise and mild compression without a strength setting; the PSNR variant keeps texture rather than inventing it.",
-   "role": "Blind denoising for real photos with unknown noise and compression",
+   "role": "Mixed noise and compression",
    "stage": "restore",
    "fixes": [
     "noise"
@@ -543,6 +549,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -554,8 +562,8 @@
    "license_name": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://huggingface.co/Phips/4xBHI_dat2_real",
-   "description": "Philip Hofmann's DAT2 transformer trained on his BHI photo set. Sharpest on lettering, masonry and clean photos; foliage and fur can come out soft. Up to ten times slower than Best, so no preset picks it on its own.",
-   "role": "Lettering, buildings and clean photos; very slow",
+   "description": "Philip Hofmann's DAT2 transformer trained on his BHI photo set. Sharpest on lettering, masonry and clean photos; foliage and fur can come out soft. Roughly twenty times slower than Best, so no preset picks it on its own.",
+   "role": "Lettering, masonry and clean photos",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -571,6 +579,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": false,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -582,8 +592,8 @@
    "license_name": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "source_url": "https://huggingface.co/Phips/4xRealWebPhoto_v4_dat2",
-   "description": "Philip Hofmann's DAT2 transformer trained for photos that were resized, compressed and noisy before upscaling. Up to ten times slower than Best, so no preset picks it on its own.",
-   "role": "Noisy, compressed web and phone photos; very slow",
+   "description": "Philip Hofmann's DAT2 transformer trained for photos that were resized, compressed and noisy before upscaling. Roughly twelve times slower than Best, so no preset picks it on its own.",
+   "role": "Resized, compressed web and phone photos",
    "stage": "upscale",
    "fixes": [],
    "content": [
@@ -599,6 +609,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": false,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -611,7 +623,7 @@
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
    "source_url": "https://huggingface.co/piddnad/ddcolor_modelscope",
    "description": "DDColor-L model for adding natural colour to black-and-white photos. Trained on ImageNet; runs on the luminance channel at 512×512 and keeps the original detail.",
-   "role": "Photo colorization (DDColor-L); large download",
+   "role": "Colour for black-and-white photos",
    "stage": "restore",
    "fixes": [
     "colour"
@@ -629,6 +641,8 @@
    "attribution_required": true,
    "automated_download_allowed": true,
    "preset_eligible": true,
+   "family": "",
+   "variant": "",
    "kind": "image"
   },
   {
@@ -641,7 +655,7 @@
    "license_url": "https://opensource.org/license/mit",
    "source_url": "https://huggingface.co/ZhengPeng7/BiRefNet",
    "description": "General-purpose photo background removal.",
-   "role": "Background removal",
+   "role": "Removes the background of a photo",
    "stage": "background",
    "fixes": [],
    "content": [],
@@ -655,7 +669,203 @@
    "attribution_required": false,
    "automated_download_allowed": true,
    "preset_eligible": false,
+   "family": "",
+   "variant": "",
    "kind": "image"
+  },
+  {
+   "model_id": "migan",
+   "name": "MI-GAN",
+   "display_name": "MI-GAN",
+   "architecture": "MI-GAN",
+   "author": "Andranik Sargsyan et al. · Picsart AI Research",
+   "license_name": "MIT",
+   "license_url": "https://opensource.org/license/mit",
+   "source_url": "https://huggingface.co/andraniksargsyan/migan",
+   "description": "Fills the wider marks you paint in Dust & scratches by continuing what is around them. Thin marks are filled without it.",
+   "role": "Fills wider marks in Dust & scratches",
+   "stage": "inpaint",
+   "fixes": [],
+   "content": [],
+   "native_scale": 1,
+   "size_bytes": 28079181,
+   "sha256": "6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b",
+   "filename": "migan_pipeline_v2.onnx",
+   "vram_estimate_mb": 0,
+   "support_tier": "supported",
+   "commercial_use_allowed": true,
+   "attribution_required": false,
+   "automated_download_allowed": true,
+   "preset_eligible": false,
+   "family": "",
+   "variant": "",
+   "kind": "image"
+  },
+  {
+   "model_id": "cidnet_lowlight",
+   "name": "HVI-CIDNet",
+   "display_name": "HVI-CIDNet",
+   "architecture": "HVI-CIDNet",
+   "author": "Qingsen Yan, Yixu Feng et al. · HVI-CIDNet",
+   "license_name": "MIT",
+   "license_url": "https://opensource.org/license/mit",
+   "source_url": "https://huggingface.co/Fediory/HVI-CIDNet-Generalization",
+   "description": "Brightens photos taken in too little light, for the Low light fix. It looks at a reduced copy of the whole photo and carries brightness and colour back to full size. Needs about 7.8 GB of graphics memory; on a Mac, 16 GB of memory or more.",
+   "role": "Brightens dark photos in Low light",
+   "stage": "lowlight",
+   "fixes": [],
+   "content": [],
+   "native_scale": 1,
+   "size_bytes": 7920332,
+   "sha256": "2291407125e809cc9c0614cc2d010d21d309a66eb3da33e1ee2386a68fa05894",
+   "filename": "cidnet_lowlight.safetensors",
+   "vram_estimate_mb": 7450,
+   "support_tier": "labs",
+   "commercial_use_allowed": true,
+   "attribution_required": false,
+   "automated_download_allowed": true,
+   "preset_eligible": false,
+   "family": "",
+   "variant": "",
+   "kind": "image"
+  },
+  {
+   "model_id": "localsr_faces_x1",
+   "name": "LocalSR Faces",
+   "display_name": "LocalSR Faces",
+   "architecture": "NAFNet",
+   "author": "Hermes Reisner",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/HerRei/localsr-models",
+   "description": "Restores the faces of a photo for the Faces step (NAFNet width 32, trained on public-domain portraits and Z-Image-Turbo synthetic faces). It looks at each face on its own, aligned in a 512 px square, and its change is pasted back with the strength you set.",
+   "role": "Restores faces in the Faces step",
+   "stage": "face_recovery",
+   "fixes": [],
+   "content": [],
+   "native_scale": 1,
+   "size_bytes": 68510420,
+   "sha256": "bd27f3bc34bd04a9b8b15435e4530947aa201ac8481cd131f0696ec71b689527",
+   "filename": "localsr_faces_x1.safetensors",
+   "vram_estimate_mb": 3200,
+   "support_tier": "labs",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "preset_eligible": false,
+   "family": "",
+   "variant": "",
+   "kind": "image"
+  },
+  {
+   "model_id": "kandinsky_imagesr_2_q8",
+   "name": "Kandinsky ImageSR 2.0 Q8 — Labs",
+   "author": "Kandinsky Lab",
+   "license_name": "MIT AND Apache-2.0",
+   "license_url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/blob/7b97cf49816622f60b1b5282dab0e1d24b553171/README.md#license",
+   "source_url": "https://github.com/kandinskylab/kandinsky-image-sr",
+   "description": "Redraws a photo in one step, without a prompt: at the same size with more detail, or enlarged 2× or 4×. It adds fine detail of its own (single hairs, skin, fabric), which is made up to fit the photo and not recovered from it. Creativity has three stops, Faithful, Balanced (the default) and Creative. At 4× the model redraws faces at every creativity, so they are not the real people, and at Creative they look older. Clear lettering stays exact; at Creative, damaged lettering can turn into other letters (in one test \"903-A\" became \"9035A\"). It works in tiles of 1024 pixels of the result and is much slower than the other upscalers. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video. Q8 weights, 4.4 GB: it needs a Mac with 16 GB of memory or a graphics card with 10 GB. Measured on an M1 Pro with 16 GB: about 27 to 28 seconds per tile, so about 1 minute for a 1 MP photo at the same size, 3 minutes at 2× and 13 minutes at 4×.",
+   "scales": [
+    1,
+    2,
+    4
+   ],
+   "support_tier": "labs",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_unified_memory_gb": 16,
+   "min_vram_gb": 10,
+   "family": "kandinsky_imagesr_2",
+   "variant": "",
+   "gpu_only": true,
+   "kind": "image",
+   "files": 2,
+   "size_bytes": 4411170902
+  },
+  {
+   "model_id": "kandinsky_imagesr_2_bf16",
+   "name": "Kandinsky ImageSR 2.0 BF16 — Labs",
+   "author": "Kandinsky Lab",
+   "license_name": "MIT AND Apache-2.0",
+   "license_url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/blob/7b97cf49816622f60b1b5282dab0e1d24b553171/README.md#license",
+   "source_url": "https://github.com/kandinskylab/kandinsky-image-sr",
+   "description": "Redraws a photo in one step, without a prompt: at the same size with more detail, or enlarged 2× or 4×. It adds fine detail of its own (single hairs, skin, fabric), which is made up to fit the photo and not recovered from it. Creativity has three stops, Faithful, Balanced (the default) and Creative. At 4× the model redraws faces at every creativity, so they are not the real people, and at Creative they look older. Clear lettering stays exact; at Creative, damaged lettering can turn into other letters (in one test \"903-A\" became \"9035A\"). It works in tiles of 1024 pixels of the result and is much slower than the other upscalers. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video. The release's BF16 weights, 8.1 GB: twice the download of Q8, and it needs a Mac with 24 GB of memory or a graphics card with 16 GB.",
+   "scales": [
+    1,
+    2,
+    4
+   ],
+   "support_tier": "labs",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_unified_memory_gb": 24,
+   "min_vram_gb": 16,
+   "family": "kandinsky_imagesr_2",
+   "variant": "",
+   "gpu_only": true,
+   "kind": "image",
+   "files": 2,
+   "size_bytes": 8097598126
+  },
+  {
+   "model_id": "face_landmarker_bundle",
+   "name": "Face Landmarker bundle",
+   "display_name": "Face Landmarker bundle",
+   "architecture": "BlazeFace + FaceMesh",
+   "author": "Google · MediaPipe",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker",
+   "description": "Small CPU face detector and landmarks that find and align the faces to restore.",
+   "role": "",
+   "stage": "face_restore",
+   "fixes": [],
+   "content": [
+    "face"
+   ],
+   "native_scale": 1,
+   "size_bytes": 3758596,
+   "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+   "filename": "face_landmarker.task",
+   "vram_estimate_mb": 0,
+   "support_tier": "supported",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "preset_eligible": true,
+   "family": "",
+   "variant": "",
+   "kind": "helper"
+  },
+  {
+   "model_id": "ppocrv4_text_detector",
+   "name": "PP-OCRv4 Text Detector (mobile)",
+   "display_name": "PP-OCRv4 Text Detector (mobile)",
+   "architecture": "DBNet",
+   "author": "PaddlePaddle Authors · RapidOCR",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/SWHL/RapidOCR",
+   "description": "Small CPU detector that finds the lines of text in a photo for the Text step.",
+   "role": "",
+   "stage": "deblock",
+   "fixes": [],
+   "content": [],
+   "native_scale": 1,
+   "size_bytes": 4745517,
+   "sha256": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+   "filename": "ch_PP-OCRv4_det_infer.onnx",
+   "vram_estimate_mb": 0,
+   "support_tier": "supported",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "preset_eligible": true,
+   "family": "",
+   "variant": "",
+   "kind": "helper"
   },
   {
    "model_id": "seedvr2_3b",
@@ -672,6 +882,7 @@
    "min_unified_memory_gb": 16,
    "min_vram_gb": 16,
    "family": "seedvr2_3b",
+   "variant": "Full detail",
    "kind": "video",
    "files": 2,
    "size_bytes": 7284343622
@@ -691,9 +902,70 @@
    "min_unified_memory_gb": 24,
    "min_vram_gb": 12,
    "family": "seedvr2_3b",
+   "variant": "Compact",
    "kind": "video",
    "files": 2,
    "size_bytes": 3892869510
+  },
+  {
+   "model_id": "seedvr2_3b_q4",
+   "name": "SeedVR2-3B Q4 — Labs",
+   "author": "ByteDance Seed · cmeka · AInVFX",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/AInVFX/SeedVR2_comfyUI",
+   "description": "Experimental 3B Q4 video restoration for powerful hardware. Supports NVIDIA CUDA, AMD ROCm and Apple Metal. It is the smallest download (2.0 GB) and needs the least memory of the three, and gave the same result as Full detail in our tests. Video jobs can still take hours or days, and working memory depends on output size, clip length and offloading. SDR output only.",
+   "support_tier": "labs",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_unified_memory_gb": 16,
+   "min_vram_gb": 8,
+   "family": "seedvr2_3b",
+   "variant": "Light",
+   "kind": "video",
+   "files": 2,
+   "size_bytes": 2496669038
+  },
+  {
+   "model_id": "seedvr2_7b_q4",
+   "name": "SeedVR2-7B Q4 — Labs",
+   "author": "ByteDance Seed · cmeka · AInVFX",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/AInVFX/SeedVR2_comfyUI",
+   "description": "Experimental 7B Q4 video restoration for powerful hardware. Supports NVIDIA CUDA, AMD ROCm and Apple Metal. It is the larger SeedVR2 model in a 4.8 GB download, and needs more system memory than the 3B Q4. Video jobs can take hours or days, and working memory depends on output size, clip length and offloading. SDR output only.",
+   "support_tier": "labs",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_unified_memory_gb": 24,
+   "min_vram_gb": 8,
+   "family": "seedvr2_7b",
+   "variant": "Balanced",
+   "kind": "video",
+   "files": 2,
+   "size_bytes": 5259631406
+  },
+  {
+   "model_id": "seedvr2_7b_sharp_q4",
+   "name": "SeedVR2-7B Sharp Q4 — Labs",
+   "author": "ByteDance Seed · cmeka · AInVFX",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/AInVFX/SeedVR2_comfyUI",
+   "description": "Experimental 7B Sharp Q4 video restoration for powerful hardware. Supports NVIDIA CUDA, AMD ROCm and Apple Metal. It is ByteDance's crisper variant of the 7B model, the same 4.8 GB download and memory need as 7B Q4. Video jobs can take hours or days, and working memory depends on output size, clip length and offloading. SDR output only.",
+   "support_tier": "labs",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_unified_memory_gb": 24,
+   "min_vram_gb": 8,
+   "family": "seedvr2_7b",
+   "variant": "High detail",
+   "kind": "video",
+   "files": 2,
+   "size_bytes": 5259631406
   },
   {
    "model_id": "flashvsr_v11",
@@ -710,6 +982,7 @@
    "min_unified_memory_gb": 16,
    "min_vram_gb": 12,
    "family": "flashvsr_v11",
+   "variant": "",
    "kind": "video",
    "files": 3,
    "size_bytes": 6440783673
@@ -729,6 +1002,7 @@
    "min_unified_memory_gb": 8,
    "min_vram_gb": 2,
    "family": "rife_4_26",
+   "variant": "",
    "kind": "interpolation",
    "files": 1,
    "size_bytes": 24636301,
@@ -749,6 +1023,7 @@
    "min_unified_memory_gb": 1,
    "min_vram_gb": 0,
    "family": "deepfilternet3",
+   "variant": "",
    "kind": "audio",
    "files": 1,
    "size_bytes": 7983136,
@@ -769,6 +1044,7 @@
    "min_unified_memory_gb": 1,
    "min_vram_gb": 0,
    "family": "dpdfnet8_48khz_hr",
+   "variant": "",
    "kind": "audio",
    "files": 1,
    "size_bytes": 14857107,
@@ -784,7 +1060,7 @@
    "commercial_use_allowed": true,
    "attribution_required": true,
    "automated_download_allowed": true,
-   "min_unified_memory_gb": 24,
+   "min_unified_memory_gb": 16,
    "min_vram_gb": 8,
    "quantization": "Q2_K",
    "family": "qwen-image-edit-2511",
@@ -792,6 +1068,25 @@
    "kind": "edit",
    "files": 4,
    "size_bytes": 11590887398
+  },
+  {
+   "model_id": "qwen_edit_2511_small",
+   "name": "Qwen Image Edit 2511 · Small",
+   "author": "Qwen; quantised by LocalSR",
+   "license_name": "Apache-2.0",
+   "license_url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/LICENSE",
+   "source_url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_unified_memory_gb": 16,
+   "min_vram_gb": 8,
+   "quantization": "Q2_K mix",
+   "family": "qwen-image-edit-2511",
+   "default_steps": 40,
+   "kind": "edit",
+   "files": 4,
+   "size_bytes": 10984577606
   },
   {
    "model_id": "qwen_edit_2511_q3_k_s",
@@ -944,6 +1239,84 @@
    "kind": "edit",
    "files": 4,
    "size_bytes": 6683620180
+  },
+  {
+   "model_id": "qwen_edit_2511_lightning_4step",
+   "name": "Qwen Image Edit 2511 · Lightning 4-step",
+   "author": "LightX2V",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "quantization": "BF16",
+   "family": "qwen-image-edit-2511",
+   "default_steps": 4,
+   "kind": "edit",
+   "edit_kind": "speed_addon",
+   "files": 1,
+   "size_bytes": 849608296,
+   "sha256": "22226e8d05d354bb356627d428809f5afd7819399b077238a2b70a82883a904f"
+  },
+  {
+   "model_id": "windowseat_q4",
+   "name": "WindowSeat · Q4",
+   "author": "Zakarin, Wandel, Obukhov, Dai · HUAWEI Bayer Lab (WindowSeat); Qwen; merged by LocalSR",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/huawei-bayerlab/windowseat-reflection-removal-v1-0",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_vram_gb": 16,
+   "quantization": "Q4_K_M mix",
+   "family": "windowseat-reflection",
+   "default_steps": 1,
+   "kind": "edit",
+   "edit_kind": "step_model",
+   "files": 3,
+   "size_bytes": 13476013662
+  },
+  {
+   "model_id": "windowseat_q3",
+   "name": "WindowSeat · Q3",
+   "author": "Zakarin, Wandel, Obukhov, Dai · HUAWEI Bayer Lab (WindowSeat); Qwen; merged by LocalSR",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/huawei-bayerlab/windowseat-reflection-removal-v1-0",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_unified_memory_gb": 16,
+   "min_vram_gb": 12,
+   "quantization": "Q3_K mix",
+   "family": "windowseat-reflection",
+   "default_steps": 1,
+   "kind": "edit",
+   "edit_kind": "step_model",
+   "files": 3,
+   "size_bytes": 10206323870
+  },
+  {
+   "model_id": "windowseat_q2",
+   "name": "WindowSeat · Q2",
+   "author": "Zakarin, Wandel, Obukhov, Dai · HUAWEI Bayer Lab (WindowSeat); Qwen; merged by LocalSR",
+   "license_name": "Apache-2.0",
+   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "source_url": "https://huggingface.co/huawei-bayerlab/windowseat-reflection-removal-v1-0",
+   "commercial_use_allowed": true,
+   "attribution_required": true,
+   "automated_download_allowed": true,
+   "min_unified_memory_gb": 16,
+   "min_vram_gb": 8,
+   "quantization": "Q2_K mix",
+   "family": "windowseat-reflection",
+   "default_steps": 1,
+   "kind": "edit",
+   "edit_kind": "step_model",
+   "files": 3,
+   "size_bytes": 7941104414
   }
  ]
 }

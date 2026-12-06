@@ -45,7 +45,7 @@ const TASK_CARDS = [
     ],
     note: 'Detects each face locally on CPU, restores eyes, spectacles and skin texture without FFHQ or identity drift, and leaves everything outside the face untouched.',
     links: [
-      { label: 'Own models', href: '#own' },
+      { label: 'LocalSR Faces', href: '#m-localsr-faces' },
       { label: 'NomosWebPhoto', href: '#m-best' },
     ],
   },
@@ -63,7 +63,7 @@ const TASK_CARDS = [
       { tag: 'Best', solid: true, text: 'RealPLKSR ×4 NomosWebPhoto' },
       { tag: 'Quick', solid: true, text: 'LocalSR Photo S (2.5 MB)' },
     ],
-    note: 'Opens CR2, CR3, NEF, ARW, RAF and DNG directly — with 16-bit Linear DNG export arriving in 0.7.0.',
+    note: 'Opens CR2, CR3, NEF, ARW, RAF and DNG directly — and saves 16-bit Linear DNG with editable white balance and exposure.',
     links: [
       { label: 'Photo S', href: '#m-photo-s' },
       { label: 'Photo M', href: '#m-photo-m' },
@@ -200,6 +200,8 @@ const FILTER_PILLS = [
   { key: 'denoise', label: 'Noise' },
   { key: 'deblur-jpeg', label: 'Blur & JPEG' },
   { key: 'colour', label: 'Colour' },
+  { key: 'repair', label: 'Repair & light' },
+  { key: 'faces', label: 'Faces & text' },
   { key: 'video', label: 'Video & Audio' },
   { key: 'editing', label: 'Prompt Edit' },
 ];
@@ -258,9 +260,9 @@ const FILTER_PILLS = [
       </div>
       <div class="wrap k-hero-over">
         <h1 class="k-title">Models</h1>
-        <p class="k-lead">31 specialised neural networks, each trained for one job, SHA-256 pinned and run completely offline. None is a chatbot; only Edit takes a prompt.</p>
+        <p class="k-lead">{totalShipped} specialised neural networks, each trained for one job, SHA-256 pinned and run completely offline. None is a chatbot; only Edit takes a prompt.</p>
         <div class="k-actions">
-          <a class="btn btn-primary btn-large" href="#library">Browse all 31 models</a>
+          <a class="btn btn-primary btn-large" href="#library">Browse all {totalShipped} models</a>
           <a class="btn btn-large" href="#pick">Pick by damage</a>
         </div>
         <p class="k-meta">Hover or tap a band to see that model’s 4× result of a 512 × 288 copy (Nuremberg, M1 Pro, ungraded).</p>
@@ -511,7 +513,7 @@ const FILTER_PILLS = [
       </div>
     </section>
 
-    <!-- Interactive Filterable Full Model Bench (all 31 shipped models + held BiRefNet) -->
+    <!-- Interactive Filterable Full Model Bench (every row of MODEL_GROUPS; the count is computed) -->
     <section class="ms-sec" id="library">
       <div class="wrap">
         <div class="ms-head">
@@ -587,7 +589,7 @@ const FILTER_PILLS = [
         <p class="ms-empty" data-bench-empty hidden>No models match that filter. Clear the search or pick “All”.</p>
 
         <p class="mm-helpers">
-          Download sizes and memory are the figures of the app’s catalogue. One helper is not in the picker: the YuNet face detector (232,589 bytes, MIT, Shiqi Yu · OpenCV Zoo). De-flicker for video uses no model.
+          Download sizes and memory are the figures of the app’s catalogue. The two small CPU helpers of the Faces and Text steps are listed with the models they serve. De-flicker for video uses no model.
         </p>
       </div>
     </section>
@@ -605,7 +607,7 @@ const FILTER_PILLS = [
         <div class="mm-answer" style="margin-bottom: 18px">
           <h3>May I publish or sell what I upscale?</h3>
           <div>
-            <p><strong>Yes.</strong> Every model LocalSR downloads allows commercial use, and a model’s licence covers the weights — not your photographs or videos. Most models ask for author credit (listed below). The two face companions are the sole exception: their rights are unresolved, so LocalSR does not download them.</p>
+            <p><strong>Yes.</strong> Every model LocalSR downloads allows commercial use, and a model’s licence covers the weights — not your photographs or videos. Most models ask for author credit (listed below).</p>
           </div>
         </div>
 
