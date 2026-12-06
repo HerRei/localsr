@@ -71,6 +71,11 @@ const jsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script src="/pro.js?v=5" defer></script>
   <script src="/hero-film.js?v=5" defer></script>
+  <!-- Chromium browsers fetch a page of this site when the pointer rests on its link (or it is pressed),
+       so the click opens it from cache. Only same-site pages; other browsers ignore this. -->
+  <script type="speculationrules" is:inline>
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/updates/*"}}, {"not": {"selector_matches": "[download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}
+  </script>
 </head>
 <body>
 <div id="top" class="site t-light a-ink m-static no-js">

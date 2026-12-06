@@ -85,6 +85,11 @@ const extraCssText = css.map((k) => CSS_MAP[k]).join('\n');
   })();
   </script>
   <script src="/pro-chrome.js" defer></script>
+  <!-- Chromium browsers fetch a page of this site when the pointer rests on its link (or it is pressed),
+       so the click opens it from cache. Only same-site pages; other browsers ignore this. -->
+  <script type="speculationrules" is:inline>
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/updates/*"}}, {"not": {"selector_matches": "[download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}
+  </script>
 </head>
 <body id={bodyId} class={bodyClass}>
   <a class="skip-link" href="#main">Skip to content</a>
