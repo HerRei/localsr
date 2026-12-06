@@ -14,10 +14,17 @@ def megabytes(size_bytes):
     return f"{round(size_bytes / 1_000_000):,} MB"
 
 
+def sep_size(size_bytes, sep=" · "):
+    # Release data always has sizes; preview data made before a release may not, and then no size is shown.
+    return f"{sep}{megabytes(size_bytes)}" if size_bytes else ""
+
+
 def edition_detail(item):
     # Editions too large for one GitHub release file come as parts (or an installer plus engine parts).
     parts = item.get("parts") or []
     engine = item.get("engine_parts") or []
+    if not item.get("size_bytes"):
+        return f"{len(parts)} parts" if parts else (f"installer and {len(engine)} engine parts" if engine else "")
     if parts:
         return f"{megabytes(item['size_bytes'])} in {len(parts)} parts"
     if engine:
@@ -59,7 +66,7 @@ def render_rows(release, *, direct):
         name = values.get("name", pid)
         requirements = values.get("requirements", "")
         anchor = f' id="{pid}"' if direct else ""
-        size_attr = f' data-size="{megabytes(current["size_bytes"])}"' if current is not None else ""
+        size_attr = f' data-size="{megabytes(current["size_bytes"])}"' if current is not None and current.get("size_bytes") else ""
         lines = [
             f'            <article class="platform"{anchor} data-platform="{pid}"{size_attr} aria-labelledby="download-{pid}">',
             f'              <h3 id="download-{pid}">{name}</h3>',
@@ -67,15 +74,15 @@ def render_rows(release, *, direct):
         ]
         if current is not None:
             version = html.escape(current.get("version", release["version"]))
-            size = megabytes(current["size_bytes"])
+            size = current.get("size_bytes")
             parts = current.get("parts") or []
             parts_page = "#parts" if direct else "download/#parts"
             href = parts_page if parts else values["download_url"]
-            label = f'Download {values["extension"]} · {size}'
+            label = f'Download {values["extension"]}{sep_size(size)}'
             lines.append(f'              <p>{version} · {values["backend"]}</p>')
             lines.append(
                 f'              <a class="btn btn-primary download-link" data-download="{values["id"]}" href="{href}" '
-                f'aria-label="Download LocalSR {version} for {name}, {size}">{label}</a>'
+                f'aria-label="Download LocalSR {version} for {name}{sep_size(size, ", ")}">{label}</a>'
             )
             more = []
             if entry.get("offline"):
@@ -88,7 +95,7 @@ def render_rows(release, *, direct):
                 detail = edition_detail(older)
                 split = older.get("parts") or older.get("engine_parts")
                 o_href = parts_page if split else html.escape(older["download_url"], quote=True)
-                more.append(f'<li><a href="{o_href}">{o_label}</a> · {detail}</li>')
+                more.append(f'<li><a href="{o_href}">{o_label}</a>{" · " + detail if detail else ""}</li>')
             if entry.get("offline"):
                 more.append(f'<li><a href="{parts_page}">Offline installers</a> · for a computer without internet</li>')
             if pending is not None:
@@ -142,7 +149,8 @@ def render_parts(release):
                    f'chmod +x {name}</code></pre>')
         links = "\n".join(
             f'            <li><a href="{html.escape(url, quote=True)}">{html.escape(file)}</a> '
-            f'<span class="quiet">{size / 1_000_000:,.0f} MB</span></li>'
+            f'<span class="quiet">{size / 1_000_000:,.0f} MB</span></li>' if size else
+            f'            <li><a href="{html.escape(url, quote=True)}">{html.escape(file)}</a></li>'
             for url, file, size in rows
         )
         blocks.append(
@@ -226,7 +234,7 @@ def main():
     artifacts = release["platforms"] + release.get("archives", []) + release.get("sources", [])
     lines = []
     for p in artifacts:
-        if not p.get("available"):
+        if not p.get("available") or not p.get("sha256"):
             continue
         lines.append(f'{p["sha256"]}  {p["filename"]}\n')
         for part in (p.get("parts") or []) + (p.get("engine_parts") or []):

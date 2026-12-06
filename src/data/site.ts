@@ -96,13 +96,20 @@ export interface PlatformSummary {
 }
 
 export function getHomePlatforms(): PlatformSummary[] {
-  const plats = RELEASE.platforms as Array<Record<string, any>>;
+  // Ids as release.json has them: the standard builds in platforms, other editions in archives.
+  const plats = [
+    ...(RELEASE.platforms as Array<Record<string, any>>),
+    ...(((RELEASE as Record<string, any>).archives ?? []) as Array<Record<string, any>>),
+  ].filter((p) => p.available !== false);
   const byId = (id: string) => plats.find((p) => p.id === id);
+  // No size is shown when release.json has none, rather than a remembered one.
+  const sized = (p: Record<string, any> | undefined) => (p?.size_bytes ? ` · ${formatMB(p.size_bytes)}` : '');
+  const sizedAria = (p: Record<string, any> | undefined) => (p?.size_bytes ? `, ${formatMB(p.size_bytes)}` : '');
 
   const mac = byId('macos');
-  const win = byId('windows-cpu');
-  const linApp = byId('linux-cpu');
-  const linDeb = byId('linux-cpu-deb');
+  const win = byId('windows');
+  const linApp = byId('linux');
+  const linDeb = byId('linux-deb');
 
   return [
     {
@@ -111,9 +118,9 @@ export function getHomePlatforms(): PlatformSummary[] {
       requirements: 'Apple Silicon · macOS 14+',
       summary: `${RELEASE.version} · Neural Engine · MPS · CPU fallback`,
       primaryUrl: mac?.download_url ?? '/download/',
-      primaryLabel: `Download .dmg · ${formatMB(mac?.size_bytes ?? 531_000_000)}`,
-      primaryAria: `Download LocalSR ${RELEASE.version} for macOS, ${formatMB(mac?.size_bytes ?? 531_000_000)}`,
-      sizeLabel: formatMB(mac?.size_bytes ?? 531_000_000),
+      primaryLabel: `Download .dmg${sized(mac)}`,
+      primaryAria: `Download LocalSR ${RELEASE.version} for macOS${sizedAria(mac)}`,
+      sizeLabel: mac?.size_bytes ? formatMB(mac.size_bytes) : '',
       notes: [],
     },
     {
@@ -122,9 +129,9 @@ export function getHomePlatforms(): PlatformSummary[] {
       requirements: 'Windows 10 / 11 · x86-64',
       summary: `${RELEASE.version} · CPU backend · unsigned installer`,
       primaryUrl: win?.download_url ?? '/download/',
-      primaryLabel: `Download .exe · ${formatMB(win?.size_bytes ?? 193_000_000)}`,
-      primaryAria: `Download LocalSR ${RELEASE.version} for Windows, ${formatMB(win?.size_bytes ?? 193_000_000)}`,
-      sizeLabel: formatMB(win?.size_bytes ?? 193_000_000),
+      primaryLabel: `Download .exe${sized(win)}`,
+      primaryAria: `Download LocalSR ${RELEASE.version} for Windows${sizedAria(win)}`,
+      sizeLabel: win?.size_bytes ? formatMB(win.size_bytes) : '',
       notes: [
         { text: 'After setup, LocalSR offers the faster engine for your graphics card.' },
         { href: '/download/#parts', linkLabel: 'Offline installers', suffix: ' · for a computer without internet' },
@@ -136,16 +143,16 @@ export function getHomePlatforms(): PlatformSummary[] {
       requirements: 'Linux · x86-64 · glibc 2.35+ (Ubuntu 22.04+)',
       summary: `${RELEASE.version} · CPU backend · AppImage`,
       primaryUrl: linApp?.download_url ?? '/download/',
-      primaryLabel: `Download .AppImage · ${formatMB(linApp?.size_bytes ?? 572_000_000)}`,
-      primaryAria: `Download LocalSR ${RELEASE.version} for Linux, ${formatMB(linApp?.size_bytes ?? 572_000_000)}`,
-      sizeLabel: formatMB(linApp?.size_bytes ?? 572_000_000),
+      primaryLabel: `Download .AppImage${sized(linApp)}`,
+      primaryAria: `Download LocalSR ${RELEASE.version} for Linux${sizedAria(linApp)}`,
+      sizeLabel: linApp?.size_bytes ? formatMB(linApp.size_bytes) : '',
       notes: [
         { text: 'After setup, LocalSR offers the faster engine for your graphics card.' },
         ...(linDeb
           ? [{
               href: linDeb.download_url,
               linkLabel: 'Debian and Ubuntu package (.deb)',
-              suffix: ` · ${formatMB(linDeb.size_bytes)}`,
+              suffix: sized(linDeb),
             }]
           : []),
         { href: '/download/#parts', linkLabel: 'Offline installers', suffix: ' · for a computer without internet' },
