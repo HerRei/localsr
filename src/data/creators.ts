@@ -34,6 +34,30 @@ import zurichAfter from '../assets/creators/zurich-after.webp';
 import zurichBefore from '../assets/creators/zurich-before.webp';
 import zurichContext from '../assets/creators/zurich-context.webp';
 
+import pilzLakesAfter from '../assets/creators/pilz-lakes-after.webp';
+import pilzLakesBefore from '../assets/creators/pilz-lakes-before.webp';
+import pilzLakesContext from '../assets/creators/pilz-lakes-context.webp';
+
+import pilzFogAfter from '../assets/creators/pilz-fog-after.webp';
+import pilzFogBefore from '../assets/creators/pilz-fog-before.webp';
+import pilzFogContext from '../assets/creators/pilz-fog-context.webp';
+
+import pilzPinesAfter from '../assets/creators/pilz-pines-after.webp';
+import pilzPinesBefore from '../assets/creators/pilz-pines-before.webp';
+import pilzPinesContext from '../assets/creators/pilz-pines-context.webp';
+
+import halunLorikeetsAfter from '../assets/creators/halun-lorikeets-after.webp';
+import halunLorikeetsBefore from '../assets/creators/halun-lorikeets-before.webp';
+import halunLorikeetsContext from '../assets/creators/halun-lorikeets-context.webp';
+
+import halunHarbourAfter from '../assets/creators/halun-harbour-after.webp';
+import halunHarbourBefore from '../assets/creators/halun-harbour-before.webp';
+import halunHarbourContext from '../assets/creators/halun-harbour-context.webp';
+
+import halunCaveAfter from '../assets/creators/halun-cave-after.webp';
+import halunCaveBefore from '../assets/creators/halun-cave-before.webp';
+import halunCaveContext from '../assets/creators/halun-cave-context.webp';
+
 import kingfisherAfter from '../assets/creators/kingfisher-after.webp';
 import kingfisherBefore from '../assets/creators/kingfisher-before.webp';
 import kingfisherContext from '../assets/creators/kingfisher-context.webp';
@@ -87,7 +111,7 @@ export type ShowcaseMode = 'cc-by-standin' | 'hybrid-6' | 'approved-3';
 // Switch homepage showcase mode in one place:
 // - 'cc-by-standin': 4 pure CC BY 4.0 stand-in sets (12 plates, zero permission wait)
 // - 'hybrid-6':      3 directly approved photographers + 3 CC BY 4.0 stand-in sets (18 plates)
-// - 'approved-3':    3 directly approved photographers only (Thomas, Javier, Patrick)
+// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub)
 export const DEFAULT_SHOWCASE_MODE: ShowcaseMode = 'approved-3';
 
 export interface CreatorLink {
@@ -322,6 +346,145 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
         afterImg: zurichAfter,
         beforeImg: zurichBefore,
         contextImg: zurichContext,
+      },
+    ],
+  },
+  {
+    id: 'philipp',
+    name: 'Philipp Pilz',
+    specialty: 'Aerial & landscape',
+    location: 'Bielefeld, Germany',
+    blurb:
+      'Photographer from Bielefeld. Photographs misty forests and lakes from above, many of them in Sweden.',
+    links: [{ label: 'buchstabenhausen.de', href: 'https://buchstabenhausen.de/' }],
+    plates: [
+      {
+        id: 'lakes',
+        title: 'Lakes and forest at sunset, Sweden',
+        shortTitle: 'Swedish lakes at sunset',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.3 s on Mac · From 20 MP aerial master',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 19.9 MP aerial master) · RealPLKSR ×4 · 3.3 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Aerial view of forest, lakes and islands in low sunset light in Sweden by Philipp Pilz, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame aerial photograph of Swedish lakes at sunset by Philipp Pilz',
+        zoomOrigin: { x: '40%', y: '62%' },
+        afterImg: pilzLakesAfter,
+        beforeImg: pilzLakesBefore,
+        contextImg: pilzLakesContext,
+      },
+      {
+        id: 'fog',
+        title: 'Fog over spruce forest, Sweden',
+        shortTitle: 'Forest in fog',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.6 s on Mac · From 43 MP aerial master',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 42.7 MP aerial master) · RealPLKSR ×4 · 3.6 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Aerial view of spruce treetops rising out of fog in Sweden by Philipp Pilz, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame aerial photograph of a foggy spruce forest by Philipp Pilz',
+        zoomOrigin: { x: '50%', y: '64%' },
+        afterImg: pilzFogAfter,
+        beforeImg: pilzFogBefore,
+        contextImg: pilzFogContext,
+      },
+      {
+        id: 'pines',
+        title: 'Morning sun through fog in a pine forest, Sweden',
+        shortTitle: 'Pines in morning fog',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.5 s on Mac · From 26 MP aerial master',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 25.5 MP aerial master) · RealPLKSR ×4 · 3.5 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Aerial view of pine trees in orange morning fog and sun rays in Sweden by Philipp Pilz, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame aerial photograph of pines in morning fog by Philipp Pilz',
+        zoomOrigin: { x: '55%', y: '55%' },
+        afterImg: pilzPinesAfter,
+        beforeImg: pilzPinesBefore,
+        contextImg: pilzPinesContext,
+      },
+    ],
+  },
+  {
+    id: 'jakub',
+    name: 'Jakub Hałun',
+    specialty: 'Travel & nature',
+    location: 'Poland',
+    blurb:
+      'Travel and nature photographer who publishes his work on Wikimedia Commons under free licences. He also builds his own photo tools, among them an EXIF viewer and a sensor tester.',
+    links: [
+      { label: 'halun.pl', href: 'https://halun.pl/' },
+      { label: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/User:Jakubhal' },
+    ],
+    plates: [
+      {
+        id: 'lorikeets',
+        title: 'Coconut lorikeets, Kuala Lumpur Bird Park',
+        shortTitle: 'Coconut lorikeets',
+        creditName: 'Jakub Hałun (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.5 s on Mac · From 12 MP Nikon D750 photo',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 12.4 MP Nikon D750 photo) · RealPLKSR ×4 · 3.5 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Coconut_lorikeets_(Trichoglossus_haematodus)_in_Kuala_Lumpur_Bird_Park,_Malaysia,_20250820_1143_2325.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Two coconut lorikeets on a green railing in Kuala Lumpur by Jakub Hałun (CC BY 4.0), resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Photograph of coconut lorikeets by Jakub Hałun (CC BY 4.0)',
+        zoomOrigin: { x: '55%', y: '38%' },
+        afterImg: halunLorikeetsAfter,
+        beforeImg: halunLorikeetsBefore,
+        contextImg: halunLorikeetsContext,
+      },
+      {
+        id: 'harbour',
+        title: 'Labuan Bajo harbour at sunset, Flores',
+        shortTitle: 'Labuan Bajo harbour',
+        creditName: 'Jakub Hałun (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.2 s on Mac · From 22 MP Nikon D750 photo',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 22.1 MP Nikon D750 photo) · RealPLKSR ×4 · 3.2 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Labuan_Bajo_Harbor,_Flores,_Indonesia,_at_sunset,_20250827_1744_3924.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Boats in Labuan Bajo harbour at sunset in Flores, Indonesia, by Jakub Hałun (CC BY 4.0), resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Photograph of Labuan Bajo harbour at sunset by Jakub Hałun (CC BY 4.0)',
+        zoomOrigin: { x: '38%', y: '62%' },
+        afterImg: halunHarbourAfter,
+        beforeImg: halunHarbourBefore,
+        contextImg: halunHarbourContext,
+      },
+      {
+        id: 'cave',
+        title: 'Skylight in Temple Cave, Batu Caves',
+        shortTitle: 'Batu Caves skylight',
+        creditName: 'Jakub Hałun (CC BY 4.0)',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.2 s on Mac · From 17 MP Nikon D750 photo',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from 17.4 MP Nikon D750 photo) · RealPLKSR ×4 · 3.2 s on M1 Pro',
+        sourceHref: 'https://commons.wikimedia.org/wiki/File:Natural_opening_in_the_ceiling_of_Temple_Cave_at_Batu_Caves_near_Kuala_Lumpur,_20250819_1045_1838.jpg',
+        licenseLabel: 'CC BY 4.0',
+        licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
+        zoomScale: 2.4,
+        afterAlt:
+          'Natural opening in the ceiling of Temple Cave at Batu Caves near Kuala Lumpur by Jakub Hałun (CC BY 4.0), resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Photograph of the Temple Cave skylight by Jakub Hałun (CC BY 4.0)',
+        zoomOrigin: { x: '62%', y: '45%' },
+        afterImg: halunCaveAfter,
+        beforeImg: halunCaveBefore,
+        contextImg: halunCaveContext,
       },
     ],
   },
