@@ -348,6 +348,25 @@ const activeCopy = COPY_BY_MODE[mode];
     if (studioRoot.dataset.studioBound === 'true') continue;
     studioRoot.dataset.studioBound = 'true';
 
+    // A new order on every visit: the photographers, and each photographer's photos.
+    function shuffle<T>(items: T[]): T[] {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
+    }
+    for (const list of studioRoot.querySelectorAll<HTMLElement>('[data-creator-roster]')) {
+      for (const row of shuffle(Array.from(list.querySelectorAll<HTMLElement>(':scope > [data-select-creator]')))) list.append(row);
+    }
+    for (const list of studioRoot.querySelectorAll<HTMLElement>('[data-plate-tablist]')) {
+      for (const tile of shuffle(Array.from(list.querySelectorAll<HTMLElement>(':scope > [data-select-plate]')))) list.append(tile);
+      const firstPlate = list.querySelector<HTMLElement>('[data-select-plate]')?.dataset.selectPlate;
+      for (const row of studioRoot.querySelectorAll<HTMLElement>(`[data-select-creator="${list.dataset.plateTablist}"]`)) {
+        if (firstPlate) row.dataset.firstPlate = firstPlate;
+      }
+    }
+
     const roster = studioRoot.querySelector<HTMLElement>('[data-creator-roster]');
     const docks = Array.from(studioRoot.querySelectorAll<HTMLElement>('[data-creator-dock]'));
     const panels = Array.from(studioRoot.querySelectorAll<HTMLElement>('[data-plate-panel]'));
@@ -545,10 +564,9 @@ const activeCopy = COPY_BY_MODE[mode];
       stage.addEventListener('pointercancel', () => finishPointer(false));
     }
 
-    if (plateTabs.length > 0) {
-      const first = plateTabs[Math.floor(Math.random() * plateTabs.length)].dataset.selectPlate;
-      if (first) selectPlate(first, false, false);
-    }
+    // Start on the first photo of whoever came out on top.
+    const startPlate = creatorRows[0]?.dataset.firstPlate;
+    if (startPlate) selectPlate(startPlate, false, false);
 
     const prefersMotion = window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches;
     if (prefersMotion && 'IntersectionObserver' in window) {
