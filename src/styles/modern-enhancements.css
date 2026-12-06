@@ -1171,14 +1171,13 @@ img.document-image,
 /* Full-width Pro Workflow Instrument Strip inside Bento (Theme-Adaptive) */
 .cap-workflow {
   grid-column: span 12;
-  max-inline-size: 760px;
   margin-block-start: 28px;
   padding-block-start: 22px;
   border-block-start: 1px solid var(--line);
   color: var(--text);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 32px;
+  gap: 22px 14px;
 }
 
 .cap-wf-item {
@@ -2666,6 +2665,6 @@ img.document-image,
 .dl-note { margin-block-start: 16px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
 .mobile-card-body { display: flex; flex-direction: column; gap: 8px; }
 .mobile-stores { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 4px; }
-.brew-card { display: flex; flex-direction: column; justify-content: center; }
+.platform-more .codechip { margin-top: 2px; }
 /* same vertical rhythm for every home section */
 .site .sec, .studio-sec, .mosaic-sec { padding-block: clamp(56px, 6vw, 88px); }

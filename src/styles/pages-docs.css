@@ -904,3 +904,12 @@
   .pd-body .pd-faq-body code{ font-size:13px; }
   td > a:only-child{ display:inline-flex; align-items:center; min-height:44px; }
 }
+
+@media (min-width:761px){
+  #creators .pd-table th:nth-child(3),
+  #creators .pd-table td:nth-child(3),
+  #creators .pd-table th:nth-child(5),
+  #creators .pd-table td:nth-child(5){
+    white-space:nowrap;
+  }
+}
