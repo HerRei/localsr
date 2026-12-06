@@ -165,6 +165,22 @@
      "sum": "Anime and illustration, keeps colours and fine lines"
     },
     {
+     "id": "localsr_anime_x4_v1",
+     "slug": "localsr-anime-s",
+     "tags": [],
+     "for": "Anime, cel animation and cartoons. A compact 4× PULSE network (0.62M parameters) trained on CC0, public-domain and CC BY animation frames and line art. It is in the library; no preset picks it.",
+     "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.",
+     "sum": "Anime, cel animation and cartoons"
+    },
+    {
+     "id": "localsr_illustration_x4_v1",
+     "slug": "localsr-illustration-s",
+     "tags": [],
+     "for": "Illustrations, vector art and prints. A compact 4× PULSE network (0.62M parameters) trained only on CC0 and public-domain illustrations, prints and vector art; keeps flat colours and crisp linework. It is in the library; no preset picks it.",
+     "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.",
+     "sum": "Illustrations, vector art and prints"
+    },
+    {
      "id": "realplksr_hfa2k_anime_x4",
      "slug": "realplksr-hfa2k",
      "tags": [
@@ -472,8 +488,8 @@
   },
   {
    "id": "faces",
-   "title": "Faces and text",
-   "sub": "Helpers for the Finish steps Faces and Text, which run after the enlargement.",
+   "title": "Faces, text and suggestions",
+   "sub": "Helpers for the Finish steps Faces and Text, and for Suggestions.",
    "models": [
     {
      "id": "localsr_faces_x1",
@@ -507,8 +523,28 @@
      "for": "A small CPU detector that finds the lines of text in a photo for the Text step in Finish (Labs). After the main model, that step puts the photo's own lettering back, enlarged by plain resampling. Downloaded on first use.",
      "not": "The Text step stays off at Same size and for a resize-only target.",
      "runs": "The CPU."
+    },
+    {
+     "id": "localsr_diagnosis_v2",
+     "slug": "localsr-photo-check",
+     "tags": [
+      "Labs"
+     ],
+     "task": "Check photo",
+     "scale": "–",
+     "sum": "Scores a photo for noise and JPEG damage",
+     "for": "A small CPU model that scores nine 224 px crops of a photo or video frame for noise and JPEG damage when Suggestions (Settings > Labs) checks a file, without changing any pixels. Downloaded on first use.",
+     "runs": "The CPU, through ONNX Runtime."
     }
    ]
   }
+ ],
+ "not_listed": [
+  "localsr_film_x4_v1",
+  "localsr_film_m_x4_v1",
+  "localsr_old_video_x4_v1",
+  "localsr_old_video_m_x4_v1",
+  "flux3_image_klein_q4_k_m",
+  "flux3_image_klein_q8_0"
  ]
 }

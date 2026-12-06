@@ -1,5 +1,5 @@
 {
- "source": "LocalSR app, w/070-agpl at bcc45164: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
+ "source": "LocalSR app, HEAD at f4821fa6: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
  "models": [
   {
    "model_id": "hat_s_x4",
