@@ -46,8 +46,12 @@ The release tool (`LocalSR-internal/tools/localsr_release.py`) still writes the 
    point at `releases/download/v0.7.0-beta/`.
 3. Merge `main` into this branch. Git reports the files under `localsr/` as changed there and deleted
    here: keep them deleted (`git rm -r localsr`).
-4. Merge this branch into `main` and push. That publishes the new site, so it needs the owner's go.
-5. Within a few minutes, check `https://localsr.com/updates/beta.json` (0.7.0, unchanged signatures)
+4. Before publishing, check that `LICENSE`, `LICENSE-EXCEPTIONS` and `mobile/LICENSE` exist on `main` of
+   HerRei/local-upscale with the AGPL 0.7.0 text: the terms, phone and release-notes pages link to them.
+   Install the update-check counter that keeps no hash (app repo `packaging/hosting/stats/`, branch
+   `stats/anon-ping`) at the same time, because the privacy page describes it.
+5. Merge this branch into `main` and push. That publishes the new site, so it needs the owner's go.
+6. Within a few minutes, check `https://localsr.com/updates/beta.json` (0.7.0, unchanged signatures)
    and one download link per platform.
 
 After 0.7.0 the release tool must learn this layout (`public/release.json`, `public/updates/beta.json`,
