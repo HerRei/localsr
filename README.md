@@ -1,12 +1,58 @@
 # localsr.com
 
 The website of [LocalSR](https://github.com/HerRei/local-upscale), served at https://localsr.com/.
-
-The site lives in `localsr/` (see `localsr/README.md`). Every push to `main` runs
-`localsr/tools/validate_site.py` and publishes `localsr/` to GitHub Pages
+It is an [Astro](https://astro.build/) site: pages in `src/pages/`, data in `src/data/`, files served
+as they are (update feed, release data, pictures) in `public/`. Every push to `main` runs
+`npm run check` and `npm run build` and publishes `dist/` to GitHub Pages
 (`.github/workflows/pages.yml`).
 
-The site used to live at `https://herrei.github.io/localsr/` (in the `HerRei.github.io` repository,
-whose history up to the move is kept here). GitHub answers old addresses with a 301 to the same path
-on localsr.com, which is how installed apps still reach `updates/beta.json`. The app's updater
-follows HTTPS redirects only, so "Enforce HTTPS" must stay on in this repository's Pages settings.
+```sh
+npm ci
+npm run dev      # http://127.0.0.1:4331/
+npm run build    # writes dist/
+```
+
+Installed apps look for updates at `https://localsr.com/updates/beta.json` (older apps at
+`https://herrei.github.io/localsr/updates/beta.json`, which GitHub answers with a 301 to localsr.com).
+The app's updater follows HTTPS redirects only, so "Enforce HTTPS" must stay on in this repository's
+Pages settings.
+
+## Release data
+
+`public/release.json` holds the current release: version, date and every download with its size and
+SHA-256. `python3 tools/sync_release.py` renders it into the site: the download rows and the list of
+split files on the download page, every `<span data-version>`, the version and date at the top of the
+release notes, `src/data/release.json` (home page, footer and download cards) and `public/SHA256SUMS`.
+`python3 tools/sync_release.py --check` fails when anything is out of step.
+
+## Release day (0.7.0)
+
+The release tool (`LocalSR-internal/tools/localsr_release.py`) still writes the old site's layout:
+`localsr/release.json`, `localsr/updates/beta.json` and pages under `localsr/` on `main`. So the order is:
+
+1. Run the release tool as before, on `main` with the old site. It commits "LocalSR v0.7.0-beta" there
+   and pushes, so the old site and the update feed carry 0.7.0 first.
+2. In this branch, take the release data from that commit and render it:
+
+   ```sh
+   git fetch origin
+   git show origin/main:localsr/release.json > public/release.json
+   git show origin/main:localsr/updates/beta.json > public/updates/beta.json
+   python3 tools/sync_release.py && python3 tools/sync_release.py --check
+   npm run check && npm run build
+   ```
+
+   Check that `dist/updates/beta.json` names 0.7.0 and that the download buttons on `dist/download/`
+   point at `releases/download/v0.7.0-beta/`.
+3. Merge `main` into this branch. Git reports the files under `localsr/` as changed there and deleted
+   here: keep them deleted (`git rm -r localsr`).
+4. Merge this branch into `main` and push. That publishes the new site, so it needs the owner's go.
+5. Within a few minutes, check `https://localsr.com/updates/beta.json` (0.7.0, unchanged signatures)
+   and one download link per platform.
+
+After 0.7.0 the release tool must learn this layout (`public/release.json`, `public/updates/beta.json`,
+`python3 tools/sync_release.py`) before the next release.
+
+Still open after the release: the window pictures under `public/assets/pro/app-070-dark*.webp` were
+made before the release from the interface code with a stand-in engine (see the press page); replace
+them with captures of the released app.
