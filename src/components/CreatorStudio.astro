@@ -182,6 +182,7 @@ const activeCopy = COPY_BY_MODE[mode];
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6" /></svg>
                         </span>
                       </div>
+                      <div class="c-autobar" aria-hidden="true"><span></span></div>
                     </div>
 
                     <div class="c-foot-bar cr-foot-compact">
@@ -375,8 +376,20 @@ const activeCopy = COPY_BY_MODE[mode];
 
     let userInteracted = false;
     let demoRaf = 0;
+    // Autoplay: a bar along the bottom of the photo fills, then the next photo in a random order
+    // follows. Any click, drag, slider key or Expand stops it for this visit; hover, focus, an
+    // off-screen studio or a hidden tab pause it. Off for visitors who ask for reduced motion.
+    let autoplay = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    studioRoot.dataset.autoplay = autoplay ? 'on' : 'off';
+    const haltAutoplay = () => {
+      if (!autoplay) return;
+      autoplay = false;
+      studioRoot.dataset.autoplay = 'off';
+      for (const bar of studioRoot.querySelectorAll<HTMLElement>('.c-autobar')) bar.classList.remove('is-running');
+    };
     const cancelDemo = () => {
       userInteracted = true;
+      haltAutoplay();
       if (demoRaf) {
         cancelAnimationFrame(demoRaf);
         demoRaf = 0;
@@ -567,6 +580,59 @@ const activeCopy = COPY_BY_MODE[mode];
     // Start on the first photo of whoever came out on top.
     const startPlate = creatorRows[0]?.dataset.firstPlate;
     if (startPlate) selectPlate(startPlate, false, false);
+
+    const AUTOPLAY_MS = 8000;
+    studioRoot.style.setProperty('--autoplay-ms', `${AUTOPLAY_MS}ms`);
+    let autoplayQueue: string[] = [];
+    const nextPlateId = () => {
+      if (autoplayQueue.length === 0) {
+        autoplayQueue = shuffle(
+          plateTabs.map((t) => t.dataset.selectPlate || '').filter((id) => id && id !== studioRoot.dataset.activePlate)
+        );
+      }
+      return autoplayQueue.shift();
+    };
+    const runBar = () => {
+      for (const bar of studioRoot.querySelectorAll<HTMLElement>('.c-autobar')) bar.classList.remove('is-running');
+      if (!autoplay) return;
+      const bar = studioRoot.querySelector<HTMLElement>(`[data-plate-panel="${studioRoot.dataset.activePlate}"] .c-autobar`);
+      if (!bar) return;
+      void bar.offsetWidth; // restart the animation from empty
+      bar.classList.add('is-running');
+    };
+    const keepRowVisible = () => {
+      const row = creatorRows.find((r) => r.dataset.selectCreator === studioRoot.dataset.activeCreator);
+      const list = row?.parentElement;
+      if (!row || !list) return;
+      const lr = list.getBoundingClientRect();
+      const rr = row.getBoundingClientRect();
+      if (rr.top < lr.top) list.scrollTop -= lr.top - rr.top;
+      else if (rr.bottom > lr.bottom) list.scrollTop += rr.bottom - lr.bottom;
+      if (rr.left < lr.left) list.scrollLeft -= lr.left - rr.left;
+      else if (rr.right > lr.right) list.scrollLeft += rr.right - lr.right;
+    };
+    studioRoot.addEventListener('animationend', (event) => {
+      if (!autoplay || !(event.target as Element | null)?.closest('.c-autobar')) return;
+      const next = nextPlateId();
+      if (!next) return;
+      selectPlate(next, false, false);
+      keepRowVisible();
+      runBar();
+    });
+    studioRoot.addEventListener('click', (event) => {
+      if ((event.target as Element | null)?.closest('[data-lb-after]')) haltAutoplay();
+    });
+    let offscreen = 'IntersectionObserver' in window;
+    const syncPause = () => studioRoot.toggleAttribute('data-autoplay-paused', offscreen || document.hidden);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        offscreen = !entries.some((e) => e.isIntersecting);
+        syncPause();
+      }, { threshold: 0.35 }).observe(studioRoot);
+    }
+    document.addEventListener('visibilitychange', syncPause);
+    syncPause();
+    runBar();
 
     const prefersMotion = window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches;
     if (prefersMotion && 'IntersectionObserver' in window) {

@@ -472,6 +472,11 @@ progress.lsr-progress::-moz-progress-bar {
 
 /* Native Full-Screen Before/After Comparison Lightbox (modern-web-guidance: dialog + animate-to-from-top-layer + prevent-page-scroll-under-modal-dialog) */
 dialog.lb-dialog {
+  /* The dialog sits outside .site (where the page font is set), so it names the font itself. */
+  font-family: 'Host Grotesk', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
   padding: 0;
   margin: auto;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -2668,3 +2673,31 @@ img.document-image,
 .platform-more .codechip { margin-top: 2px; }
 /* same vertical rhythm for every home section */
 .site .sec, .studio-sec, .mosaic-sec { padding-block: clamp(56px, 6vw, 88px); }
+
+/* Photographers: autoplay bar along the bottom of the active photo (CreatorStudio). */
+.c-autobar {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 4;
+  block-size: 3px;
+  background: rgb(0 0 0 / 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.c-autobar > span {
+  display: block;
+  block-size: 100%;
+  background: rgb(255 255 255 / 0.9);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+[data-autoplay='on'] .c-autobar.is-running { opacity: 1; }
+.c-autobar.is-running > span { animation: c-autobar-fill var(--autoplay-ms, 8000ms) linear forwards; }
+[data-autoplay-paused] .c-autobar > span,
+.c-stage:hover .c-autobar > span,
+.c-stage:focus-within .c-autobar > span { animation-play-state: paused; }
+@keyframes c-autobar-fill { to { transform: scaleX(1); } }
+
+dialog.lb-dialog :is(button, input) { font-family: inherit; }
