@@ -65,3 +65,11 @@ catalogues: `python3 tools/models/export_models.py <LocalSR app checkout>` write
 `tools/models/notes.json`. `python3 tools/build_models.py` writes the page data (it refuses a catalogue
 entry without a note); `--check` fails when they are out of step. Copy both JSON files to
 `public/models/` as well, where they are served. On release day, export from the released tag.
+
+## Rights
+
+The text, design and code of this website are © Hermes Reisner, all rights reserved; the repository
+is public so the site can be built and checked, not as a licence to reuse it. The photos and videos
+belong to the photographers and creators named on the site (see `/about-the-image/`) and are shown
+with their permission or under the licence named there. No licence of LocalSR covers them. The
+LocalSR app has its own licence in its own repository.
