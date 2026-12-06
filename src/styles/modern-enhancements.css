@@ -1897,7 +1897,8 @@ img.document-image,
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-block-size: 184px;
+  /* Five photographers fit without scrolling. */
+  max-block-size: 248px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-inline-end: 2px;
