@@ -54,7 +54,6 @@ PAGE = """<!doctype html>
     <link rel="canonical" href="https://localsr.com/showcase/" />
     <link rel="icon" type="image/png" href="../assets/favicon.png" />
     <link rel="stylesheet" href="../styles.css" />
-    <script src="../count.js" defer></script>
   <!-- chrome:head:start -->
 <!-- chrome:head:end -->
 <link rel="stylesheet" href="../pages-help.css">
