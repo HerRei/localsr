@@ -420,7 +420,6 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
       'Travel and nature photographer who publishes his work on Wikimedia Commons under free licences. He also builds his own photo tools, among them an EXIF viewer and a sensor tester.',
     links: [
       { label: 'halun.pl', href: 'https://halun.pl/' },
-      { label: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/User:Jakubhal' },
     ],
     plates: [
       {
