@@ -1,4 +1,4 @@
-// Smaller copies (1080 px wide) of pictures that are shown at most about 1050 device pixels wide in
+// Smaller copies (1080 px wide, or lossless WebP for PNG inputs) of pictures that are shown at most about 1050 device pixels wide in
 // the cards. The full-size files stay for the full-screen comparison and the hero film.
 export const THUMBS: Record<string, string> = {
   '/assets/pro/wall-keller.webp': '/assets/pro/r/wall-keller-1080.webp',
@@ -30,6 +30,9 @@ export const THUMBS: Record<string, string> = {
   '/assets/pro/face-lobby-tortoise.webp': '/assets/pro/r/face-lobby-tortoise-1080.webp',
   '/assets/pro/face-botanist-acetate.webp': '/assets/pro/r/face-botanist-acetate-1080.webp',
   '/assets/pro/face-watchmaker-glasses.webp': '/assets/pro/r/face-watchmaker-glasses-1080.webp',
+  // Same pixels as the PNG (lossless WebP), smaller file.
+  '/assets/examples/corridor-input.png': '/assets/examples/r/corridor-input.webp',
+  '/assets/examples/butterfly-input.png': '/assets/examples/r/butterfly-input.webp',
 };
 
 export const thumb = (path: string): string => THUMBS[path] ?? path;
