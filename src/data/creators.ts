@@ -88,7 +88,7 @@ export type ShowcaseMode = 'cc-by-standin' | 'hybrid-6' | 'approved-3';
 // - 'cc-by-standin': 4 pure CC BY 4.0 stand-in sets (12 plates, zero permission wait)
 // - 'hybrid-6':      3 directly approved photographers + 3 CC BY 4.0 stand-in sets (18 plates)
 // - 'approved-3':    3 directly approved photographers only (Thomas, Javier, Patrick)
-export const DEFAULT_SHOWCASE_MODE: ShowcaseMode = 'cc-by-standin';
+export const DEFAULT_SHOWCASE_MODE: ShowcaseMode = 'approved-3';
 
 export interface CreatorLink {
   label: string;
@@ -201,9 +201,9 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
     specialty: 'Extreme macro',
     location: 'Málaga, Spain',
     blurb:
-      'Spanish photographer internationally recognized in extreme macro and artistic microphotography. Using microscope objectives and micrometric focus stacking, he turns insect anatomy into award-winning art.',
+      'Javier Rupérez is a Spanish photographer and an internationally recognized figure in the fields of extreme macro and artistic microphotography. Using microscope objectives and micrometric focus stacking, he transforms the hidden anatomy of insects into near-abstract works of art. He has received awards in the world’s most prestigious international microphotography competitions.',
     links: [
-      { label: 'javier-ruperez.com', href: 'https://www.javier-ruperez.com/' },
+      { label: 'www.javier-ruperez.com', href: 'https://www.javier-ruperez.com/' },
       { label: '@quenoteam', href: 'https://www.instagram.com/quenoteam/' },
     ],
     plates: [
