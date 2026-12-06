@@ -82,12 +82,6 @@
   --accent-ink: #111113;
 }
 
-/* Off-screen rendering containment on very bottom FAQ section */
-.cv-section {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 30rem;
-}
-
 /* ===== Calm Apple-Style Section Cadence ===== */
 .site .sec {
   padding-block: clamp(56px, 7vw, 104px);
@@ -114,10 +108,6 @@
 }
 
 .site .platforms {
-  margin-block-start: 16px;
-}
-
-.site .os-notes {
   margin-block-start: 16px;
 }
 
@@ -300,13 +290,6 @@ progress.lsr-progress::-moz-progress-bar {
   letter-spacing: -0.018em;
   line-height: 1.18;
   color: var(--text);
-}
-
-.rc-desc {
-  margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 1.44;
-  color: var(--text-muted);
 }
 
 .m-tile.rc-tile {
@@ -1188,10 +1171,13 @@ img.document-image,
 /* Full-width Pro Workflow Instrument Strip inside Bento (Theme-Adaptive) */
 .cap-workflow {
   grid-column: span 12;
-  margin-block-start: 26px;
+  max-inline-size: 760px;
+  margin-block-start: 28px;
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--line);
   color: var(--text);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px 32px;
 }
 
@@ -1209,7 +1195,7 @@ img.document-image,
 }
 
 .cap-wf-p {
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.42;
   color: var(--text-muted);
 }
@@ -2032,27 +2018,6 @@ img.document-image,
 }
 
 /* ===== Act 3: Old-Hardware-First Bento Grid (#hardware) ===== */
-.hw-bento-wrap {
-  margin-block-start: 26px;
-  padding-block-start: 22px;
-  border-block-start: 1px solid var(--line);
-}
-
-.hw-bento-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 20px;
-  margin-block-end: 16px;
-}
-
-.hw-bento-title {
-  font-size: clamp(1.15rem, 0.95rem + 0.65vw, 1.45rem);
-  font-weight: var(--hw);
-  letter-spacing: -0.02em;
-}
-
 .hw-bento {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2074,19 +2039,6 @@ img.document-image,
 .hw-card:hover {
   border-color: var(--line-strong);
   transform: translateY(-2px);
-}
-
-.hw-card-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.hw-os {
-  font-size: 12px;
-  font-weight: 550;
-  color: var(--text-muted);
 }
 
 .hw-year {
@@ -2152,12 +2104,6 @@ img.document-image,
   gap: 8px 16px;
   padding-block-start: 12px;
   border-block-start: 1px solid var(--line);
-}
-
-.ethos-maker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
 }
 
 /* On-demand cryptographic proof disclosure (modern-web-guidance: content-first-noise-reduction) */
@@ -2706,3 +2652,20 @@ img.document-image,
 .c-spec-credit {
   color: var(--text);
 }
+.rc-tile .m-cap [data-m-sub] {
+  display: none;
+}
+.hw-bento { margin-block-start: 28px; }
+.hw-card { display: flex; flex-direction: column; gap: 4px; padding: 18px; }
+.hw-name { font-size: 17px; line-height: 1.3; font-weight: 600; }
+.hw-year { font-size: 13px; color: var(--text-muted); text-align: start; }
+.hw-detail { margin-block-start: 8px; font-size: 14px; line-height: 1.5; color: var(--text); }
+.hw-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-block-start: 24px; }
+.ethos-quote-foot { justify-content: flex-start; }
+#download { border-block-start: 1px solid var(--line); }
+.dl-note { margin-block-start: 16px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.mobile-card-body { display: flex; flex-direction: column; gap: 8px; }
+.mobile-stores { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 4px; }
+.brew-card { display: flex; flex-direction: column; justify-content: center; }
+/* same vertical rhythm for every home section */
+.site .sec, .studio-sec, .mosaic-sec { padding-block: clamp(56px, 6vw, 88px); }

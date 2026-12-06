@@ -126,7 +126,7 @@ export function getHomePlatforms(): PlatformSummary[] {
       primaryAria: `Download LocalSR ${RELEASE.version} for Windows, ${formatMB(win?.size_bytes ?? 193_000_000)}`,
       sizeLabel: formatMB(win?.size_bytes ?? 193_000_000),
       notes: [
-        { text: 'The only file you need: after setup, LocalSR offers the faster engine for your graphics card and downloads it.' },
+        { text: 'After setup, LocalSR offers the faster engine for your graphics card.' },
         { href: '/download/#parts', linkLabel: 'Offline installers', suffix: ' · for a computer without internet' },
       ],
     },
@@ -140,7 +140,7 @@ export function getHomePlatforms(): PlatformSummary[] {
       primaryAria: `Download LocalSR ${RELEASE.version} for Linux, ${formatMB(linApp?.size_bytes ?? 572_000_000)}`,
       sizeLabel: formatMB(linApp?.size_bytes ?? 572_000_000),
       notes: [
-        { text: 'The only file you need: after setup, LocalSR offers the faster engine for your graphics card and downloads it.' },
+        { text: 'After setup, LocalSR offers the faster engine for your graphics card.' },
         ...(linDeb
           ? [{
               href: linDeb.download_url,

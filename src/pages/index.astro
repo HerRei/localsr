@@ -3,8 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CreatorStudio from '../components/CreatorStudio.astro';
 import DownloadCards from '../components/DownloadCards.astro';
 import { RELEASE, formatReleaseDate } from '../data/site';
+import { MODEL_GROUPS } from '../data/modelsLibrary';
 
 const releaseDateHuman = formatReleaseDate(RELEASE.date);
+const modelCount = MODEL_GROUPS.flatMap((g) => g.rows).filter((r) => !r.held).length;
 
 interface RescueFrame {
   title: string;
@@ -22,7 +24,6 @@ interface RescueCase {
   id: string;
   tag: string;
   title: string;
-  desc: string;
   frames: RescueFrame[];
 }
 
@@ -30,11 +31,10 @@ const RESCUE_CASES: RescueCase[] = [
   {
     id: 'faces',
     tag: 'Portraits',
-    title: 'Faces & Portraits',
-    desc: 'Brings back natural detail in eyes, glasses, and skin on group-photo crops, small web thumbnails, and old scans.',
+    title: 'Faces',
     frames: [
       {
-        title: 'Street Café · Wire-Rim Glasses',
+        title: 'Street café · wire-rim glasses',
         sub: '4× larger',
         pill: 'Group crop · 4×',
         after: '/assets/pro/face-terrace-wirerim.webp',
@@ -56,7 +56,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: '1885 Zurich portrait of Swiss writer Gottfried Keller by Johannes Ganz, enlarged from the unscaled archival scan and restored with LocalSR Faces',
       },
       {
-        title: 'Festival Lobby · Tortoiseshell Frames',
+        title: 'Festival lobby · tortoiseshell frames',
         sub: '4× larger',
         pill: 'Group crop · 4×',
         after: '/assets/pro/face-lobby-tortoise.webp',
@@ -67,7 +67,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Unscaled group-photo crop of a laughing woman wearing tortoiseshell glasses, enlarged four times and restored with LocalSR Faces',
       },
       {
-        title: 'Garden Snapshot · Grandparents',
+        title: 'Garden snapshot · grandparents',
         sub: '4× larger',
         pill: '6-person crop · 4×',
         after: '/assets/pro/face-garden-grandparents.webp',
@@ -78,7 +78,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Unscaled crop of grandparents in glasses from a six-person garden snapshot, enlarged four times and restored with LocalSR Faces',
       },
       {
-        title: 'Auditorium Stage · Distant Speakers',
+        title: 'Auditorium stage · distant speakers',
         sub: '4× larger',
         pill: 'Stage crop · 4×',
         after: '/assets/pro/face-auditorium-speakers.webp',
@@ -89,7 +89,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Unscaled distant auditorium stage crop of two speakers at tabletop microphones, enlarged four times and restored with LocalSR Faces',
       },
       {
-        title: 'Back Row · Soft Focus',
+        title: 'Back row · soft focus',
         sub: '4× larger',
         pill: 'Back-row crop · 4×',
         after: '/assets/pro/face-lobby-backrow.webp',
@@ -100,7 +100,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Unscaled out-of-focus back-row crop from a group scene, enlarged four times and restored with LocalSR Faces',
       },
       {
-        title: 'Watchmaker · Reading Glasses',
+        title: 'Watchmaker · reading glasses',
         sub: '4× larger',
         pill: '360 px copy · 4×',
         after: '/assets/pro/face-watchmaker-glasses.webp',
@@ -111,7 +111,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Older watchmaker glancing over wire reading glasses by a workbench window, enlarged four times from a 360-pixel web thumbnail with LocalSR Faces',
       },
       {
-        title: 'Glasshouse · Clear Acetate Frames',
+        title: 'Glasshouse · clear acetate frames',
         sub: '4× larger',
         pill: '360 px copy · 4×',
         after: '/assets/pro/face-botanist-acetate.webp',
@@ -126,8 +126,7 @@ const RESCUE_CASES: RescueCase[] = [
   {
     id: 'tiny-4x',
     tag: 'Upscaling',
-    title: 'Small Photos, 4× Larger',
-    desc: 'Turns small web copies and tight crops into crisp, print-ready files on your Mac or PC.',
+    title: 'Small photos',
     frames: [
       {
         title: 'Oeschinensee, Kandersteg',
@@ -152,7 +151,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Snow-covered Jungfrau peak framed between dark mountain valleys, upscaled four times',
       },
       {
-        title: 'Foroglio Waterfall, Ticino',
+        title: 'Foroglio waterfall, Ticino',
         sub: '1440 × 960',
         pill: '360 × 240 → 4×',
         after: '/assets/pro/wall-waterfall.webp',
@@ -163,7 +162,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Foroglio waterfall plunging into misty boulders and green Ticino forest, upscaled four times',
       },
       {
-        title: 'Sea Cliffs at Sagres, Portugal',
+        title: 'Sea cliffs at Sagres, Portugal',
         sub: '1440 × 960',
         pill: '360 × 240 → 4×',
         after: '/assets/pro/wall-cliffs.webp',
@@ -178,11 +177,10 @@ const RESCUE_CASES: RescueCase[] = [
   {
     id: 'night-noise',
     tag: 'Low light',
-    title: 'Night & High-ISO Noise',
-    desc: 'Clears heavy sensor grain in dark scenes while keeping pinpoint stars, wood grain, and reflections.',
+    title: 'Noise',
     frames: [
       {
-        title: 'Starlit Sand Dune',
+        title: 'Starlit sand dune',
         sub: 'Noise removed',
         pill: 'ISO 10,000',
         after: '/assets/pro/film/night-after.webp',
@@ -193,7 +191,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Night sand dune under stars at ISO 10,000 with colour noise removed by SCUNet Color',
       },
       {
-        title: 'Painted Ceiling Beams',
+        title: 'Painted ceiling beams',
         sub: 'Sony RAW · 1×',
         pill: 'ISO 6,400',
         after: '/assets/examples/corridor-result.webp',
@@ -204,7 +202,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Painted historic ceiling beams shot at ISO 6,400 with sensor noise removed cleanly',
       },
       {
-        title: 'Woljeonggyo Bridge at Night',
+        title: 'Woljeonggyo Bridge at night',
         sub: '4× larger',
         pill: 'Night · 4×',
         after: '/assets/pro/wall-bridge.webp',
@@ -215,7 +213,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Illuminated wooden Woljeonggyo bridge reflected in dark water at night, upscaled four times',
       },
       {
-        title: 'Málaga Harbour at Night',
+        title: 'Málaga harbour at night',
         sub: '4× larger',
         pill: 'Night · 4×',
         after: '/assets/pro/wall-malaga.webp',
@@ -230,8 +228,7 @@ const RESCUE_CASES: RescueCase[] = [
   {
     id: 'archival-colour',
     tag: 'Restoration',
-    title: 'Old Scans & B&W Colour',
-    desc: 'Cleans compression blocks on faded scans and trail-camera clips, enlarges, and restores colour.',
+    title: 'Old scans and colour',
     frames: [
       {
         title: 'Basel Mittlere Brücke (1913)',
@@ -245,7 +242,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: '1913 Basel Mittlere Brücke archival postcard cleaned of JPEG blocks and colourised with LocalSR',
       },
       {
-        title: 'Roe Deer in Night Forest',
+        title: 'Roe deer in night forest',
         sub: 'Coloured · 4×',
         pill: 'Trail camera',
         after: '/assets/pro/wall-deer.webp',
@@ -256,7 +253,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Roe deer in a night forest captured on an infrared trail camera, denoised, coloured and enlarged',
       },
       {
-        title: '1860s Veteran & Wife Ambrotype',
+        title: '1860s veteran and wife ambrotype',
         sub: 'Wet-plate · 2×',
         pill: '1860s ambrotype',
         after: '/assets/pro/face-ambrotype-couple.webp',
@@ -267,7 +264,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: '1860s hand-tinted ambrotype portrait of an elderly veteran in a top hat beside his wife in a lace bonnet, enlarged twice and restored with LocalSR Faces',
       },
       {
-        title: 'Night Fox on Trail Camera',
+        title: 'Night fox on trail camera',
         sub: 'Video colour',
         pill: 'Infrared clip',
         after: '/assets/pro/film/fox-colour.webp',
@@ -282,8 +279,7 @@ const RESCUE_CASES: RescueCase[] = [
   {
     id: 'blur-motion',
     tag: 'Sharpness',
-    title: 'Motion Blur & Telephoto',
-    desc: 'Steadies handheld camera shake and pulls feather, wing, and fur detail out of distant shots.',
+    title: 'Blur and small crops',
     frames: [
       {
         title: 'The Temple Bar, Dublin',
@@ -308,7 +304,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Spotted fritillary butterfly on a flower, upscaled four times with crisp wing scales',
       },
       {
-        title: 'Alpine Ibex on Cliff',
+        title: 'Alpine ibex on cliff',
         sub: '4× larger',
         pill: '240 × 320 → 4×',
         after: '/assets/pro/wall-chamois.webp',
@@ -319,7 +315,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Alpine ibex grazing on a steep rocky mountain ledge, upscaled four times',
       },
       {
-        title: 'Mountain Wind Turbines',
+        title: 'Mountain wind turbines',
         sub: '4× larger',
         pill: '360 × 240 → 4×',
         after: '/assets/pro/wall-turbines.webp',
@@ -334,11 +330,10 @@ const RESCUE_CASES: RescueCase[] = [
   {
     id: 'architecture-detail',
     tag: 'Fine detail',
-    title: 'Architecture & Type',
-    desc: 'Keeps carved stonework, brushwork, and repeating lines crisp without harsh sharpening halos.',
+    title: 'Fine detail',
     frames: [
       {
-        title: 'Red Lanterns & Calligraphy',
+        title: 'Red lanterns and calligraphy',
         sub: '4× larger',
         pill: '240 × 320 → 4×',
         after: '/assets/pro/wall-lanterns.webp',
@@ -349,7 +344,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Rows of red lanterns and hanging calligraphy strips in an old courtyard, upscaled four times',
       },
       {
-        title: 'Sagrada Família at Night',
+        title: 'Sagrada Família at night',
         sub: '4× larger',
         pill: '240 × 320 → 4×',
         after: '/assets/pro/wall-sagrada.webp',
@@ -360,7 +355,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Illuminated Sagrada Família spires at night in Barcelona, upscaled four times',
       },
       {
-        title: 'Ornate Facade, Barcelona',
+        title: 'Ornate facade, Barcelona',
         sub: '4× larger',
         pill: '240 × 320 → 4×',
         after: '/assets/pro/wall-palau.webp',
@@ -371,7 +366,7 @@ const RESCUE_CASES: RescueCase[] = [
         alt: 'Ornate tiled architectural facade in Barcelona, upscaled four times with LocalSR Photo M',
       },
       {
-        title: 'Gyeongju Wooden Pavilion',
+        title: 'Gyeongju wooden pavilion',
         sub: '4× larger',
         pill: '240 × 320 → 4×',
         after: '/assets/pro/wall-pavilion.webp',
@@ -473,11 +468,11 @@ const RESCUE_CASES: RescueCase[] = [
     <div class="wrap">
       <div class="sec-head sec-head-row">
         <div>
-          <h2 id="gallery-title" class="ty-h2">Rescue the shots you couldn’t retake.</h2>
-          <p class="ty-lead">Hover a photo to see the original. Click it to compare full screen.</p>
+          <h2 id="gallery-title" class="ty-h2">What it can fix</h2>
+          <p class="ty-lead">Click a photo to compare it with the original.</p>
         </div>
         <div class="mosaic-head-tools">
-          <a class="tlink" href="/models/">All 31 models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a class="tlink" href="/models/">All {modelCount} models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
           <a class="tlink" href="/about-the-image/">About the examples <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </div>
       </div>
@@ -486,7 +481,12 @@ const RESCUE_CASES: RescueCase[] = [
         {RESCUE_CASES.map((rc) => {
           const item = rc.frames[0];
           return (
-            <article class="rc-card sd-reveal" data-rc-card>
+            <article
+              class="rc-card sd-reveal"
+              data-rc-card
+              data-feature={rc.id === 'faces' ? 'home-070-faces' : undefined}
+              data-state={rc.id === 'faces' ? 'shipped' : undefined}
+            >
               <header class="rc-head">
                 <div class="rc-head-top">
                   <h3 class="rc-title">{rc.title}</h3>
@@ -500,7 +500,6 @@ const RESCUE_CASES: RescueCase[] = [
                     </button>
                   </div>
                 </div>
-                <p class="rc-desc">{rc.desc}</p>
               </header>
 
               <button
@@ -533,22 +532,14 @@ const RESCUE_CASES: RescueCase[] = [
         })}
 
         <!-- Workflow strip -->
-        <div class="cap-workflow sd-reveal" aria-label="Pro photography workflow">
+        <div class="cap-workflow" data-feature="home-070-workflow" data-state="shipped" aria-label="Photo workflow">
           <div class="cap-wf-item">
-            <span class="cap-wf-v">Keep every stop of light</span>
-            <span class="cap-wf-p">Open camera RAW files directly and export Linear DNGs ready for Lightroom, Capture One, or darktable.</span>
+            <span class="cap-wf-v">RAW in, DNG out</span>
+            <span class="cap-wf-p">Opens camera RAW files and saves the result as a 16-bit Linear DNG.</span>
           </div>
           <div class="cap-wf-item">
-            <span class="cap-wf-v">Lightroom &amp; Photoshop</span>
-            <span class="cap-wf-p">Send photos straight from Lightroom Classic or Photoshop and bring the finished layer right back.</span>
-          </div>
-          <div class="cap-wf-item">
-            <span class="cap-wf-v">Compare before you export</span>
-            <span class="cap-wf-p">Drop a preview square anywhere on a photo to compare two models side by side in seconds.</span>
-          </div>
-          <div class="cap-wf-item">
-            <span class="cap-wf-v">Faces, cutouts &amp; text</span>
-            <span class="cap-wf-p">Restores portraits naturally, removes backgrounds cleanly, softens glass reflections, and keeps small text crisp.</span>
+            <span class="cap-wf-v">Lightroom Classic and Photoshop</span>
+            <span class="cap-wf-p">Plugins send a photo to LocalSR and bring the result back, on macOS and Windows.</span>
           </div>
         </div>
       </div>
@@ -714,82 +705,59 @@ const RESCUE_CASES: RescueCase[] = [
   </script>
 
   <!-- Act 4: Models & Everyday Hardware -->
-  <section id="models" class="sec" aria-labelledby="models-title">
+  <section id="models" class="sec sf-tint" aria-labelledby="models-title">
     <div class="wrap">
-      <div class="g12" style="align-items: start; row-gap: 18px">
-        <div class="c1-5">
-          <h2 id="models-title" class="ty-h2">Picked for the job automatically.</h2>
-          <p class="ty-lead" style="margin-top: 6px">Quick and Best handle everyday photos right away, or choose from 31 open models for portraits, old scans, animation, and video. LocalSR’s own models are trained purely on public-domain CC0 photography.</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 12px">
-            <a class="tlink" href="/models/">Explore all 31 models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-            <a class="tlink" href="/models/which/">Help me choose <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          </div>
-        </div>
-        <div class="c7-12 mcards">
-          <article class="card-raised mcard sd-reveal">
-            <div class="mcard-top"><h3 class="ty-h3">Photo S</h3><span class="ty-small muted num">2.5 MB download</span></div>
-            <p class="mcard-note">Quick preset. Instant everyday upscaling on the Apple Neural Engine and older laptops.</p>
-          </article>
-          <article class="card-raised mcard sd-reveal">
-            <div class="mcard-top"><h3 class="ty-h3">Photo M</h3><span class="ty-small muted num">8.1 MB download</span></div>
-            <p class="mcard-note">Balanced preset. Richer texture on landscapes, architecture, and night photography.</p>
-          </article>
-        </div>
+      <div class="sec-head">
+        <h2 id="models-title" class="ty-h2">Runs on the computer you have</h2>
+        <p class="ty-lead">Quick and Best cover most photos. The model library has {modelCount} models for faces, old scans, animation and video.</p>
       </div>
 
-      <!-- Everyday Hardware Bento Grid -->
-      <div id="hardware" class="hw-bento-wrap">
-        <div class="hw-bento-head">
-          <div>
-            <h3 class="hw-bento-title">Made for the devices you already own.</h3>
-          </div>
-          <a class="tlink" href="/compatibility/#cards">System requirements <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-        </div>
-
-        <div class="hw-bento">
-          <article class="hw-card sd-reveal">
-            <div class="hw-card-top"><span class="hw-os">Mac</span><span class="hw-year">macOS 14+</span></div>
-            <h4 class="hw-name">Apple Silicon M1 &amp; newer</h4>
-            <p class="hw-detail">Runs on the Neural Engine, using <strong>5–11× less energy</strong> than GPU upscaling, so your MacBook stays cool and quiet.</p>
-          </article>
-
-          <article class="hw-card sd-reveal">
-            <div class="hw-card-top"><span class="hw-os">Windows</span><span class="hw-year">Win 10 / 11</span></div>
-            <h4 class="hw-name">Modern &amp; older PCs alike</h4>
-            <p class="hw-detail">Accelerates automatically on NVIDIA, AMD, and Intel graphics, including older laptops and integrated GPUs from the past decade.</p>
-          </article>
-
-          <article class="hw-card sd-reveal">
-            <div class="hw-card-top"><span class="hw-os">Linux</span><span class="hw-year">Ubuntu 22.04+</span></div>
-            <h4 class="hw-name">Desktop GPUs, NPUs &amp; CPU</h4>
-            <p class="hw-detail">Supports AMD, Intel, and NVIDIA graphics out of the box, with a lightweight CPU fallback when no dedicated graphics card is present.</p>
-          </article>
-
-          <article class="hw-card sd-reveal">
-            <div class="hw-card-top"><span class="hw-os">iPhone &amp; Android</span><span class="hw-year">iPhone 11 Pro+ · Android 10+</span></div>
-            <h4 class="hw-name">48 MP in your pocket</h4>
-            <p class="hw-detail">Enlarges a 12 MP photo to 48 MP in seconds right on your phone. Batch up to 20 photos at once with zero network access.</p>
-          </article>
-        </div>
+      <div id="hardware" class="hw-bento">
+        <article class="hw-card">
+          <h3 class="hw-name">Mac</h3>
+          <p class="hw-year">Apple Silicon · macOS 14 or later</p>
+          <p class="hw-detail">Runs on the Neural Engine, with 5–11× less energy than on the GPU in <a href="/models/#neural-engine">LocalSR’s measurements</a>.</p>
+        </article>
+        <article class="hw-card">
+          <h3 class="hw-name">Windows</h3>
+          <p class="hw-year">Windows 10 or 11 · 64-bit</p>
+          <p class="hw-detail">Uses NVIDIA, AMD or Intel graphics, or the processor alone.</p>
+        </article>
+        <article class="hw-card">
+          <h3 class="hw-name">Linux</h3>
+          <p class="hw-year">Ubuntu 22.04 or newer · 64-bit</p>
+          <p class="hw-detail">AppImage or .deb. Uses NVIDIA, AMD or Intel graphics, or the processor alone.</p>
+        </article>
+        <article class="hw-card">
+          <h3 class="hw-name">iPhone and Android</h3>
+          <p class="hw-year">iOS 27 or later · Android 10 or later</p>
+          <p class="hw-detail">Enlarges a 12 MP photo to 48 MP on the phone itself. Up to 20 photos at once.</p>
+        </article>
       </div>
+
+      <nav class="hw-links" aria-label="Models and requirements">
+        <a class="tlink" href="/models/">All {modelCount} models <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a class="tlink" href="/models/which/">Help me choose <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a class="tlink" href="/compatibility/">System requirements <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a class="tlink" href="/compare/">LocalSR vs Upscayl <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      </nav>
     </div>
   </section>
 
   <!-- Act 5: Privacy & Independent Ethos -->
-  <section id="privacy" class="sec sf-tint" aria-labelledby="stays">
+  <section id="privacy" class="sec" aria-labelledby="stays">
     <div class="wrap ethos-grid">
       <div class="ethos-col">
-        <h2 id="stays" class="ty-h2">Your photos stay on your computer.</h2>
-        <p class="ty-lead">Once a model is downloaded, LocalSR works completely offline. There is no cloud queue, no account to create, and nothing uploaded.</p>
+        <h2 id="stays" class="ty-h2">Your photos stay on your computer</h2>
+        <p class="ty-lead">Once a model is downloaded, LocalSR works offline. No account, and nothing is uploaded.</p>
         <ul class="sends">
-          <li><strong>Offline processing</strong><span>Photos and videos stay in local memory and save straight to your disk.</span></li>
-          <li><strong>Verified downloads</strong><span>Models download once over HTTPS and are verified automatically before they run.</span></li>
-          <li><strong>No tracking or ads</strong><span>Only an optional, anonymous launch count: no identifiers, cookies or analytics.</span></li>
-          <li><strong>You’re in control</strong><span>Update checks and launch counts can be turned off anytime. <a href="/privacy/">Privacy details</a></span></li>
+          <li><strong>Offline</strong><span>Photos and videos are processed on your computer and saved to your disk.</span></li>
+          <li><strong>Checked downloads</strong><span>Each model is checked against its size and SHA-256 before it runs.</span></li>
+          <li><strong>No tracking</strong><span>One anonymous launch count, which you can turn off. No cookies, no analytics, no ads. <a href="/privacy/">Privacy details</a></span></li>
         </ul>
         <details class="proof-disclosure">
           <summary>
-            <span>See the offline verification test</span>
+            <span>The offline test</span>
             <span class="plus" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span>
           </summary>
           <div class="proof-disclosure-body">
@@ -810,22 +778,15 @@ const RESCUE_CASES: RescueCase[] = [
       </div>
 
       <div id="price" class="ethos-col">
-        <h2 class="ty-h2">Free. No subscription, ever.</h2>
-        <figure class="ethos-quote-card sd-reveal">
+        <h2 class="ty-h2">Free and open source</h2>
+        <p class="ty-lead">No trial, no credits, no watermark, no paid tier. MIT licence. Each model shows its own licence before you download it.</p>
+        <figure class="ethos-quote-card">
           <blockquote>“For a long time I upscaled pictures with the HAT-L models, but only through the terminal. At some point I wanted a proper app for it, and most of what I found was subscription-based, really complicated or outdated.”</blockquote>
           <figcaption class="ethos-quote-foot">
-            <span class="ethos-maker">
-              <span class="avatar">H</span>
-              <span class="ty-small muted"><a href="https://hermesreisner.com/">Hermes Reisner</a>, creator of LocalSR</span>
-            </span>
-            <span class="ty-small faint num">3,500+ downloads · 200+ GitHub stars</span>
+            <span class="ty-small muted"><a href="https://hermesreisner.com/">Hermes Reisner</a>, who makes LocalSR</span>
           </figcaption>
         </figure>
-        <p class="ty-body muted">No trial, no credits, no watermarks, and no paid tier. LocalSR is open source under the MIT licence, and every model shows its licence clearly before you download it.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px 22px">
-          <a class="tlink" href="https://github.com/HerRei/local-upscale">Source on GitHub <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          <a class="tlink" href="/compare/">LocalSR vs Upscayl <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-        </div>
+        <a class="tlink" href="https://github.com/HerRei/local-upscale">Source on GitHub <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </div>
     </div>
   </section>
@@ -841,21 +802,17 @@ const RESCUE_CASES: RescueCase[] = [
 
       <DownloadCards />
 
-      <div class="os-notes">
-        <div><h3 class="ty-h4">On a Mac</h3><p>Open the DMG and drag LocalSR onto the Applications folder. It updates itself.</p></div>
-        <div><h3 class="ty-h4">On Windows</h3><p>Installs for your account without admin rights and updates itself. Unsigned installer: choose <em>More info</em> → <em>Run anyway</em> in SmartScreen.</p></div>
-        <div><h3 class="ty-h4">On Linux</h3><p>Run <code class="ty-mono">chmod +x</code> on the AppImage, then launch. Offers desktop menu integration and updates itself.</p></div>
-      </div>
+      <p class="dl-note">Windows: the installer is not code-signed. In SmartScreen choose <em>More info</em>, then <em>Run anyway</em>.</p>
 
-      <nav class="dl-links" aria-label="More downloads"><a href="/download/">All downloads and install notes</a><a href="/release-notes/">Release notes</a><a href="/compatibility/">System requirements</a><a href="/SHA256SUMS">Checksums</a><a href="https://github.com/HerRei/local-upscale">Source on GitHub</a></nav>
+      <nav class="dl-links" aria-label="More downloads"><a href="/download/">All downloads and install notes</a><a href="/release-notes/">Release notes</a><a href="/SHA256SUMS">Checksums</a></nav>
 
       <div class="extras">
         <div id="phone" class="card-tint sf-tint mobile-card">
           <img src="/assets/phone/02_compare.webp" srcset="/assets/phone/r/02_compare-330.webp 330w, /assets/phone/r/02_compare-500.webp 500w, /assets/phone/02_compare.webp 660w" sizes="132px" width="660" height="1434" alt="LocalSR Mobile comparing a photo before and after on a phone" loading="lazy" decoding="async" />
-          <div style="display: flex; flex-direction: column; gap: 8px">
+          <div class="mobile-card-body">
             <h3 class="ty-h4">LocalSR Mobile 1.0.0</h3>
-            <p class="ty-body muted">Android and iPhone. Upscales photos 4× on the phone itself with zero network access.</p>
-            <div data-stores style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+            <p class="ty-body muted">For iPhone and Android. Upscales photos 4× on the phone, without network access.</p>
+            <div data-stores class="mobile-stores">
               <a class="btn btn-secondary" data-store="android" href="https://github.com/HerRei/local-upscale/releases/download/mobile-v1.0.0/LocalSR-mobile-1.0.0-android.apk" aria-label="Download LocalSR Mobile 1.0.0 for Android, 28 MB">Android · .apk · 28 MB</a>
               <a class="btn btn-secondary" data-store="ios" href="https://apps.apple.com/app/id6837801876" aria-label="Get LocalSR Mobile on the App Store">iPhone · App Store</a>
             </div><script is:inline>lsrStores(document.currentScript)</script>
@@ -863,7 +820,7 @@ const RESCUE_CASES: RescueCase[] = [
           </div>
         </div>
 
-        <div class="card-tint sf-tint" style="display: flex; flex-direction: column; justify-content: center">
+        <div class="card-tint sf-tint brew-card">
           <p class="ty-body muted">On a Mac with Homebrew:</p>
           <div class="codechip">
             <code class="ty-mono" data-copy-text>brew install --cask herrei/tap/localsr</code>
@@ -879,7 +836,7 @@ const RESCUE_CASES: RescueCase[] = [
   </section>
 
   <!-- Native exclusive <details name="faq"> accordion -->
-  <section id="faq" class="sec pt0 cv-section" aria-labelledby="faq-title">
+  <section id="faq" class="sec pt0" aria-labelledby="faq-title">
     <div class="wrap g12" style="row-gap: 18px">
       <h2 id="faq-title" class="ty-h2 c1-4">Questions</h2>
       <div class="c5-12 faq-list">

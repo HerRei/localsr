@@ -385,11 +385,6 @@ body{margin:0}
 
 /* ===== wall and models ===== */
 
-.mcards{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
-.mcard{ padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:20px; }
-.mcard-top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 12px; }
-
-.mcard-note{ margin-top:6px; font-size:14px; line-height:1.5; color:var(--text-muted); }
 .lib-block{ margin-top:var(--s-40); }
 /* The wall. Each tile starts split down its middle: left what went in, right the result. Pointing at it,
    focusing it or pressing it shows the whole result. A tile's row shares one height (subgrid), so a wide
@@ -404,7 +399,6 @@ body{margin:0}
 
 /* ===== maker and numbers ===== */
 
-.avatar{ width:36px; height:36px; border-radius:var(--r-full); border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; }
 .stats{ max-width:var(--wrap-mid); margin-inline:auto; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin-top:var(--s-48); border-top:1px solid var(--line); }
 .stats > div{ padding:28px 28px 0; border-left:1px solid var(--line); }
 .stats > div:first-child{ border-left:0; padding-left:0; }
@@ -430,9 +424,6 @@ body{margin:0}
 .site .platform:not(.is-yours) a.download-link{ background:transparent; border-color:var(--line-strong); color:var(--text); }
 .site .platform:not(.is-yours) a.download-link:hover{ background:var(--fill-hover); border-color:color-mix(in srgb, var(--text) 45%, transparent); }
 .platform-more{ list-style:none; margin:6px 0 0; padding:12px 0 0; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:6px; font-size:13px; line-height:1.55; color:var(--text-muted); }
-.os-notes{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; margin-top:24px; }
-.os-notes > div{ padding-inline:24px; }
-.os-notes p{ margin-top:6px; color:var(--text-muted); }
 .dl-links{ display:flex; flex-wrap:wrap; gap:8px 28px; margin-top:24px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; }
 .extras{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; margin-top:24px; }
 .mobile-card{ display:flex; gap:24px; align-items:center; }
@@ -603,8 +594,7 @@ body{margin:0}
 
   .sweep{ padding:12px 12px 0; } .sweep-frame{ aspect-ratio:4 / 5; } .sweep-row{ padding:24px 8px 32px; }
 
-  .also, .platforms, .os-notes{ grid-template-columns:1fr; }
-  .os-notes > div{ padding-inline:0; }
+  .also, .platforms{ grid-template-columns:1fr; }
 
 
 
@@ -623,7 +613,6 @@ body{margin:0}
   .btn, .pill{ height:44px; } .iconbtn{ width:44px; height:44px; } .copybtn{ width:44px; height:44px; }
 
   .site a.foot-a{ padding:11px 0; }
-  .mcard{ padding:16px; } .mcard .ty-h3{ font-size:18px; } .mcard-top{ flex-direction:column; gap:2px; } 
   .bar-tile{ width:32px; height:32px; } 
   .bar-sub, .bar-ver{ display:none; }
   .hero-cta .btn{ width:100%; }
