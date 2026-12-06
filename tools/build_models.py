@@ -51,6 +51,8 @@ def memory(entry):
 
 
 def rights(entry):
+    if entry.get("license_name") == "PolyForm-Shield-1.0.0":
+        return "Commercial use of your processed photos and videos allowed; competing apps, plugins and hosted services may not use or redistribute the weights."
     allowed = entry.get("commercial_use_allowed")
     if allowed is None:
         return "Unresolved. No claim about commercial use is made."
@@ -201,9 +203,18 @@ def licences(catalog, notes):
     out = []
     for (licence, allowed, credit), value in rows.items():
         unresolved = allowed is None
+        comm = (
+            "No claim is made"
+            if unresolved
+            else "Allowed for your outputs (not in competing apps or services)"
+            if licence == "PolyForm-Shield-1.0.0"
+            else "Allowed"
+            if allowed
+            else "Not allowed"
+        )
         out.append(
             f'<tr><th scope="row">{esc(licence)}</th><td data-label="Models">{", ".join(value["names"])}</td>'
-            f'<td data-label="Commercial use">{"No claim is made" if unresolved else "Allowed" if allowed else "Not allowed"}</td>'
+            f'<td data-label="Commercial use">{comm}</td>'
             f'<td data-label="Credit to the author">{"–" if unresolved else "Required" if credit else "Not required"}</td></tr>')
     return "\n          ".join(out)
 
