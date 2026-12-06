@@ -869,13 +869,6 @@ img.document-image,
   transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
 }
 
-.wt-pic:hover .wt-open-badge,
-.wt-pic:focus-visible .wt-open-badge {
-  background: #ffffff;
-  color: #111113;
-  opacity: 1;
-}
-
 @media (max-width: 960px) {
   .m-tile.span-6,
   .m-tile.span-4,
@@ -924,26 +917,6 @@ img.document-image,
       animation-range: entry 0% entry 28%;
     }
   }
-}
-
-/* ===== Pro Instrument Spec Ribbon (Theme-Adaptive: White in Light Mode, Obsidian in Dark Mode) ===== */
-.spec-ribbon {
-  background: var(--bg);
-  color: var(--text);
-  border-block-start: 1px solid var(--line);
-  border-block-end: 1px solid var(--line);
-}
-
-.spec-ribbon .spec-cell {
-  border-inline-start-color: var(--line);
-}
-
-.spec-ribbon .spec-val {
-  color: var(--text);
-}
-
-.spec-ribbon .spec-sub {
-  color: var(--text-muted);
 }
 
 /* ===== Redesigned Hero Film: Live Optical HUD + Darkroom Studio Inset Viewport ===== */
@@ -1284,43 +1257,6 @@ img.document-image,
   }
 }
 
-.spec-ribbon-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.spec-cell {
-  padding: 15px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-inline-size: 0;
-  border-inline-start: 1px solid var(--line);
-  transition: background-color var(--d-fast) var(--e-out);
-}
-
-.spec-cell:first-child {
-  border-inline-start: 0;
-  padding-inline-start: 0;
-}
-
-.spec-cell:last-child {
-  padding-inline-end: 0;
-}
-
-.spec-val {
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-
-.spec-sub {
-  font-size: 12.5px;
-  line-height: 1.35;
-  color: var(--text-muted);
-}
-
 /* ===== Act 1: Flagship Creator Studio (#photographers) ===== */
 .studio-sec {
   padding-block: clamp(56px, 7vw, 104px);
@@ -1328,23 +1264,17 @@ img.document-image,
 }
 
 .studio-head {
-  display: grid;
-  grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr);
-  gap: 10px clamp(20px, 3.6vw, 52px);
-  align-items: end;
-  margin-block-end: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block-end: 28px;
 }
 
 .studio-title {
-  font-size: clamp(1.75rem, 1rem + 2vw, 2.5rem);
-  line-height: 1.06;
   font-weight: var(--hw);
-  letter-spacing: -0.026em;
 }
 
 .studio-lead {
-  font-size: 14.5px;
-  line-height: 1.5;
   color: var(--text-muted);
 }
 
@@ -1587,8 +1517,8 @@ img.document-image,
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 6px 16px;
-  font-size: 12.5px;
+  gap: 4px 14px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -1725,7 +1655,7 @@ img.document-image,
   border-radius: 16px;
   background: var(--bg-raised);
   border: 1px solid var(--line);
-  box-shadow: var(--sh-sm);
+  box-shadow: none;
   padding: 16px 17px;
   display: flex;
   flex-direction: column;
@@ -1842,9 +1772,9 @@ img.document-image,
 
 .cr-bio-text {
   margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 1.46;
-  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
 }
 
 .cr-bio-links {
@@ -2054,60 +1984,10 @@ img.document-image,
 }
 
 .studio-provenance {
-  margin-block-start: 12px;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--text-faint);
-}
-
-/* ===== Act 2: Measured Benchmarks Trio + Compact Live Proof Strip (#examples) ===== */
-.bench-grid {
-  margin-block-start: 28px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: auto auto 1fr;
-  gap: 10px 18px;
-}
-
-.bench-card {
-  margin: 0;
-  grid-row: span 3;
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  grid-template-rows: subgrid;
-  row-gap: 10px;
-  min-inline-size: 0;
-  transition: transform var(--d-fast) var(--e-out);
-}
-
-.bench-card:hover {
-  transform: translateY(-2px);
-}
-
-.bench-stat {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding-block-end: 6px;
-  border-block-end: 1px solid var(--line);
-}
-
-.bench-num {
-  font-size: clamp(1.55rem, 1rem + 1.3vw, 2.1rem);
-  line-height: 1;
-  font-weight: 300;
-  letter-spacing: -0.04em;
-}
-
-.bench-unit {
-  font-size: 12.5px;
+  margin-block-start: 16px;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--text-muted);
-  text-align: right;
-}
-
-.bench-card .wt-pic {
-  --ar: 4 / 3;
 }
 
 /* Compact single-row drifting Photo M proof strip */
@@ -2753,27 +2633,9 @@ img.document-image,
 }
 
 @media (max-width: 960px) {
-  .spec-ribbon-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .spec-cell {
-    border-inline-start: 0;
-    padding: 12px 10px;
-    border-block-end: 1px solid var(--line);
-  }
-  .studio-head,
   .ethos-grid,
   .cr-workspace {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .bench-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    gap: 24px;
-  }
-  .bench-card {
-    grid-row: auto;
-    grid-template-rows: auto;
   }
   .creator-credits {
     grid-template-columns: minmax(0, 1fr);
@@ -2838,4 +2700,9 @@ img.document-image,
   .film-rail {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* ===== Site cleanup 2026-12 ===== */
+.c-spec-credit {
+  color: var(--text);
 }

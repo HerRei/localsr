@@ -465,28 +465,6 @@ const RESCUE_CASES: RescueCase[] = [
     </div>
   </section>
 
-  <!-- Four Core Pillars -->
-  <div class="spec-ribbon" aria-label="LocalSR highlights">
-    <div class="wrap spec-ribbon-grid">
-      <div class="spec-cell">
-        <span class="spec-val">Built for pro workflows</span>
-        <span class="spec-sub">16-bit RAW, Linear DNG, Lightroom &amp; Photoshop</span>
-      </div>
-      <div class="spec-cell">
-        <span class="spec-val">Private by design</span>
-        <span class="spec-sub">Runs offline on your device. Nothing uploaded.</span>
-      </div>
-      <div class="spec-cell">
-        <span class="spec-val num">5–11× less energy</span>
-        <span class="spec-sub">Native Apple Silicon &amp; Neural Engine support</span>
-      </div>
-      <div class="spec-cell">
-        <span class="spec-val">Fast on what you own</span>
-        <span class="spec-sub">Smooth on M1 Macs, Windows PCs, and iPhones</span>
-      </div>
-    </div>
-  </div>
-
   <!-- Act 1: Photography Comparison Studio (configurable via DEFAULT_SHOWCASE_MODE in src/data/creators.ts) -->
   <CreatorStudio />
 
@@ -734,102 +712,6 @@ const RESCUE_CASES: RescueCase[] = [
       }
     }
   </script>
-
-  <!-- Act 3: Real-World Speed (Click any plate to compare 1:1!) -->
-  <section id="examples" class="sec sf-tint" aria-labelledby="examples-title">
-    <div class="wrap">
-      <div class="sec-head sec-head-row">
-        <div>
-          <h2 id="examples-title" class="ty-h2">Fast on the computer on your desk.</h2>
-          <p class="ty-lead">Measured on everyday photos and full 24 MP camera RAWs, with no extra sharpening added afterwards. Click any photo to compare full screen.</p>
-        </div>
-        <a class="tlink" href="/compare/">LocalSR vs Upscayl <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-      </div>
-
-      <div class="bench-grid" id="viewer">
-        <figure class="bench-card wt sd-reveal" data-feature="example-tiny" data-state="shipped">
-          <div class="bench-stat">
-            <span class="bench-num num">0.1 s</span>
-            <span class="bench-unit">Desktop PC · 4× upscale</span>
-          </div>
-          <button
-            type="button"
-            class="wt-pic"
-            data-lb-after="/compare/assets/longhair/localsr-best.webp"
-            data-lb-before="/assets/pro/cat-input.webp"
-            data-lb-title="Long-haired cat — 256 × 192 → 1024 × 768"
-            data-lb-meta="RealPLKSR ×4 NomosWebPhoto · Linux PC, Radeon RX 9060 XT · 0.1 s"
-            data-lb-before-label="Before · 256 × 192"
-            data-lb-after-label="After · Best 4× (0.1 s)"
-            aria-label="Open full-screen comparison for long-haired cat"
-          >
-            <img class="wt-out" src="/compare/assets/longhair/localsr-best.webp" srcset="/assets/pro/r/cat-best-512.webp 512w, /assets/pro/r/cat-best-768.webp 768w, /compare/assets/longhair/localsr-best.webp 1024w" sizes="(max-width: 960px) 92vw, 30vw" width="1024" height="768" alt="A long-haired cat, upscaled four times from a 256 by 192 pixel picture" loading="lazy" decoding="async" />
-            <img class="wt-in" src="/assets/pro/cat-input.webp" width="256" height="192" alt="" loading="lazy" decoding="async" />
-            <span class="chip wt-a">After · 4×</span><span class="chip wt-b">256 × 192</span>
-            <span class="wt-open-badge" aria-hidden="true">Compare ⤢</span>
-          </button>
-          <figcaption class="wt-cap">
-            <span class="ty-ui">Small web photo to 1024 × 768</span>
-            <span class="ty-small muted">256 × 192 enlarged 4× with Best</span>
-          </figcaption>
-        </figure>
-
-        <figure class="bench-card wt sd-reveal" data-feature="example-iso" data-state="shipped">
-          <div class="bench-stat">
-            <span class="bench-num num">117 s</span>
-            <span class="bench-unit">MacBook Pro M1 Pro · 24 MP RAW</span>
-          </div>
-          <button
-            type="button"
-            class="wt-pic"
-            data-lb-after="/assets/pro/noise-ceiling.webp"
-            data-lb-before="/assets/pro/noise-ceiling-input.webp"
-            data-lb-title="Painted ceiling beams — Full 24 MP ISO 6400"
-            data-lb-meta="SCUNet Color · Sony a6600 6000 × 4000 unchanged · MacBook Pro M1 Pro, 117.5 s"
-            data-lb-before-label="Before · ISO 6400"
-            data-lb-after-label="After · SCUNet Denoise"
-            aria-label="Open full-screen comparison for ISO 6400 ceiling beams"
-          >
-            <img class="wt-out" src="/assets/pro/noise-ceiling.webp" srcset="/assets/pro/r/noise-ceiling-738.webp 738w, /assets/pro/noise-ceiling.webp 984w" sizes="(max-width: 960px) 92vw, 30vw" width="984" height="564" alt="Painted ceiling beams photographed at ISO 6400, with the noise removed" loading="lazy" decoding="async" />
-            <img class="wt-in" src="/assets/pro/noise-ceiling-input.webp" srcset="/assets/pro/r/noise-ceiling-input-738.webp 738w, /assets/pro/noise-ceiling-input.webp 984w" sizes="(max-width: 960px) 92vw, 30vw" width="984" height="564" alt="" loading="lazy" decoding="async" />
-            <span class="chip wt-a">After · denoised</span><span class="chip wt-b">ISO 6400</span>
-            <span class="wt-open-badge" aria-hidden="true">Compare ⤢</span>
-          </button>
-          <figcaption class="wt-cap">
-            <span class="ty-ui">Full-resolution ISO 6,400 denoise</span>
-            <span class="ty-small muted">6000 × 4000 Sony RAW cleaned at full size</span>
-          </figcaption>
-        </figure>
-
-        <figure class="bench-card wt sd-reveal" data-feature="example-night" data-state="shipped">
-          <div class="bench-stat">
-            <span class="bench-num num">27 s</span>
-            <span class="bench-unit">MacBook Pro M1 Pro · 12 MP</span>
-          </div>
-          <button
-            type="button"
-            class="wt-pic"
-            data-lb-after="/assets/pro/night-batllo.webp"
-            data-lb-before="/assets/pro/night-batllo-input.webp"
-            data-lb-title="Casa Batlló at Night — 4× Photo M"
-            data-lb-meta="LocalSR Photo M (8.1 MB, CC0-trained) · 384 × 512 → 1536 × 2048"
-            data-lb-before-label="Before · 384 × 512"
-            data-lb-after-label="After · Photo M 4×"
-            aria-label="Open full-screen comparison for Casa Batlló at night"
-          >
-            <img class="wt-out" src="/assets/pro/night-batllo.webp" srcset="/assets/pro/r/night-batllo-360.webp 360w, /assets/pro/r/night-batllo-540.webp 540w, /assets/pro/r/night-batllo-720.webp 720w, /assets/pro/night-batllo.webp 1536w" sizes="(max-width: 960px) 92vw, 30vw" width="1536" height="2048" style="--pos: 50% 34%" alt="Casa Batlló in Barcelona at night, upscaled four times by LocalSR Photo M" loading="lazy" decoding="async" />
-            <img class="wt-in" src="/assets/pro/night-batllo-input.webp" width="384" height="512" style="--pos: 50% 34%" alt="" loading="lazy" decoding="async" />
-            <span class="chip wt-a">After · 4×</span><span class="chip wt-b">384 × 512</span>
-            <span class="wt-open-badge" aria-hidden="true">Compare ⤢</span>
-          </button>
-          <figcaption class="wt-cap">
-            <span class="ty-ui">Night architecture, 4× larger</span>
-            <span class="ty-small muted">Casa Batlló upscaled 4× on the Neural Engine</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
 
   <!-- Act 4: Models & Everyday Hardware -->
   <section id="models" class="sec" aria-labelledby="models-title">

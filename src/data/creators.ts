@@ -135,7 +135,7 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
     specialty: 'Wildlife & nature',
     location: 'Switzerland',
     blurb:
-      'Swiss wildlife and expedition photographer documenting polar regions, North American bears, raptors, seabirds, and alpine fauna — plus workshops at Fotowerkstatt Kreativ.',
+      'Swiss wildlife and expedition photographer: polar regions, North American bears, raptors, seabirds and alpine animals. Workshops at Fotowerkstatt Kreativ.',
     links: [
       { label: 'sbampato.ch', href: 'https://sbampato.ch/' },
       { label: 'fotowerkstatt-kreativ.ch', href: 'https://fotowerkstatt-kreativ.ch/' },
@@ -266,7 +266,7 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
     specialty: 'Aerial & landscape',
     location: 'Zürich, Switzerland',
     blurb:
-      'Swiss photographer and UX design lead in Zürich capturing graphic alpine pass roads, snow-covered cityscapes, coastal geometry from above, and sailing.',
+      'Swiss photographer and UX design lead in Zürich. Photographs alpine pass roads, cities under snow, coastlines from above, and sailing.',
     links: [
       { label: 'federi.com', href: 'https://federi.com/photography' },
       { label: '@pfederi', href: 'https://www.instagram.com/pfederi/' },

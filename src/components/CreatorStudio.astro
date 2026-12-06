@@ -27,16 +27,16 @@ const defaultPlateId = creators[0].plates[0].id;
 
 const COPY_BY_MODE: Record<ShowcaseMode, { heading: string; lead: string }> = {
   'cc-by-standin': {
-    heading: 'Tested on real photography.',
+    heading: 'Tested on real photography',
     lead: 'Openly licensed wildlife, underwater, nightscape, and aviation photographs (CC BY 4.0), reduced to 540 × 360 web copies and enlarged 4× locally on Mac. Drag the divider to compare the small input with the LocalSR output.',
   },
   'hybrid-6': {
-    heading: 'Tested on real photography.',
+    heading: 'Tested on real photography',
     lead: 'Wildlife, extreme macro, aerial, underwater, nightscape, and aviation test frames — combining RAW and 16-bit masters shared with written permission and openly licensed CC BY 4.0 photographs. Drag the divider to compare a small copy or crop with the 4× output.',
   },
   'approved-3': {
-    heading: 'Tested on professional shots.',
-    lead: 'Working wildlife, macro, and aerial photographers shared full-resolution RAW and 16-bit masters to put LocalSR to the test. Drag the divider to compare a small web copy or telephoto crop with the 4× output.',
+    heading: 'Tested on photographers’ own files',
+    lead: 'Three photographers shared their original files for testing. Each photo was reduced to a small web copy, or cropped, and then enlarged 4× with LocalSR. Drag the divider to compare.',
   },
 };
 
@@ -46,10 +46,8 @@ const activeCopy = COPY_BY_MODE[mode];
 <section id="photographers" class="studio-sec" aria-labelledby="studio-title">
   <div class="wrap">
     <div class="studio-head">
-      <div>
-        <h2 id="studio-title" class="studio-title">{activeCopy.heading}</h2>
-      </div>
-      <p class="studio-lead">{activeCopy.lead}</p>
+      <h2 id="studio-title" class="ty-h2 studio-title">{activeCopy.heading}</h2>
+      <p class="ty-lead studio-lead">{activeCopy.lead}</p>
     </div>
 
     <div
@@ -201,6 +199,7 @@ const activeCopy = COPY_BY_MODE[mode];
                       </div>
                       <figcaption class="c-specs">
                         <span><strong>{plate.title}</strong></span>
+                        <span class="c-spec-credit">© {lbAuthor}</span>
                         <span>{plate.captionNote}</span>
                         {plate.sourceHref && plate.licenseLabel && plate.licenseHref && (
                           <span class="c-spec-lic">
@@ -337,7 +336,7 @@ const activeCopy = COPY_BY_MODE[mode];
       )}
       {mode === 'approved-3' && (
         <p class="studio-provenance">
-          All photographs © their respective photographers, shown with written permission. Unedited LocalSR 4× outputs run locally on Mac. <a href="/about-the-image/#creators">Photographer test notes</a> · <a href="mailto:hermes.reisner@gmail.com?subject=LocalSR%20photographer%20showcase">Share your photography</a>
+          Photos © the photographers, shown with their written permission. The 4× results are unedited LocalSR output. <a href="/about-the-image/#creators">How these examples were made</a>
         </p>
       )}
     </div>
