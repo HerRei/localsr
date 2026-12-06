@@ -58,6 +58,14 @@ import halunCaveAfter from '../assets/creators/halun-cave-after.webp';
 import halunCaveBefore from '../assets/creators/halun-cave-before.webp';
 import halunCaveContext from '../assets/creators/halun-cave-context.webp';
 
+import tattiTreeAfter from '../assets/creators/tatti-tree-after.webp';
+import tattiTreeBefore from '../assets/creators/tatti-tree-before.webp';
+import tattiTreeContext from '../assets/creators/tatti-tree-context.webp';
+
+import tattiSpikesAfter from '../assets/creators/tatti-spikes-after.webp';
+import tattiSpikesBefore from '../assets/creators/tatti-spikes-before.webp';
+import tattiSpikesContext from '../assets/creators/tatti-spikes-context.webp';
+
 import kingfisherAfter from '../assets/creators/kingfisher-after.webp';
 import kingfisherBefore from '../assets/creators/kingfisher-before.webp';
 import kingfisherContext from '../assets/creators/kingfisher-context.webp';
@@ -111,7 +119,7 @@ export type ShowcaseMode = 'cc-by-standin' | 'hybrid-6' | 'approved-3';
 // Switch homepage showcase mode in one place:
 // - 'cc-by-standin': 4 pure CC BY 4.0 stand-in sets (12 plates, zero permission wait)
 // - 'hybrid-6':      3 directly approved photographers + 3 CC BY 4.0 stand-in sets (18 plates)
-// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub)
+// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub, Richard)
 export const DEFAULT_SHOWCASE_MODE: ShowcaseMode = 'approved-3';
 
 export interface CreatorLink {
@@ -484,6 +492,51 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
         afterImg: halunCaveAfter,
         beforeImg: halunCaveBefore,
         contextImg: halunCaveContext,
+      },
+    ],
+  },
+  {
+    id: 'richard',
+    name: 'Richard Tatti',
+    specialty: 'Nightscapes',
+    location: 'Australia',
+    blurb:
+      'Photographs the night sky over the Australian countryside: the Milky Way above lone trees, old fences and farmland.',
+    links: [{ label: 'nightscapeimages.com.au', href: 'https://www.nightscapeimages.com.au/' }],
+    plates: [
+      {
+        id: 'tree',
+        title: 'Single tree on the hill under the Milky Way',
+        shortTitle: 'Single tree',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.3 s on Mac · From a 24 MP Nikon Z 6 photo',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from a crop of a 24.3 MP Nikon Z 6 photo) · RealPLKSR ×4 · 3.3 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'A lone tree on a grassy hill under the Milky Way by Richard Tatti, resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Night photograph of a single tree under the Milky Way by Richard Tatti',
+        zoomOrigin: { x: '53%', y: '58%' },
+        afterImg: tattiTreeAfter,
+        beforeImg: tattiTreeBefore,
+        contextImg: tattiTreeContext,
+      },
+      {
+        id: 'spikes',
+        title: 'Railway spikes at a fence post under the Milky Way',
+        shortTitle: 'Railway spikes',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.2 s on Mac · From a 24 MP Nikon Z 6II photo',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from a 24.3 MP Nikon Z 6II photo) · RealPLKSR ×4 · 3.2 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'A weathered fence post with barbed wire and a pile of rusty railway spikes under the Milky Way by Richard Tatti, resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Night photograph of railway spikes at a fence post by Richard Tatti',
+        zoomOrigin: { x: '42%', y: '62%' },
+        afterImg: tattiSpikesAfter,
+        beforeImg: tattiSpikesBefore,
+        contextImg: tattiSpikesContext,
       },
     ],
   },
