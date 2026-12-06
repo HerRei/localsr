@@ -4,6 +4,10 @@ import CreatorStudio from '../components/CreatorStudio.astro';
 import DownloadCards from '../components/DownloadCards.astro';
 import { RELEASE, formatReleaseDate } from '../data/site';
 import { MODEL_GROUPS } from '../data/modelsLibrary';
+import { thumb } from '../data/thumbs';
+
+// The hero film on this page already loads the full-size film frames, so the cards reuse them.
+const wallThumb = (path: string): string => (path.startsWith('/assets/pro/film/') ? path : thumb(path));
 
 const releaseDateHuman = formatReleaseDate(RELEASE.date);
 const modelCount = MODEL_GROUPS.flatMap((g) => g.rows).filter((r) => !r.held).length;
@@ -505,7 +509,7 @@ const RESCUE_CASES: RescueCase[] = [
               <button
                 type="button"
                 class="m-tile rc-tile"
-                data-pool={JSON.stringify(rc.frames)}
+                data-pool={JSON.stringify(rc.frames.map((f) => ({ ...f, thumbAfter: wallThumb(f.after), thumbBefore: wallThumb(f.before) })))}
                 data-lb-after={item.after}
                 data-lb-before={item.before}
                 data-lb-title={item.title}
@@ -514,9 +518,9 @@ const RESCUE_CASES: RescueCase[] = [
                 data-lb-after-label={item.afterLabel}
                 aria-label={`Open full-screen before and after comparison for ${item.title}`}
               >
-                <img class="m-img m-img-a" src={item.after} alt={item.alt} loading="lazy" decoding="async" />
+                <img class="m-img m-img-a" src={wallThumb(item.after)} alt={item.alt} loading="lazy" decoding="async" />
                 <img class="m-img m-img-b" alt="" loading="lazy" decoding="async" />
-                <img class="m-img m-img-in" src={item.before} alt="" loading="lazy" decoding="async" />
+                <img class="m-img m-img-in" src={wallThumb(item.before)} alt="" loading="lazy" decoding="async" />
                 <span class="m-scrim" aria-hidden="true"></span>
                 <span class="m-top-bar" aria-hidden="true">
                   <span class="m-pill" data-m-pill>{item.pill}</span>
@@ -562,6 +566,8 @@ const RESCUE_CASES: RescueCase[] = [
         afterLabel: string;
         meta: string;
         alt: string;
+        thumbAfter?: string;
+        thumbBefore?: string;
       }
 
       interface CardState {
@@ -581,12 +587,12 @@ const RESCUE_CASES: RescueCase[] = [
         if (updateImgA) {
           const imgA = st.tile.querySelector<HTMLImageElement>('.m-img-a');
           if (imgA) {
-            imgA.src = frame.after;
+            imgA.src = frame.thumbAfter ?? frame.after;
             imgA.alt = frame.alt;
           }
         }
         const imgIn = st.tile.querySelector<HTMLImageElement>('.m-img-in');
-        if (imgIn) imgIn.src = frame.before;
+        if (imgIn) imgIn.src = frame.thumbBefore ?? frame.before;
 
         st.tile.dataset.lbAfter = frame.after;
         st.tile.dataset.lbBefore = frame.before;
@@ -647,7 +653,7 @@ const RESCUE_CASES: RescueCase[] = [
           if (!imgA || !imgB) return;
 
           const incoming = st.showingB ? imgA : imgB;
-          incoming.src = next.after;
+          incoming.src = next.thumbAfter ?? next.after;
           incoming.alt = next.alt;
           try {
             if (incoming.decode) await incoming.decode();

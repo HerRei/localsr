@@ -1,6 +1,7 @@
 ---
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
 import { MODEL_GROUPS, LICENCE_ROWS_HTML } from '../../data/modelsLibrary';
+import { thumb } from '../../data/thumbs';
 
 const shippedGroups = MODEL_GROUPS.filter((g) => !g.held);
 const totalShipped = shippedGroups.reduce((acc, g) => acc + g.rows.length, 0);
@@ -312,8 +313,8 @@ const FILTER_PILLS = [
                 data-lb-after-label={`After · ${card.preview.badgeA}`}
                 aria-label={`Open full-screen before and after comparison for ${card.title}`}
               >
-                <img src={card.preview.after} alt={`${card.title} after LocalSR`} loading="lazy" decoding="async" style={card.preview.pos ? `object-position: ${card.preview.pos}` : undefined} />
-                <img class="cap-in" src={card.preview.before} alt="" fetchpriority="low" loading="lazy" decoding="async" style={card.preview.pos ? `object-position: ${card.preview.pos}` : undefined} />
+                <img src={thumb(card.preview.after)} alt={`${card.title} after LocalSR`} loading="lazy" decoding="async" style={card.preview.pos ? `object-position: ${card.preview.pos}` : undefined} />
+                <img class="cap-in" src={thumb(card.preview.before)} alt="" fetchpriority="low" loading="lazy" decoding="async" style={card.preview.pos ? `object-position: ${card.preview.pos}` : undefined} />
                 <span class="cap-badge-a">{card.preview.badgeA}</span>
                 <span class="cap-badge-b">{card.preview.badgeB}</span>
                 <span class="wt-open-badge" aria-hidden="true">Compare ⤢</span>
