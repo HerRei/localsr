@@ -230,27 +230,27 @@ const FILTER_PILLS = [
           />
           <div class="mm-bands" role="group" aria-label="The whole picture from one model">
             <button type="button" class="mm-band" aria-pressed="false">
-              <img src="/assets/models/bridge-photo-s.webp" srcset="/assets/models/r/bridge-photo-s-720.webp 720w, /assets/models/r/bridge-photo-s-1024.webp 1024w, /assets/models/r/bridge-photo-s-1600.webp 1600w, /assets/models/bridge-photo-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-photo-s.webp" data-srcset="/assets/models/r/bridge-photo-s-720.webp 720w, /assets/models/r/bridge-photo-s-1024.webp 1024w, /assets/models/r/bridge-photo-s-1600.webp 1600w, /assets/models/bridge-photo-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
               <span class="mm-band-name">Photo S</span>
               <span class="mm-band-sub">Quick · 2.5 MB · 188 ms/MP</span>
             </button>
             <button type="button" class="mm-band" aria-pressed="false">
-              <img src="/assets/models/bridge-photo-m.webp" srcset="/assets/models/r/bridge-photo-m-720.webp 720w, /assets/models/r/bridge-photo-m-1024.webp 1024w, /assets/models/r/bridge-photo-m-1600.webp 1600w, /assets/models/bridge-photo-m.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-photo-m.webp" data-srcset="/assets/models/r/bridge-photo-m-720.webp 720w, /assets/models/r/bridge-photo-m-1024.webp 1024w, /assets/models/r/bridge-photo-m-1600.webp 1600w, /assets/models/bridge-photo-m.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
               <span class="mm-band-name">Photo M</span>
               <span class="mm-band-sub">8.1 MB · 485 ms/MP</span>
             </button>
             <button type="button" class="mm-band mm-band-copy" aria-pressed="false">
-              <img src="/assets/models/bridge-copy.webp" srcset="/assets/models/r/bridge-copy-720.webp 720w, /assets/models/r/bridge-copy-1024.webp 1024w, /assets/models/r/bridge-copy-1600.webp 1600w, /assets/models/bridge-copy.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" decoding="async" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-copy.webp" data-srcset="/assets/models/r/bridge-copy-720.webp 720w, /assets/models/r/bridge-copy-1024.webp 1024w, /assets/models/r/bridge-copy-1600.webp 1600w, /assets/models/bridge-copy.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" decoding="async" />
               <span class="mm-band-name">The copy</span>
               <span class="mm-band-sub">512 × 288 input</span>
             </button>
             <button type="button" class="mm-band" aria-pressed="false">
-              <img src="/assets/models/bridge-hat-s.webp" srcset="/assets/models/r/bridge-hat-s-720.webp 720w, /assets/models/r/bridge-hat-s-1024.webp 1024w, /assets/models/r/bridge-hat-s-1600.webp 1600w, /assets/models/bridge-hat-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-hat-s.webp" data-srcset="/assets/models/r/bridge-hat-s-720.webp 720w, /assets/models/r/bridge-hat-s-1024.webp 1024w, /assets/models/r/bridge-hat-s-1600.webp 1600w, /assets/models/bridge-hat-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
               <span class="mm-band-name">HAT-S</span>
               <span class="mm-band-sub">81.1 MB · Transformer</span>
             </button>
             <button type="button" class="mm-band" aria-pressed="false">
-              <img src="/assets/models/bridge-best.webp" srcset="/assets/models/r/bridge-best-720.webp 720w, /assets/models/r/bridge-best-1024.webp 1024w, /assets/models/r/bridge-best-1600.webp 1600w, /assets/models/bridge-best.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-best.webp" data-srcset="/assets/models/r/bridge-best-720.webp 720w, /assets/models/r/bridge-best-1024.webp 1024w, /assets/models/r/bridge-best-1600.webp 1600w, /assets/models/bridge-best.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
               <span class="mm-band-name">Best</span>
               <span class="mm-band-sub">NomosWebPhoto · 29.7 MB</span>
             </button>
@@ -664,6 +664,24 @@ const FILTER_PILLS = [
 </SubpageLayout>
 
 <script>
+  // The five full pictures behind the hero's bands only show on hover or tap, so they load after the
+  // page (or at the first touch of the stage) instead of competing with the strip picture on first paint.
+  const stage = document.querySelector<HTMLElement>('[data-mm-stage]');
+  if (stage) {
+    let loaded = false;
+    const loadBands = () => {
+      if (loaded) return;
+      loaded = true;
+      for (const img of stage.querySelectorAll<HTMLImageElement>('img[data-srcset]')) {
+        img.srcset = img.dataset.srcset!;
+        img.src = img.dataset.src!;
+      }
+    };
+    for (const type of ['pointerenter', 'touchstart', 'focusin']) stage.addEventListener(type, loadBands, { once: true, passive: true });
+    const later = () => ('requestIdleCallback' in window ? requestIdleCallback(loadBands, { timeout: 3000 }) : setTimeout(loadBands, 1500));
+    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+  }
+
   const bar = document.querySelector<HTMLElement>('[data-bench-bar]');
   const groupsWrap = document.querySelector<HTMLElement>('[data-bench-groups]');
   if (bar && groupsWrap) {
