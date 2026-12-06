@@ -21,6 +21,15 @@ export const THUMBS: Record<string, string> = {
   '/assets/pro/wall-ridge.webp': '/assets/pro/r/wall-ridge-1080.webp',
   '/assets/pro/film/night-before.webp': '/assets/pro/film/r/night-before-1080.webp',
   '/assets/models/river-photo-s.webp': '/assets/models/r/river-photo-s-1024.webp',
+  '/assets/pro/face-ambrotype-couple.webp': '/assets/pro/r/face-ambrotype-couple-1080.webp',
+  '/assets/pro/face-ambrotype-couple-input.webp': '/assets/pro/r/face-ambrotype-couple-input-1080.webp',
+  '/assets/pro/face-garden-grandparents.webp': '/assets/pro/r/face-garden-grandparents-1080.webp',
+  '/assets/pro/face-terrace-wirerim.webp': '/assets/pro/r/face-terrace-wirerim-1080.webp',
+  '/assets/pro/face-auditorium-speakers.webp': '/assets/pro/r/face-auditorium-speakers-1080.webp',
+  '/assets/examples/butterfly-result.webp': '/assets/examples/r/butterfly-result-1080.webp',
+  '/assets/pro/face-lobby-tortoise.webp': '/assets/pro/r/face-lobby-tortoise-1080.webp',
+  '/assets/pro/face-botanist-acetate.webp': '/assets/pro/r/face-botanist-acetate-1080.webp',
+  '/assets/pro/face-watchmaker-glasses.webp': '/assets/pro/r/face-watchmaker-glasses-1080.webp',
 };
 
 export const thumb = (path: string): string => THUMBS[path] ?? path;
