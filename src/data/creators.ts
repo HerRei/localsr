@@ -298,7 +298,7 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
     specialty: 'Aerial & landscape',
     location: 'Zürich, Switzerland',
     blurb:
-      'Swiss photographer and UX design lead in Zürich. Photographs alpine pass roads, cities under snow, coastlines from above, and sailing.',
+      'Swiss photographer and Head of UX in Zürich. Photographs alpine pass roads, cities under snow, coastlines from above, and sailing.',
     links: [
       { label: 'federi.com', href: 'https://federi.com/photography' },
       { label: '@pfederi', href: 'https://www.instagram.com/pfederi/' },
