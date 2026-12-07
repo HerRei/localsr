@@ -235,7 +235,7 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
     blurb:
       'Javier Rupérez is a Spanish photographer and an internationally recognized figure in the fields of extreme macro and artistic microphotography. Using microscope objectives and micrometric focus stacking, he transforms the hidden anatomy of insects into near-abstract works of art. He has received awards in the world’s most prestigious international microphotography competitions.',
     links: [
-      { label: 'www.javier-ruperez.com', href: 'https://www.javier-ruperez.com/' },
+      { label: 'www.javier-ruperez.com', href: 'https://quenoteam2.wixsite.com/macro' },
       { label: '@quenoteam', href: 'https://www.instagram.com/quenoteam/' },
     ],
     plates: [
@@ -785,7 +785,6 @@ export const CC_BY_STANDIN_CREATORS: FeaturedCreator[] = [
     blurb:
       'German aviation and action photographer capturing low-level military flypasts in the Welsh Mach Loop and European airshow formations, published under Creative Commons CC BY 4.0.',
     links: [
-      { label: 'julian-herzog.com', href: 'https://julian-herzog.com/' },
       { label: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/User:Julian_Herzog' },
     ],
     plates: [
