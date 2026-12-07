@@ -785,13 +785,22 @@ const RESCUE_CASES: RescueCase[] = [
 
       <div id="price" class="ethos-col">
         <h2 class="ty-h2">Free and open source</h2>
-        <p class="ty-lead">No trial, no credits, no watermark, no paid tier. GNU AGPL 3.0 licence. Each model shows its own licence before you download it.</p>
+        <p class="ty-lead">No trial, no credits, no watermark, no paid tier. <a href="/terms/#license">GNU AGPL 3.0 licence</a>. Each model shows its own licence before you download it.</p>
         <figure class="ethos-quote-card">
           <blockquote>“For a long time I upscaled pictures with the HAT-L models, but only through the terminal. At some point I wanted a proper app for it, and most of what I found was subscription-based, really complicated or outdated.”</blockquote>
           <figcaption class="ethos-quote-foot">
             <span class="ty-small muted"><a href="https://hermesreisner.com/">Hermes Reisner</a>, who makes LocalSR</span>
           </figcaption>
         </figure>
+        <details class="proof-disclosure">
+          <summary>
+            <span>Why AGPL 3.0?</span>
+            <span class="plus" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span>
+          </summary>
+          <div class="proof-disclosure-body">
+            <p class="ty-small muted">I moved the desktop app from MIT to GNU AGPL 3.0 in 0.7.0 for a simple reason. I build LocalSR in the open so anyone can use it for free on their own computer, see how it works, and improve it, not so closed wrappers or paid cloud services can repackage the work and sell it back to people. Under AGPL 3.0, LocalSR stays free and open source for everyone, and anyone who shares a changed build or runs it over a network has to publish the complete source under the same licence and not pass it off under the LocalSR name. The phone app and the editor plugins stay MIT so app-store rules and host apps don’t get in the way. <a href="/terms/#why-agpl">Terms and licence</a>.</p>
+          </div>
+        </details>
         <a class="tlink" href="https://github.com/HerRei/local-upscale">Source on GitHub <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </div>
     </div>

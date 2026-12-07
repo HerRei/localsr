@@ -13,7 +13,9 @@
 }
 
 .pd-main section[id],
-.pd-main details[id]{
+.pd-main details[id],
+.pd-main p[id],
+.pd-main :target{
   scroll-margin-top:80px;
 }
 
