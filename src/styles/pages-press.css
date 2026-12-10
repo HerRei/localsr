@@ -9,6 +9,115 @@
   margin-top:26px;
 }
 
+/* ===== Before and after pairs: side by side, stacked on phones. Each side is named in
+   words on the picture and described under it. ===== */
+.pk-hero{
+  margin-top:clamp(28px, 3.5vw, 44px);
+}
+
+.pk-bagrid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:16px;
+}
+
+.pk-ba{
+  margin:0;
+  min-width:0;
+}
+
+.pk-ba-img{
+  position:relative;
+  border:1px solid var(--border);
+  border-radius:var(--radius-surface);
+  background:var(--panel);
+  overflow:hidden;
+}
+
+.pk-ba-img img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+}
+
+.pk-tag{
+  position:absolute;
+  left:12px;
+  top:12px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--base);
+  color:var(--text);
+  border:1px solid var(--border-strong);
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.4;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+
+.pk-ba figcaption{
+  padding:10px 2px 0;
+  font-size:14.5px;
+  line-height:1.5;
+  color:var(--secondary);
+  text-wrap:pretty;
+}
+
+.pk-hero-note{
+  margin:22px 0 0;
+  max-width:74ch;
+  font-size:15.5px;
+  line-height:1.58;
+  color:var(--body);
+  text-wrap:pretty;
+}
+
+.pk-hero-note a{
+  color:var(--text);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.pk-hero-note a:hover,
+.pd-main a.pk-dl:hover{
+  text-decoration-color:currentColor;
+}
+
+/* Files of one pair: before, after, the input */
+.pd-main ul.pk-files{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:12px 16px;
+  margin:18px 0 0;
+  padding:14px 0 0;
+  border-top:1px solid var(--border);
+}
+
+.pd-main .pk-files li{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  margin:0;
+  min-width:0;
+}
+
+.pd-body .pk-bagrid{
+  margin-top:18px;
+}
+
+.pd-body .pk-files + .pk-bagrid{
+  margin-top:36px;
+}
+
+.pd-body .pk-note-gap{
+  margin-top:28px;
+}
+
 /* ===== Fact sheet: the dl from pages-docs.css, at the full width of the column ===== */
 .pd-section > .pd-facts.pk-facts{
   max-width:none;
@@ -29,6 +138,10 @@
 .pk-facts dd{
   font-size:16px;
   max-width:62ch;
+}
+
+.pk-facts dd code{
+  white-space:nowrap;
 }
 
 .pk-facts dd strong{
@@ -162,9 +275,13 @@
   margin-top:18px;
 }
 
-/* The first picture of a lead grid runs across both columns */
-.pk-grid-lead > .pk-card:first-child{
-  grid-column:1 / -1;
+.pk-grid-3{
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px;
+}
+
+.pk-grid-3 .pk-thumb{
+  padding:10px;
 }
 
 .pk-card{
@@ -199,7 +316,12 @@
   padding:12px 2px 0;
 }
 
-.pd-body a.pk-dl{
+.pd-main a.pk-dl{
+  color:var(--text);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb, currentColor 35%, transparent);
   display:inline-flex;
   align-items:baseline;
   gap:7px;
@@ -271,9 +393,18 @@
   .pk-release-date{
     margin-top:4px;
   }
-  .pk-grid{
+  .pk-grid,
+  .pk-grid-3{
     grid-template-columns:minmax(0, 1fr);
     gap:24px;
+  }
+  .pk-bagrid{
+    grid-template-columns:minmax(0, 1fr);
+    gap:20px;
+  }
+  .pd-main ul.pk-files{
+    grid-template-columns:minmax(0, 1fr);
+    gap:6px;
   }
   .pk-icon{
     grid-template-columns:96px minmax(0, 1fr);
@@ -298,7 +429,10 @@
 
 /* Phones: mono labels at the size the other pages use there, links tall enough to tap */
 @media (max-width:700px){
-  .pk-quote-head, .pk-release-date, .pk-meta{ font-size:13px; }
-  .pd-body a.pk-dl{ min-height:44px; align-items:center; }
-  .pk-card figcaption{ padding-top:4px; }
+  .pk-quote-head, .pk-release-date, .pk-meta, .pk-tag{ font-size:13px; }
+  /* The link is 44 px tall for the finger; its text sits at the bottom, next to its size line */
+  .pd-main a.pk-dl{ min-height:44px; align-items:flex-end; padding-bottom:3px; }
+  .pk-dl svg{ align-self:flex-end; margin-bottom:4px; }
+  .pk-card figcaption{ padding-top:0; }
+  .pk-icon .pk-dl{ min-height:0; padding:10px 0 3px; }
 }
