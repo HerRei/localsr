@@ -1,533 +1,533 @@
 {
-  "version": "0.7.1-beta",
-  "pub_date": "2026-12-07T23:48:56Z",
-  "notes": "LocalSR 0.7.1-beta. What changed: https://localsr.com/release-notes/",
+  "version": "0.7.2-beta",
+  "pub_date": "2026-12-10T00:15:30Z",
+  "notes": "LocalSR 0.7.2-beta. What changed: https://localsr.com/release-notes/",
   "platforms": {
     "darwin-aarch64-mps-native": {
-      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-macOS-arm64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTVySzBYaXQ4SDdBU0RGVnJRVHF5bnFnc1hTaXE3UU1BOUVHbVNYbFJyblR2Rjl2YmUyQW9PblRzdXNKb2RkSzRtYlB5RHprVTNSVnZHNWR3STNKckFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg1MDI5CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1tYWNPUy1hcm02NC5hcHAudGFyLmd6CjJqaG9jWHhub2RpK3hKb2hJUEorVmg5TzhMUUNBU2VuWDM1a01JNzhDNGhiMmxNY0d3c3RCYk1wS053LzA2Y080bHpiNDdQd3FyL0tzTThMSDVBR0FnPT0K",
+      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-macOS-arm64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXhXdkR6U0w0ZFhuSlVtM0JLbitzUi80N2tPd0UrVlNvTG0wRTlwMVFMRU5OcnNiZk1yRHI3ZXY3SWVYd0hMdDNGZ0s3RGsxMWtZRXpFQzBVOU1jWnd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODU4NzM1CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1tYWNPUy1hcm02NC5hcHAudGFyLmd6CmtaWnNkdUQ4Zjl2UnlYNkpDakhoQ0orNERWU0VnbGJDeXhLQk4ycWo3N1ZhaDIrM1BrYytJVGNwM1FhQkhnL0ZobTFCK2ZhRWZWZ0l6aVhMdFJESUNBPT0K",
       "localsr": {
         "channel": "beta",
         "backend": "mps",
         "kind": "native",
         "protocol": 1,
-        "engine_id": "macos-arm64-mps-df439e34dcd257de7d5e478e400bfb053594f29a8185b3429789a7d82be86222",
-        "size": 348077836,
-        "unpacked_size": 2153043654,
-        "sha256": "62bf66426b68d26b55935e78a24a550c9f81dc3da40048f6d757be8437f53310",
+        "engine_id": "macos-arm64-mps-43e73d23551242760197f7dbbe9e1796d61e8ff5c467b985030269f1a74a9a3a",
+        "size": 348545569,
+        "unpacked_size": 2155218741,
+        "sha256": "b2a0213690f8804325c7bcf2b244ad6fd2ae4312ffce5d04edac4098c942736b",
         "app_chunks": {
-          "name": "LocalSR-v0.7.1-beta-macOS-arm64.app-chunks.json.zst",
-          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-macOS-arm64.app-chunks.json.zst",
-          "size": 1226461,
-          "sha256": "7fc52624b16985c1445ab18e5a65cd4ce0a677ebd30457befda389b345958ae2",
-          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZSsvTUloeWxXT1k5eTVJbFcwcHU4bVFlTi9Wcm44c1BIaEFQaGYwRDRkVGhTcThUbWU5Y0tKTWp6R054NVpvWDgrRDdZSWhtTW5vUG0wWGI1R1hjZVFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg1NjI2CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1tYWNPUy1hcm02NC5hcHAtY2h1bmtzLmpzb24uenN0CkRLTUFjNW02WHVLSWhoY2g1OU1EemVRU241cmg1NXZSSzZncjBiQWJDQ2dwYjN0V3ZMdS94dnU1OXNFNjZDNXpBQnM2bDg5V1ZaUkVCRktuYTd6ZkRnPT0K"
+          "name": "LocalSR-v0.7.2-beta-macOS-arm64.app-chunks.json.zst",
+          "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-macOS-arm64.app-chunks.json.zst",
+          "size": 1226411,
+          "sha256": "4e01782948318006c6e2e6900fc412b42df088804d28055a082295b1d918c3e6",
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZkWENKaWg4MEovV3NzVFJKaWNFVWF1bk00bnpUdjcrUGdtM3hSTTI2T2xNZ0lWUzd5SlhsNWpaNnJIWDZvbklpMG5lbTlrcVZvUDNZazhKSzF1a1E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODU5MzgxCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1tYWNPUy1hcm02NC5hcHAtY2h1bmtzLmpzb24uenN0CnVOU3FlYnZIRFFTZG5HTzVUWVlIVFhPZHozeGxtSEZzZ09XbUY4MjZCaFFEQ0cvakRoNDRtdlZXMXBLcnd1b0FzM1pxbWNITjA5SWVKS2tFblJEYkN3PT0K"
         },
         "app_packs": [
           {
-            "name": "LocalSR-v0.7.1-beta-macOS-arm64.app-chunks.pack-0001",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-macOS-arm64.app-chunks.pack-0001"
+            "name": "LocalSR-v0.7.2-beta-macOS-arm64.app-chunks.pack-0001",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-macOS-arm64.app-chunks.pack-0001"
           }
         ],
         "engine": {
-          "id": "macos-arm64-mps-df439e34dcd257de7d5e478e400bfb053594f29a8185b3429789a7d82be86222",
+          "id": "macos-arm64-mps-43e73d23551242760197f7dbbe9e1796d61e8ff5c467b985030269f1a74a9a3a",
           "manifest": {
-            "name": "LocalSR-v0.7.1-beta-macOS-arm64.engine-update.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-macOS-arm64.engine-update.json",
+            "name": "LocalSR-v0.7.2-beta-macOS-arm64.engine-update.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-macOS-arm64.engine-update.json",
             "size": 343,
-            "sha256": "ede20bddbf918ce2da03cf4ce57c1ac388286bac99ed8e6a4e5e659d394db328",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRBZnJiN21nQlRqaTVDYWR1WDJaMnZnS3FFV20zSlFzMkxLWnZ5YmhTOUd5ejYwUHRVVllsanRYLzlGc3dtNHNYNlVNLzlmRlRqNWpidHp0Um9HcXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg1NjI2CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUtdXBkYXRlLmpzb24KMHlvTm02UW9iTGU2MXNVY0R1Vk1Zb1JzMUhIcThPcE4rejVKL1V6WWZyaUY5MGMrQXk4dGRGQ1BueG9DdWV6UjZnelNFWVZHQ05sbWNjTzhLbjJIRHc9PQo="
+            "sha256": "0ea76fce56af66801e47d656514493ce7344072f134e1b74ed494665f8d5d1fe",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTY2SkcwaU91V3dWa1k5bzB2aEJlOFVjeUpDWXVXVGNYM3FkK3dvUHB0VTc5TWFFUkhkcEhENEpBbzlKY3JSbWNXTzR4UmNUd3czV09URndlWkZCT2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODU5MzgyCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUtdXBkYXRlLmpzb24KdTFUY2IzNnQyQ3ZiOTQ1WXcvM2RBWURMU0kwNi9IeXhac0pNQnpKei9DZkZTVy9menFuMzNpK2FtclArWVJvY3RiOXF2cTZOV3Rqbit6UDZZVlhmRFE9PQo="
           },
           "parts": [
             {
-              "name": "LocalSR-v0.7.1-beta-macOS-arm64.engine.tar.gz.part-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-macOS-arm64.engine.tar.gz.part-0001",
-              "size": 372821294,
-              "sha256": "69214cd58d875589ff40dbeafbc55d85246c5ac71efced58b18a95ea38955b86",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTUrOGkySUs1YnNRdFFrMWVMQkVvdll5a2VHMWJKc1lLOGdQSytURmtRbUp4S2ZVOFRwZXN5aVUrNXlnYm1QV2dtWHh5N1lCNTk1OHV3UGVwS1JJZ1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg1NjI3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMQpuN2pTWmpFQVgxYUZLUE9VaHZHbmZ6bVVUUy9KUnkyQ2Urckp6S2xPTExJYzZDeUhwMml1RURZMFlwUzZzSVZXRGdxVE50eUJaRVVIN2NIQVZwZHVDUT09Cg=="
+              "name": "LocalSR-v0.7.2-beta-macOS-arm64.engine.tar.gz.part-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-macOS-arm64.engine.tar.gz.part-0001",
+              "size": 373254310,
+              "sha256": "87f3ed926a15d2dddba6b7823b2f14df5c69dfa3ea625992c87aec00defd48f9",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZmOG5GUVpSalh0ZlFPS2RZWW16aWtOZEhQN1IvdGg5UXc4MUlxYmNBN1RCYXdLNEFmS2lBVHhvSWdZYUVhVitjRlkzUTNoMFFmOWVHemhFbUc1M3dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODU5MzgyCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMQo5RDQxeVl3aTBTeTIwUCt2Q0JTNGpRMUFldVJrN0Uxc3dqenZhOFBPWk5OMUhRdlQwVVNSU3NhT1hXa3hiVmViSTdxTTdiS0RKdlBFZEtBNnNiQ3ZBZz09Cg=="
             }
           ],
           "files": {
-            "name": "LocalSR-v0.7.1-beta-macOS-arm64.engine-files.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-macOS-arm64.engine-files.json",
-            "size": 656064,
-            "sha256": "33a296580664fb45f8ef067221fbb00146a41c2eb487da3a299b1e7bce2716ff",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS9ZMGRGTlR4NXdiYjNCaDdvUzAyWGhuVnpLRitrb0k5WXNsa2NFS2FHNmEya1F1aTk3TGZGb3F2dW9IZXpzb2Izby9TK3NUUmtWa2xVNHhXZ3E0MWdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg1NjI3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUtZmlsZXMuanNvbgowZUhGYTk5UUFVVTIxQlVCSDZmSmRaM3h5MnY5dWQrVlNGc2swV29nU0djRUhCRER4Nkg1SG9wVXJHZzB5dmd4TGszdXJWTkJLV2NyRnNzWjVRcWpEZz09Cg=="
+            "name": "LocalSR-v0.7.2-beta-macOS-arm64.engine-files.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-macOS-arm64.engine-files.json",
+            "size": 656228,
+            "sha256": "7d8f3097d9025023b4b89847a058e02b4220769fe5ab0ba0d9a07e39ae16c9da",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTMzNUowT0VzYVRVWnRZdDVhN1luc1E4K1pKcFdEaFZZcFRaVEhta3BoMFdMbUJjc29MclVrOEQrUVVoU3lYcnhPcWxkTmpzMmlic3R1Q3N4RHN1RmdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODU5MzgyCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUtZmlsZXMuanNvbgo0UkQwSk1wQVBoZ3lPT0UrNzNzRjlmazVQbzFHNmxCem5Qd0RXZlkzQnFibzBNeVd4clpRWGFTU1dFVDZMOUQ4VlZadVlaaFpacHpDUVh3a24zL3FCUT09Cg=="
           },
           "chunks": {
-            "name": "LocalSR-v0.7.1-beta-macOS-arm64.engine-chunks.json.zst",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-macOS-arm64.engine-chunks.json.zst",
-            "size": 1154240,
-            "sha256": "142744b65a0518cac65dc1791c2d582d865989d4213fb2b6eb7e966ed3bb8036",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRxbDduQ2MvVG1vU3lsa2hQT045MWtRbUdGcElDZEVxTGNjdUJjRWlLVm4yQ2FRQ0pndWRsYnpKS3UvcmE2TUZHU3ZWaUFteGVKS0NnTTc3b1dwY0FJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg1NjI3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUtY2h1bmtzLmpzb24uenN0CmFlMytzcysxSTZhRHN5ZUpLdlJGaFVHZE1xZU1Gbk1rQ2VyOEsreXgwb2tNdUV4NTN3cVJZS0V1bnREV2gvbHoyMDZqb3hxeVJhOVMrczFDTmhvQkFnPT0K"
+            "name": "LocalSR-v0.7.2-beta-macOS-arm64.engine-chunks.json.zst",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-macOS-arm64.engine-chunks.json.zst",
+            "size": 1154980,
+            "sha256": "2e6e9ca2349b25e2b211ff46b498546f55ee828cd9792e51a6e1ddccfc7551f7",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS9lRHB2SDVycHl2WUQvWnEzWk1FRGhQclRuT00xWUFsZjdyaHZzSFFtOThZWnRJVStWZ1dQdkVWT2JWUnlvL3cvd0N6NDl3a3RvRHNzZk9WY1dxTXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODU5MzgyCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUtY2h1bmtzLmpzb24uenN0ClFnSmpDRERBb3dtT2paVGIwT3FQeG9kdVVEUG5yOG9Ua2tNeXZZUk0xdXJjdU9tUktLREVuNFBtR2hoT04xeHU3OWhHR0VQOG1xdWpGRm1oNXhuSUR3PT0K"
           },
           "packs": [
             {
-              "name": "LocalSR-v0.7.1-beta-macOS-arm64.engine-chunks.pack-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-macOS-arm64.engine-chunks.pack-0001"
+              "name": "LocalSR-v0.7.2-beta-macOS-arm64.engine-chunks.pack-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-macOS-arm64.engine-chunks.pack-0001"
             }
           ]
         },
-        "statement": "eyJiYWNrZW5kIjoibXBzIiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJtYWNvcy1hcm02NC1tcHMtZGY0MzllMzRkY2QyNTdkZTdkNWU0NzhlNDAwYmZiMDUzNTk0ZjI5YTgxODViMzQyOTc4OWE3ZDgyYmU4NjIyMiIsImVuZ2luZV9tYW5pZmVzdF9zaGEyNTYiOiJlZGUyMGJkZGJmOTE4Y2UyZGEwM2NmNGNlNTdjMWFjMzg4Mjg2YmFjOTllZDhlNmE0ZTVlNjU5ZDM5NGRiMzI4Iiwia2luZCI6Im5hdGl2ZSIsInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6MSwic2hhMjU2IjoiNjJiZjY2NDI2YjY4ZDI2YjU1OTM1ZTc4YTI0YTU1MGM5ZjgxZGMzZGE0MDA0OGY2ZDc1N2JlODQzN2Y1MzMxMCIsInRhcmdldCI6ImRhcndpbi1hYXJjaDY0LW1wcy1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjoyMTUzMDQzNjU0LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXgvTHM5d1JBNXNma3NCTkJTUW51UFZFSE9meWd3aEFBTDNMbG0zRnBvS1NWc3hMUUJWc3VaQy9jMFFmTDhoTDJKaVFvZ1VRRk5jRU83YlEyWmVJUWd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg3MzM2CWZpbGU6ZGFyd2luLWFhcmNoNjQtbXBzLW5hdGl2ZS5zdGF0ZW1lbnQuanNvbgpyaEZnSmRFU0FsTHN5bjBwTVo0MEl4TDJlZC8yN2l3MVk0Tk9mdk1kU0hFbEdwOVNsUWhENGdXSWw1QkV6d1UwNGFWamltdDFweFduRmluVEcxV2xEQT09Cg==",
-        "statement_v2": "eyJiYWNrZW5kIjoibXBzIiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJtYWNvcy1hcm02NC1tcHMtZGY0MzllMzRkY2QyNTdkZTdkNWU0NzhlNDAwYmZiMDUzNTk0ZjI5YTgxODViMzQyOTc4OWE3ZDgyYmU4NjIyMiIsImVuZ2luZV9tYW5pZmVzdCI6eyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUtdXBkYXRlLmpzb24iLCJzaGEyNTYiOiJlZGUyMGJkZGJmOTE4Y2UyZGEwM2NmNGNlNTdjMWFjMzg4Mjg2YmFjOTllZDhlNmE0ZTVlNjU5ZDM5NGRiMzI4Iiwic2l6ZSI6MzQzfSwiZW5naW5lX3BhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMSIsInNoYTI1NiI6IjY5MjE0Y2Q1OGQ4NzU1ODlmZjQwZGJlYWZiYzU1ZDg1MjQ2YzVhYzcxZWZjZWQ1OGIxOGE5NWVhMzg5NTViODYiLCJzaXplIjozNzI4MjEyOTR9XSwia2luZCI6Im5hdGl2ZSIsInBhcnRzIjpbXSwicHJvdG9jb2wiOjEsInNjaGVtYV92ZXJzaW9uIjoyLCJzaGEyNTYiOiI2MmJmNjY0MjZiNjhkMjZiNTU5MzVlNzhhMjRhNTUwYzlmODFkYzNkYTQwMDQ4ZjZkNzU3YmU4NDM3ZjUzMzEwIiwic2l6ZSI6MzQ4MDc3ODM2LCJ0YXJnZXQiOiJkYXJ3aW4tYWFyY2g2NC1tcHMtbmF0aXZlIiwidW5wYWNrZWRfc2l6ZSI6MjE1MzA0MzY1NCwidmVyc2lvbiI6IjAuNy4xLWJldGEifQ==",
-        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRxNzg4YzVpaXdDMmRENGljQW5ueTZScXJFb2NPZDljS3NQOXZBaHU0eXRSV01YL09STWZZdjFRaWNkalhmOXRSUldHNXd0YkZJZFdseTkyL1dGUVFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg3MzM2CWZpbGU6ZGFyd2luLWFhcmNoNjQtbXBzLW5hdGl2ZS5zdGF0ZW1lbnQtdjIuanNvbgpsNWZpRzcxRTV6ZXVURDdiWUNqbzlBckZNY0VEU3cxVk1NMXp0NHV5Q3ZXcmRXdzUydk9VY3d5VXhaSXhNVDVVYk5jeXk3NVh4ZlFkQUx2TFRvUmlBUT09Cg=="
+        "statement": "eyJiYWNrZW5kIjoibXBzIiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJtYWNvcy1hcm02NC1tcHMtNDNlNzNkMjM1NTEyNDI3NjAxOTdmN2RiYmU5ZTE3OTZkNjFlOGZmNWM0NjdiOTg1MDMwMjY5ZjFhNzRhOWEzYSIsImVuZ2luZV9tYW5pZmVzdF9zaGEyNTYiOiIwZWE3NmZjZTU2YWY2NjgwMWU0N2Q2NTY1MTQ0OTNjZTczNDQwNzJmMTM0ZTFiNzRlZDQ5NDY2NWY4ZDVkMWZlIiwia2luZCI6Im5hdGl2ZSIsInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6MSwic2hhMjU2IjoiYjJhMDIxMzY5MGY4ODA0MzI1YzdiY2YyYjI0NGFkNmZkMmFlNDMxMmZmY2U1ZDA0ZWRhYzQwOThjOTQyNzM2YiIsInRhcmdldCI6ImRhcndpbi1hYXJjaDY0LW1wcy1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjoyMTU1MjE4NzQxLCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTlsM2dOeFFWTkpoQk4rY0VwSk4xdy9tTnBjYTN0b0k2Z1ZENWk0dUlxb2FjVG5tdGo3NVk4ZUE5OHJ1OXBIalJtbDAxdEtRdzkybTZ2YTNNNWVGRVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODYxNzMwCWZpbGU6ZGFyd2luLWFhcmNoNjQtbXBzLW5hdGl2ZS5zdGF0ZW1lbnQuanNvbgpjaldseXU0YzZyR0dpZzgrTE9UQ2RaVkU5NlNhSS94Z3ErNnFVdnZlR1VuTWNtemFyRUV5VEFFdVJVOHhicXBKOG9TbHllNi9GVTE3TEVwc3hkZFhBUT09Cg==",
+        "statement_v2": "eyJiYWNrZW5kIjoibXBzIiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJtYWNvcy1hcm02NC1tcHMtNDNlNzNkMjM1NTEyNDI3NjAxOTdmN2RiYmU5ZTE3OTZkNjFlOGZmNWM0NjdiOTg1MDMwMjY5ZjFhNzRhOWEzYSIsImVuZ2luZV9tYW5pZmVzdCI6eyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUtdXBkYXRlLmpzb24iLCJzaGEyNTYiOiIwZWE3NmZjZTU2YWY2NjgwMWU0N2Q2NTY1MTQ0OTNjZTczNDQwNzJmMTM0ZTFiNzRlZDQ5NDY2NWY4ZDVkMWZlIiwic2l6ZSI6MzQzfSwiZW5naW5lX3BhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1tYWNPUy1hcm02NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMSIsInNoYTI1NiI6Ijg3ZjNlZDkyNmExNWQyZGRkYmE2Yjc4MjNiMmYxNGRmNWM2OWRmYTNlYTYyNTk5MmM4N2FlYzAwZGVmZDQ4ZjkiLCJzaXplIjozNzMyNTQzMTB9XSwia2luZCI6Im5hdGl2ZSIsInBhcnRzIjpbXSwicHJvdG9jb2wiOjEsInNjaGVtYV92ZXJzaW9uIjoyLCJzaGEyNTYiOiJiMmEwMjEzNjkwZjg4MDQzMjVjN2JjZjJiMjQ0YWQ2ZmQyYWU0MzEyZmZjZTVkMDRlZGFjNDA5OGM5NDI3MzZiIiwic2l6ZSI6MzQ4NTQ1NTY5LCJ0YXJnZXQiOiJkYXJ3aW4tYWFyY2g2NC1tcHMtbmF0aXZlIiwidW5wYWNrZWRfc2l6ZSI6MjE1NTIxODc0MSwidmVyc2lvbiI6IjAuNy4yLWJldGEifQ==",
+        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTIxcEhKeEV5djNMSHR5YnRablowalJWQzJhNnNJeFMwcEFEcjVDa0RhajBwbVNaWm1kN0g2cVNCVUtzb0x4WHBmUzdyYVkvQ0FzMm9Dak5yM3NhVUE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODYxNzMwCWZpbGU6ZGFyd2luLWFhcmNoNjQtbXBzLW5hdGl2ZS5zdGF0ZW1lbnQtdjIuanNvbgpKYmhTMFVNdlY0MUppbnlSMmY0T09GeGRXemFQUHJCLzZSRnF3S2hiYjMwM2FUdFVyVHNkWlJuem9WdGRlaDhWc1R4RUxrb0IzOENNZlpaYkFKN2dEdz09Cg=="
       }
     },
     "windows-x86_64-cuda-native": {
-      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTFabWoweTZYNDJMQ2lzOUJhOWpybVh0RTFLeFp5dnkwSlJZa1d4ME1vTm1kbENDenFML3NiTHpWVEpjc2J2cmNpejdYSzB1d1NYTWEzd3A5S1BCZ3dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDA2CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmV4ZQplZ1k1Z0FDKzRoa2NySkVwWTZIU1BmT3U3VFgwSXIrdnZnS3F2MW1QbE1qUTNlZVBTNk9aT0x0czYvYmlkbGE4U2lBU0pxSjlYZzRwQ2ZMNmthVktDZz09Cg==",
+      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTFMa0hTQUVxdmZKeGhXWlYwZ1cwOVFOZzA5RUZSWDBBRnhZcmtEa0J2Q0VVTmNJNUxDa1dJQW9scENZeHVTRmtWVjFNWFJZWUJObEhyekViendQUFFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzU0CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmV4ZQpUcnBzRTVkTk5VQTI2TDFhWURKZVFoNlhaNHY0eGs0Yjd2VkNKWEVrVElNelpoeXFhRTJ3YU02ZEZyVG9MblNocHNsMTBsSXY1c2Y3QmQ1U0ZycXFDUT09Cg==",
       "localsr": {
         "channel": "beta",
         "backend": "cuda",
         "kind": "native",
         "protocol": 1,
-        "engine_id": "windows-x86_64-cuda-bb779ab55490bf21d08724c34a5dfc7263f2de96f32c264535f775694f9664a2",
-        "size": 11524320,
-        "unpacked_size": 5460459086,
-        "sha256": "7608962b4b1c59f8e14bc17a3d0973aa0b930d771ad0ee50f0c3192e50f3ace8",
+        "engine_id": "windows-x86_64-cuda-b1872d564ecf50a3ee304eda7e5481539f5f2a0de9bf3751359fc9770a53b59f",
+        "size": 11603876,
+        "unpacked_size": 5461784676,
+        "sha256": "a5653732286891ae748917ccf184c2aa480e5f6fb958971bb5c47c66d49eb744",
         "engine": {
-          "id": "windows-x86_64-cuda-bb779ab55490bf21d08724c34a5dfc7263f2de96f32c264535f775694f9664a2",
+          "id": "windows-x86_64-cuda-b1872d564ecf50a3ee304eda7e5481539f5f2a0de9bf3751359fc9770a53b59f",
           "manifest": {
-            "name": "LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-update.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-update.json",
+            "name": "LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-update.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-update.json",
             "size": 560,
-            "sha256": "341613674c9fa4aa8750a10f2b8ed6c00ecde53844ed66bcfffb2fce040db6f3",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXdQcVAxK2VRaTRrblZpR3hQOVhBdGNDREJZelBHSTFtM2R0bHBKNEh3cEl4ZDZFZTZtNG0yYXBPMElRU2llVkgzeEhES2VIZXRsdkVvbXgzRlJVOXdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDA3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS11cGRhdGUuanNvbgpmWFNhcjVUYXo0UU1BcVNLUEJtK0J4akVsbUtQNUFUdllOelQwQkgzN01BTzZ2ME5WbEdTZGZJZjRTVFBKWWl0dmtld1pIM04xdEhPQVd1WW02c2ZCUT09Cg=="
+            "sha256": "60758e304a6317b129e9e2393f17bba0d0a615de872122c7502a78d4b54b30eb",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTVGOEZObTlhaUlPU0tvUU1UL2trZUR0QzFvSHdXcCtRQmpTYXlyS0diQXhzZ0JqWnBXR09RSmZXRnBsRUF1bGNaNi9zRWlscThUUkNvV25TQmlaSWcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzU0CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS11cGRhdGUuanNvbgpodzg0N09YdjNDWm0xR2owUjhYRDVEMHVjWFVQMGdWWGFJS3ZjYzdWc01IcER5UHlodmNHQytSbGFZUk5qSitIVSt4c2g5cGhnOGkzUVBGUmxOSTFEZz09Cg=="
           },
           "parts": [
             {
-              "name": "LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0001",
+              "name": "LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0001",
               "size": 1992294400,
-              "sha256": "61a901643c17185894922b915a082f6fc8f4186ec7bccf3b8d369261d1bc7513",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZStnN3BTQ1ZmUlVXTDVZeUlLQTFieFJvME9RT0VWNjRoTnFLcUlGbS9OSXBYQ3dzb0phQTYzN05NUnhGTytyZDFueUd1bDJsSXBKQUxYZjNhTEVPeUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDEyCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAxCjhVYjhoN0RWZUhyWHpuYW15bTZPSFdGRU9NSlJYSkhlQVk4WkxhTnhDZWtLSUtIZXBic0FJZGpVNCt2b1RSOSt0QU5odVZlVnNCQ1o1WXduanBtZ0FnPT0K"
+              "sha256": "ab4fa09066900678c782f7e297efb9c9568b763205361a37c6251aec85c2d467",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTBsY3hNeEV0SWs3ZEJBcmRvWHlyN0kvbkFXMUVlaW05Yy9kaWhwOGVmYm9sdnNVVDVOWU1TVVhWcTQ4TzM1aWtXVE52cjBxQUVNbDMyZm1QUVI4VkE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzU3CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAxCnBoVEt5UnVpVlh5RmR2N2xubTFnTkZrV3F4ZFB3QTIrT1NtZjc2ZVZkeGErVUtGQlQwK0pRN0llaTVwRXpvcEc2ZFl3WFZNVG1OajRtRkFkQnR6U0NBPT0K"
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0002",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0002",
-              "size": 1746195682,
-              "sha256": "a63c7fffcc6c6c07d981911507edc6af3cfc34e02378e2b4e3d9e7032f335325",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTAzeUM0eE5XaE9tZHFycjhITGV1amMwYzBuYmpQd0xhVEhlNEtmbDQ5QU5WejJTUWlmNVZvYWtvNlZ6eWhqY3I3VW9VNkJ1MEU0R3FZcEdlYjVxR0E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDIyCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAyCmU5R2lPREU1NnNkbGhzSHB0T2Qrd0FFaFJTcGNKUmR4LzdES0NNY1RIZDE3bnVpcXVXSzd0aUdwVC9KeHZGN1A3N1cxSzBvOWVhTXo3dDFxMU5VckFRPT0K"
+              "name": "LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0002",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0002",
+              "size": 1746677128,
+              "sha256": "df1a9ff4098e147e185e52f5eefe4aef39568bc3a4f1c23c1cf076978bcd7ac7",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXd0REhHbDBVQThqS2hTUlJLaWgxdXJTVTA4QlBucEhSKzhKMjVsVzk3RGV5Zm9MM3dGU1IxUG13YUdsUHo2R2lEbVZqTjlGdGRjNktNQkhJcndiV0FJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzYzCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAyCmFTTFhGMVU4b1RsMWQ5b3RKellUMWZnVjFPUkhrQTUxUHdOaHd5eWlSQzBFaCtBV0hoZUE4cGs1MGhOTit0cEw4Tiswbldka1BCT1JweXNsdmtZcUJBPT0K"
             }
           ],
           "files": {
-            "name": "LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-files.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-files.json",
-            "size": 683680,
-            "sha256": "54c2ed8405a2d611990ec6d379e09c62b8b8f2c31931f3b1a60f3bb12aa7103e",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXhRMnVSY1NXaTRFM2Jmc2xSeUw1ODBHNmhNcUJLbTBoelRuU2FJRU93eGdkR3Fzd3JtUzJHUEpUWDJUOUs2aHBNaXRWd0J3M1FmSW1GZ2dtWkFJTEFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI1CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS1maWxlcy5qc29uCjVlR280ZDVycjQrckNIa2JPdzd5MzlRWU8wdUQ2Q1hja1hEQ3NPcnR2Qm5Td2VmM0ZhRVB5Zm9CQ04yRUl6WWN2K0tVVkRFVFN3di9BelFUazAyWEF3PT0K"
+            "name": "LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-files.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-files.json",
+            "size": 683844,
+            "sha256": "186940924283634303292136c33de89dddad6d1ad1a144bc2cd95d346f49bffe",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZrSmpXdEluVXo0TFY3SWNjL2h5VWEvVStLZXlYZkYwazlKTjBrbDlHa2NLMlRKQ0dVNFBKZUtoVlJvOG1Db1lrbWkvSFBTaHZyeENkRnR3bUVsbFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzY2CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS1maWxlcy5qc29uCkdmckUrV3BjUnNPQms0U1U2WGgydXB6RkRDK2diQWMwTWRsdjVOSUlQSWVZQkV6dEFSSmp4Znlld0lCbWpEVFA0bTA2eGhTQXdMZEcrTVFzYkpydkFnPT0K"
           },
           "chunks": {
-            "name": "LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-chunks.json.zst",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-chunks.json.zst",
-            "size": 4601257,
-            "sha256": "506a1745b3e61536a895291fdddba28bf115245604f47df394880bc89fb5e03b",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTNKVDVTbyt4T1pvdjI1NUVwSHpMWHcveHM2c2ErUWV2eEF4STQ3bGU0aVpQVzlJUzRiUklybSthUFM3TVN4b3lrci93SUZKczBJaytteDVoVmQ4blFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI1CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS1jaHVua3MuanNvbi56c3QKTFRuY2dHelJrejBvam9FME5BOGduYzFhMExyVVZxMXlsNnl3RFFrUUg0WEtrditBbDlNcVp0c1d1MEhDMWNCb1JGZnRsMDN4SHc3YXJ6YkZYZzNzRFE9PQo="
+            "name": "LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-chunks.json.zst",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-chunks.json.zst",
+            "size": 4544633,
+            "sha256": "a21881cff5871b380f6525d18390766281f6e1951ff9a3cce84701928dc003e7",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXlzMm8renZ2TlozTnlhUFU0a0NueEJjYVI1SmQrV2d4QnhZaTlxK3hKUjJoK1FhZyt3WkQzYU02b0Jxb0V0NTFTRGVTK1JSakFnTTVlTG9ZSVFrYVFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzY3CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNVREEteDg2XzY0LmVuZ2luZS1jaHVua3MuanNvbi56c3QKb3VFdnlIdUY3Zkc3ZmF0T1haV2s0NU15YWJSM0QzQmQ0K2UwL1ZhdTN1Q0JrZUlvVGJWL0lMbzZoQ1NJNXVJK1BzaTM3dkJXSWZNeVd4MkxTaDBkQ2c9PQo="
           },
           "packs": [
             {
-              "name": "LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-chunks.pack-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-chunks.pack-0001"
+              "name": "LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-chunks.pack-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-chunks.pack-0001"
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-chunks.pack-0002",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CUDA-x86_64.engine-chunks.pack-0002"
+              "name": "LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-chunks.pack-0002",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CUDA-x86_64.engine-chunks.pack-0002"
             }
           ]
         },
-        "statement": "eyJiYWNrZW5kIjoiY3VkYSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoid2luZG93cy14ODZfNjQtY3VkYS1iYjc3OWFiNTU0OTBiZjIxZDA4NzI0YzM0YTVkZmM3MjYzZjJkZTk2ZjMyYzI2NDUzNWY3NzU2OTRmOTY2NGEyIiwiZW5naW5lX21hbmlmZXN0X3NoYTI1NiI6IjM0MTYxMzY3NGM5ZmE0YWE4NzUwYTEwZjJiOGVkNmMwMGVjZGU1Mzg0NGVkNjZiY2ZmZmIyZmNlMDQwZGI2ZjMiLCJraW5kIjoibmF0aXZlIiwicHJvdG9jb2wiOjEsInNjaGVtYV92ZXJzaW9uIjoxLCJzaGEyNTYiOiI3NjA4OTYyYjRiMWM1OWY4ZTE0YmMxN2EzZDA5NzNhYTBiOTMwZDc3MWFkMGVlNTBmMGMzMTkyZTUwZjNhY2U4IiwidGFyZ2V0Ijoid2luZG93cy14ODZfNjQtY3VkYS1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjo1NDYwNDU5MDg2LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTlyODFVNEJlWEFpSVg4MzcweXdBNVVubmh6M0FGdWFQcnc4L1hINUxiTVFmYUt5bTFQYzNWY2o0eHBwcml6NDg3OFIvdmhiWWQyTXEyQ3p6WjBaaGdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI1CWZpbGU6d2luZG93cy14ODZfNjQtY3VkYS1uYXRpdmUuc3RhdGVtZW50Lmpzb24KWVI2cnI2ZEdNUjh6alNLSk1TRTBjUHAveDhFN28xZjN5d09vQnJxQ0FMYkllYUhFdjQzVlozTzRRR3A2alhMY1BXclJFRWl3Y1phaG1FQ29nUGRCRHc9PQo=",
-        "statement_v2": "eyJiYWNrZW5kIjoiY3VkYSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoid2luZG93cy14ODZfNjQtY3VkYS1iYjc3OWFiNTU0OTBiZjIxZDA4NzI0YzM0YTVkZmM3MjYzZjJkZTk2ZjMyYzI2NDUzNWY3NzU2OTRmOTY2NGEyIiwiZW5naW5lX21hbmlmZXN0Ijp7Im5hbWUiOiJMb2NhbFNSLXYwLjcuMS1iZXRhLVdpbmRvd3MtQ1VEQS14ODZfNjQuZW5naW5lLXVwZGF0ZS5qc29uIiwic2hhMjU2IjoiMzQxNjEzNjc0YzlmYTRhYTg3NTBhMTBmMmI4ZWQ2YzAwZWNkZTUzODQ0ZWQ2NmJjZmZmYjJmY2UwNDBkYjZmMyIsInNpemUiOjU2MH0sImVuZ2luZV9wYXJ0cyI6W3sibmFtZSI6IkxvY2FsU1ItdjAuNy4xLWJldGEtV2luZG93cy1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMSIsInNoYTI1NiI6IjYxYTkwMTY0M2MxNzE4NTg5NDkyMmI5MTVhMDgyZjZmYzhmNDE4NmVjN2JjY2YzYjhkMzY5MjYxZDFiYzc1MTMiLCJzaXplIjoxOTkyMjk0NDAwfSx7Im5hbWUiOiJMb2NhbFNSLXYwLjcuMS1iZXRhLVdpbmRvd3MtQ1VEQS14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDIiLCJzaGEyNTYiOiJhNjNjN2ZmZmNjNmM2YzA3ZDk4MTkxMTUwN2VkYzZhZjNjZmMzNGUwMjM3OGUyYjRlM2Q5ZTcwMzJmMzM1MzI1Iiwic2l6ZSI6MTc0NjE5NTY4Mn1dLCJraW5kIjoibmF0aXZlIiwicGFydHMiOltdLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjIsInNoYTI1NiI6Ijc2MDg5NjJiNGIxYzU5ZjhlMTRiYzE3YTNkMDk3M2FhMGI5MzBkNzcxYWQwZWU1MGYwYzMxOTJlNTBmM2FjZTgiLCJzaXplIjoxMTUyNDMyMCwidGFyZ2V0Ijoid2luZG93cy14ODZfNjQtY3VkYS1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjo1NDYwNDU5MDg2LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZThMYURCZWdhREhKYU1JMXhIN010SG55ZVVRQjRFVWEvdEdNVXdVRlVXbGJldnlwSDlCR1hlNVdkVEVrQ2Q2QjF4eG81eHo0TUQrYnVZUm9jQ1ZhVVFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI1CWZpbGU6d2luZG93cy14ODZfNjQtY3VkYS1uYXRpdmUuc3RhdGVtZW50LXYyLmpzb24KcUhrL2V0TWlRQlV5T2xrRmU1bGRCWG0vWjNhVm5MRWZDUmp0R1RGWlJGVmNwS1RNZTRISDFpY0hRUGJ1V3U0ZTR0cFV1ckF0eFZGdW9SK3hkaWRZQkE9PQo="
+        "statement": "eyJiYWNrZW5kIjoiY3VkYSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoid2luZG93cy14ODZfNjQtY3VkYS1iMTg3MmQ1NjRlY2Y1MGEzZWUzMDRlZGE3ZTU0ODE1MzlmNWYyYTBkZTliZjM3NTEzNTlmYzk3NzBhNTNiNTlmIiwiZW5naW5lX21hbmlmZXN0X3NoYTI1NiI6IjYwNzU4ZTMwNGE2MzE3YjEyOWU5ZTIzOTNmMTdiYmEwZDBhNjE1ZGU4NzIxMjJjNzUwMmE3OGQ0YjU0YjMwZWIiLCJraW5kIjoibmF0aXZlIiwicHJvdG9jb2wiOjEsInNjaGVtYV92ZXJzaW9uIjoxLCJzaGEyNTYiOiJhNTY1MzczMjI4Njg5MWFlNzQ4OTE3Y2NmMTg0YzJhYTQ4MGU1ZjZmYjk1ODk3MWJiNWM0N2M2NmQ0OWViNzQ0IiwidGFyZ2V0Ijoid2luZG93cy14ODZfNjQtY3VkYS1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjo1NDYxNzg0Njc2LCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS9ISVhIM0ZqODNxQjBEV1dMTFljKyt5cjJtNEtZeVRHYWtuQWlmKy92RVJEUEJIa0p3UDl2ajdsbkR3SktuMG14RDZTYm00dkV4S2VYWmZ2bjkwVUEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzY3CWZpbGU6d2luZG93cy14ODZfNjQtY3VkYS1uYXRpdmUuc3RhdGVtZW50Lmpzb24KRW9zR3pSR29IZ3lydmpvOUZhUkcvbW54MmFPRFNSTkU4cHl3OGFTYjh6RG1hYmtVeTRwOG5yQ2s0OXA1bHJzL2l4NUxWV0pBaE1HSXI0Zy9XOVRiQ0E9PQo=",
+        "statement_v2": "eyJiYWNrZW5kIjoiY3VkYSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoid2luZG93cy14ODZfNjQtY3VkYS1iMTg3MmQ1NjRlY2Y1MGEzZWUzMDRlZGE3ZTU0ODE1MzlmNWYyYTBkZTliZjM3NTEzNTlmYzk3NzBhNTNiNTlmIiwiZW5naW5lX21hbmlmZXN0Ijp7Im5hbWUiOiJMb2NhbFNSLXYwLjcuMi1iZXRhLVdpbmRvd3MtQ1VEQS14ODZfNjQuZW5naW5lLXVwZGF0ZS5qc29uIiwic2hhMjU2IjoiNjA3NThlMzA0YTYzMTdiMTI5ZTllMjM5M2YxN2JiYTBkMGE2MTVkZTg3MjEyMmM3NTAyYTc4ZDRiNTRiMzBlYiIsInNpemUiOjU2MH0sImVuZ2luZV9wYXJ0cyI6W3sibmFtZSI6IkxvY2FsU1ItdjAuNy4yLWJldGEtV2luZG93cy1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMSIsInNoYTI1NiI6ImFiNGZhMDkwNjY5MDA2NzhjNzgyZjdlMjk3ZWZiOWM5NTY4Yjc2MzIwNTM2MWEzN2M2MjUxYWVjODVjMmQ0NjciLCJzaXplIjoxOTkyMjk0NDAwfSx7Im5hbWUiOiJMb2NhbFNSLXYwLjcuMi1iZXRhLVdpbmRvd3MtQ1VEQS14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDIiLCJzaGEyNTYiOiJkZjFhOWZmNDA5OGUxNDdlMTg1ZTUyZjVlZWZlNGFlZjM5NTY4YmMzYTRmMWMyM2MxY2YwNzY5NzhiY2Q3YWM3Iiwic2l6ZSI6MTc0NjY3NzEyOH1dLCJraW5kIjoibmF0aXZlIiwicGFydHMiOltdLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjIsInNoYTI1NiI6ImE1NjUzNzMyMjg2ODkxYWU3NDg5MTdjY2YxODRjMmFhNDgwZTVmNmZiOTU4OTcxYmI1YzQ3YzY2ZDQ5ZWI3NDQiLCJzaXplIjoxMTYwMzg3NiwidGFyZ2V0Ijoid2luZG93cy14ODZfNjQtY3VkYS1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjo1NDYxNzg0Njc2LCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXpjU3JjdTJTY09sVm9KMllaZkpndys4a0xPd0tTTE5ZNXR3TXEzbSs3V0pQR2dnTkhjcm9XWm5QN0hOQzFkaFJ1S3k4cFNaRTluTkJ0U0ttMjdzQWdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzY4CWZpbGU6d2luZG93cy14ODZfNjQtY3VkYS1uYXRpdmUuc3RhdGVtZW50LXYyLmpzb24Ka1lwdGM4SlBEdmdCR2x5UVBYWXBBZUVLQU1tUkVHRDAyVkVsbTdtaGZZM1M3dG9LT2plM3JCbW9rUHE4SXJDTTZBVGttdjJEM0YyZU9XZ2IrMkJEQWc9PQo="
       }
     },
     "windows-x86_64-cpu-native": {
-      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CPU-x86_64.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZThhTmduVndHV1YrL2k4Mkp4ZUZXKzA5em1QM1NHQVdDN1JmbHFoY1BMMFlodGJXOVI4a2ExeFZ4LzAwTlRBSmFJY1kzQVBSNFVkcG0xK0xORHpPK0F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI2CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZXhlCkVmc040UU5kNTY4bDF1aXFoYUZ4L0ZJbUFkOWh3M3FnZWhqN2RCSDg3STQ2MHNRVGZKT0xxbmNiVmVGM0N6NmlON1BSem9KeklrbktXWGY3WnZFV0NRPT0K",
+      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CPU-x86_64.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZDWk1ldXlZNDhYL1pCamxSaTJ0aUs1TGtBcDNBa1BwVXliNDEwT08vQk9BSWZwKzQxeGNwLzMrSjNqTmJQUDgvWmw3QU15bjY2NjdmZmRZa244QndvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzY4CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZXhlClQvYjYvY0RNSHlkSE90bVpKTWlNRzVoRzdJa1MreStuQWFCV0RyM2E0NVM5M1lvVmZMczgwRDNBSzhlY0dhU1FVYjJMclg5Q2ZhcVhtS2xpQ0MzaEN3PT0K",
       "localsr": {
         "channel": "beta",
         "backend": "cpu",
         "kind": "native",
         "protocol": 1,
-        "engine_id": "windows-x86_64-cpu-6f8bd8962459a2f0201ce0b81b31a5fddd5a46e09499de5fb68c81cd6148cb23",
-        "size": 256597985,
-        "unpacked_size": 2284614579,
-        "sha256": "1489fa0d5d3e568a931c2fc936de49d2872e30cc0fed0fc33f841d88fd4432bf",
+        "engine_id": "windows-x86_64-cpu-bbf2b6458c7de36d05f689427710333bfaf617fa0668cd3a79ba12fb93f8c9b1",
+        "size": 257045981,
+        "unpacked_size": 2287554643,
+        "sha256": "43f0d4e8f3bef1ac8cb829debfacbd0ed431e1dd2e152f9fbe0521701421dfe1",
         "engine": {
-          "id": "windows-x86_64-cpu-6f8bd8962459a2f0201ce0b81b31a5fddd5a46e09499de5fb68c81cd6148cb23",
+          "id": "windows-x86_64-cpu-bbf2b6458c7de36d05f689427710333bfaf617fa0668cd3a79ba12fb93f8c9b1",
           "manifest": {
-            "name": "LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine-update.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine-update.json",
+            "name": "LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine-update.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine-update.json",
             "size": 350,
-            "sha256": "02361f0553e2f64775112aee7254f54773b8b17fe12495be4080d2222451cbfb",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZStWYVdlSjBHWThaZXdvM1JBQUl1b2dHS0FuWXVCbmN0UUl4Tzl2dXpQWnk4dzd4aUwwUWc4U2htVXQ2SnpsNmdoYkdmNFFHZzlHRUxUczRkT3BRR1FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLXVwZGF0ZS5qc29uCldlSk80ckszeTF1a0NpcjV5UW1iUVY3c0MydERtdnZqZDRzOTQvaytuM3RZai8wTTJBQnY2Vmo5c1lQcUZiU3AvM2FwZlY5RDZEWlREdVJsQ3B1RUJ3PT0K"
+            "sha256": "194c29ea90853e0a86f841e5d2e65b566fa86a5c37804f4ba1b9682249912261",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZStWWjY4NElpamQrdngvNHlEQmlOVkZNeThrVmdRTTZuRGNwYnJVLzFyTUNYYmNrKythclcwYjZMRlZ1WGFtQU93ZDJLMkhiVzNvRXN4a1kwNGthc1FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzY5CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLXVwZGF0ZS5qc29uCnh3d1Njd25SVFdQTFl1aDJuSmFkTGVlTlljcjJSRkNWK0ZKQm5JTUV4ekhweXFuSGFQakNPcUNCWnYvODZaM2w5Y2pzSVpYdWZFMXNhTWltcFZQckJnPT0K"
           },
           "parts": [
             {
-              "name": "LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine.tar.gz.part-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine.tar.gz.part-0001",
-              "size": 405412352,
-              "sha256": "1d26791013ed527c63d312f54119b9d62567460e9445c03f1cbf59ff8390d17b",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTdkNDZpM3IrbVFWNDV4c1ZIZDJIaGxKeXc2a3BTbmViVnlPUkI2dWFwaVV4RGRmRW9wbHNQRXZuczliRWpvUUM4ZVJtVUtOWGdQWU5zcDJVQ3JWSUE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDEKY0RVRkR6dC9nemZoSitvcUU0VTQ3SmJJV28zM3h3a3FocHJtTXJscy9oTUYyS3N1WnlCVy8rUXBYMFNrK2p6Y2k1a3FhVDRvNlZWQ2NmS3A1dFNZQ1E9PQo="
+              "name": "LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine.tar.gz.part-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine.tar.gz.part-0001",
+              "size": 405896482,
+              "sha256": "c111697adbc2a023544492c4c5701bd1ec513ac22f65c4d0fa6a82bcb72e2c5a",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTV1RXdxMDJWdmlUekNpK0FSZndEU0g1c2VQRXhHY1hDa3dsVElrMnVoQkFjcG84R0h6K1ZYNVhjRzFaUUZGUnVrMUpEL0Y1YVRjQ0JpQlFLYnkyblFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzY5CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDEKU3lseUJjU2g1NTF0RlhDQXV3dDhlNmMwZ1JwUWdUaGI1bUNjekFtQW9RZFkwcEZqR2lzZXY5UFlPYUx5THRXMENMd1ZFM2RRb2VZQnkrQmdwWUoyQXc9PQo="
             }
           ],
           "files": {
-            "name": "LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine-files.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine-files.json",
-            "size": 678725,
-            "sha256": "deae7ec8a77b277cde74a24406e757b23d88ad3f80266b2bf00970a65cfe4c57",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS85SWNEQzZJM0pEYkFRY2I2b0dPMldyUUpMSWo3V0dPUHRCMzZIZkZQMW9xM2RTOXN3OWNDdFgvOEo1RUNYa2toVk9WVVBpdW4rVnB5SU02VWdYcVFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI4CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLWZpbGVzLmpzb24KTWppcG9XVllQdGtyK2p2czFkSGoyemZPdGVaVlVzeEJmT1QxbVF3OVVjUGVESUNTMk5aczVHb1FRSmVCTXlId29XTDJndUVlRmpMblh6cW43YU9YQlE9PQo="
+            "name": "LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine-files.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine-files.json",
+            "size": 678889,
+            "sha256": "5960d72d016e164f1815bf8976c5422ce4cea80a31f039292eac058c0ebe9772",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTI1a2M1OFNneXJ2ZEFSS3JiQmV4a1BWSUo2cFl2elBub0RtYUhTNUFpeFVlR01nSFMrSi9EOUtPb1dsVGlDZTd4cVNBVVFKb2VvcUlDeG9DQXRtd3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzcwCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLWZpbGVzLmpzb24KbHlVUmhFV1YzOXVPSUxINDgxMmg3MkIwRHJaT1A4Z0FBNU5BVk9pRGVnOUtHYmlYd1AzNkxuUVV1eUtJcmxKWmJwZE5HbFAybDFBOCtSYTdRSCtBQnc9PQo="
           },
           "chunks": {
-            "name": "LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine-chunks.json.zst",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine-chunks.json.zst",
-            "size": 1202028,
-            "sha256": "6d7082205e0aebc74e3e3779344675de7e52a7279d6b41d78d185d778d53b897",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZXeFJMRTlyNmRWQjdMMWlyaUZGeDh3dk56MWFaTmVzbmNyV09KQ2VpbmFaclR5VkhYRnRhR2s0L2hQT2prTGNMKytjcmtEUTY2ZkVJekVMOS9TSmdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI5CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLWNodW5rcy5qc29uLnpzdApYWEtuTWJqRmxUUkVYb0RQRkY1TEwyeVk5WTZGVVBwVXQvQ0U3bDFQZEprNklBRzFxckhwcS9wYTJHbCtQMzliV0JkendmaWROYjVPcDNiZ2JmUktDdz09Cg=="
+            "name": "LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine-chunks.json.zst",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine-chunks.json.zst",
+            "size": 1203997,
+            "sha256": "a92302e591ebb1f89823eb6c581d73b22bf6b348d0a4a8879b3b1ca87ca19e91",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTBrQlgyL1NMeFpCSkIyT3BTZ3hXSUF6aVFSTnFGekhBTDNXWHp5YWRsRWk1N3lDbTY3a3pMdk1wY2JiMVBWcUhiTFJ4MlZmUFhaSzFrS21zeFRGQ0F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzcxCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLWNodW5rcy5qc29uLnpzdAo2c2FHKzcrL3JhSTJoMk5TWVpKQjhwMVJhRlkrMG9yWXZmWjdSU0o4MjVWbkk0NGJITlp4RWdBa3gyZlJkZ3dZM1BldE1taC9aMTFGOUt6M1piSzdBdz09Cg=="
           },
           "packs": [
             {
-              "name": "LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine-chunks.pack-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-CPU-x86_64.engine-chunks.pack-0001"
+              "name": "LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine-chunks.pack-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-CPU-x86_64.engine-chunks.pack-0001"
             }
           ]
         },
-        "statement": "eyJiYWNrZW5kIjoiY3B1IiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJ3aW5kb3dzLXg4Nl82NC1jcHUtNmY4YmQ4OTYyNDU5YTJmMDIwMWNlMGI4MWIzMWE1ZmRkZDVhNDZlMDk0OTlkZTVmYjY4YzgxY2Q2MTQ4Y2IyMyIsImVuZ2luZV9tYW5pZmVzdF9zaGEyNTYiOiIwMjM2MWYwNTUzZTJmNjQ3NzUxMTJhZWU3MjU0ZjU0NzczYjhiMTdmZTEyNDk1YmU0MDgwZDIyMjI0NTFjYmZiIiwia2luZCI6Im5hdGl2ZSIsInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6MSwic2hhMjU2IjoiMTQ4OWZhMGQ1ZDNlNTY4YTkzMWMyZmM5MzZkZTQ5ZDI4NzJlMzBjYzBmZWQwZmMzM2Y4NDFkODhmZDQ0MzJiZiIsInRhcmdldCI6IndpbmRvd3MteDg2XzY0LWNwdS1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjoyMjg0NjE0NTc5LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTdnL05nNGVuOFJya3pSdHBlUWVKNkJnblNja3NIQ1liSWNCY0RRNVZaVmdQYkkxaGxrZHpTNzMzLzd3WS9HNFpDd2NHWmkrNnZzc1ZkeFhMMmZJZ1FJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI5CWZpbGU6d2luZG93cy14ODZfNjQtY3B1LW5hdGl2ZS5zdGF0ZW1lbnQuanNvbgpZMXVtYmh2WTZJaFJOeTgrNStZRk9YM1JKQVBpWlRNZDIyNkV2Mnp2WmV4c29mVzNkOFhNUUt4TVZ5a0hwNXM3ejNSalRuazA1clBZY1ovdzZzZENDZz09Cg==",
-        "statement_v2": "eyJiYWNrZW5kIjoiY3B1IiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJ3aW5kb3dzLXg4Nl82NC1jcHUtNmY4YmQ4OTYyNDU5YTJmMDIwMWNlMGI4MWIzMWE1ZmRkZDVhNDZlMDk0OTlkZTVmYjY4YzgxY2Q2MTQ4Y2IyMyIsImVuZ2luZV9tYW5pZmVzdCI6eyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLXVwZGF0ZS5qc29uIiwic2hhMjU2IjoiMDIzNjFmMDU1M2UyZjY0Nzc1MTEyYWVlNzI1NGY1NDc3M2I4YjE3ZmUxMjQ5NWJlNDA4MGQyMjIyNDUxY2JmYiIsInNpemUiOjM1MH0sImVuZ2luZV9wYXJ0cyI6W3sibmFtZSI6IkxvY2FsU1ItdjAuNy4xLWJldGEtV2luZG93cy1DUFUteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAxIiwic2hhMjU2IjoiMWQyNjc5MTAxM2VkNTI3YzYzZDMxMmY1NDExOWI5ZDYyNTY3NDYwZTk0NDVjMDNmMWNiZjU5ZmY4MzkwZDE3YiIsInNpemUiOjQwNTQxMjM1Mn1dLCJraW5kIjoibmF0aXZlIiwicGFydHMiOltdLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjIsInNoYTI1NiI6IjE0ODlmYTBkNWQzZTU2OGE5MzFjMmZjOTM2ZGU0OWQyODcyZTMwY2MwZmVkMGZjMzNmODQxZDg4ZmQ0NDMyYmYiLCJzaXplIjoyNTY1OTc5ODUsInRhcmdldCI6IndpbmRvd3MteDg2XzY0LWNwdS1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjoyMjg0NjE0NTc5LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTVHdmtrY2RWNzFHNDJza3N1VXdqOTEwU2NPc1NrSEhCTnBkZzlPSlpKTU9qQ0lzdTNZaG5xVk5xMXRDbDRxTnZ6d0J5Tnlsd2owQWxZd0RHclJIdGdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDI5CWZpbGU6d2luZG93cy14ODZfNjQtY3B1LW5hdGl2ZS5zdGF0ZW1lbnQtdjIuanNvbgpPbnJLMWVQZWVXaFZkejV3NzVGZ2d2cFIvNGJtWGFwdkVnakZQeWZsazhsMEVoQXpVcWNFL2VubldXYk5NMFI2Wmw3aWNhUS9CSjVGRHBpSGJYL3FCdz09Cg=="
+        "statement": "eyJiYWNrZW5kIjoiY3B1IiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJ3aW5kb3dzLXg4Nl82NC1jcHUtYmJmMmI2NDU4YzdkZTM2ZDA1ZjY4OTQyNzcxMDMzM2JmYWY2MTdmYTA2NjhjZDNhNzliYTEyZmI5M2Y4YzliMSIsImVuZ2luZV9tYW5pZmVzdF9zaGEyNTYiOiIxOTRjMjllYTkwODUzZTBhODZmODQxZTVkMmU2NWI1NjZmYTg2YTVjMzc4MDRmNGJhMWI5NjgyMjQ5OTEyMjYxIiwia2luZCI6Im5hdGl2ZSIsInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6MSwic2hhMjU2IjoiNDNmMGQ0ZThmM2JlZjFhYzhjYjgyOWRlYmZhY2JkMGVkNDMxZTFkZDJlMTUyZjlmYmUwNTIxNzAxNDIxZGZlMSIsInRhcmdldCI6IndpbmRvd3MteDg2XzY0LWNwdS1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjoyMjg3NTU0NjQzLCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTVOdXJBUUlqYmw0V1pVWFQ2VmJLTjdRcUNrci93NTdRNWRMZmhhTmRmc2VycGhCUmd6eVdBM0NtQS9SNS8wUklldXhFS3VqaXhQQ3NOSHc4VGs0NWdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzcxCWZpbGU6d2luZG93cy14ODZfNjQtY3B1LW5hdGl2ZS5zdGF0ZW1lbnQuanNvbgpFQ2tIejZlZjhKS2NkMWxETGdoNlpXU3Y1bzZhWU9rWGFGQ0J2TzFsaWY2S2J5cnltei92SjFSUUdWRkNzelkyd0xUZ0ZreHRWQXRueXdEa3dnMmxDdz09Cg==",
+        "statement_v2": "eyJiYWNrZW5kIjoiY3B1IiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJ3aW5kb3dzLXg4Nl82NC1jcHUtYmJmMmI2NDU4YzdkZTM2ZDA1ZjY4OTQyNzcxMDMzM2JmYWY2MTdmYTA2NjhjZDNhNzliYTEyZmI5M2Y4YzliMSIsImVuZ2luZV9tYW5pZmVzdCI6eyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLUNQVS14ODZfNjQuZW5naW5lLXVwZGF0ZS5qc29uIiwic2hhMjU2IjoiMTk0YzI5ZWE5MDg1M2UwYTg2Zjg0MWU1ZDJlNjViNTY2ZmE4NmE1YzM3ODA0ZjRiYTFiOTY4MjI0OTkxMjI2MSIsInNpemUiOjM1MH0sImVuZ2luZV9wYXJ0cyI6W3sibmFtZSI6IkxvY2FsU1ItdjAuNy4yLWJldGEtV2luZG93cy1DUFUteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAxIiwic2hhMjU2IjoiYzExMTY5N2FkYmMyYTAyMzU0NDQ5MmM0YzU3MDFiZDFlYzUxM2FjMjJmNjVjNGQwZmE2YTgyYmNiNzJlMmM1YSIsInNpemUiOjQwNTg5NjQ4Mn1dLCJraW5kIjoibmF0aXZlIiwicGFydHMiOltdLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjIsInNoYTI1NiI6IjQzZjBkNGU4ZjNiZWYxYWM4Y2I4MjlkZWJmYWNiZDBlZDQzMWUxZGQyZTE1MmY5ZmJlMDUyMTcwMTQyMWRmZTEiLCJzaXplIjoyNTcwNDU5ODEsInRhcmdldCI6IndpbmRvd3MteDg2XzY0LWNwdS1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjoyMjg3NTU0NjQzLCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTM2QlFNUStqWWJnRlZEVEg5U2xqZVd3ZkpiemRiamJQdXU5WEUvLzFFS0NLdnFsL0kvQTlnMEpkbWZ0dmpYNWl2aEVLLzM1OTBYTU5ESHdRQzhlc2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzcxCWZpbGU6d2luZG93cy14ODZfNjQtY3B1LW5hdGl2ZS5zdGF0ZW1lbnQtdjIuanNvbgo2a0NjaWRNZktNRUNrNnhrb1B0YTlZMWxPZ0E1bUJ2bklyOFZzak01ZkVPeFAvMVFNZlF4UklQRDc4Mm9Pa05OelVKUEFWR1M2TWdnVGpvZUFhZWlEQT09Cg=="
       }
     },
     "windows-x86_64-directml-native": {
-      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRreXJFSk9zTzRvTzdNblJyVFl4MWhLVlVCK3pndElQUHZGa3FuSUhNdTBhdE56UDhBRUZQUDZFQXpXYTNjdXF3K0FJT2thcUQrZDlJTWdvMDZMUGdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDMwCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5leGUKdHZBUk8waWZMSy9GSEJSOER4bUp6bGdoTFBvakcyN0V4SWQzZDlzeDhkQ0M4aFlxVGVySnFJTWRTT2NFbkhZeENkRkwwQUVCcHlJcnl2UUl5UGU2RHc9PQo=",
+      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTYySTl6d3E5dUtrMVM4TTZaWUZCZmo2dTg0ZG9xWHg1dFNzeUZnbitzVUJZejZSendQTElxVU15cVpta2cyVlBqL0NDNXhTQ05xVTZtNzhNNzFuZ0E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzcxCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5leGUKNk1rTlhsdWZhU1ZRUWpwS1lhUFVsVFpVZ3ZvTDBKTnNXTXEvUEpSaVUyOFNZTkFnSzV3WWFXWUh5MkpNM1BtYWMwWjZKVUFwMkt6NzJReDF2ZkQ4QlE9PQo=",
       "localsr": {
         "channel": "beta",
         "backend": "directml",
         "kind": "native",
         "protocol": 1,
-        "engine_id": "windows-x86_64-directml-b75d4c2b00a01b67d68fac12f1b3190f81fa510e6027e8ae4367d988bb246e7c",
-        "size": 267867870,
-        "unpacked_size": 2374529346,
-        "sha256": "8b7c749598d210eb8a22b557bc80ecdb23f0ae7ac7ed7de7feb074e7f6da915b",
+        "engine_id": "windows-x86_64-directml-52c740c8d27d56d34786599585f50ae5c048c9b991eadcc51852d1fd1b73625c",
+        "size": 268293900,
+        "unpacked_size": 2377447444,
+        "sha256": "5bc5226cfde6e79dc9b483433dcd48a4ae55ddb694e4435b116b1f407fda3ad9",
         "engine": {
-          "id": "windows-x86_64-directml-b75d4c2b00a01b67d68fac12f1b3190f81fa510e6027e8ae4367d988bb246e7c",
+          "id": "windows-x86_64-directml-52c740c8d27d56d34786599585f50ae5c048c9b991eadcc51852d1fd1b73625c",
           "manifest": {
-            "name": "LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine-update.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine-update.json",
+            "name": "LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine-update.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine-update.json",
             "size": 361,
-            "sha256": "7c89b58b41d12cedbc23565879342f5a99a72df31ff01dd23052f386fb9cfff8",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTNRVmk1Ry9HdzJZVHl0V0U5amlhOHYyRnNtU2FhM2VUUVZPcU50elVmTXVhSURReWRsWisrTkFwNWh6SmtFVkhqMVFiTmk5ZUhrazRsa3ZjOExwR0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDMwCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24KZTNjOVZtREJhckowYkVnRzRRQnVLL0JBeGc5Z3pFY1lQRUxUbERTZngxNk9TYm5VSHlEbThBMU9BMVVYOFMrQlRLMDNZeS9FQmZuYlJQNW5OcGlYQkE9PQo="
+            "sha256": "fdd42284f87edfcf03221ad49cc6d5b5ec2c12433f81158fd61ab2e253522ad6",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZThlU1dyWnJNSnZHVzlKanhvSkw0aEFuU2tLUksvRURmYkNTa01QZEZVU29zQnhLSVJnTVdoaW9KQkN3Y1BhZVBzWHo0Z2NWZE90U2pSelMxRGRHR0FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzcyCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24KUmRlcm5LYjdGK1REUlVLNVh0Y09DeTRUem9uMEpBU0tQNmNaYmI5OENoK3JZZWwzK09xelJHQnlPamVFdUZMelBQeDBNeTNkbjBZdStQZzN3QXp4QkE9PQo="
           },
           "parts": [
             {
-              "name": "LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine.tar.gz.part-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine.tar.gz.part-0001",
-              "size": 422619967,
-              "sha256": "e123e4b211348afef662f459c873001e04981fd5be525d2b95a3c7e733a2f36d",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTFDT1ZaalB2b0dPM1hLZllJc3FGcHFlZ0dqOG10RGFpekJReVhibXlOMWtyYSs4WGFIb0lJUHhHeGpWT3VaNWNqREVuMW1DR1A5RmsyT0VkcC9pZ0FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDMyCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMQpWclRjZDFJWkljUGtSM21ta1o5YXBKUGl5dEZXL3lDVy9vYlFEK0duS1BWTVM1UkZkZHNrNnhnanErTUVxNGtlS3lEbGVnZHE4b2xrcGIzTGxqR25BUT09Cg=="
+              "name": "LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine.tar.gz.part-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine.tar.gz.part-0001",
+              "size": 423103964,
+              "sha256": "8b999d591b7d151b2993e89fa4b11742211d45d455663d5dc15e33cc4739b0f1",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTdFcCtDRHU2dEo5SDZYaXBlU3VZMkpnbVFEK0VINExOdEJ3VjZzSHNFNlVFU2RxMXpkc1p0SmJNNEl3MHB0S2haK1o1V2dUYUtRTHVJUWprTDNUaFFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzczCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMQo2S25LNnNXMFM4RXR2NVNta2kyM21uVFN0RHFweDZsYnlwUnlaMmdzellJZWR3aWdYdkc4NWU3cU5Tdzk4L1hDWDBHR2RLelppRzRxQkhrRUt4OFFDdz09Cg=="
             }
           ],
           "files": {
-            "name": "LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine-files.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine-files.json",
-            "size": 2197547,
-            "sha256": "48d96aa022d2479bb8f05020b2ee011146e04e601d37af6a74658e01aeed5e38",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZNN1ZNSzF6WjQ2bTNUWVI0UllOekRJVUZ3YzluaG93ell4bXlIV1hucHAvWXEwRUd2SHhKSzk4SWdJeGh4aEttbTZHK2pKc3pyUHhQdlM3R01Wa1F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDMyCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5lbmdpbmUtZmlsZXMuanNvbgpxZlo1c2xVMDQ4djVuVmJvNnkzYWF1MXRKWTJKbEFiRm0vUENlLzdBZEthVXJUcW5ubjlzQ2N0SHMzZkREM3puT3Bvc3pUKzhjTnh0Q1Z3bGxtSnpCZz09Cg=="
+            "name": "LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine-files.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine-files.json",
+            "size": 2197711,
+            "sha256": "7ee4a9158c654cd7c92fbad7c577aef2f0a998175787e4a7cfc6cc3de488a4ab",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTFnL3ZzLzR6MzJlRWdIR2h1UzI4M1IwSFdWYm5Fc0ZWZ2xjU3gxSjlndGZlY0R5MUQ5aVdSMkt1a1J4TEFPenkxaFJJbFVjUzR1R09pd1R3K282K0E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc0CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5lbmdpbmUtZmlsZXMuanNvbgpWUGVGVzlFdEN5MWpITXhzTG9ETmcwSzg0dTYvcU9aK2JFNjJyc3hLVDF2R09tUldENHZ3dkZNTXVsbndHQ3BaY29ETUU3TExLY1NVRU9GSDJTNUxBdz09Cg=="
           },
           "chunks": {
-            "name": "LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine-chunks.json.zst",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine-chunks.json.zst",
-            "size": 1593962,
-            "sha256": "2154ec5540a9382696962ff4ce085666fcf41a1b03e86e9bac1029504fafae62",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTNFOWs5UVpWTmZFVnhTQ1lNcmJWWEZKdTdzR0czajdqUWJZWmFxQWNwazZRYjdsYmo2RFdEV09ZNlhmMTF5SDdCZVNqVGtMdTFSa3lvbDl0aVRTWkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDMzCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5lbmdpbmUtY2h1bmtzLmpzb24uenN0CkdHRzJGQUsvVFhkTXdaNVcyTHhlb2JYS084VUd0N0JDdnR2MXJ5ajJZaEdqYUdRUU9FRCtGT2U4ZFhGZ0F2T1JmMzZ5a2VvZVpyQVpQRDZYek9pVkNnPT0K"
+            "name": "LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine-chunks.json.zst",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine-chunks.json.zst",
+            "size": 1611241,
+            "sha256": "c30bc0cd1cf7267369543d3ce80757f33abf5ba0594040ed06834efd4cb5204c",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTk3T28vNGxLSktkS0NtQ3l0VlAxRS8wVGh0c2FlVGVsditXcmU2WWlvU0krVGFMQkNHcW5oQmt3dm05eGRyQkMxcFZSRHNEN3FQZktKOVUvN2pMRWdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc0CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1XaW5kb3dzLURpcmVjdE1MLXg4Nl82NC5lbmdpbmUtY2h1bmtzLmpzb24uenN0CmlRSk9TcWZyMnM5NkZxak9KN2htS0dhUEthOHJpSG5GUk1vWUlMT2RnYWR2YlpsZ2RwRzZndzlKWlNLUjE3dlhlWGovSk40Q3lVemtGTHpOdjNEbUJRPT0K"
           },
           "packs": [
             {
-              "name": "LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine-chunks.pack-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Windows-DirectML-x86_64.engine-chunks.pack-0001"
+              "name": "LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine-chunks.pack-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Windows-DirectML-x86_64.engine-chunks.pack-0001"
             }
           ]
         },
-        "statement": "eyJiYWNrZW5kIjoiZGlyZWN0bWwiLCJjaGFubmVsIjoiYmV0YSIsImVuZ2luZV9pZCI6IndpbmRvd3MteDg2XzY0LWRpcmVjdG1sLWI3NWQ0YzJiMDBhMDFiNjdkNjhmYWMxMmYxYjMxOTBmODFmYTUxMGU2MDI3ZThhZTQzNjdkOTg4YmIyNDZlN2MiLCJlbmdpbmVfbWFuaWZlc3Rfc2hhMjU2IjoiN2M4OWI1OGI0MWQxMmNlZGJjMjM1NjU4NzkzNDJmNWE5OWE3MmRmMzFmZjAxZGQyMzA1MmYzODZmYjljZmZmOCIsImtpbmQiOiJuYXRpdmUiLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjEsInNoYTI1NiI6IjhiN2M3NDk1OThkMjEwZWI4YTIyYjU1N2JjODBlY2RiMjNmMGFlN2FjN2VkN2RlN2ZlYjA3NGU3ZjZkYTkxNWIiLCJ0YXJnZXQiOiJ3aW5kb3dzLXg4Nl82NC1kaXJlY3RtbC1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjoyMzc0NTI5MzQ2LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRIOERyL0lDYkFZczhJOW40Z2l0bnZHdHZyRnZVdHBHdUk0RStKanIrdmorZTA0WlpGQzBXeGFOQ0dxMDNjYkpFUTBYS3VxWFhReDc3NDdhQlJ1K1FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDMzCWZpbGU6d2luZG93cy14ODZfNjQtZGlyZWN0bWwtbmF0aXZlLnN0YXRlbWVudC5qc29uCkVybkVyT1YyL1lxOE8wMjZFWFFReCs0U2hESHJhbndtLzJRSTR5UFZtSDBlVFlZeWpGdGNpTFZ0NFgrLzh6L01KTmNQZFpQa3liTm1NbVRMNmhEWkRRPT0K",
-        "statement_v2": "eyJiYWNrZW5kIjoiZGlyZWN0bWwiLCJjaGFubmVsIjoiYmV0YSIsImVuZ2luZV9pZCI6IndpbmRvd3MteDg2XzY0LWRpcmVjdG1sLWI3NWQ0YzJiMDBhMDFiNjdkNjhmYWMxMmYxYjMxOTBmODFmYTUxMGU2MDI3ZThhZTQzNjdkOTg4YmIyNDZlN2MiLCJlbmdpbmVfbWFuaWZlc3QiOnsibmFtZSI6IkxvY2FsU1ItdjAuNy4xLWJldGEtV2luZG93cy1EaXJlY3RNTC14ODZfNjQuZW5naW5lLXVwZGF0ZS5qc29uIiwic2hhMjU2IjoiN2M4OWI1OGI0MWQxMmNlZGJjMjM1NjU4NzkzNDJmNWE5OWE3MmRmMzFmZjAxZGQyMzA1MmYzODZmYjljZmZmOCIsInNpemUiOjM2MX0sImVuZ2luZV9wYXJ0cyI6W3sibmFtZSI6IkxvY2FsU1ItdjAuNy4xLWJldGEtV2luZG93cy1EaXJlY3RNTC14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDEiLCJzaGEyNTYiOiJlMTIzZTRiMjExMzQ4YWZlZjY2MmY0NTljODczMDAxZTA0OTgxZmQ1YmU1MjVkMmI5NWEzYzdlNzMzYTJmMzZkIiwic2l6ZSI6NDIyNjE5OTY3fV0sImtpbmQiOiJuYXRpdmUiLCJwYXJ0cyI6W10sInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6Miwic2hhMjU2IjoiOGI3Yzc0OTU5OGQyMTBlYjhhMjJiNTU3YmM4MGVjZGIyM2YwYWU3YWM3ZWQ3ZGU3ZmViMDc0ZTdmNmRhOTE1YiIsInNpemUiOjI2Nzg2Nzg3MCwidGFyZ2V0Ijoid2luZG93cy14ODZfNjQtZGlyZWN0bWwtbmF0aXZlIiwidW5wYWNrZWRfc2l6ZSI6MjM3NDUyOTM0NiwidmVyc2lvbiI6IjAuNy4xLWJldGEifQ==",
-        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTFVTHB1bjBuY2xTQkpaZGM1NmFud0I2d2kya0krMEV1T051UTVFeDBlLzZCbktuc0tjeldEZWNPWHZUWDJuWUJUbDFSOFltZGJVZzZVNFZka0tDR1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDMzCWZpbGU6d2luZG93cy14ODZfNjQtZGlyZWN0bWwtbmF0aXZlLnN0YXRlbWVudC12Mi5qc29uCmJ0b1g2UFN6NmwvVC9wWlQ5ZFdhUTdmRkhZSjNIZEZIZkphN3FjRFFRVUs1aHQ1d3hRWEJzaU0rdklmMVdNOUZXbmx3Y3NGd0VHM29aczY0V1V1R0NRPT0K"
+        "statement": "eyJiYWNrZW5kIjoiZGlyZWN0bWwiLCJjaGFubmVsIjoiYmV0YSIsImVuZ2luZV9pZCI6IndpbmRvd3MteDg2XzY0LWRpcmVjdG1sLTUyYzc0MGM4ZDI3ZDU2ZDM0Nzg2NTk5NTg1ZjUwYWU1YzA0OGM5Yjk5MWVhZGNjNTE4NTJkMWZkMWI3MzYyNWMiLCJlbmdpbmVfbWFuaWZlc3Rfc2hhMjU2IjoiZmRkNDIyODRmODdlZGZjZjAzMjIxYWQ0OWNjNmQ1YjVlYzJjMTI0MzNmODExNThmZDYxYWIyZTI1MzUyMmFkNiIsImtpbmQiOiJuYXRpdmUiLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjEsInNoYTI1NiI6IjViYzUyMjZjZmRlNmU3OWRjOWI0ODM0MzNkY2Q0OGE0YWU1NWRkYjY5NGU0NDM1YjExNmIxZjQwN2ZkYTNhZDkiLCJ0YXJnZXQiOiJ3aW5kb3dzLXg4Nl82NC1kaXJlY3RtbC1uYXRpdmUiLCJ1bnBhY2tlZF9zaXplIjoyMzc3NDQ3NDQ0LCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTlRUU5FNStpUWNzT3ViZzcyM3FJOEl6SXZTOGRzbjNuVEVCRC9QTGEycEZ6ZUVIQjJvUitNcWJ6NkVKVjFkNFRWTEJUQjRFTXh1WjNqWkdpdlNMV2dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc0CWZpbGU6d2luZG93cy14ODZfNjQtZGlyZWN0bWwtbmF0aXZlLnN0YXRlbWVudC5qc29uCkE3Nmtma3l0aXJRRmRlTEoybi9uWEpZTnNlVWVRUXFodDk3a2g4dXNhMzJQV2txZGZlaHYwNlVPWXVBWG1SVnVMTy9aYUZwMGxPV3EyUHYwWGkrbkNnPT0K",
+        "statement_v2": "eyJiYWNrZW5kIjoiZGlyZWN0bWwiLCJjaGFubmVsIjoiYmV0YSIsImVuZ2luZV9pZCI6IndpbmRvd3MteDg2XzY0LWRpcmVjdG1sLTUyYzc0MGM4ZDI3ZDU2ZDM0Nzg2NTk5NTg1ZjUwYWU1YzA0OGM5Yjk5MWVhZGNjNTE4NTJkMWZkMWI3MzYyNWMiLCJlbmdpbmVfbWFuaWZlc3QiOnsibmFtZSI6IkxvY2FsU1ItdjAuNy4yLWJldGEtV2luZG93cy1EaXJlY3RNTC14ODZfNjQuZW5naW5lLXVwZGF0ZS5qc29uIiwic2hhMjU2IjoiZmRkNDIyODRmODdlZGZjZjAzMjIxYWQ0OWNjNmQ1YjVlYzJjMTI0MzNmODExNThmZDYxYWIyZTI1MzUyMmFkNiIsInNpemUiOjM2MX0sImVuZ2luZV9wYXJ0cyI6W3sibmFtZSI6IkxvY2FsU1ItdjAuNy4yLWJldGEtV2luZG93cy1EaXJlY3RNTC14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDEiLCJzaGEyNTYiOiI4Yjk5OWQ1OTFiN2QxNTFiMjk5M2U4OWZhNGIxMTc0MjIxMWQ0NWQ0NTU2NjNkNWRjMTVlMzNjYzQ3MzliMGYxIiwic2l6ZSI6NDIzMTAzOTY0fV0sImtpbmQiOiJuYXRpdmUiLCJwYXJ0cyI6W10sInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6Miwic2hhMjU2IjoiNWJjNTIyNmNmZGU2ZTc5ZGM5YjQ4MzQzM2RjZDQ4YTRhZTU1ZGRiNjk0ZTQ0MzViMTE2YjFmNDA3ZmRhM2FkOSIsInNpemUiOjI2ODI5MzkwMCwidGFyZ2V0Ijoid2luZG93cy14ODZfNjQtZGlyZWN0bWwtbmF0aXZlIiwidW5wYWNrZWRfc2l6ZSI6MjM3NzQ0NzQ0NCwidmVyc2lvbiI6IjAuNy4yLWJldGEifQ==",
+        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS9LNHVOSEg0KzlVKzk1dkJ5N0dWSUwvRlA4UmhnbGVjeHoyTEhMY21HdHpkQzZIbWtseXNhWHoxeEJGVHk3QjVqanNhSUVSVVJyUW1SQmxyZEVmQndzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc1CWZpbGU6d2luZG93cy14ODZfNjQtZGlyZWN0bWwtbmF0aXZlLnN0YXRlbWVudC12Mi5qc29uCkFiQWxWcFU3Z1BQT0NJWGhmY1NSc0FrMTE5SnpNOGVWUGNUS0hCaGpiM3JZQnAxZGI4UkZDZFJRT1RMd3pNYzdEM0xvV3Rwb3VvN2tERGJzMldjWEFBPT0K"
       }
     },
     "linux-x86_64-cpu-native": {
-      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CPU-x86_64.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTBrVGpVT1d4UjJVUlNKZ0ZOb3Q3RWhGUE5NSmRIUm5lalo2L21uYzF6em5wWndveDN3ajlweWtDU0lsT3RiWm1kcmhHMHNlYmJRaWdSaUJDNzhPRFFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDM0CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DUFUteDg2XzY0LkFwcEltYWdlCnFtUi9UaWtwcHA5UjlBbitGdlBWMjhFYUhYZWdaY3FoV1YyNHpSM1U1RC9Nc05rbDJJMlhUQVNWQlR2WXhLVDZHSmdiYXVXZ2JnQ2VtOHhLdDlIT0JBPT0K",
+      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CPU-x86_64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRibUw5NU9iS2FPTFNiNmdmdWZTT0g1V0VkWDlVZnlsZ21JUE5tMkt1bUlXNWVWQXRxL2hPUGFEQ05wZGppdzM5VndLN1hRVGtLUHc4RTI3Wk1XM3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc1CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DUFUteDg2XzY0LkFwcEltYWdlCnpldHFkeHlCSGRBWFkxcnUvTi9pQnRmUmxzVHBBV1A0TVdQRmtJNy9FazVYYjZ0TGhzZmw4Q0tpTkZTNnorT2FUWjFSUkduQythYzk5TnZKVW5TNEJnPT0K",
       "localsr": {
         "channel": "beta",
         "backend": "cpu",
         "kind": "native",
         "protocol": 1,
-        "engine_id": "linux-x86_64-cpu-a7f33043a0255202eddf9dc92996f71ac9e44265e426ff094b68aef311aabcd6",
-        "size": 580696568,
-        "unpacked_size": 1925482088,
-        "sha256": "d0de4578f7fcdff5f0f55964d90951f7f1900faace6cd1e7222d9d82c89bd96c",
+        "engine_id": "linux-x86_64-cpu-7e1e7b3d223c60d46681d8e7443f7e060ab7e998893a918991d7ad76dcaf3b0c",
+        "size": 581253624,
+        "unpacked_size": 1927338058,
+        "sha256": "e16aa7d6e8b6bc50faba5ce547cd1a51f5fe5e96681fb62c5ad6b23ff2880369",
         "engine": {
-          "id": "linux-x86_64-cpu-a7f33043a0255202eddf9dc92996f71ac9e44265e426ff094b68aef311aabcd6",
+          "id": "linux-x86_64-cpu-7e1e7b3d223c60d46681d8e7443f7e060ab7e998893a918991d7ad76dcaf3b0c",
           "manifest": {
-            "name": "LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine-update.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine-update.json",
+            "name": "LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine-update.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine-update.json",
             "size": 348,
-            "sha256": "37c32a1bbd7a8028b8158cdf8fb46071ac9d4ede20d0cf901b38aa327321dfbf",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTEvVDdRdEc0eUFySFA5UlBZU0U2MmcyWUpTeHF3NkhPNVlMWkt4V0I5MEJIK1BIdHRXSjRpV1pBeGQ0ZDVremJpc0ZneW9YNlREZjArREU0UHlwS0FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDM2CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS11cGRhdGUuanNvbgorMk5WREVHMkx5TXJ4dmx0OVMrSVFjZGFMMU5wY1pVbGxTdXpVOTgwU2ZsVWRzRlREdnhIRmk0allrbFM3WHc0MlpYaDhwTWdlVFBESUNsMjJxam5DZz09Cg=="
+            "sha256": "a1de5f141c81e4f8510c24e9a1e88f471a366449532ea05a7a285f873152553d",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXhBWFBlbzhwVXJTRWtzd1VpR1kzRGZvdnlIRnRmNytIR29PN2YxUFpoZXpSUDVScmRqME9KdlNJRUJadmFTNFB1TDJYTGp0aWZGTTh3U1RZUFRMMGdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc3CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS11cGRhdGUuanNvbgpleDUrb0d4c1pxdnZJeUVEOTMraHRtVzMvYkt6VU5iVVA4VXlabjVxdzZlM2xTb3BSWmpRVHlRU0RGWW9MYzJvMEpVZnV6Q2gvUS9lNnIrRmMxVFBDQT09Cg=="
           },
           "parts": [
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine.tar.gz.part-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine.tar.gz.part-0001",
-              "size": 499887871,
-              "sha256": "c0f089e375955f156a58cabc007f21768616ba55d3753c0c4a4e60fb34103ddd",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTVhSFF6akdrYnkwelN6MHNkakVGcXM2aUt0TjRBeVBGN21JWkFLT1dLT05GNmlYbStkalVVVVVOYjUrck1MVmJPM25xdVdzMEwvQlBrMDNzclROVGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDM3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAxCk5Kb0ZFWG5LaFJnL1UwcE1JblJzU290OWZEZE1RcU11T2lVd1dHclBNUWFTRkgzd2tzTGpJWVBCbnBqUHlDMmFaZHdGWjV4U2ErSHpydjFLNHBoTEFnPT0K"
+              "name": "LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine.tar.gz.part-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine.tar.gz.part-0001",
+              "size": 500432893,
+              "sha256": "7b0693ffccbf05c5993172f241f4b0848f9e7f30cc49031060e5a142cae40bbc",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTNhc2FpTHVRNWRHbmFKbVdHd3o1dkdSN1hwV3ZuQXdqK281M21yUEZNTjdXQWU4b2pVcGVQc2NIakkvSDRGWjhZVGlTQ0hXU25mUXA1clNmS0ZwOVFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc3CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAxCkNxK0hHN3Y1ZTkxa25jektybm5tWjlhbTRKa0dUUmdaVVgyblNCdmxKeG5uR0pjUGkwZDZ4SFlBL3ovWE9xQXgrbGlzdlE3S25hZmdySTg3WHFVcEJRPT0K"
             }
           ],
           "files": {
-            "name": "LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine-files.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine-files.json",
-            "size": 705543,
-            "sha256": "d4af5863523688a072bb7266dd4d8925f2ac5ec69817a03224b65fb821b8e2f2",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTc0SG1jdEM2UDZETGFvNmRqeCtSUTJGOG0rSlVaY1Q3WENORG1KbjB0VmVGQUR2THhSTWxrRUQ4TVA5ckVBelZyKzlROHROVTU0T3JKemUzNWlIcUFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDM4CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS1maWxlcy5qc29uCllUdzl6a3hwaWRXZmZhOXQyV3p2b2kyMXFSblI0U0ZjWnR4UFlWM051cW81bitzZks1MUpaTEdUTVFTRHMyMmJ4RUlLMThydHlrNWhtL3haMmpoZEFBPT0K"
+            "name": "LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine-files.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine-files.json",
+            "size": 705707,
+            "sha256": "189cfb433acf3f4b1acb6e0e4fb6f4d3ab78298bb670d8f2683922f4831bb726",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTJ5aGZNTTZTY2hyV2FwOGpxVCs2VkQ3WU9Sd1RCNTJQRmxXbnBLY2dBaGZPeDQySzhLb1dCcDBlN0ZtUVRuS2ZuS2d2SjZibzNlM2lneHNPOGVpTEFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc4CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS1maWxlcy5qc29uCitmTzNiSStmdDdMTWFudEUyYTFFV3pRTXlKVWF4Q0dPeDNRYzFla3Z0c3BiTjk1cTJRSE5HQXhsUWFoZGtuRFE2bnA1SFF4WFd2cTdET0dQOUpYakFRPT0K"
           },
           "chunks": {
-            "name": "LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine-chunks.json.zst",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine-chunks.json.zst",
-            "size": 1458567,
-            "sha256": "4cac5d9ed2093baac7e03855b9e859adaec2f79e1c21bc2c821f81ddf7ef6aa8",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTJYdkdySXpYbzBMcE9lODBjbWQxcDVNSndwUW81R1Zsek1VWlVsbG4zdFRoc0kycVVOVVR1RTF3SXJzbW9DU0ZaMzI0d2xwS09XeGNvNE1qZGtuUWdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDM4CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS1jaHVua3MuanNvbi56c3QKYWdTY3l6dDV3ZHpjLy9UdzNFZEhneVZFV3VNcEw2RVpVbmxlSGU2NloyL0VObkNxdWUwWEovaitsdmdQbDJ6cGoxQzhTTEpESVI4c2ZHT2tzZ1ZvQWc9PQo="
+            "name": "LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine-chunks.json.zst",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine-chunks.json.zst",
+            "size": 1456824,
+            "sha256": "28e32556d4a1ba6700767772361102c7044e3bede31f277a0d588f225de9f690",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTJHZHlBMW41NGk1N0o1N2NMck5mZ2lUMit2NlZ3Zm5NcDhEVjkwdmFEWk40Z2hod3pTREoxY2xJYlpFQ2ZoNVdMQmZDM3NZakJWc1ZpazJpWFFVT0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc5CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS1jaHVua3MuanNvbi56c3QKU1RwS0NjeGxmeGcwem9leVBhdkNyYlhuOWZrenZTZVNmS1lLVDQ5WW1iRDRKNm1ra2t4OTlQMjM1dUhvL09OZkFXSUNmTm1xWmJqNU1iQTgzb2V2QUE9PQo="
           },
           "packs": [
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine-chunks.pack-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CPU-x86_64.engine-chunks.pack-0001"
+              "name": "LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine-chunks.pack-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CPU-x86_64.engine-chunks.pack-0001"
             }
           ]
         },
-        "statement": "eyJiYWNrZW5kIjoiY3B1IiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJsaW51eC14ODZfNjQtY3B1LWE3ZjMzMDQzYTAyNTUyMDJlZGRmOWRjOTI5OTZmNzFhYzllNDQyNjVlNDI2ZmYwOTRiNjhhZWYzMTFhYWJjZDYiLCJlbmdpbmVfbWFuaWZlc3Rfc2hhMjU2IjoiMzdjMzJhMWJiZDdhODAyOGI4MTU4Y2RmOGZiNDYwNzFhYzlkNGVkZTIwZDBjZjkwMWIzOGFhMzI3MzIxZGZiZiIsImtpbmQiOiJuYXRpdmUiLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjEsInNoYTI1NiI6ImQwZGU0NTc4ZjdmY2RmZjVmMGY1NTk2NGQ5MDk1MWY3ZjE5MDBmYWFjZTZjZDFlNzIyMmQ5ZDgyYzg5YmQ5NmMiLCJ0YXJnZXQiOiJsaW51eC14ODZfNjQtY3B1LW5hdGl2ZSIsInVucGFja2VkX3NpemUiOjE5MjU0ODIwODgsInZlcnNpb24iOiIwLjcuMS1iZXRhIn0=",
-        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRjOEZ1UXBHb3RLcGhzOGg1bVpiZit2N21TZ1czdWgrNmpCZENYVnFvdzdhWkJYVSs2U1pzaDg3Z3dydkJwSWMwbFYwT2xtbkQvcHk3WEE0OHFPemc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDM4CWZpbGU6bGludXgteDg2XzY0LWNwdS1uYXRpdmUuc3RhdGVtZW50Lmpzb24Ka0F5cUEvbUYzVTI4ejJZQmY5MWt2cjAzS2o2RWZQNXo0aGd5Z1VPL2lZMkdGNnBGWVFZZWEyTldRMWhVOEUrd01ZakZUTnh4ODA3RE11YUdZRFhxQXc9PQo=",
-        "statement_v2": "eyJiYWNrZW5kIjoiY3B1IiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJsaW51eC14ODZfNjQtY3B1LWE3ZjMzMDQzYTAyNTUyMDJlZGRmOWRjOTI5OTZmNzFhYzllNDQyNjVlNDI2ZmYwOTRiNjhhZWYzMTFhYWJjZDYiLCJlbmdpbmVfbWFuaWZlc3QiOnsibmFtZSI6IkxvY2FsU1ItdjAuNy4xLWJldGEtTGludXgtQ1BVLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24iLCJzaGEyNTYiOiIzN2MzMmExYmJkN2E4MDI4YjgxNThjZGY4ZmI0NjA3MWFjOWQ0ZWRlMjBkMGNmOTAxYjM4YWEzMjczMjFkZmJmIiwic2l6ZSI6MzQ4fSwiZW5naW5lX3BhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAxIiwic2hhMjU2IjoiYzBmMDg5ZTM3NTk1NWYxNTZhNThjYWJjMDA3ZjIxNzY4NjE2YmE1NWQzNzUzYzBjNGE0ZTYwZmIzNDEwM2RkZCIsInNpemUiOjQ5OTg4Nzg3MX1dLCJraW5kIjoibmF0aXZlIiwicGFydHMiOltdLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjIsInNoYTI1NiI6ImQwZGU0NTc4ZjdmY2RmZjVmMGY1NTk2NGQ5MDk1MWY3ZjE5MDBmYWFjZTZjZDFlNzIyMmQ5ZDgyYzg5YmQ5NmMiLCJzaXplIjo1ODA2OTY1NjgsInRhcmdldCI6ImxpbnV4LXg4Nl82NC1jcHUtbmF0aXZlIiwidW5wYWNrZWRfc2l6ZSI6MTkyNTQ4MjA4OCwidmVyc2lvbiI6IjAuNy4xLWJldGEifQ==",
-        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZSszaTk0K0F2ejJTKzR6aVhodEpvYmZ5dklGV0dHZFZPd2pqOHhSRHdDVUJhZGNPcHFtRE56QWxUQlhtUHhKbitUS1pJUHoxbCtQZlprR3d1b05BdUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDM4CWZpbGU6bGludXgteDg2XzY0LWNwdS1uYXRpdmUuc3RhdGVtZW50LXYyLmpzb24KblNpc2x4QTZrOERIb1lUKytQWGNybkRpRlVyc1BPSkIrVFNMSjRHbU5pN0xlVmliclo0VEJqblU3a2hFVXU4VjVhc2thUnMrbFBaUzZCb0ZvQnVlQXc9PQo="
+        "statement": "eyJiYWNrZW5kIjoiY3B1IiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJsaW51eC14ODZfNjQtY3B1LTdlMWU3YjNkMjIzYzYwZDQ2NjgxZDhlNzQ0M2Y3ZTA2MGFiN2U5OTg4OTNhOTE4OTkxZDdhZDc2ZGNhZjNiMGMiLCJlbmdpbmVfbWFuaWZlc3Rfc2hhMjU2IjoiYTFkZTVmMTQxYzgxZTRmODUxMGMyNGU5YTFlODhmNDcxYTM2NjQ0OTUzMmVhMDVhN2EyODVmODczMTUyNTUzZCIsImtpbmQiOiJuYXRpdmUiLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjEsInNoYTI1NiI6ImUxNmFhN2Q2ZThiNmJjNTBmYWJhNWNlNTQ3Y2QxYTUxZjVmZTVlOTY2ODFmYjYyYzVhZDZiMjNmZjI4ODAzNjkiLCJ0YXJnZXQiOiJsaW51eC14ODZfNjQtY3B1LW5hdGl2ZSIsInVucGFja2VkX3NpemUiOjE5MjczMzgwNTgsInZlcnNpb24iOiIwLjcuMi1iZXRhIn0=",
+        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS9xKzhyNDNiQVBobDVwNWpmZFZBUFBrS3VNR0IxSmh1K25VUm8vaFZiTnFhQ1MvdHhWMjFYeEJFVmlqcngyZHQ4Q2s0TWNabEZHSUdpenpOQm1EYlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc5CWZpbGU6bGludXgteDg2XzY0LWNwdS1uYXRpdmUuc3RhdGVtZW50Lmpzb24KNWp0YWFWSUVITmM2c2hIbjdJNTJKVEpuTkRMKy9vaTNzdklFVEdtNGhpSnE5RGtFczJ1RDFkV1lpOXlVZXRKQ2VpS09Mc055K2RkcUZoeXJVaFQzRGc9PQo=",
+        "statement_v2": "eyJiYWNrZW5kIjoiY3B1IiwiY2hhbm5lbCI6ImJldGEiLCJlbmdpbmVfaWQiOiJsaW51eC14ODZfNjQtY3B1LTdlMWU3YjNkMjIzYzYwZDQ2NjgxZDhlNzQ0M2Y3ZTA2MGFiN2U5OTg4OTNhOTE4OTkxZDdhZDc2ZGNhZjNiMGMiLCJlbmdpbmVfbWFuaWZlc3QiOnsibmFtZSI6IkxvY2FsU1ItdjAuNy4yLWJldGEtTGludXgtQ1BVLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24iLCJzaGEyNTYiOiJhMWRlNWYxNDFjODFlNGY4NTEwYzI0ZTlhMWU4OGY0NzFhMzY2NDQ5NTMyZWEwNWE3YTI4NWY4NzMxNTI1NTNkIiwic2l6ZSI6MzQ4fSwiZW5naW5lX3BhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DUFUteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAxIiwic2hhMjU2IjoiN2IwNjkzZmZjY2JmMDVjNTk5MzE3MmYyNDFmNGIwODQ4ZjllN2YzMGNjNDkwMzEwNjBlNWExNDJjYWU0MGJiYyIsInNpemUiOjUwMDQzMjg5M31dLCJraW5kIjoibmF0aXZlIiwicGFydHMiOltdLCJwcm90b2NvbCI6MSwic2NoZW1hX3ZlcnNpb24iOjIsInNoYTI1NiI6ImUxNmFhN2Q2ZThiNmJjNTBmYWJhNWNlNTQ3Y2QxYTUxZjVmZTVlOTY2ODFmYjYyYzVhZDZiMjNmZjI4ODAzNjkiLCJzaXplIjo1ODEyNTM2MjQsInRhcmdldCI6ImxpbnV4LXg4Nl82NC1jcHUtbmF0aXZlIiwidW5wYWNrZWRfc2l6ZSI6MTkyNzMzODA1OCwidmVyc2lvbiI6IjAuNy4yLWJldGEifQ==",
+        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXhwelliUEdZZklhOWg1bnJYM3JiVzQvQ0MvdVUrKzVlVVg0MG1CamdkYmU2N2JDckxpQzd0ZDJmOVA2VCtDNlFINENkTjhzRnhXVUQ4R2tJVys5RVFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzc5CWZpbGU6bGludXgteDg2XzY0LWNwdS1uYXRpdmUuc3RhdGVtZW50LXYyLmpzb24Kczl4c0lpcHp3Ym5uZ3IxZng3Q1RSZlgzQk1KZ0FzQkY1QUZDalFIWUtsWksxU0dvdWlMNGpGalpzU0RDLzYxSzJEZjhjNCtuSXVwckFTY0NRd0VjQUE9PQo="
       }
     },
     "linux-x86_64-cuda-native": {
-      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.AppImage.part-0001",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZYYldsWXBFdXVBUitUV3N0anNCNFlodWV0b0t5WkdrUDhDTG9oeHBxNDV3Wk9ORnRDOXMzbkEwL3MrMGhBWmRhdytDYTNkZTY4MlBuK1FjZGRzbUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDYyCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZQorMFFoNFcxUUdadmxtdWtNMkZkNjJWbm1iVS8yb3ZPS0twaEpOaG5tV2tJeUhZcFQrTW0vZG1MS21vRzVjSzJRdnlnOFhzOGZ1V3UyVnl1Qjl5UzlBUT09Cg==",
+      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.AppImage.part-0001",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXhxNk9BTzd0blZzWkFiTnhDdE1SaHlLL0I2b1FJZFBLMFZ4d1pnREpRR3BXUDU0aDhGS29mek5VMkF0alJxWGF5TTBRRnA0YWdxZllMWnBqT3V6TndjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDAwCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZQovdi9jN1hkall4MUNqRmlmaHdkOHhKOExXdTAwRUNnYkRiRCtpNjdkTGcyQU9sa3RQR2N2TXQwT05XTmdVWnhzM2N2aXRrVFQ0T05uaUNNZXBMVEVCZz09Cg==",
       "localsr": {
         "channel": "beta",
         "backend": "cuda",
         "kind": "native",
         "protocol": 1,
-        "engine_id": "linux-x86_64-cuda-70b82d5d31a5fba3ff8e44267195ba215ca351bb6e9a3fcc076edd2a866f3c9b",
-        "size": 4051827192,
-        "unpacked_size": 10257007157,
-        "sha256": "cbc28fba364d883ffb994dba2ae65bc022f45e1d83bb59d578928545a43ee58f",
+        "engine_id": "linux-x86_64-cuda-ba993619b0de9dd9e5088a55522d0cd77be7919aa87c1b49451c0c70564435b7",
+        "size": 4052388344,
+        "unpacked_size": 10258871319,
+        "sha256": "8ee4f0048891ada921d34f8245ead50085c215932bd1e0869ea7844effb21ba2",
         "parts": [
           {
-            "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.AppImage.part-0001",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.AppImage.part-0001",
+            "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.AppImage.part-0001",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.AppImage.part-0001",
             "size": 1992294400,
-            "sha256": "099823a24e55fb555111717dbc061e1d123a3d0c0ee6033bcb899c8f712cdd56",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTQrUFpCOGRXUW9JVTRhTzVrc3ByTXlQRFZDbHl1UU5weTBsN3pkOW9jdFc4dW1uSWRBZmZNSm5oWlV0aFJJVmFFMWNMY2R1ajNjUTN4WXhYc1BlV0FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDQxCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDEKdEo3RHRyN252RzRydzF1MUtCRE8vNE9PM1J5anlzNUI3d1laakZDZWNxZXpiMWZMbEtndnU1OWVZaktBRDl3SXBod2NVUGRPUnV5K1laR2VsUVk5QXc9PQo="
+            "sha256": "5fd64c318bdfaac4cd3b9935af4eb4d5516f83076fab1b9dcd9c32e37cfdca62",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZStKaVRqdU84KzIxaUlOT2c5VTlrSUZSc3F3YXRDNDRJblEzZ3F4TUQ2QXRlT05qclpwY0hTZWIrL3JRNGlxeUVOb3N3UFFxc3IvYkV2WUZLTTgxR0FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzgzCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDEKUy9pcDNzMFhsdU1FYmkwcTIrYjNBZk1pZVZDRkliMlNWcDNlMjA4TCsyRTZrTVp5NmlUL3pqaUlwc2graDNOUVUrQ0RJRy9ZV2hCYXFWRDVhVjBkQ2c9PQo="
           },
           {
-            "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.AppImage.part-0002",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.AppImage.part-0002",
+            "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.AppImage.part-0002",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.AppImage.part-0002",
             "size": 1992294400,
-            "sha256": "e959ba627bbb5038fabbf4d6e1840f7f9f2ce24cd4d14a1f1b8fb51b53a2a339",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZSsyaG45Z2wzZDBvRlJucHFscmxKUkhieGZjc3A5eHlmL2EzUXhrQTRoVmJLWjhzUWcvRE83RW16WGNPMEpHOWFsMjRqemVqajFXY2h5R0FNSk1odmdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDQ3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDIKMkU0S1FLakJHRFBjSXNINTc2bWg5d1BYdkFXOVUxMVB0Yno3SlRreGZuTTlZQkswVS9HVXI3ZHdZYWUxaU01UkJuWEJ3TGplK0pUZytOSmVwU1k2QXc9PQo="
+            "sha256": "b37fb1202069a05913246e6a6b82d4fd342dbede34815d6cd9300ef3c2d814e3",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXdMQTRVR0RFODFweHpOazMrTkRRaFBGZk9PL0VsTnVWV01hTmRUdy9kZ2M5b1Nnb1Z2UmlTcGtzWUV4eWdlamdvenArYkpZemZxOW1tUnJrZWYzNVFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3Mzg5CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDIKOUJrNURyQXAxWktuNVcxbjYwWFYvYjNhM1RZWDRaL0hqVEJueVVROUxHSUFCYmwwOGd6K2lrRStJQTRDbitMd3IzeTVkbnJSNk5jdjREdUhTeUR0QXc9PQo="
           },
           {
-            "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.AppImage.part-0003",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.AppImage.part-0003",
-            "size": 67238392,
-            "sha256": "4bb44c30b85fc47eee5cd53976aae02219d3033023afdb894cd3a55b12ecc311",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXgzUW5XUWlQNHJzdWROK3A4WW5JYksrTjdXTTY2eU5aWmtzSEVWcW1vYWFKYnBPMHhDZXFoZnJ6OXBLbjhwR0p3RkFQemoxNldzSVp1N2FYOEdPc3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDUxCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDMKVVVMWGVWS2pPTElHRkVzQ0s2Lzl6OFR2UXBxbG5ac0FKalBlNEx1Vi9FYTdDeVFRK3RMcjJJOG10SWJmb3dZSnF5QWR1R2NIVXc4cks2b2t5ZGt5REE9PQo="
+            "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.AppImage.part-0003",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.AppImage.part-0003",
+            "size": 67799544,
+            "sha256": "08e7e8f025779f6c0e832de2b637d6806b16c28feb17c03816db5b037e11c675",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTduRU9JWXBFVDBsZmlubHNDRXppTlg0SWxoMldWVFUrUC8xRWY4Z3V1NkNZUnYvcUNOQmYvVTU1WVR5ckJFdm5sbDl6U1JBMTExenVjQ3E5VDNCUEFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3MzkyCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDMKd3J3TnBjWlBQcjk2UmZqZXpDNXhuQ1RZZFp5TTRmUjBxa3Z6WFU4WnQ5R1RHNFUxcDE3V0tJU0ptWWxwQm51ZzR6bm1FVmZxbnF4NERPNWhveituQmc9PQo="
           }
         ],
         "engine": {
-          "id": "linux-x86_64-cuda-70b82d5d31a5fba3ff8e44267195ba215ca351bb6e9a3fcc076edd2a866f3c9b",
+          "id": "linux-x86_64-cuda-ba993619b0de9dd9e5088a55522d0cd77be7919aa87c1b49451c0c70564435b7",
           "manifest": {
-            "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-update.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-update.json",
+            "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-update.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-update.json",
             "size": 759,
-            "sha256": "600ae5d1ed84ac764a56c14a3762db3dec4b99bcee860e5367cd2342904d3996",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTdHMjVBclF4OFF6VWduSjdzS0RFejJnWWR3TDVuV2FVTEdia2tGMk1jZE5MZUt1QXhUdzJNQ3V2VkJFcmpldUQwbWE1OVVNNWFvSkRWS1V3S2dzRGdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDY5CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24KRFNhd3JRS0tzZ01YQXliMG1oc3dnZG1jVFFtejhucStGM05DUDFhR2IrZG1YYlBFREszUWNId1UyUFNQcGVCandtN2o5NDdoQmdweWdiMnF1WDNSRHc9PQo="
+            "sha256": "24786e965ef715c850d305df3ccd597829b7c55a40739030ab19d21ccfaf82a2",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXlWNFNrNk90WEk4ZGpMR2daME1BWEJnYVg1SG5GSWQ4TGx2bThiNzkxTElMWC9zc3ZDdVVmSmViS3Q3a1FXNnh6M1E0cmZQSklNVjF1N0FhSmlTWUEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDA3CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24Kb0xnMlJ4cHY3VFI1Ly9BczdxcmpCR1lOVVhJeDYvSGZoWEZrcmJ6VkVqUVNIVGZlL01MRmJRazM4RzE3MDJsUitkTFVhQlc2VGVoWHJmNldBWTJ1QXc9PQo="
           },
           "parts": [
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0001",
+              "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0001",
               "size": 1992294400,
-              "sha256": "43d47c918c6993905ef3fb9886b1aac8b30b3e266622a561364e3fbe12263f9f",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTNLVWcwYkd6WHhESzBYZWJydUJFWnVLTEE5VGpOaUZVRzAwWTAwZi8vS1NqT1ljcEhTdVdCZFlaNGZLUGJTRmF2OWp0eUQ4ZFVIWEx5RExydWtueWdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDcyCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMQpZWmMrYkpUU2tjbWNzUGZhYkErNnVHNWJQQTVVdlVRSjJiMzlaTUo1TW9qSEhSdlBLZDJVN0QrejM5czIrNVVwa0plVUxhNDJPTkJNVnZGWVAzY1VEQT09Cg=="
+              "sha256": "dfb13a25391878511f9bdb74f866423822cc2be446885dbfee6a3deef382da0e",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXphREd5bURjOHZaUUJsY1VPR3Q5bGdnVzdHakJDWUQxVjdabmRXb3NLaHhiTTl5VEpCT0ZuY0JiRG1jYld2UTNHdHVRT0lsUnpPQUhMYWRWNjhhb3c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDEwCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMQpHUUNJY01FR3c5MDdFYm8wWEJQdyswRHpBdmttVUw4VjdPdVdWY3dyS3ZHZ3R3cVpqYXJrSTc1N3ZsTEs5UW1qWmhnWkk0bk16K3lFb1BIWkJKZmFEZz09Cg=="
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0002",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0002",
+              "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0002",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0002",
               "size": 1992294400,
-              "sha256": "22440667bea0399c4a74a7894351c76e8a9c75a414c08c1491052e041b08cd5d",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXk2djc3Q0FPR1Z3dUFMZFBERzhEdXJHVm5XVGxNbFFNZmVleEx0bnJnSHpEY0VJVDBjUXk5ZnYxYTg4Ym1SdTRQakpxNjlLSGdSLzUrd1RyT2QvR3dvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDc3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMgpoenpsTUVOUks1OFFTU3Nud0pta1U3b3V1SEkwakx4Mk5MTzdlZU5aT0lOaFVDMEZnRUUvaXV0bndNTXgrQ3A3NlV0U00xUzRtZ25SUzM2ZXdLSHRDdz09Cg=="
+              "sha256": "a3cb04058b0b8cd32dacf1d14c26f49fd496c6c2321c96a3635de87071109e92",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXd3ZFdNUTBKZ0pqL2w2WXExMTBtV0VCdXN4VHJBUFlCdzBHdi9GZVdrVHVnTTdsZmxOQnVmRnRSUDhYTGZQVTBscktaWFUwbVZTWHpnV2Zmb2FNUVFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDE2CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMgp6amR5MEZTYjM5WnpPNmdFNllvc01nM1dFdVJsdVcwV1FaNXVvV0pGZWhPeE1xTnVONEJIbmZud0RzNVBxcFgxSkxIQzlZVHI0VjUveCsxeGk1RFBEQT09Cg=="
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0003",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0003",
-              "size": 49454203,
-              "sha256": "96ef5c9e547fb3c84d0096317f8f72f2fe0fee1129cec2f269864c2aa3fe042f",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTBZbnp4ZTFVckFXL3BidEZ0M0dTY2J2UkhiWEFCS25WZVdaQXlTb1FsZ0lGbHF1b2FydVZTMng1NFFYNjFIWnNDcjkzaER2WDhsOCt3YU54TDBmRmdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDgwCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMwpzTkxxcmk2TEtFUlZiZVZleHpvS0JYWFF1MjlFdldEOEJrYnk5N3Q0YmVrL1FTUHdKelFBTlFJckppeExHdzFORkZaYUVnMHdyRHVMTlFaUld6SitEQT09Cg=="
+              "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0003",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine.tar.gz.part-0003",
+              "size": 50005361,
+              "sha256": "e77b6a747e5edbf7fe255d833834a9ac7a0d3d194608195baa39602cbcafcd27",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXdRRVhDRklSbyt6UzRkZ2JRTmIzNmphZVNlYndDUE5iVUYrOWErQm1VVXBrRG1UUTZqT2pzUk1TZU5nQ0NQbnlJbWNDZ3ZLSzlKYmRhNVUzRHhqS0FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDE5CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMwp5YjV5UnRPTVVWSDgvaHBVZkN1bUZDV1E0WUxCR3paUWZDMW5jRDdKclhscDg3TmRsSEJiMSt5VjJHbmY4Tkd2dUpaMGpkSHgycm1QZnd5Q3NndXNCQT09Cg=="
             }
           ],
           "files": {
-            "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-files.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-files.json",
-            "size": 701817,
-            "sha256": "75a374829337dad223d87f00dbc728a0948760b62e9bad7c19c4f51e35a5eb0c",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTdXeVh4aURTYitacFVlZTQzVGFTcWFTVHh6aWZJRzZTckpJR0hOak1aSDQydExpWXZwM1QrdWxDamtVSDVSck9rMzNwTTZzR044VktDOFlid1dHM3cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDgwCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUtZmlsZXMuanNvbgppV2xDSW1DMlQyQmpXaDBDMEVhSVBPODk4bURLb01IbENkM3hkQzFmRzhRUXpJSldKUzBiL1Z2Rk5Ya3ZyWENwenNmdm8ySXptN08rdWVFT3pvajFDQT09Cg=="
+            "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-files.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-files.json",
+            "size": 701981,
+            "sha256": "54a403efe7840e337b96717c5f72b5d06c7cad22f0e3ac31426e6bfd6e88b9c4",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXpCcTg4MVZpNzJCdHlaQzFaMkJiQ21hank4bWxkclZqNVptdDk3WlhHdEY4RlEwOGxERHF2cnJwK3RSZFdGbkFIZlNENkFCeUtzWWlOUDdjU2VXL3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDE5CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUtZmlsZXMuanNvbgpSQURjc0h5L2REelFXOTQvbTZqS1NkK0pDVitYT2Y5Wm9GZ3Y3R2VBcktpcmxDN21IYzVUVFFBNTlhM3E2TDY3RXNjTW13bjNWTzJ0ZGhFOUdLc3JEdz09Cg=="
           },
           "chunks": {
-            "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-chunks.json.zst",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-chunks.json.zst",
-            "size": 4391872,
-            "sha256": "15bd5129f1bafcef987d2aac64b1baf96828a0d7fafd43cc380d896b2b83463c",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTFXVHloTmRSOGN5YkNMcExzbk5QRXpiaWVQYkdXM1cyYldEUlpCakhyM0xHa3h6R3daSmg2dyt0SFJCV243SGE2RnpjOXozOGJjZmlJaFIwYncyYUE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDgxCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUtY2h1bmtzLmpzb24uenN0CkRjbG1RZHBMbk9YZDJxQW8ycUF5SmU5cDJlejNCWXZyMnM4bjA1dXpnRXRMV0ZhTXBhZFdKc2ZFT2Y3NXUyNjRsQXhYdGN1Z0crNm5CVklLbkZJM0NnPT0K"
+            "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-chunks.json.zst",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-chunks.json.zst",
+            "size": 4330086,
+            "sha256": "9a56b54c854ecd82027cef1c65ee0fdfc0024e959e5a8257ff7304d3fd946076",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTlCb1IwWnlwSmRVaitnZGI3MG1KZ0tCK3psU3Z4bUhnS2M0U0t1UG1COFN3TXJGQTRuZ2ZoK0VqV0NrYXJLVlpoZ0cycTFmWnJmcHAwckJaQVU3N1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDIwCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUtY2h1bmtzLmpzb24uenN0CnVQeFBKakJIeTcwVS9tL084SHBlWUZiWHVGazllVzc2YkpNZnZ5bnY5TCtrTlRoY0V4RDl0elVIYWpzQlhaMXlxVy91N3E0VmtiQ0VreERnbU5wMURBPT0K"
           },
           "packs": [
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-chunks.pack-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-chunks.pack-0001"
+              "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-chunks.pack-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-chunks.pack-0001"
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-chunks.pack-0002",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-CUDA-x86_64.engine-chunks.pack-0002"
+              "name": "LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-chunks.pack-0002",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-CUDA-x86_64.engine-chunks.pack-0002"
             }
           ]
         },
-        "statement": "eyJiYWNrZW5kIjoiY3VkYSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoibGludXgteDg2XzY0LWN1ZGEtNzBiODJkNWQzMWE1ZmJhM2ZmOGU0NDI2NzE5NWJhMjE1Y2EzNTFiYjZlOWEzZmNjMDc2ZWRkMmE4NjZmM2M5YiIsImVuZ2luZV9tYW5pZmVzdF9zaGEyNTYiOiI2MDBhZTVkMWVkODRhYzc2NGE1NmMxNGEzNzYyZGIzZGVjNGI5OWJjZWU4NjBlNTM2N2NkMjM0MjkwNGQzOTk2Iiwia2luZCI6Im5hdGl2ZSIsInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6MSwic2hhMjU2IjoiY2JjMjhmYmEzNjRkODgzZmZiOTk0ZGJhMmFlNjViYzAyMmY0NWUxZDgzYmI1OWQ1Nzg5Mjg1NDVhNDNlZTU4ZiIsInRhcmdldCI6ImxpbnV4LXg4Nl82NC1jdWRhLW5hdGl2ZSIsInVucGFja2VkX3NpemUiOjEwMjU3MDA3MTU3LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZPSFBsN3pNNDVTalE5TzVXMUdBc29xNHhvbDRlUkdBbXVQVmFOdzBPOENRTDY2UDl6a0ZOZDVBYWJTZGF1TnRZaGd6YldqSVRQYy8reVF6Q1lsZXdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDgxCWZpbGU6bGludXgteDg2XzY0LWN1ZGEtbmF0aXZlLnN0YXRlbWVudC5qc29uCmE1eWhvN0theDJad1ZRdGhOVkgrbi9mNThXVTJCR3dYWHJiQnF5eXRXODNlWjhIOS9QbVE1eENQdDdiOVZGRjdBblFNQkVWZWFpNzcwUklTelRnMEFBPT0K",
-        "statement_v2": "eyJiYWNrZW5kIjoiY3VkYSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoibGludXgteDg2XzY0LWN1ZGEtNzBiODJkNWQzMWE1ZmJhM2ZmOGU0NDI2NzE5NWJhMjE1Y2EzNTFiYjZlOWEzZmNjMDc2ZWRkMmE4NjZmM2M5YiIsImVuZ2luZV9tYW5pZmVzdCI6eyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24iLCJzaGEyNTYiOiI2MDBhZTVkMWVkODRhYzc2NGE1NmMxNGEzNzYyZGIzZGVjNGI5OWJjZWU4NjBlNTM2N2NkMjM0MjkwNGQzOTk2Iiwic2l6ZSI6NzU5fSwiZW5naW5lX3BhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMSIsInNoYTI1NiI6IjQzZDQ3YzkxOGM2OTkzOTA1ZWYzZmI5ODg2YjFhYWM4YjMwYjNlMjY2NjIyYTU2MTM2NGUzZmJlMTIyNjNmOWYiLCJzaXplIjoxOTkyMjk0NDAwfSx7Im5hbWUiOiJMb2NhbFNSLXYwLjcuMS1iZXRhLUxpbnV4LUNVREEteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAyIiwic2hhMjU2IjoiMjI0NDA2NjdiZWEwMzk5YzRhNzRhNzg5NDM1MWM3NmU4YTljNzVhNDE0YzA4YzE0OTEwNTJlMDQxYjA4Y2Q1ZCIsInNpemUiOjE5OTIyOTQ0MDB9LHsibmFtZSI6IkxvY2FsU1ItdjAuNy4xLWJldGEtTGludXgtQ1VEQS14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDMiLCJzaGEyNTYiOiI5NmVmNWM5ZTU0N2ZiM2M4NGQwMDk2MzE3ZjhmNzJmMmZlMGZlZTExMjljZWMyZjI2OTg2NGMyYWEzZmUwNDJmIiwic2l6ZSI6NDk0NTQyMDN9XSwia2luZCI6Im5hdGl2ZSIsInBhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDEiLCJzaGEyNTYiOiIwOTk4MjNhMjRlNTVmYjU1NTExMTcxN2RiYzA2MWUxZDEyM2EzZDBjMGVlNjAzM2JjYjg5OWM4ZjcxMmNkZDU2Iiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDIiLCJzaGEyNTYiOiJlOTU5YmE2MjdiYmI1MDM4ZmFiYmY0ZDZlMTg0MGY3ZjlmMmNlMjRjZDRkMTRhMWYxYjhmYjUxYjUzYTJhMzM5Iiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDMiLCJzaGEyNTYiOiI0YmI0NGMzMGI4NWZjNDdlZWU1Y2Q1Mzk3NmFhZTAyMjE5ZDMwMzMwMjNhZmRiODk0Y2QzYTU1YjEyZWNjMzExIiwic2l6ZSI6NjcyMzgzOTJ9XSwicHJvdG9jb2wiOjEsInNjaGVtYV92ZXJzaW9uIjoyLCJzaGEyNTYiOiJjYmMyOGZiYTM2NGQ4ODNmZmI5OTRkYmEyYWU2NWJjMDIyZjQ1ZTFkODNiYjU5ZDU3ODkyODU0NWE0M2VlNThmIiwic2l6ZSI6NDA1MTgyNzE5MiwidGFyZ2V0IjoibGludXgteDg2XzY0LWN1ZGEtbmF0aXZlIiwidW5wYWNrZWRfc2l6ZSI6MTAyNTcwMDcxNTcsInZlcnNpb24iOiIwLjcuMS1iZXRhIn0=",
-        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXo2UzBDQWpoOGxyd2xPbDV6djRxek5uVWRRaUZLZEg2VWZFUSthSVhpOTd4aG91U2VIdHlDN0NaOUdSQVg4N1RoUXB6NHlMcmdtUnJJdHNnSGdGdGc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDgxCWZpbGU6bGludXgteDg2XzY0LWN1ZGEtbmF0aXZlLnN0YXRlbWVudC12Mi5qc29uCnU0WnI3MjRUUW9lSzh5WkUvNDR0UEp1cENKQmF4d2g1WXMyYlg5QUR5TXB3RU1DZTM5OVBsL1h2akl3R2hZcDRFN2lybnBDZ3d4WnhIdHRIdm5TRER3PT0K"
+        "statement": "eyJiYWNrZW5kIjoiY3VkYSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoibGludXgteDg2XzY0LWN1ZGEtYmE5OTM2MTliMGRlOWRkOWU1MDg4YTU1NTIyZDBjZDc3YmU3OTE5YWE4N2MxYjQ5NDUxYzBjNzA1NjQ0MzViNyIsImVuZ2luZV9tYW5pZmVzdF9zaGEyNTYiOiIyNDc4NmU5NjVlZjcxNWM4NTBkMzA1ZGYzY2NkNTk3ODI5YjdjNTVhNDA3MzkwMzBhYjE5ZDIxY2NmYWY4MmEyIiwia2luZCI6Im5hdGl2ZSIsInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6MSwic2hhMjU2IjoiOGVlNGYwMDQ4ODkxYWRhOTIxZDM0ZjgyNDVlYWQ1MDA4NWMyMTU5MzJiZDFlMDg2OWVhNzg0NGVmZmIyMWJhMiIsInRhcmdldCI6ImxpbnV4LXg4Nl82NC1jdWRhLW5hdGl2ZSIsInVucGFja2VkX3NpemUiOjEwMjU4ODcxMzE5LCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZzL3F5TVpJQ24wUlhuR3pGcFZKTFh1MTQxRUkyOEFvcWhOUlhQbWNLY2swRzRBMjVMQk9JYTRoV2dxTlVzK0RZN0xrWFE3a2NtL1JrN0lDc2RZRGd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDIwCWZpbGU6bGludXgteDg2XzY0LWN1ZGEtbmF0aXZlLnN0YXRlbWVudC5qc29uCjFPeU1hQmZkSmV1T1pMWXJwaWg0Y2hVMXVMOGkxN3A4RHJ3bkJqVUwyRnp5ZElmUjRYWWdOL05BQW5XaE9Hc1J1WXhIakx3V0VjQUxxSVFIU1gyd0JBPT0K",
+        "statement_v2": "eyJiYWNrZW5kIjoiY3VkYSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoibGludXgteDg2XzY0LWN1ZGEtYmE5OTM2MTliMGRlOWRkOWU1MDg4YTU1NTIyZDBjZDc3YmU3OTE5YWE4N2MxYjQ5NDUxYzBjNzA1NjQ0MzViNyIsImVuZ2luZV9tYW5pZmVzdCI6eyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24iLCJzaGEyNTYiOiIyNDc4NmU5NjVlZjcxNWM4NTBkMzA1ZGYzY2NkNTk3ODI5YjdjNTVhNDA3MzkwMzBhYjE5ZDIxY2NmYWY4MmEyIiwic2l6ZSI6NzU5fSwiZW5naW5lX3BhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMSIsInNoYTI1NiI6ImRmYjEzYTI1MzkxODc4NTExZjliZGI3NGY4NjY0MjM4MjJjYzJiZTQ0Njg4NWRiZmVlNmEzZGVlZjM4MmRhMGUiLCJzaXplIjoxOTkyMjk0NDAwfSx7Im5hbWUiOiJMb2NhbFNSLXYwLjcuMi1iZXRhLUxpbnV4LUNVREEteDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAyIiwic2hhMjU2IjoiYTNjYjA0MDU4YjBiOGNkMzJkYWNmMWQxNGMyNmY0OWZkNDk2YzZjMjMyMWM5NmEzNjM1ZGU4NzA3MTEwOWU5MiIsInNpemUiOjE5OTIyOTQ0MDB9LHsibmFtZSI6IkxvY2FsU1ItdjAuNy4yLWJldGEtTGludXgtQ1VEQS14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDMiLCJzaGEyNTYiOiJlNzdiNmE3NDdlNWVkYmY3ZmUyNTVkODMzODM0YTlhYzdhMGQzZDE5NDYwODE5NWJhYTM5NjAyY2JjYWZjZDI3Iiwic2l6ZSI6NTAwMDUzNjF9XSwia2luZCI6Im5hdGl2ZSIsInBhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDEiLCJzaGEyNTYiOiI1ZmQ2NGMzMThiZGZhYWM0Y2QzYjk5MzVhZjRlYjRkNTUxNmY4MzA3NmZhYjFiOWRjZDljMzJlMzdjZmRjYTYyIiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDIiLCJzaGEyNTYiOiJiMzdmYjEyMDIwNjlhMDU5MTMyNDZlNmE2YjgyZDRmZDM0MmRiZWRlMzQ4MTVkNmNkOTMwMGVmM2MyZDgxNGUzIiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1DVURBLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDMiLCJzaGEyNTYiOiIwOGU3ZThmMDI1Nzc5ZjZjMGU4MzJkZTJiNjM3ZDY4MDZiMTZjMjhmZWIxN2MwMzgxNmRiNWIwMzdlMTFjNjc1Iiwic2l6ZSI6Njc3OTk1NDR9XSwicHJvdG9jb2wiOjEsInNjaGVtYV92ZXJzaW9uIjoyLCJzaGEyNTYiOiI4ZWU0ZjAwNDg4OTFhZGE5MjFkMzRmODI0NWVhZDUwMDg1YzIxNTkzMmJkMWUwODY5ZWE3ODQ0ZWZmYjIxYmEyIiwic2l6ZSI6NDA1MjM4ODM0NCwidGFyZ2V0IjoibGludXgteDg2XzY0LWN1ZGEtbmF0aXZlIiwidW5wYWNrZWRfc2l6ZSI6MTAyNTg4NzEzMTksInZlcnNpb24iOiIwLjcuMi1iZXRhIn0=",
+        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTJycDF6bFBsTGhiRmFKWFhxc3FWL0FBRDRuQ2I3OWIrNVVkaCtheDJIOXpoME5LN1BIUkhFZ3k1ekY0SlFJTWRhZTc2eTJKU3FQUUtZTnBGSGV0U3c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDIwCWZpbGU6bGludXgteDg2XzY0LWN1ZGEtbmF0aXZlLnN0YXRlbWVudC12Mi5qc29uCnI0UWhqNnZOVUdpcVNsU0Q1b1hqdUdmekVwVGNTekdKTExUVzVWWXBYaUZNVE5NUW5sWjdNM0VZUW5hTFFhMnZOcldKcDhOQ0IyTVNObm9BNGVqYURBPT0K"
       }
     },
     "linux-x86_64-rocm-native": {
-      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0001",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTNEV2lPRHNEOTN6bHU2TnI4ZFRFbHgvbXlGYlMrN0FKNjV0VzBDUjl1dGNoSVpjcWlJV3dtZjFiMlJ1T0I4cExhK1J0eDZIMW12UzY4RGhzYlpidEFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTA3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZQpEZGc1Mno2VTBoL0J1UURsQTlHZStaem0xYTBLUTZxRllHSUpaeUNQZEVCazRvdWxLWTZXUXBmSTN1ckhSRDkreFVablF4cUJCQU1HMDVvaTNGNS9EUT09Cg==",
+      "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0001",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTN5UE0yMjlSNG82eDhFS2JmejFrWWdFVmtYMVVPY0x6aHdRdFY1dGhJOW05NHplSFBvT0tkRFVSdmJKNHoydFJzQ05CYnUrVmJxamgzWklUbmczeGcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDQ4CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZQpBcFpHU1VuR2NtcDFZbWF5MEY3V0ZPS0xDODgrUG85QXlKcTlMQmxxQkY4VXRvNkxjNWdiRmUrUUVqN0JKcXV2ZUx5QTBJdURuSHRZejFWcVY4b3RCdz09Cg==",
       "localsr": {
         "channel": "beta",
         "backend": "rocm",
         "kind": "native",
         "protocol": 1,
-        "engine_id": "linux-x86_64-rocm-a24a6243b431ac8ca1ca65b07114425a137aff07f4882eac05546b6ececa68a5",
-        "size": 6677629432,
-        "unpacked_size": 21714441737,
-        "sha256": "7e0e5322e889ea9c1a6d2e355b47f6a5fc419d1dcb01fde10d87910f800a1834",
+        "engine_id": "linux-x86_64-rocm-d840b1ebb1cc3968b017272168d9251284d4a6200af7ccc6b309cb7416b24784",
+        "size": 6678186488,
+        "unpacked_size": 21716297707,
+        "sha256": "f4817765891d025eae7de1254559c79c5c56d61224eb2ad08200acdbff9ef6d9",
         "parts": [
           {
-            "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0001",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0001",
+            "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0001",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0001",
             "size": 1992294400,
-            "sha256": "f6a73026ea8a2cc56eb73008932a48575c53987433221edce0cac34cedd1070d",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS9uY2I0T2NuSWMybFJlYVhiS1hxbW91M0xNNXRubldaNmV3TDhrSDdXT3pEejNDbnVBbDEwWWgzdmluWkx6cDBSNFBaK0hMZXhYc1ZPcUh6TU5kVkFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDg0CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDEKSURRZXRPcXdmYk9zTTBCOEsvTGZCQ3lJL3NGTkFZb0tnSytjSEhkRlkxblluUVhlOTBSaFpEQjRENlNTdXNSQ1ZJa0JUUmJlZHFJM3J3Yy91S2xzQ1E9PQo="
+            "sha256": "d5685c4243718ff0a77166b7eb020e3448ac07790385b46a4dd520b6b2d5f470",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTBnYm1XTENPRUNKOXVvK2luR3Y0WTU3KzBTbVJBbFkrUnVjMVA0UXJiZVU3dGQyaytxNnU3UWR3RkR0czNjQVV1UXF3K2ZibkZiYytPaWNKY2w3TWdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDIzCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDEKc1NHdGNBbUh4bXBHVmVRelh1RWpSeER1WkRGTHF0azhFUkdNVEYyVTNjRjllaFNhRmpJbGlBSHFGZ0h6NnQ3Nm5kWWFNSDY3S0J5VG5LcGNuQm14Q0E9PQo="
           },
           {
-            "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0002",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0002",
+            "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0002",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0002",
             "size": 1992294400,
-            "sha256": "469c7d76f6d42d0bcc3d738e037f10d426398f63080f51d959f83844a773607a",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTIwenQ2cm12Y0ZKNFZPZVd1eDYvKzRYa0tGUjNzVnVjZHRqVEF2Y1lOUFJmN2dTYkpBVXdWUHBBdXQvSDZyMDhpalJTM01nK2hwVlREMEVJWXRlSnd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDg5CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDIKNHBBK0ZpRDF4RC84Vi93K1Z0dHhWNG9OaWhIWExlSjBPd1ZOMG1RL3hzUmdpZUEzd1ViRlJLb0M5TXYrZDhhNUpTRGlCdzdQVmVyQTNCQjlpQktuQWc9PQo="
+            "sha256": "cf3ade006b0443ddf8d49f71c6173f35d015c087e8c67631a1ed42657593446d",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZThEOU1VYzl3RTcxZFExM1NpWFR0eS9LNmpNV3NJNjl6V0ExL0IwM2xESjQ4eDFvYTViMGNacFM1YmY4TWp6NG8zYTFQYVNleGNyWjlRZWVVRzJ1eGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDI4CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDIKRC9yT1U4M2FscGQ3N3MxY2xsNXFzNElMRzc1QnhSU3lxNC9xbmNxc29IT0xzU3NwNXNvWWNBQlJCUFJka3QyZVhMNjh4cWlMaSt2d0UwcGFCeDdTQUE9PQo="
           },
           {
-            "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0003",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0003",
+            "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0003",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0003",
             "size": 1992294400,
-            "sha256": "a2432b7b705d130c0e8bd2dab949eb8eda50c12adfd68235da537cc055226b9d",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTJ2amRoaHdPMS9oVm5OK3U5eG4vVERSSCtkb0JRUVIyUlZQS1RMM1lFVEdDcXZPVE9jR3dVcDlPNWlxT1Fncm1XVlF0ZVRTTzFHTk5CZjN5MXYrdUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDk0CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDMKTG9KWGk4MXVZckV4ZWlBYjREb0dTZGk3OVR4alBtOVVjUDA0UDZqbWt6ZkZaWmRWUjhoNGJTNjFtUGVYMXROL2Nwa3pMRnhFNEtRRFJScXdlaS92RGc9PQo="
+            "sha256": "f4451ba36f3f48503bbb45aa5702f452eae4fa135218cd5374000d98eb3e45e4",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRFdWFLREt4WmFoUmMreEphQlBZWUtHeS83ZEFKRFF2Y1c1OHJlWUpVNWtTTWtPTGQ2OUNDV05IUFJhZG5wVElYbjdWeGtoU1diZ3NtMFpmeFNHa1FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDM0CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDMKb0EwWjJ0RjZ2Mlo2MHBrWHQvaUJmSjhiMVF1em83YXczNnNxWTVyMGg4dVJEdmJXVUFFT2tmWm5oSHdSMDBCMERlY2JaaUZzbWs0L0ZEVnZnd3I5Q2c9PQo="
           },
           {
-            "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0004",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.AppImage.part-0004",
-            "size": 700746232,
-            "sha256": "9075c71d9d1068a588999e2d595fb3d5c17708c89c9d2507438a3b7422d34a36",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXlIdFkra05XNUgzdFdiTm5NSmRNZGtXOWN6SklmUXZCODVwT211MUJSdE4wM0NrWURuWGRIeU9JUUtPQytzVWJ2dUtyQlBKUWwxdXVjNXNSQTd5MUFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MDk4CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDQKRWlHSEE5UmUvUDRRTzZ6dFRBZ2xLUFlxNWZWRWp1ZU1CeVBscVVIZUZHaWVBTmwxY1hTQUlCVnVFTHBuMUNjc1R1bVZqTW9PaTl3bTZYRnlkQ2NVRGc9PQo="
+            "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0004",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.AppImage.part-0004",
+            "size": 701303288,
+            "sha256": "e49475e258cb05967e57b72501b3ddb71f1f5e93519393a154dd4b7c06de6716",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTNqakpkT1B4WmlxWWgzT0FhaFdKOWxvU2dWVE41cDMzZTVjTENNckxWSDY1aThMaXFJWUdLa0t0VHdQYTVhWW1BQ0F0czZ3N1Y4MjhiNWNmcjFvU2dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDM4CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDQKNjBTd1lXVEd6QXovb3h1T3ZCdEwxdlRmZVN5N1oybFk1dmpjc01PZXBNc2xTUERlSTcxZG9TUWljQXpUcEsxTnVHRFl5ZzVhc2xwb1Yyd3BuTXY3Q2c9PQo="
           }
         ],
         "engine": {
-          "id": "linux-x86_64-rocm-a24a6243b431ac8ca1ca65b07114425a137aff07f4882eac05546b6ececa68a5",
+          "id": "linux-x86_64-rocm-d840b1ebb1cc3968b017272168d9251284d4a6200af7ccc6b309cb7416b24784",
           "manifest": {
-            "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-update.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-update.json",
+            "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-update.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-update.json",
             "size": 967,
-            "sha256": "714257b6088a86a3551cda4480ed9369c812045b5477fbff4371c244d4853516",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTF0Z3JlVFJiY0RKaThqWEhVNEE2NkNRM1FPTEMyL0NQR2JkRGE2eXZaTk1aMHpNYWcyNzg3SWJyY3ZGOFpYRGZ1ZE9Dc2lvR2t4amxmcU9YTXRzMmdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTE4CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24KY3V6MzA5L0dJTnBTRzF1WHlSYTdLV0FJZ1lVT21EVHh5OHZZYVkyYUFHMkxxdHY4RHZEY1B1a1MzaEVDeEhDZDRsalhMczVRWlNLZWExRXloWmZQREE9PQo="
+            "sha256": "c99ba595455a9b6df988217988c106f461bc5471056f5ba6cb6bd188a3d94be6",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXpESHlhbjd1YVFUZlFHaVBZTnd5QXdHeVVJeXh3V2VUZlhNYng4aDc1dWIraEhMd2FzTStXYUxvVzFid3hna08yd0F5ZUdZai9kZjl6ZWM3c2hLM2dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDYwCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24KRUFHVHBhSUxpd2VMYjM1VDJad0l0TnRmQVJuMEQyS1RvZkN6am9mWmxydVYzK3IvU21nVmhTMGwvYW1Fd05HMlY5S080ckgydUF3b1cveUltZjBvQ1E9PQo="
           },
           "parts": [
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0001",
+              "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0001",
               "size": 1992294400,
-              "sha256": "5ce4b592618bf53d7bdb7e1bc8b9a2ad8a63eb15f943e63e7a9345df5594324d",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXhENHZNLzcxMTYrNEtSUGxhODdzNWRQMVQ1NTZoVFB2OFVxeGo3SXA0dWczQVBLSVp3TExSOUl0SzdxUm95S0ZFdkwvUE1sVUduR3NSNHhXbXZ6QmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTIxCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMQorL2VKMElIUklJVk4xSGZZajErYXlKekIzWmFKcjFiQ29WQ2grVk51dUhPRVVaOVk4b0lWajluM05IQnBBa2tCU1JHc29RU2R5Ly9yV0J3dmpDcHBBUT09Cg=="
+              "sha256": "e8bf0225c27b2e85960a70892702cc91e8f508477e67ec569c2315c073c5bae3",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS9nVUs0eHF2aURBREZ5VkFkYVhEV3I2cHU5RFlNM0RFUTlVTzZoUEFBd2grcHlLOHFzZUtwZnBSbjBvTi8zNUtMUkdVSXhPdHdZWlNLWHl2TkZmZGdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDYzCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMQpnb1l5ZWRyWlZQSjJhdEZMVHJnTml5aDB1eTBpNjFYWHIwWWh3Y1cxWE80aTY2NWRzWE04cHJrcnhFSmRmczZueTVFZmQ3cUoyYVVGUUxEM3QvZEVDUT09Cg=="
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0002",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0002",
+              "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0002",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0002",
               "size": 1992294400,
-              "sha256": "1b301f8e362c02bb834175244d1aa8e5ab68270d4e76224267ee35d663297b59",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXdjMW1xUVgrRTFueS9nSEhQeThESlk2Mk1CZnlUb2Zya0NLZFFPaTF5UUgyNmNxQWd3bjRpV0VnKzNjWWVKQi9UTnJHS3hXTm9tanhtK0Q2U3NHR0FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTI2CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMgpRN1RZeDdxNTNxRHpBTjNsSytZK0swWFFRVmp3b3RTWVkvTGJkY3FPSVE4SjlBUWZoci9EbnNFQmk4K2pJZlo2SngwTTluQ1lFNE9DWDlLdDdUaGJDUT09Cg=="
+              "sha256": "1f327e29c2225c8322af4386b9818e07225eec3f56ff44601934e22b7e67be3a",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS9wMGZxeEVmY3F1cE4wd0FicmhVSXhLR1JWcnB6ZmcwU3ZsSW9pYVUzOG9aeXkxcEVVYytvL2FNZUlVeEJTR2RTQ3hqelVGcXlQdXdydTBCZjBza3dvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDY5CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMgptY3p2OUEzRWt6R1VNTXRhU3d0bnpWYWNrZnZFL3RtaUdQYlZmaDRldUprQlNkNm16L3FoakJZc1EyR0FKUm9qTU9EbUlNLzNjMyswVG1WRDJsak1DZz09Cg=="
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0003",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0003",
+              "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0003",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0003",
               "size": 1992294400,
-              "sha256": "e0d166ca796b74f54811b39f86071b87b5774ab21fe474bd144a02f1d547cc88",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTRVZUNENlZFbDcrenM3cWlmK01pZGFueGdTVENOd0daSTFNbHJTNFBBZExNMXdyR3ZObE1CZTVEcVpIQkFRV3ljWDF5L1Y5ZFBoQTB5SlZnc0hFR1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTMxCWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMwo0d2ZnRU9NeDI4NjNpdlVmTkR3dWpHTmpoSjZGbFZMZ0FJODdwU3pMNnpPY1J5TEFrUXh6OFhHRmZ4NVJ6bm5QRDdydWxtTWoyRzEvSWhqMXU2TGNCUT09Cg=="
+              "sha256": "3f4a7049365a14d7e5149c4e39963a23556377dffe7350fc0855cdee1879c16f",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS83aDlJaUNDWk9QSHl3cmRxdzFWOVVxUVZGOXQwdDZ4K3Q2WHFxZHZWUzRHdlptbnhPUXdFb1hML05uREwxektJemRTWi9Cb0N0STJnNHV4SDY3TEF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDc1CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMwo3ekI0N2Q5UlFyL3M2aEpmR1BZaTRPQ0hZYkhoR3phbElLdVhrY1BhR2dzQjkyYzFaNU1sRTcwaERoMWFHdTBUanFCRm9zTnh2ZGJML2pQRzlVYm5BZz09Cg=="
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0004",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0004",
-              "size": 844646953,
-              "sha256": "466f0409b5d4fe36e2a7e72b490798c4528319e73f579893d1d30f335ba9f2f3",
-              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXlWNGxsSkt5V05oTlZxVm03UmYvbnlaT0Z3ZDlMQjhCcHlCVEVwbE4xVVRDMmpTb0luV082WWlsMVlFOXhxbWFYNnJGUjIwU00xN2xxZkZGTmZZSlFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTM2CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwNApiUDU0dHRvUWUyYlhqRWdMTFl3d3FGbGtjUlBlbEZVU0VKdGQ2SXRqZW1kY2ZwSEVZT3VHc1NkMjRockJBYURQeE9WOHd1dE8xRHo3RmVpOVhmSU1BUT09Cg=="
+              "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0004",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine.tar.gz.part-0004",
+              "size": 845286810,
+              "sha256": "37a06b236a327d358bef1b8bc6dd812a504dc33e3003a5ecf6cc7d16442b62d1",
+              "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTg1NVd1ZExVY01ZSlRiVTk3ZXRZdFlFRGhyWUdnQkpJZllSNGd2dG9WcmVOT1NvVk9YWkpkQWtwUkNMYnY3OWNndmhqcFdZdmFrekFBd21jZEhIV1FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDc5CWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwNApqMU51SENJVFJKcVV5SEZLTXFKajk2RElKT0NUYkxjYWVEb3pnLzJrWUREemprNXVtZ3JPQzlCREFTTitjeHR3SmV3Vkhsb3lOMnZETDcyZjRoTzZDQT09Cg=="
             }
           ],
           "files": {
-            "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-files.json",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-files.json",
-            "size": 4127654,
-            "sha256": "5dc07a52dfb2614009b3ee1b4e8cd22520e5196e6620bb6372068a1b7de335f1",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTk5VDRjZ3ZaWkErSUM5ZDh3T3pOOXVmSURMTkJnVFdGbUZWbld6OFpKSGNEUnlQRW9taUIvWkVaeWlsb0NCWXFTc3ZTMUFFS0NmbjF2ajFHY2pCYlFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTM3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUtZmlsZXMuanNvbgpoRHYwK2hrdmV4aVRuZXp6ZnZWTHlpb1M1OGViK0xycktxQlZDU2kralhCQlVna2dCQlRETnM3WDBjem1LU3RwZldkUFpZWm94RzVudXFqVGVHRDVDdz09Cg=="
+            "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-files.json",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-files.json",
+            "size": 4127818,
+            "sha256": "a64e03a9574592f3a12a9b66c28aa04f1a068aaa1eaecf09d48c5693b3c26a10",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTBxWHB4UGtoMUtXSW00bWNsUUl2dkVqTzJzQVpiY2xoOFMxVi9iQ2Zqank4ZzlWUWJZeFdrWkgzcmxiL2VUTzNpVmtQQmxoQ3JXL25xdm4vaTlJMUFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDgxCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUtZmlsZXMuanNvbgpwK0ZZaFpyV3dLTklMV0FqYjgya2FubjU1Z1BOTlMvRXVaS0srOHdVRHRHTUdwRG5uenVSSlB6aE94MjlhWFVDVmRuWU9ET1hId1JEc0pKdW9kMm9EQT09Cg=="
           },
           "chunks": {
-            "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.json.zst",
-            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.json.zst",
-            "size": 13698384,
-            "sha256": "d6ed368a06a10d05bf578f2398a4400c4122a1e3627cd23a1e54894d1c32bce9",
-            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTE2WDJvSDcvRENRWEgzZnEwUVVtVzBBRTZPVFZtWmtPUGt1Rlh1dXVqSE1LcHNEYk1ZZHdqV2pWbVdDcjNsSUtBeE5KSGxnSkQ0dVpQcjFoWXo3RmdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTM3CWZpbGU6TG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUtY2h1bmtzLmpzb24uenN0ClR3SG5UK0pYUDZybnVjbGF6bU8xamN1MkkvSTVObWs0RFRTK2ZrU3FxVEZUZHN2a05oSkVMZG53ZnZpL2p2aE1XaVZTSFFtMGdXcTE5MSswSlZIZERRPT0K"
+            "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.json.zst",
+            "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.json.zst",
+            "size": 13728204,
+            "sha256": "5f0b3964b6d64268f96b78d6d5784825c37c9f32d701eb69d19103143660a887",
+            "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZXlhTEltUlZ6dnV1MVFMVVBBVUdpZVRpbjdBSXBNeWZBSGoyTVR2N0o4bVlGNTRzTnlraGxhYWo4ZDVXeG5HWTBiV3phQkwydnRhaDZ0ME9LNkphQnc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDgxCWZpbGU6TG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUtY2h1bmtzLmpzb24uenN0Ckt6WTlaODVJVzJKWkFpRDlPYlNncHMvOFVreUhoWDY1SDhtWjRxcmJhMEpUSzFDTmZ6czQwTnhxdmRVM2FUUGhZSkwydVZxUkphaG8vOXpKeFRDdER3PT0K"
           },
           "packs": [
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.pack-0001",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.pack-0001"
+              "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.pack-0001",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.pack-0001"
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.pack-0002",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.pack-0002"
+              "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.pack-0002",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.pack-0002"
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.pack-0003",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.pack-0003"
+              "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.pack-0003",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.pack-0003"
             },
             {
-              "name": "LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.pack-0004",
-              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.1-beta/LocalSR-v0.7.1-beta-Linux-ROCm-x86_64.engine-chunks.pack-0004"
+              "name": "LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.pack-0004",
+              "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.2-beta/LocalSR-v0.7.2-beta-Linux-ROCm-x86_64.engine-chunks.pack-0004"
             }
           ]
         },
-        "statement": "eyJiYWNrZW5kIjoicm9jbSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoibGludXgteDg2XzY0LXJvY20tYTI0YTYyNDNiNDMxYWM4Y2ExY2E2NWIwNzExNDQyNWExMzdhZmYwN2Y0ODgyZWFjMDU1NDZiNmVjZWNhNjhhNSIsImVuZ2luZV9tYW5pZmVzdF9zaGEyNTYiOiI3MTQyNTdiNjA4OGE4NmEzNTUxY2RhNDQ4MGVkOTM2OWM4MTIwNDViNTQ3N2ZiZmY0MzcxYzI0NGQ0ODUzNTE2Iiwia2luZCI6Im5hdGl2ZSIsInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6MSwic2hhMjU2IjoiN2UwZTUzMjJlODg5ZWE5YzFhNmQyZTM1NWI0N2Y2YTVmYzQxOWQxZGNiMDFmZGUxMGQ4NzkxMGY4MDBhMTgzNCIsInRhcmdldCI6ImxpbnV4LXg4Nl82NC1yb2NtLW5hdGl2ZSIsInVucGFja2VkX3NpemUiOjIxNzE0NDQxNzM3LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZS85bzVSNWYzdExmQTJMN1V2dFI1M21XNmNCSlYrcHByTE9RM3FNUWtuaERrNFp5M0F0SUdlZXB6UEhJWjlKRHgwQVl2ck5jWWlxVk5zRW1VTzMvRkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTM4CWZpbGU6bGludXgteDg2XzY0LXJvY20tbmF0aXZlLnN0YXRlbWVudC5qc29uCjN3YWdDdkdXU0s4bkpmc0FmcDQ3Uk1xOFZrN1JVTlZuS2w2Y1VjNUVoZU9US3NObnBBblF3TzJxZnRBbWRHdUM4YWU5NzI1bE9yNUwxcnVVZC9hRkFRPT0K",
-        "statement_v2": "eyJiYWNrZW5kIjoicm9jbSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoibGludXgteDg2XzY0LXJvY20tYTI0YTYyNDNiNDMxYWM4Y2ExY2E2NWIwNzExNDQyNWExMzdhZmYwN2Y0ODgyZWFjMDU1NDZiNmVjZWNhNjhhNSIsImVuZ2luZV9tYW5pZmVzdCI6eyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24iLCJzaGEyNTYiOiI3MTQyNTdiNjA4OGE4NmEzNTUxY2RhNDQ4MGVkOTM2OWM4MTIwNDViNTQ3N2ZiZmY0MzcxYzI0NGQ0ODUzNTE2Iiwic2l6ZSI6OTY3fSwiZW5naW5lX3BhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMSIsInNoYTI1NiI6IjVjZTRiNTkyNjE4YmY1M2Q3YmRiN2UxYmM4YjlhMmFkOGE2M2ViMTVmOTQzZTYzZTdhOTM0NWRmNTU5NDMyNGQiLCJzaXplIjoxOTkyMjk0NDAwfSx7Im5hbWUiOiJMb2NhbFNSLXYwLjcuMS1iZXRhLUxpbnV4LVJPQ20teDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAyIiwic2hhMjU2IjoiMWIzMDFmOGUzNjJjMDJiYjgzNDE3NTI0NGQxYWE4ZTVhYjY4MjcwZDRlNzYyMjQyNjdlZTM1ZDY2MzI5N2I1OSIsInNpemUiOjE5OTIyOTQ0MDB9LHsibmFtZSI6IkxvY2FsU1ItdjAuNy4xLWJldGEtTGludXgtUk9DbS14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDMiLCJzaGEyNTYiOiJlMGQxNjZjYTc5NmI3NGY1NDgxMWIzOWY4NjA3MWI4N2I1Nzc0YWIyMWZlNDc0YmQxNDRhMDJmMWQ1NDdjYzg4Iiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwNCIsInNoYTI1NiI6IjQ2NmYwNDA5YjVkNGZlMzZlMmE3ZTcyYjQ5MDc5OGM0NTI4MzE5ZTczZjU3OTg5M2QxZDMwZjMzNWJhOWYyZjMiLCJzaXplIjo4NDQ2NDY5NTN9XSwia2luZCI6Im5hdGl2ZSIsInBhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDEiLCJzaGEyNTYiOiJmNmE3MzAyNmVhOGEyY2M1NmViNzMwMDg5MzJhNDg1NzVjNTM5ODc0MzMyMjFlZGNlMGNhYzM0Y2VkZDEwNzBkIiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDIiLCJzaGEyNTYiOiI0NjljN2Q3NmY2ZDQyZDBiY2MzZDczOGUwMzdmMTBkNDI2Mzk4ZjYzMDgwZjUxZDk1OWY4Mzg0NGE3NzM2MDdhIiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDMiLCJzaGEyNTYiOiJhMjQzMmI3YjcwNWQxMzBjMGU4YmQyZGFiOTQ5ZWI4ZWRhNTBjMTJhZGZkNjgyMzVkYTUzN2NjMDU1MjI2YjlkIiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjEtYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDQiLCJzaGEyNTYiOiI5MDc1YzcxZDlkMTA2OGE1ODg5OTllMmQ1OTVmYjNkNWMxNzcwOGM4OWM5ZDI1MDc0MzhhM2I3NDIyZDM0YTM2Iiwic2l6ZSI6NzAwNzQ2MjMyfV0sInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6Miwic2hhMjU2IjoiN2UwZTUzMjJlODg5ZWE5YzFhNmQyZTM1NWI0N2Y2YTVmYzQxOWQxZGNiMDFmZGUxMGQ4NzkxMGY4MDBhMTgzNCIsInNpemUiOjY2Nzc2Mjk0MzIsInRhcmdldCI6ImxpbnV4LXg4Nl82NC1yb2NtLW5hdGl2ZSIsInVucGFja2VkX3NpemUiOjIxNzE0NDQxNzM3LCJ2ZXJzaW9uIjoiMC43LjEtYmV0YSJ9",
-        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTZCdWJKdWhHOTkzZUUyMDBCOWVXc25NdTRmOEpvQkp1R3dGYWlaalhGWmdnZVlsdnRxK3JhMUtaNFNSYnhSS3FKUTNyS1RXMlVBUFg5SHdtQmJlTWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA2MTM4CWZpbGU6bGludXgteDg2XzY0LXJvY20tbmF0aXZlLnN0YXRlbWVudC12Mi5qc29uCldJRHVHRlRzSHF0Tml2endmSnUveFpVd3RUckVJU2ExdlhCQ2lSRWRMVWJRcU1GWjFaM1ZCUWRFUkt5TGRyUDU3cGhHNHZ4aVBjWXdINlR0b1IvL0FBPT0K"
+        "statement": "eyJiYWNrZW5kIjoicm9jbSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoibGludXgteDg2XzY0LXJvY20tZDg0MGIxZWJiMWNjMzk2OGIwMTcyNzIxNjhkOTI1MTI4NGQ0YTYyMDBhZjdjY2M2YjMwOWNiNzQxNmIyNDc4NCIsImVuZ2luZV9tYW5pZmVzdF9zaGEyNTYiOiJjOTliYTU5NTQ1NWE5YjZkZjk4ODIxNzk4OGMxMDZmNDYxYmM1NDcxMDU2ZjViYTZjYjZiZDE4OGEzZDk0YmU2Iiwia2luZCI6Im5hdGl2ZSIsInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6MSwic2hhMjU2IjoiZjQ4MTc3NjU4OTFkMDI1ZWFlN2RlMTI1NDU1OWM3OWM1YzU2ZDYxMjI0ZWIyYWQwODIwMGFjZGJmZjllZjZkOSIsInRhcmdldCI6ImxpbnV4LXg4Nl82NC1yb2NtLW5hdGl2ZSIsInVucGFja2VkX3NpemUiOjIxNzE2Mjk3NzA3LCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTVXeEZkQU9qQ0ZiTVBrWVJCb1l5RHpUTUUycndtYkNyS3RENzdvUDM1R0FlalpjOGxVWFdGK0lDaWUrUncyOXJrSlJnWEN1OENoWVdLUjVCUE0ySHcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDgxCWZpbGU6bGludXgteDg2XzY0LXJvY20tbmF0aXZlLnN0YXRlbWVudC5qc29uCmpkNlBjeWhkMUFPUTVRTGRSNmx5RlZqRGpZMW9lTU01c2JLQnNRVXl4eXNnY3gzUXN3c2ZrY1Z5US96S240b1F2MTVYWHVpbjhkOVdxMGYyOGVONkN3PT0K",
+        "statement_v2": "eyJiYWNrZW5kIjoicm9jbSIsImNoYW5uZWwiOiJiZXRhIiwiZW5naW5lX2lkIjoibGludXgteDg2XzY0LXJvY20tZDg0MGIxZWJiMWNjMzk2OGIwMTcyNzIxNjhkOTI1MTI4NGQ0YTYyMDBhZjdjY2M2YjMwOWNiNzQxNmIyNDc4NCIsImVuZ2luZV9tYW5pZmVzdCI6eyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUtdXBkYXRlLmpzb24iLCJzaGEyNTYiOiJjOTliYTU5NTQ1NWE5YjZkZjk4ODIxNzk4OGMxMDZmNDYxYmM1NDcxMDU2ZjViYTZjYjZiZDE4OGEzZDk0YmU2Iiwic2l6ZSI6OTY3fSwiZW5naW5lX3BhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwMSIsInNoYTI1NiI6ImU4YmYwMjI1YzI3YjJlODU5NjBhNzA4OTI3MDJjYzkxZThmNTA4NDc3ZTY3ZWM1NjljMjMxNWMwNzNjNWJhZTMiLCJzaXplIjoxOTkyMjk0NDAwfSx7Im5hbWUiOiJMb2NhbFNSLXYwLjcuMi1iZXRhLUxpbnV4LVJPQ20teDg2XzY0LmVuZ2luZS50YXIuZ3oucGFydC0wMDAyIiwic2hhMjU2IjoiMWYzMjdlMjljMjIyNWM4MzIyYWY0Mzg2Yjk4MThlMDcyMjVlZWMzZjU2ZmY0NDYwMTkzNGUyMmI3ZTY3YmUzYSIsInNpemUiOjE5OTIyOTQ0MDB9LHsibmFtZSI6IkxvY2FsU1ItdjAuNy4yLWJldGEtTGludXgtUk9DbS14ODZfNjQuZW5naW5lLnRhci5nei5wYXJ0LTAwMDMiLCJzaGEyNTYiOiIzZjRhNzA0OTM2NWExNGQ3ZTUxNDljNGUzOTk2M2EyMzU1NjM3N2RmZmU3MzUwZmMwODU1Y2RlZTE4NzljMTZmIiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5lbmdpbmUudGFyLmd6LnBhcnQtMDAwNCIsInNoYTI1NiI6IjM3YTA2YjIzNmEzMjdkMzU4YmVmMWI4YmM2ZGQ4MTJhNTA0ZGMzM2UzMDAzYTVlY2Y2Y2M3ZDE2NDQyYjYyZDEiLCJzaXplIjo4NDUyODY4MTB9XSwia2luZCI6Im5hdGl2ZSIsInBhcnRzIjpbeyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDEiLCJzaGEyNTYiOiJkNTY4NWM0MjQzNzE4ZmYwYTc3MTY2YjdlYjAyMGUzNDQ4YWMwNzc5MDM4NWI0NmE0ZGQ1MjBiNmIyZDVmNDcwIiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDIiLCJzaGEyNTYiOiJjZjNhZGUwMDZiMDQ0M2RkZjhkNDlmNzFjNjE3M2YzNWQwMTVjMDg3ZThjNjc2MzFhMWVkNDI2NTc1OTM0NDZkIiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDMiLCJzaGEyNTYiOiJmNDQ1MWJhMzZmM2Y0ODUwM2JiYjQ1YWE1NzAyZjQ1MmVhZTRmYTEzNTIxOGNkNTM3NDAwMGQ5OGViM2U0NWU0Iiwic2l6ZSI6MTk5MjI5NDQwMH0seyJuYW1lIjoiTG9jYWxTUi12MC43LjItYmV0YS1MaW51eC1ST0NtLXg4Nl82NC5BcHBJbWFnZS5wYXJ0LTAwMDQiLCJzaGEyNTYiOiJlNDk0NzVlMjU4Y2IwNTk2N2U1N2I3MjUwMWIzZGRiNzFmMWY1ZTkzNTE5MzkzYTE1NGRkNGI3YzA2ZGU2NzE2Iiwic2l6ZSI6NzAxMzAzMjg4fV0sInByb3RvY29sIjoxLCJzY2hlbWFfdmVyc2lvbiI6Miwic2hhMjU2IjoiZjQ4MTc3NjU4OTFkMDI1ZWFlN2RlMTI1NDU1OWM3OWM1YzU2ZDYxMjI0ZWIyYWQwODIwMGFjZGJmZjllZjZkOSIsInNpemUiOjY2NzgxODY0ODgsInRhcmdldCI6ImxpbnV4LXg4Nl82NC1yb2NtLW5hdGl2ZSIsInVucGFja2VkX3NpemUiOjIxNzE2Mjk3NzA3LCJ2ZXJzaW9uIjoiMC43LjItYmV0YSJ9",
+        "statement_v2_signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS0lHUVZNQ0h6ZTIrK2ZvbjJlWStzbFBrSml3bXFiYUpycHZJbTkvSlYwZW5WZUVwUy9DK2t3bHpHUmRuTWtCbkc3NXBrSEJtSWFYc21nSXgvcFRpUDlydmxwM05NelFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk3NDgyCWZpbGU6bGludXgteDg2XzY0LXJvY20tbmF0aXZlLnN0YXRlbWVudC12Mi5qc29uCmJUSEhsWWVYak9QTWxOMzRuTE4xRVM5QXVSeUNpbGFpTW9rR21YcjZSYUtlRFpRa254MTVSNnRJcGo0ajRNQ1JtYjc0Mnl1VWh1UTFEQXBJdzB1WEF3PT0K"
       }
     }
   }
