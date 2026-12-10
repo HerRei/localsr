@@ -74,6 +74,12 @@
   text-wrap:pretty;
 }
 
+.pk-hero-note + .pk-hero-note{
+  margin-top:10px;
+  font-size:14.5px;
+  color:var(--secondary);
+}
+
 .pk-hero-note a{
   color:var(--text);
   text-decoration:underline;
@@ -333,7 +339,8 @@
 
 .pk-dl svg{
   flex:none;
-  align-self:center;
+  align-self:flex-start;
+  margin-top:4px;
   color:var(--secondary);
 }
 
@@ -430,9 +437,7 @@
 /* Phones: mono labels at the size the other pages use there, links tall enough to tap */
 @media (max-width:700px){
   .pk-quote-head, .pk-release-date, .pk-meta, .pk-tag{ font-size:13px; }
-  /* The link is 44 px tall for the finger; its text sits at the bottom, next to its size line */
-  .pd-main a.pk-dl{ min-height:44px; align-items:flex-end; padding-bottom:3px; }
-  .pk-dl svg{ align-self:flex-end; margin-bottom:4px; }
-  .pk-card figcaption{ padding-top:0; }
-  .pk-icon .pk-dl{ min-height:0; padding:10px 0 3px; }
+  /* The link keeps its place beside its size line; an unseen area around it makes it 44 px tall for the finger */
+  .pd-main a.pk-dl{ position:relative; }
+  .pd-main a.pk-dl::after{ content:""; position:absolute; inset:-12px 0; }
 }
