@@ -537,3 +537,445 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ===== Two ways in: "Find yours" and the full guide (both pages show the same switch) ===== */
+.ug-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 720px;
+}
+
+.k-page .ug-ways a.ug-way {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--k-r);
+  color: var(--secondary);
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.ug-way strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--text);
+}
+
+.ug-way:not([aria-current]) strong::after {
+  content: "\2192";
+  font-weight: 400;
+}
+
+.k-page .ug-ways a.ug-way:not([aria-current]):hover {
+  border-color: var(--text);
+  background: var(--hover);
+}
+
+.k-page .ug-ways a.ug-way[aria-current] {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+/* ===== /guide/upscalers/find/: question flow ===== */
+.uf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--k-gap) clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.uf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+}
+
+.uf-q {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uf-q > legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.uf-q > legend .uf-n {
+  display: inline-block;
+  min-width: 1.5em;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.uf-hint {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.uf-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.uf-chips-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.uf-chips-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.uf-chip {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.uf-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.uf-chip > span,
+.uf-fill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--chrome);
+  color: var(--text);
+  font: 500 14px/1.3 var(--sans);
+  text-align: left;
+}
+
+.uf-chip > span small,
+.uf-fill small {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--secondary);
+}
+
+.uf-chip:hover > span,
+.uf-fill:hover {
+  border-color: var(--text);
+}
+
+.uf-chip input:checked + span,
+.uf-fill[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.uf-chip input:checked + span small,
+.uf-fill[aria-pressed="true"] small {
+  color: color-mix(in srgb, var(--on-accent) 78%, transparent);
+}
+
+.uf-chip input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.uf-fill {
+  appearance: none;
+  cursor: pointer;
+}
+
+.uf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.uf-row[hidden] {
+  display: none;
+}
+
+.uf-row > label,
+.uf-row > .uf-lbl {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.uf-row .ug-input {
+  width: 6.2em;
+  min-height: 44px;
+  font-size: 16px;
+  background-color: var(--chrome);
+}
+
+.uf-row .ug-select {
+  width: auto;
+  min-height: 44px;
+  font-size: 16px;
+  background-color: var(--chrome);
+}
+
+.uf-row .uf-x {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--tertiary);
+}
+
+/* Answer panel */
+.uf-out {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  max-height: calc(100dvh - 108px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.uf-out > h2 {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.uf-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.uf-block + .uf-block {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.uf-block[hidden] {
+  display: none;
+}
+
+.uf-wait {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.uf-wait strong {
+  font-weight: 550;
+  color: var(--text);
+}
+
+.uf-big {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.uf-math {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.uf-math li:nth-child(-n + 2) {
+  color: var(--text);
+}
+
+.uf-note {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.uf-out h3.ug-rec-title {
+  font-size: clamp(20px, 1.9vw, 24px);
+}
+
+.uf-out .ug-rec-why {
+  font-size: 15px;
+}
+
+.uf-out .ug-rec-meta > div {
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+
+.uf-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: 500 13.5px/1.3 var(--sans);
+  cursor: pointer;
+}
+
+.uf-btn:hover {
+  background: var(--hover);
+  border-color: var(--text);
+}
+
+.uf-actions,
+.uf-block.uf-actions {
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.uf-time {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.uf-time h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  font-weight: 550;
+  color: var(--text);
+}
+
+.uf-time h4 small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+.uf-time dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.uf-time dt {
+  color: var(--secondary);
+}
+
+.uf-time dd {
+  margin: 0;
+  text-align: right;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.uf-time dd small {
+  font-size: 12px;
+  color: var(--tertiary);
+}
+
+.uf-vh {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .uf-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uf-out {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 700px) {
+  .uf-chips,
+  .uf-chips-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uf-chips-1m {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uf-out .ug-rec-meta > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uf-btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ug-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
