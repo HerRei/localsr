@@ -39,6 +39,7 @@ export const FOOTER_COLUMNS = [
     title: 'Docs',
     links: [
       { label: 'User guide', href: '/guide/' },
+      { label: 'Which upscaler for what', href: '/guide/upscalers/' },
       { label: 'Edit with a prompt', href: '/guide/edit/' },
       { label: 'Video', href: '/guide/video/' },
       { label: 'Models', href: '/models/' },
