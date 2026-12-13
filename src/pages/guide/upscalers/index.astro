@@ -1613,13 +1613,13 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               mid: {
                 model: '1× Blur (NAFNet) or JPEG artifacts (FBCNN), or Kandinsky Q8 1× Balanced on CUDA/ROCm',
                 why: '8 GB Macs and DirectML cards cannot load Kandinsky; 1× NAFNet/FBCNN cleans shake and blockiness at native resolution, while 4–8 GB CUDA/ROCm cards can stream Kandinsky Q8.',
-                runner: '<strong>Natural sharpen</strong>: finish step for crisper edges without bright halos after 1× cleanup.',
+                runner: '<strong>Natural sharpen</strong>: finish step that makes edges crisper and is built not to add bright rims.',
                 watch: 'Do not run NAFNet GoPro Deblur on already-crisp line drawings.',
               },
               cpu: {
-                model: '1× JPEG artifacts (FBCNN) or Noise (RealPLKSR Denoise)',
+                model: '1× JPEG artifacts (FBCNN) or Noise at Light (SCUNet Color)',
                 why: 'Cleans compression blocks at full size on CPU without generative redrawing.',
-                runner: '<strong>1× Blur (NAFNet REDS)</strong>: for camera-shaken building photos on CPU.',
+                runner: '<strong>1× Blur (NAFNet REDS)</strong>: for camera-shaken building photos (slow on CPU).',
                 watch: 'Kandinsky 1× does not run on CPU.',
               },
             },
@@ -1672,17 +1672,17 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               high: {
                 model: 'Same size + Faces (LocalSR Faces, Labs) and/or Noise fix (skip Kandinsky 1×)',
                 why: 'Portraits were excluded from the 1× blind check and Kandinsky 1× recommendations for content risk (all three 1× portrait tasks improved on DISTS, as did all 14 excluded tasks, but at 4× Kandinsky altered eyelids and iris colour, and no 1× portrait outputs were visually evaluated). LocalSR Faces targets detected faces selectively with a blend slider (70 % default).',
-                runner: '<strong>1× JPEG artifacts (FBCNN) or SCUNet Noise</strong>: cleans compression blocks without altering facial identity.',
+                runner: '<strong>1× JPEG artifacts (FBCNN) or Noise at Light (SCUNet Color)</strong>: cleans compression blocks without altering facial identity.',
                 watch: 'Compare eyes, moles, and expression at 1:1 whenever any face restoration runs.',
               },
               mid: {
-                model: 'Same size + LocalSR Faces (Labs) or SCUNet Noise',
+                model: 'Same size + LocalSR Faces (Labs) or Noise at Light (SCUNet Color)',
                 why: 'Runs cleanly in ~3.2 GB memory estimate while keeping everything outside the face untouched.',
                 runner: '<strong>1× FBCNN Color</strong>: removes 8 × 8 JPEG blocks on soft web portraits.',
                 watch: 'Keep Faces blend strength moderate (50–75 %) so skin grain matches the rest of the frame.',
               },
               cpu: {
-                model: 'Same size + RealPLKSR Denoise or FBCNN JPEG artifacts',
+                model: 'Same size + Noise at Light (SCUNet Color) or FBCNN JPEG artifacts',
                 why: 'Cleans compression or sensor noise at native size without altering identity.',
                 runner: '<strong>LocalSR Faces (Labs)</strong>: selective face pass for single portraits.',
                 watch: 'Compare eyes and expression at 1:1 if Faces is enabled.',
@@ -1735,19 +1735,19 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             },
             already_upscaled: {
               high: {
-                model: 'Same size + JPEG artifacts (FBCNN) or Noise (SCUNet), skip Kandinsky 1×',
-                why: 'Group and portrait tasks were excluded from Kandinsky 1× recommendations for content risk (at 4× even Faithful replaced shadowed and distant faces); 1× FBCNN and SCUNet clean compression blocks and grain at native size without redrawing people.',
+                model: 'Same size + JPEG artifacts (FBCNN) or Noise at Light (SCUNet Color), skip Kandinsky 1×',
+                why: 'Group and portrait tasks were excluded from Kandinsky 1× recommendations for content risk (at 4× even Faithful replaced shadowed and distant faces); 1× JPEG artifacts (FBCNN) and Noise at Light strength (SCUNet) are restoration models, not diffusion models, so they clean compression blocks and grain without redrawing faces.',
                 runner: '<strong>Optional Faces step (Labs)</strong>: only for foreground faces large enough to detect cleanly.',
                 watch: 'Do not run Kandinsky 1× Balanced on family groups or historical crowds.',
               },
               mid: {
-                model: 'Same size + JPEG artifacts (FBCNN) or Noise (SCUNet)',
+                model: 'Same size + JPEG artifacts (FBCNN) or Noise at Light (SCUNet Color)',
                 why: 'Removes compression artifacts at native resolution inside 1.5–2.5 GB memory estimate.',
                 runner: '<strong>RealPLKSR Denoise</strong>: tile-consistent 1× denoising.',
                 watch: 'Skip generative redraws on distant people.',
               },
               cpu: {
-                model: 'Same size + RealPLKSR Denoise or FBCNN Color',
+                model: 'Same size + Noise at Light (SCUNet Color) or FBCNN Color',
                 why: 'Keeps every person’s real face untouched at native dimensions.',
                 runner: '<strong>Light Noise strength</strong>: preserves clothing weave.',
                 watch: 'None.',
@@ -1801,8 +1801,8 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: 'Same size + Blur (NAFNet) or JPEG artifacts (FBCNN), skip Kandinsky 1× on small print',
-                why: 'At Same size, LocalSR’s Text masking step stays off; running Kandinsky 1× Balanced on small blurred type risks rewriting digits and names (as seen on ui_topo/x1soft). Use 1× NAFNet Deblur and FBCNN instead, except on large display capitals (sign).',
-                runner: '<strong>Kandinsky 1× Balanced (large display signs only)</strong>: sharpened sign/x1soft in the blind check while keeping Bodenache/Bern/singen spelled right (printed-text tasks were excluded for content risk, though all three improved on DISTS).',
+                why: 'At Same size, LocalSR’s Text masking step stays off; running Kandinsky 1× Balanced on small blurred type risks rewriting digits and names (as seen on ui_topo/x1soft). Use Same size + JPEG artifacts (FBCNN) only if the file shows JPEG blocks, and Blur (NAFNet REDS) only for camera or subject movement; neither sharpens resampling softness, and neither was benchmarked on text.',
+                runner: '<strong>Kandinsky 1× Balanced (large display signs only)</strong>: slightly sharpened sign/x1soft in the blind check while keeping Bodenache/Bern/singen spelled right (printed-text tasks were excluded for content risk, though all three improved on DISTS).',
                 watch: 'Verify every digit and proper noun against the original.',
               },
               mid: {
@@ -1867,7 +1867,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               high: {
                 model: 'Kandinsky ImageSR 2.0 (1× Balanced, larger UI text), or 1× FBCNN on tiny map labels',
                 why: 'In the blind 1× check, Kandinsky 1× Balanced kept Cyrillic letters right and noticeably crisper on ui_mkwiki/x1soft (+1.5 dB PSNR-Y), and edged ui_ehst/x1soft, though on ui_topo/x1soft it turned tiny blurred map place names into pseudo-text.',
-                runner: '<strong>Same size + FBCNN JPEG artifacts</strong>: cleans 8 × 8 mosquito ringing without rewriting tiny labels.',
+                runner: '<strong>Same size + JPEG artifacts (FBCNN)</strong>: removes JPEG blocking and ringing at the original size; it does not sharpen and was not benchmarked on tiny labels.',
                 watch: 'Check tiny 6–8 px labels and map text at 1:1.',
               },
               mid: {
@@ -1931,13 +1931,13 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: 'Leave untouched, or Same size + Light FBCNN / Light Noise with 1:1 star check (skip Kandinsky 1×)',
-                why: 'Astrophotography was excluded from the 1× blind check and Kandinsky 1× recommendations for content risk (all three 1× astro tasks improved on DISTS, as did all 14 excluded tasks, but at 4× Kandinsky fabricated stars, and no 1× astro outputs were visually evaluated). Only apply Light FBCNN or Light Noise at Same size when JPEG blocks or colour blotches are severe, and check faint stars at 1:1 because denoisers can dim point sources.',
+                why: 'Astrophotography was excluded from the 1× blind check and Kandinsky 1× recommendations for content risk (all three 1× astro tasks improved on DISTS, as did all 14 excluded tasks, but at 4× Kandinsky fabricated stars, and no 1× astro outputs were visually evaluated). Only apply Light FBCNN or Light Noise at Same size when JPEG blocks or colour blotches are severe, and check faint stars at 1:1 because fix steps run before a 4× upscale made DISTS worse on all three starfields we tested.',
                 runner: '<strong>FBCNN Color (Light JPEG artifacts)</strong>: if the night sky shows 8 × 8 compression blocks.',
                 watch: 'Compare faint stars at 1:1 after any 1× noise pass; do not run NAFNet Deblur or Kandinsky 1× on starfields.',
               },
               mid: {
                 model: 'Leave untouched, or Same size + Light FBCNN / Light Noise (check faint stars)',
-                why: 'Runs in about 1.5–2.5 GB memory estimate without generative redrawing, though 1× denoisers were not benchmarked on starfields and can soften faint 1–2 px stars.',
+                why: 'FBCNN needs about 2.5 GB; the Noise fix 1–4 GB depending on its model (RealPLKSR Denoise 1 GB, SCUNet 1.5 GB, NAFNet SIDD 4 GB, Best’s default on graphics cards). Fix steps were only tested on starfields before a 4× upscale, where they made DISTS worse on all three; check faint stars at 1:1.',
                 runner: '<strong>FBCNN Color (Light)</strong>: for blocky JPEG night skies.',
                 watch: 'Compare faint stars against the original at 1:1.',
               },
@@ -2002,14 +2002,14 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               },
               mid: {
                 model: 'Same size + FBCNN Color (JPEG artifacts)',
-                why: 'Smooths 8 × 8 sky banding at native size without generative redrawing.',
+                why: 'Smooths 8 × 8 JPEG blocks in skies at native size; not generative.',
                 runner: '<strong>RealPLKSR Denoise</strong>: tile-shared statistics prevent tone steps across sky tiles.',
                 watch: 'None.',
               },
               cpu: {
                 model: 'Same size + FBCNN Color (JPEG artifacts)',
                 why: 'Clean sky deblocking at native size on CPU.',
-                runner: '<strong>RealPLKSR Denoise</strong>: for noisy twilight gradients.',
+                runner: '<strong>Noise at Light (SCUNet Color)</strong>: for noisy twilight gradients.',
                 watch: 'None.',
               },
             },
@@ -2072,7 +2072,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
                 watch: 'Keep NAFNet off intentional macro bokeh.',
               },
               cpu: {
-                model: '1× FBCNN Color or RealPLKSR Denoise',
+                model: '1× FBCNN Color or Noise at Light (SCUNet Color)',
                 why: 'Cleans compression blocks at full size on CPU.',
                 runner: '<strong>Natural sharpen</strong>: crisper leaf edges at native size without bright halos.',
                 watch: 'Kandinsky 1× does not run on CPU.',
@@ -2127,18 +2127,18 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               high: {
                 model: 'Kandinsky ImageSR 2.0 (1× Balanced)',
                 why: 'Improved DISTS and won all 5 blind pet/wildlife 1× comparisons (fur_cat, fur_sheep, fur_gannet, site_noise/cat, and site_clean/longhair), restoring crisp whisker strands and feather speckles in ~1 minute per megapixel on M1 Pro.',
-                runner: '<strong>Same size + FBCNN Color or Light Noise (RealPLKSR Denoise)</strong>: non-generative block and grain cleanup.',
+                runner: '<strong>Same size + JPEG artifacts (FBCNN Color) or Noise at Light (SCUNet Color)</strong>: restoration models, not diffusion, for block and grain cleanup.',
                 watch: '1× Faithful barely sharpens soft fur; use 1× Balanced.',
               },
               mid: {
-                model: 'Kandinsky Q8 1× Balanced (4–8 GB CUDA/ROCm), or Same size + FBCNN / Light Noise',
-                why: '4–8 GB CUDA/ROCm cards can stream Kandinsky Q8; 8 GB Macs and DirectML cards cannot load Kandinsky, so pair 1× FBCNN or Light RealPLKSR Denoise with Natural sharpen.',
-                runner: '<strong>1× RealPLKSR Denoise (Light) + Natural sharpen</strong>: cleans high-ISO grain without bright rims.',
+                model: 'Kandinsky Q8 1× Balanced (4–8 GB CUDA/ROCm), or Same size + FBCNN / Light Noise (SCUNet)',
+                why: '4–8 GB CUDA/ROCm cards can stream Kandinsky Q8; 8 GB Macs and DirectML cards cannot load Kandinsky, so pair 1× FBCNN or Light SCUNet Color with Natural sharpen.',
+                runner: '<strong>1× Noise at Light (SCUNet Color) + Natural sharpen</strong>: cleans high-ISO grain without bright rims.',
                 watch: 'Avoid heavy 1× denoising on fine whiskers.',
               },
               cpu: {
-                model: 'Same size + FBCNN Color or 1× RealPLKSR Denoise (Light)',
-                why: 'Cleans compression blocks or mild sensor grain at native dimensions on CPU.',
+                model: 'Same size + JPEG artifacts (FBCNN Color) or Noise at Light (SCUNet Color)',
+                why: 'Cleans JPEG blocks or grain at native size on CPU.',
                 runner: '<strong>Natural sharpen</strong>: crisper fur edges at Same size without halos.',
                 watch: 'Kandinsky 1× does not run on CPU.',
               },
@@ -2191,20 +2191,20 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: 'Same size + FBCNN Color (JPEG artifacts)',
-                why: 'Illustrations were excluded from the 1× blind check and Kandinsky 1× recommendations for content risk (all three 1× illustration tasks improved on DISTS, but at 4× diffusion added 2.5D shading to flat cel fills and altered small kanji on prints). Use 1× FBCNN Color to clean JPEG mosquito ringing at native size.',
+                why: 'Illustrations were excluded from the 1× blind check and Kandinsky 1× recommendations for content risk (all three 1× illustration tasks improved on DISTS, but at 4× diffusion added 2.5D shading to flat cel fills and altered small kanji on prints). Use 1× FBCNN Color to clean JPEG mosquito ringing at native size when the file shows JPEG artifacts.',
                 runner: '<strong>Kandinsky 1× Balanced (cross-hatched engravings without text only)</strong>: improved DISTS on illus_heron/x1soft (0.1958 vs 0.2794).',
-                watch: 'Never run NAFNet GoPro Deblur on line art or screentones.',
+                watch: 'Never run NAFNet Deblur on line art or screentones.',
               },
               mid: {
                 model: 'Same size + FBCNN Color (JPEG artifacts)',
                 why: 'Removes 8 × 8 JPEG blocks and mosquito halos around 2D lines within about 2.5 GB memory estimate.',
-                runner: '<strong>Dehalo + Natural sharpen</strong>: cleans bright edge rims on already-enlarged cel art.',
-                watch: 'Never run NAFNet GoPro Deblur on line art or screentones.',
+                runner: '<strong>Dehalo</strong>: removes the bright and dark rims beside edges (+2 to +4 dB PSNR-Y on our three over-sharpened illustrations); add Light Natural sharpen only if lines look soft (not benchmarked).',
+                watch: 'Never run NAFNet Deblur on line art or screentones.',
               },
               cpu: {
                 model: 'Same size + FBCNN Color (JPEG artifacts)',
                 why: 'Cleans compression ringing around 2D lines at native size on CPU.',
-                runner: '<strong>Light JPEG strength + Dehalo</strong>: removes oversharpening rims without blurring ink lines.',
+                runner: '<strong>Light JPEG strength + Dehalo</strong>: removes over-sharpening rims; use Dehalo only when rims are visible, since it also changes clean edges slightly.',
                 watch: 'None.',
               },
             },
@@ -2257,7 +2257,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               high: {
                 model: 'Same size + Dust & scratches brush + FBCNN JPEG artifacts (skip Kandinsky 1×)',
                 why: 'High-DPI flatbed and drum scans are often optically soft at huge pixel dimensions; archival scans were excluded from Kandinsky 1× recommendations for content risk (both 1× scan tasks improved on DISTS, but at 4× diffusion turned emulsion flecks into clothing flaps, altered distant workers, and changed fabric weaves).',
-                runner: '<strong>MI-GAN (Dust &amp; scratches) or Light Natural sharpen</strong>: repairs wider blemishes or gently crisps soft scan edges without altering subjects.',
+                runner: '<strong>Dust &amp; scratches</strong> (wider painted marks are filled by MI-GAN; nothing outside the paint changes) or <strong>Light Natural sharpen</strong> for soft edges (not benchmarked on scans).',
                 watch: 'Optional DDColor guesses plausible colours on B&W scans, never historical fact.',
               },
               mid: {
@@ -2326,7 +2326,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
                 watch: 'Verify small prices and book-spine titles, or use 1× FBCNN + SCUNet where text must not change.',
               },
               mid: {
-                model: '1× SCUNet / RealPLKSR Denoise + FBCNN Color (or Kandinsky Q8 1× Balanced on CUDA/ROCm)',
+                model: '1× Noise at Light (SCUNet Color) + FBCNN Color (or Kandinsky Q8 1× Balanced on CUDA/ROCm)',
                 why: 'Cleans noisy or blocky web photos at native size inside 1–2.5 GB memory estimate.',
                 runner: '<strong>HVI-CIDNet (Labs)</strong>: 7.9 MB low-light brightener (~7.5 GB GPU est., 16 GB+ Mac).',
                 watch: 'Tick Noise alongside Low light if brightening reveals shadow grain.',
