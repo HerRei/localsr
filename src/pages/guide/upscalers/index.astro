@@ -149,7 +149,7 @@ const FIGURES: Record<string, CompareSpec> = {
       { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
     ],
     captionHtml:
-      'Northern Gannet feeding chick. Every classical model, including PSNR-Y winner <code>Real-ESRGAN ×4</code> (27.11 dB), leaves the adult bird with a milky, pupil-less eye; <code>Kandinsky Balanced</code> and <code>Faithful</code> restore the dark pupil and chick down (while misreading a blurred crumb inside the open beak as a grey pin). Photo by Pseudopanax (<a href="https://commons.wikimedia.org/wiki/File:Close-up_of_gannet_feeding_chick.jpg">Wikimedia Commons</a>, public domain).',
+      'Northern Gannet feeding chick. Every classical model, including PSNR-Y winner <code>Real-ESRGAN ×4</code> (27.11 dB), leaves the adult bird with a milky, pupil-less eye; <code>Kandinsky Balanced</code> and <code>Faithful</code> restore the adult’s dark pupil and chick down (though lower in the frame both Kandinsky and <code>Best</code> lose the chick’s small eye, and Kandinsky misreads a blurred crumb inside the open beak as a grey pin). Photo by Pseudopanax (<a href="https://commons.wikimedia.org/wiki/File:Close-up_of_gannet_feeding_chick.jpg">Wikimedia Commons</a>, public domain).',
   },
   marketJpeg: {
     slug: 'market-jpeg-q55',
@@ -170,7 +170,7 @@ const FIGURES: Record<string, CompareSpec> = {
       { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
     ],
     captionHtml:
-      'Pike Place Market compressed at JPEG Q=55. A blind viewer preferred <code>Kandinsky Faithful</code> over <code>Best</code> for sharper produce, though all three Kandinsky settings turn the flat sugar snap peas at bottom-left into round green beans and draw a Mason jar around <code>$9.99</code>; <code>Creative</code> also rewrites <code>$2.99 to $2.90</code> and <code>$9.99 to $9.00</code>. Photo by <a href="https://unsplash.com/photos/GZoEfNZHJhY">Hans</a> on Unsplash.',
+      'Pike Place Market compressed at JPEG Q=55. A blind viewer preferred <code>Kandinsky Faithful</code> over <code>Best</code> because <code>SUGAR SNAP</code> stayed more legible than <code>Best</code>’s scribbled sign (while noting Kandinsky smoothed the purple artichoke into invented petals); all three Kandinsky settings also turn the flat sugar snap peas at bottom-left into round green beans and draw a Mason jar around <code>$9.99</code>, and <code>Creative</code> rewrites <code>$2.99 to $2.90</code> and <code>$9.99 to $9.00</code>. Photo by <a href="https://unsplash.com/photos/GZoEfNZHJhY">Hans</a> on Unsplash.',
   },
   shopNoise: {
     slug: 'shop-noise-site',
@@ -796,7 +796,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
                     <th scope="row"><a href="#ev-astro">Night sky &amp; astrophotography</a></th>
                     <td data-label="Clean 4× pick">HAT-L ×4 (star clusters), DAT2 ×4 RealWebPhoto v4 (Milky Way / nebulae)</td>
                     <td data-label="Damaged 4× pick">DAT2 ×4 RealWebPhoto v4, DAT2 ×4 BHI Real</td>
-                    <td data-label="Already-upscaled (1×) / fast pick">1× SCUNet Noise fix only; SPAN ×4 NomosUni (phone night sky)</td>
+                    <td data-label="Already-upscaled (1×) / fast pick">Skip Kandinsky 1× (light 1× JPEG/Noise only if needed, check faint stars); SPAN ×4 NomosUni (phone night sky)</td>
                     <td data-label="Fixes &amp; warnings">Never use Kandinsky (invents stars) or Real-ESRGAN (keeps only 5–10 % of Milky Way stars or draws trees).</td>
                   </tr>
                   <tr>
@@ -984,9 +984,9 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
         <article class="ug-case" id="ev-fur">
           <div class="ug-case-notes">
             <p class="k-label">1. Degraded fur, feathers &amp; natural foliage</p>
-            <h3>Kandinsky reconstructs whiskers, bird eyes, and damaged leaves where classical models blur or clump</h3>
+            <h3>Kandinsky reconstructs whiskers, feathers, and damaged leaves where classical models blur or clump</h3>
             <p>
-              When blur and 8 × 8 JPEG blocks wipe out individual hairs or fuse a bird’s pupil into its iris, classical models can only deblock or sharpen surviving edges. On <code>fur_cat/deg</code> (left), <strong>Kandinsky Balanced</strong> (0.1076) and <strong>Faithful</strong> (0.1186) reconnect continuous white whiskers across degraded tabby fur where <code>SwinIR ×4 Real</code> (0.1871, 2.62 s) breaks some whiskers and <code>Real-ESRGAN ×4</code> (0.2026, 0.43 s) thickens them. On <code>fur_gannet/deg</code> (right), Kandinsky is the only model family to restore the adult gannet’s dark pupil while PSNR-Y #1 <code>Real-ESRGAN ×4</code> (27.11 dB) leaves a milky, pupil-less eye. On degraded curly sheep wool (<code>fur_sheep/deg</code>), <code>Faithful</code> scored best (0.1358), though no setting restores the curls. On heavy JPEG foliage, Kandinsky rebuilt crisp leaves on <code>fol_oak/deg</code> and <code>fol_meadow/deg</code> (whereas on <code>fol_canopy/deg</code> Faithful ranked #7 on DISTS and the blind check preferred <code>RealPLKSR</code>).
+              When blur and 8 × 8 JPEG blocks wipe out individual hairs or fuse a bird’s pupil into its iris, classical models can only deblock or sharpen surviving edges. On <code>fur_cat/deg</code> (left), <strong>Kandinsky Balanced</strong> (0.1076) and <strong>Faithful</strong> (0.1186) reconnect continuous white whiskers across degraded tabby fur where <code>SwinIR ×4 Real</code> (0.1871, 2.62 s) breaks some whiskers and <code>Real-ESRGAN ×4</code> (0.2026, 0.43 s) thickens them. On <code>fur_gannet/deg</code> (right), Kandinsky is the only model family to restore the adult gannet’s dark pupil while PSNR-Y #1 <code>Real-ESRGAN ×4</code> (27.11 dB) leaves a milky, pupil-less eye (though lower in the frame both Kandinsky Faithful and <code>Best</code> lose the chick’s eye). On degraded curly sheep wool (<code>fur_sheep/deg</code>), <code>Faithful</code> scored best (0.1358), though no setting restores the curls. On heavy JPEG foliage, Kandinsky rebuilt crisp leaves on <code>fol_oak/deg</code> and <code>fol_meadow/deg</code> (whereas on <code>fol_canopy/deg</code> Faithful ranked #7 on DISTS and the blind check preferred <code>RealPLKSR</code>).
             </p>
           </div>
           <div class="ug-figs-2">
@@ -1002,9 +1002,9 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             </div>
             <div class="ug-case-notes">
               <p class="k-label">2. Recompressed web JPEGs with market signs</p>
-              <h3>Blind preference favours Kandinsky’s produce sharpness; DISTS and price fidelity favour classical SR</h3>
+              <h3>Blind preference favours Kandinsky over Best; DISTS and price fidelity favour classical SR</h3>
               <p>
-                Pike Place Market at JPEG Q=35 and Q=55 shows both sides of the trade-off on one frame. Classical blind-SR models beat every 4× Kandinsky setting by DISTS (while a blind viewer preferred <strong>Kandinsky Faithful</strong> on both Q=35 and Q=55 for crisper artichokes and produce edges): <strong>RealPLKSR ×4 NomosWebPhoto</strong> won 4× DISTS in <strong>0.22 s</strong> (0.1588 at Q=35; 0.1551 at Q=55), ahead of <strong>DAT2 ×4 BHI Real</strong> (0.1569, 2.96 s) and <strong>DAT2 ×4 RealWebPhoto v4</strong> (0.1602). No classical model drew <code>FRESH SUGAR SNAP PEAS</code> legibly (both DAT2 models give doubled strokes); Kandinsky’s lettering is crisper but changes letters.
+                Pike Place Market at JPEG Q=35 and Q=55 shows both sides of the trade-off on one frame. Classical blind-SR models beat every 4× Kandinsky setting by DISTS (while a blind viewer preferred <strong>Kandinsky Faithful</strong> on both copies: for crisper detail and closer artichokes at Q=35, and for a more legible <code>SUGAR SNAP</code> sign at Q=55, where the viewer noted Kandinsky smoothed the purple artichoke into invented petals): <strong>RealPLKSR ×4 NomosWebPhoto</strong> won 4× DISTS in <strong>0.22 s</strong> (0.1588 at Q=35; 0.1551 at Q=55), ahead of <strong>DAT2 ×4 BHI Real</strong> (0.1569, 2.96 s) and <strong>DAT2 ×4 RealWebPhoto v4</strong> (0.1602). No classical model drew <code>FRESH SUGAR SNAP PEAS</code> legibly (both DAT2 models give doubled strokes); Kandinsky’s lettering is crisper but changes letters.
               </p>
               <p>
                 Inspecting the details shows what Kandinsky invented to look sharper: all four Kandinsky runs (<code>Faithful</code> 0.1676, <code>Balanced</code> 0.1806, <code>Creative</code> 0.1860, and <code>2× Balanced</code>) turned the flat sugar snap pea pods into round green beans, drew a Mason-jar rim around <code>$9.99</code>, rewrote <code>ORGANIC BUNCH CARROTS</code> into gibberish, and on <code>Creative</code> falsified <code>$2.99 to $2.90</code> and <code>$9.99 to $9.00</code> (<code>2× Balanced</code>, on the Q=35 copy: about <code>$2.80</code> and <code>$9.00</code>). On large-letter JPEG signage without small prices (<code>bicycle/site_q35</code> &amp; <code>q55</code>, <code>jpeg_nps/real</code>), Kandinsky kept capitals like <code>NO BICYCLES PLEASE</code> exact while restoring round bolts and saddle coil rings cleanly.
@@ -1051,7 +1051,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             <ul>
               <li><strong>Time (25 tiles for a 1000 × 1000 photo at 4×):</strong> one <code>1024 × 1024</code> output tile takes <strong>10.07–10.08 s</strong> on an AMD RX 9060 XT 16 GB and <strong>28.7 s</strong> on an Apple M1 Pro 16 GB. With 25 % tile overlap (<code>256 px</code> LQ tile, <code>192 px</code> stride at 4×, giving 5 × 5 = 25 tiles), a 1 MP photo takes <strong>about 4 minutes</strong> on an RX 9060 XT and <strong>about 12–13 minutes</strong> on an M1 Pro, versus <strong>0.5 s</strong> for <code>Photo M</code> or <strong>6.3 s</strong> for <code>RealPLKSR (Best)</code> on the M1 Pro Neural Engine.</li>
               <li><strong>Download &amp; memory:</strong> <strong>{formatDownload(catQ8.size_bytes)}</strong> in Q8 and <strong>{formatDownload(catBf16.size_bytes)}</strong> in BF16 (two files each). Working memory is <strong>about {catQ8Mem.gpuGb} GB (Q8) / {catBf16Mem.gpuGb} GB (BF16) on a graphics card, and {catQ8Mem.macGb} GB / {catBf16Mem.macGb} GB on a Mac</strong>. Q8 runs on a {catQ8.min_unified_memory_gb} GB+ Apple Silicon Mac or a {catQ8.min_vram_gb} GB+ NVIDIA CUDA / Linux AMD ROCm card (streaming blocks below 8 GB VRAM); BF16 requires a {catBf16.min_unified_memory_gb} GB+ Mac or {catBf16.min_vram_gb} GB+ GPU. Not offered on CPU, DirectML, Intel GPUs, or 8 GB Macs.</li>
-              <li><strong>2× tiling &amp; border note:</strong> at 2× (<code>512 px</code> LQ tile, <code>384 px</code> stride), a 1 MP photo needs far fewer tiles (~1.5 min on RX 9060 XT, ~3 min on M1 Pro), though our 17-task 2× run showed a ~5–8 px band of smeared pixels along the right and bottom edges on <code>fur_cat/deg</code> and <code>fol_canopy/deg</code>.</li>
+              <li><strong>2× tiling &amp; border note:</strong> at 2× (<code>512 px</code> LQ tile, <code>384 px</code> stride), a 1 MP photo needs far fewer tiles (~1.5 min on RX 9060 XT, ~3–4 min on M1 Pro), though our 17-task 2× run showed a ~5–8 px band of smeared pixels along the right and bottom edges on <code>fur_cat/deg</code> and <code>fol_canopy/deg</code>.</li>
             </ul>
           </div>
         </div>
@@ -1074,7 +1074,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
           <div class="ug-card">
             <h3>What 1× Balanced achieved on 24 eligible soft photos</h3>
             <ul>
-              <li><strong>100 % metric improvement &amp; 22 / 24 blind preference:</strong> we downscaled 38 reference photos 4× and enlarged them back to full size with bicubic resampling to simulate already-upscaled soft inputs. Across the <strong>24 eligible inputs</strong> (buildings, foliage, fur, skies, interfaces, and the 9 live-site scenes, excluding faces, printed text, starfields, illustrations, and archival scans), <strong>Kandinsky 1× Balanced</strong> improved DISTS on all <strong>24 of 24</strong> (median <strong>−0.069 DISTS</strong>, median <strong>−0.186 LPIPS</strong>, and <strong>+0.6 dB PSNR-Y</strong>) and was preferred over the soft input on <strong>22 of 24</strong> in the blind side-by-side (1 tie on <code>sky_blue</code>, 1 soft-input preference on <code>sky_twilight</code>).</li>
+              <li><strong>100 % metric improvement &amp; 22 / 24 blind preference:</strong> we downscaled 38 reference photos 4× and enlarged them back to full size with bicubic resampling to simulate already-upscaled soft inputs. <strong>Kandinsky 1× Balanced</strong> improved DISTS on all <strong>38 of 38</strong> inputs; the 14 face, printed-text, starfield, illustration, and archival-scan tasks were excluded from the blind check and 1× recommendations for content risk, not because of their results. Across the <strong>24 eligible inputs</strong> (buildings, foliage, fur, skies, interfaces, and the 9 live-site scenes), <code>1× Balanced</code> improved DISTS on all <strong>24 of 24</strong> (median <strong>−0.069 DISTS</strong>, median <strong>−0.186 LPIPS</strong>, and <strong>+0.6 dB PSNR-Y</strong>) and was preferred over the soft input on <strong>22 of 24</strong> in the blind side-by-side (1 tie on <code>sky_blue</code>, 1 soft-input preference on <code>fol_meadow</code>).</li>
               <li><strong>Why <code>Balanced</code> instead of <code>Faithful</code> at 1×:</strong> unlike 4× where <code>Faithful</code> already redraws missing detail, <strong><code>1× Faithful</code> barely changes anything</strong> (median −0.004 DISTS and −0.03 dB PSNR-Y across the same 24 photos). Pick <code>Balanced</code> whenever you run Kandinsky at 1×.</li>
             </ul>
           </div>
@@ -1082,7 +1082,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             <h3>Much faster than 4×, with the same content rules</h3>
             <ul>
               <li><strong>1 to 2 tiles per megapixel instead of 25:</strong> because a <code>1024 × 1024</code> tile covers a full megapixel at 1× instead of a <code>256 × 256</code> patch at 4×, a 1 MP photo takes about <strong>10–20 seconds</strong> on an RX 9060 XT (~9.9 s per tile) and <strong>about 1 minute</strong> (2 tiles) on an M1 Pro 16 GB.</li>
-              <li><strong>Keep 1× diffusion off faces, small print, stars, and old scans:</strong> when we still had small map place names inside an eligible UI test (<code>ui_topo/x1soft</code>), <code>1× Balanced</code> sharpened road and border lines (DISTS 0.4641 vs 0.4752) while turning faint map labels into pseudo-text. If you still have the original small photo before someone bicubic-upscaled it, upscaling the small source directly at 4× with <code>RealPLKSR (Best)</code> or <code>HAT-L</code> recovers more true structure; when all you have is the soft full-size file, <code>Kandinsky 1× Balanced</code> is the strongest fix for non-portrait, non-text scenes.</li>
+              <li><strong>Keep 1× diffusion off faces, small print, stars, and old scans:</strong> when we still had small map place names inside an eligible UI test (<code>ui_topo/x1soft</code>), <code>1× Balanced</code> sharpened road and border lines (DISTS 0.4641 vs 0.4752) while turning faint map labels into pseudo-text. If you still have the original small photo before someone bicubic-upscaled it, upscaling the small source directly at 4× with <code>RealPLKSR ×4 NomosWebPhoto (Best)</code> came closer to the original than <code>Kandinsky 1× Balanced</code> on DISTS on 11 of 15 eligible tasks and LPIPS on 13 of 15, though on PSNR-Y on only 2 of 15 (<code>HAT-L</code> was never compared against 1×); when all you have is the soft full-size file, <code>Kandinsky 1× Balanced</code> is the strongest fix for non-portrait, non-text scenes.</li>
             </ul>
           </div>
         </div>
@@ -1276,7 +1276,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             <p class="k-label">Order-of-magnitude calculator</p>
             <h2 class="k-h2">How long will your hardware take?</h2>
             <p class="k-lead">
-              Anchored to measured photo tile times on the AMD RX 9060 XT 16 GB (12–13 Dec 2026) and Apple M1 Pro 16 GB (29 Nov &amp; 13 Dec 2026), using LocalSR’s input-megapixel throughput yardstick, Kandinsky’s 25 %-overlap 1024 px output tile grid, and cold-start video frame rates. Classes marked <em>Scaled</em> apply LocalSR’s relative hardware-tier multipliers where direct measurements are not measured yet.
+              Anchored to measured photo tile times on the AMD RX 9060 XT 16 GB (12–13 Dec 2026) and Apple M1 Pro 16 GB (29 Nov &amp; 13 Dec 2026), using LocalSR’s input-megapixel throughput yardstick, Kandinsky’s 25 %-overlap 1024 px output tile grid, and cold-start video frame rates. Classes marked <em>Scaled</em> or <em>Derived</em> apply relative hardware-tier multipliers where direct model measurements are not available yet.
             </p>
           </div>
         </div>
@@ -1373,7 +1373,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
                 <option value="gpu8">Discrete GPU, 8 GB VRAM, Scaled</option>
                 <option value="gpu4">Discrete GPU, 4 GB VRAM, Scaled</option>
                 <option value="cpu_desk">Desktop CPU (Intel / AMD 8–16 cores), Scaled</option>
-                <option value="cpu_lap">Laptop CPU (CPU-only mode), Measured / Scaled</option>
+                <option value="cpu_lap">Laptop CPU (CPU-only mode), Derived</option>
               </select>
             </div>
           </div>
@@ -1464,7 +1464,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
           <div class="ug-card">
             <h3>3. Architecture: why Kandinsky’s 8× VAE loses small letters</h3>
             <p>
-              Compact CNNs (<a href="https://arxiv.org/abs/2311.12770">SPAN</a>, <code>LocalSR Photo S/M</code>) and large-kernel CNNs (<a href="https://arxiv.org/abs/2405.11848">RealPLKSR</a>) work directly on image pixels in 0.13–0.25 s; windowed transformers (<a href="https://arxiv.org/abs/2108.10257">SwinIR</a>, <a href="https://arxiv.org/abs/2308.03364">DAT</a>) add spatial and channel self-attention to align repeating lines and film grain across wider neighbourhoods in 2.6–3.7 s. <a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0">Kandinsky ImageSR 2.0</a> first compresses the canvas through a frozen <strong>8× FLUX.1-schnell VAE</strong> into 16-channel latents, runs a 4.0 B Flow-Matching DiT trained on <code>1024 to 128</code> (8×) downscales with a 5-term loss (<code>L1 + LPIPS + DISTS + Haar DWT + PatchGAN</code>), and decodes back to pixels. That 8× latent bottleneck is why it regenerates whole fur coats and bird eyes while losing 3-px letters (<code>visible to viaible</code>) and striping twilight skies even at zero guidance (<code>Faithful</code>).
+              Compact CNNs (<a href="https://arxiv.org/abs/2311.12770">SPAN</a>, <code>LocalSR Photo S/M</code>) and large-kernel CNNs (<a href="https://arxiv.org/abs/2405.11848">RealPLKSR</a>) work directly on image pixels in 0.13–0.25 s; windowed transformers (<a href="https://arxiv.org/abs/2108.10257">SwinIR</a>, <a href="https://arxiv.org/abs/2308.03364">DAT</a>) add spatial and channel self-attention to align repeating lines and film grain across wider neighbourhoods in 2.6–3.7 s. <a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0">Kandinsky ImageSR 2.0</a> first compresses the canvas through a frozen <strong>8× FLUX.1-schnell VAE</strong> into 16-channel latents, runs a 4.0 B Flow-Matching DiT trained on <code>1024 to 128</code> (8×) downscales with a 5-term loss (L1 + DISTS + a DINOv3-feature GAN loss + Fourier and Haar high-frequency terms), and decodes back to pixels. That 8× latent bottleneck is why it regenerates fur coats and feathers while losing 3-px letters (<code>visible to viaible</code>) and striping twilight skies even at the lowest creativity stop (<code>Faithful</code>).
             </p>
           </div>
           <div class="ug-card">
@@ -1608,18 +1608,18 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
                 model: 'Kandinsky ImageSR 2.0 (1× Balanced)',
                 why: 'On soft, already-upscaled architecture (arch_glass, arch_conjunto, arch_speyer at 1×), Kandinsky 1× Balanced improved DISTS on all three and won 3 of 3 in the blind check, sharpening window grids and stonework in 1–2 tiles per megapixel; 1× Faithful barely changes the photo.',
                 runner: '<strong>1× Blur (NAFNet) + JPEG artifacts (FBCNN)</strong>: fast non-generative cleanup when shop signs must stay verbatim.',
-                watch: 'Tick Text or inspect shop lettering at 1:1 after running 1× Balanced.',
+                watch: 'Inspect shop lettering at 1:1 (the Text step does nothing at Same size).',
               },
               mid: {
                 model: '1× Blur (NAFNet) or JPEG artifacts (FBCNN), or Kandinsky Q8 1× Balanced on CUDA/ROCm',
                 why: '8 GB Macs and DirectML cards cannot load Kandinsky; 1× NAFNet/FBCNN cleans shake and blockiness at native resolution, while 4–8 GB CUDA/ROCm cards can stream Kandinsky Q8.',
-                runner: '<strong>Downscale 2×, then RealPLKSR ×4 at 2× target</strong>: recovers crisper edges on heavily oversampled files.',
+                runner: '<strong>Natural sharpen</strong>: finish step for crisper edges without bright halos after 1× cleanup.',
                 watch: 'Do not run NAFNet GoPro Deblur on already-crisp line drawings.',
               },
               cpu: {
                 model: '1× JPEG artifacts (FBCNN) or Noise (RealPLKSR Denoise)',
                 why: 'Cleans compression blocks at full size on CPU without generative redrawing.',
-                runner: '<strong>Downscale 2×, then LocalSR Photo M</strong>: practical CPU alternative for blurry web enlargements.',
+                runner: '<strong>1× Blur (NAFNet REDS)</strong>: for camera-shaken building photos on CPU.',
                 watch: 'Kandinsky 1× does not run on CPU.',
               },
             },
@@ -1671,7 +1671,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: 'Same size + Faces (LocalSR Faces, Labs) and/or Noise fix (skip Kandinsky 1×)',
-                why: 'Faces were excluded from Kandinsky 1× recommendations: 1× Faithful barely changes a soft portrait, while 1× Balanced redraws skin pores, iris shading, and eyelid folds. LocalSR Faces restores aligned faces selectively with a strength slider (70 % default).',
+                why: 'Portraits were excluded from the 1× blind check and Kandinsky 1× recommendations for content risk (all three 1× portrait tasks improved on DISTS, as did all 14 excluded tasks, but at 4× Kandinsky altered eyelids and iris colour, and no 1× portrait outputs were visually evaluated). LocalSR Faces targets detected faces selectively with a blend slider (70 % default).',
                 runner: '<strong>1× JPEG artifacts (FBCNN) or SCUNet Noise</strong>: cleans compression blocks without altering facial identity.',
                 watch: 'Compare eyes, moles, and expression at 1:1 whenever any face restoration runs.',
               },
@@ -1685,7 +1685,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
                 model: 'Same size + RealPLKSR Denoise or FBCNN JPEG artifacts',
                 why: 'Cleans compression or sensor noise at native size without altering identity.',
                 runner: '<strong>LocalSR Faces (Labs)</strong>: selective face pass for single portraits.',
-                watch: 'Do not run GAN upscalers at 4× and downscale on soft portraits.',
+                watch: 'Compare eyes and expression at 1:1 if Faces is enabled.',
               },
             },
           },
@@ -1736,7 +1736,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: 'Same size + JPEG artifacts (FBCNN) or Noise (SCUNet), skip Kandinsky 1×',
-                why: 'Small crowd faces lack enough pixels for generative 1× sharpening to recognize who is in the photo; 1× FBCNN and SCUNet remove blocks and grain safely.',
+                why: 'Group and portrait tasks were excluded from Kandinsky 1× recommendations for content risk (at 4× even Faithful replaced shadowed and distant faces); 1× FBCNN and SCUNet clean compression blocks and grain at native size without redrawing people.',
                 runner: '<strong>Optional Faces step (Labs)</strong>: only for foreground faces large enough to detect cleanly.',
                 watch: 'Do not run Kandinsky 1× Balanced on family groups or historical crowds.',
               },
@@ -1801,8 +1801,8 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: 'Same size + Blur (NAFNet) or JPEG artifacts (FBCNN), skip Kandinsky 1× on small print',
-                why: 'At Same size, LocalSR’s Text masking step stays off; running Kandinsky 1× Balanced on small blurred type risks rewriting digits and names (as seen on ui_topo/x1soft). Use 1× NAFNet Deblur and FBCNN instead, except on large display capitals (text_neon, sign).',
-                runner: '<strong>Kandinsky 1× Balanced (large display signs ≥60 px tall only)</strong>: sharpened sign/x1soft and text_neon/x1soft cleanly.',
+                why: 'At Same size, LocalSR’s Text masking step stays off; running Kandinsky 1× Balanced on small blurred type risks rewriting digits and names (as seen on ui_topo/x1soft). Use 1× NAFNet Deblur and FBCNN instead, except on large display capitals (sign).',
+                runner: '<strong>Kandinsky 1× Balanced (large display signs only)</strong>: sharpened sign/x1soft in the blind check while keeping Bodenache/Bern/singen spelled right (printed-text tasks were excluded for content risk, though all three improved on DISTS).',
                 watch: 'Verify every digit and proper noun against the original.',
               },
               mid: {
@@ -1867,17 +1867,17 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               high: {
                 model: 'Kandinsky ImageSR 2.0 (1× Balanced, larger UI text), or 1× FBCNN on tiny map labels',
                 why: 'In the blind 1× check, Kandinsky 1× Balanced kept Cyrillic letters right and noticeably crisper on ui_mkwiki/x1soft (+1.5 dB PSNR-Y), and edged ui_ehst/x1soft, though on ui_topo/x1soft it turned tiny blurred map place names into pseudo-text.',
-                runner: '<strong>Downscale to native 1× pixel grid, then HAT-L ×4</strong>: best if a screenshot was cleanly 2×/4× upscaled.',
+                runner: '<strong>Same size + FBCNN JPEG artifacts</strong>: cleans 8 × 8 mosquito ringing without rewriting tiny labels.',
                 watch: 'Check tiny 6–8 px labels and map text at 1:1.',
               },
               mid: {
-                model: '1× FBCNN JPEG artifacts (or downscale + HAT-S ×4)',
+                model: 'Same size + FBCNN JPEG artifacts (or Kandinsky Q8 1× Balanced on CUDA/ROCm)',
                 why: 'Cleans JPEG mosquito halos around UI type inside 2–2.5 GB memory estimate.',
-                runner: '<strong>Kandinsky Q8 1× Balanced</strong>: available via block streaming on 4–8 GB CUDA/ROCm cards.',
+                runner: '<strong>Kandinsky Q8 1× Balanced</strong>: available via block streaming on 4–8 GB CUDA/ROCm cards (skip on tiny map labels).',
                 watch: 'Skip NAFNet GoPro Deblur on screenshots.',
               },
               cpu: {
-                model: '1× FBCNN JPEG artifacts (or downscale + LocalSR Photo M)',
+                model: 'Same size + FBCNN JPEG artifacts',
                 why: 'Removes compression ringing around UI text on CPU.',
                 runner: '<strong>Light JPEG strength</strong>: keeps thin 1 px borders crisp.',
                 watch: 'None.',
@@ -1930,21 +1930,21 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             },
             already_upscaled: {
               high: {
-                model: 'Same size + SCUNet Color (Light/Medium Noise), never Kandinsky 1×',
-                why: 'Astrophotography is excluded from Kandinsky 1× enhancement because generative redrawing fabricates star peaks out of background sky noise. SCUNet removes ISO chroma grain at 1× while preserving real stars.',
-                runner: '<strong>FBCNN Color (JPEG artifacts)</strong>: if the night sky shows 8 × 8 compression blocks.',
-                watch: 'Do not run NAFNet Deblur or Kandinsky 1× on starfields.',
+                model: 'Leave untouched, or Same size + Light FBCNN / Light Noise with 1:1 star check (skip Kandinsky 1×)',
+                why: 'Astrophotography was excluded from the 1× blind check and Kandinsky 1× recommendations for content risk (all three 1× astro tasks improved on DISTS, as did all 14 excluded tasks, but at 4× Kandinsky fabricated stars, and no 1× astro outputs were visually evaluated). Only apply Light FBCNN or Light Noise at Same size when JPEG blocks or colour blotches are severe, and check faint stars at 1:1 because denoisers can dim point sources.',
+                runner: '<strong>FBCNN Color (Light JPEG artifacts)</strong>: if the night sky shows 8 × 8 compression blocks.',
+                watch: 'Compare faint stars at 1:1 after any 1× noise pass; do not run NAFNet Deblur or Kandinsky 1× on starfields.',
               },
               mid: {
-                model: 'Same size + SCUNet Color (Light/Medium Noise)',
-                why: 'Runs in about 1.5 GB memory estimate without erasing faint stars.',
-                runner: '<strong>FBCNN Color</strong>: for blocky JPEG night skies.',
-                watch: 'Keep Noise strength at Light or Medium.',
+                model: 'Leave untouched, or Same size + Light FBCNN / Light Noise (check faint stars)',
+                why: 'Runs in about 1.5–2.5 GB memory estimate without generative redrawing, though 1× denoisers were not benchmarked on starfields and can soften faint 1–2 px stars.',
+                runner: '<strong>FBCNN Color (Light)</strong>: for blocky JPEG night skies.',
+                watch: 'Compare faint stars against the original at 1:1.',
               },
               cpu: {
-                model: 'Same size + SCUNet Color (Light Noise)',
-                why: 'Preserves true star coordinates at native resolution.',
-                runner: '<strong>Leave untouched</strong> if only mild photon grain is present.',
+                model: 'Leave untouched (or Same size + Light FBCNN on blocky JPEGs)',
+                why: 'Avoids generative star changes and avoids over-smoothing faint point sources on CPU.',
+                runner: '<strong>Light Noise fix</strong>: only on severe smartphone colour blotches, checked at 1:1.',
                 watch: 'None.',
               },
             },
@@ -1996,13 +1996,13 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: '1× FBCNN JPEG artifacts (or Kandinsky 1× Balanced only when trees/wires cross the sky)',
-                why: 'In the blind 1× check, plain sky was the one place Kandinsky 1× Balanced gave no advantage (tied on sky_blue/x1soft, lost slightly on sky_twilight/x1soft from a faint blotch, and won on sky_rice/x1soft where powerlines and silhouettes cross the horizon).',
+                why: 'In the blind 1× check, plain sky was the one place Kandinsky 1× Balanced gave no advantage (tied on sky_blue/x1soft, won narrowly on sky_twilight/x1soft and clearly on sky_rice/x1soft where wires cross the horizon).',
                 runner: '<strong>Kandinsky 1× Balanced</strong>: effective when silhouettes, wires, or foreground landscape share the sky.',
                 watch: 'Skip Kandinsky 1× on pure featureless gradients.',
               },
               mid: {
                 model: 'Same size + FBCNN Color (JPEG artifacts)',
-                why: 'Smooths 8 × 8 sky banding at native size without adding blotches.',
+                why: 'Smooths 8 × 8 sky banding at native size without generative redrawing.',
                 runner: '<strong>RealPLKSR Denoise</strong>: tile-shared statistics prevent tone steps across sky tiles.',
                 watch: 'None.',
               },
@@ -2041,7 +2041,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             damaged: {
               high: {
                 model: 'Kandinsky ImageSR 2.0 (Faithful or Balanced)',
-                why: 'On heavily blurred, JPEG-blocked leaves and grass (fol_oak/deg and fol_meadow/deg), Kandinsky Faithful and Balanced rebuilt crisp leaf veins and won both DISTS and the blind check, whereas Real-ESRGAN melted straw into flat beige blobs. (On fol_canopy/deg, RealPLKSR was preferred in the blind check.)',
+                why: 'On heavily blurred, JPEG-blocked leaves and grass (fol_oak/deg and fol_meadow/deg), Kandinsky beat every classical model on DISTS and Faithful won the blind check on both: Faithful took DISTS #1 on fol_meadow/deg (0.1785), while on fol_oak/deg Creative led DISTS (0.1720) ahead of Balanced (0.1743), Faithful (0.1805), and RealPLKSR (0.1942). Real-ESRGAN melted straw into flat beige blobs, and on fol_canopy/deg RealPLKSR was preferred in the blind check.',
                 runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: fast non-diffusion option (0.1942 on fol_oak/deg in 0.22 s, and preferred blind on fol_canopy/deg).',
                 watch: 'Stay off Kandinsky Creative (c=8) on landscapes (aliases backlit branches and sharpens bokeh).',
               },
@@ -2061,20 +2061,20 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: 'Kandinsky ImageSR 2.0 (1× Balanced)',
-                why: 'Improved DISTS and won 3 of 3 blind comparisons across fol_canopy/x1soft, fol_oak/x1soft, and fol_meadow/x1soft, sharpening leaf veins and canopy holes without destroying foreground bokeh.',
+                why: 'Improved DISTS and won 2 of 3 (fol_meadow was a near-tie) across fol_canopy/x1soft, fol_oak/x1soft, and fol_meadow/x1soft, sharpening leaf veins and canopy holes without destroying foreground bokeh.',
                 runner: '<strong>1× FBCNN JPEG artifacts</strong>: if only compression blocks need smoothing.',
                 watch: 'Do not use 1× Faithful (near no-op) or Creative (over-sharpens bokeh).',
               },
               mid: {
                 model: '1× Blur (NAFNet REDS) or FBCNN Color (or Kandinsky Q8 1× Balanced on CUDA/ROCm)',
                 why: 'Gently cleans soft full-size landscapes when unified Mac memory is 8 GB.',
-                runner: '<strong>Downscale 2×, then LocalSR Photo M</strong>: fast Neural Engine refresh.',
+                runner: '<strong>Natural sharpen</strong>: adds mild edge crispness at native size without bright rims.',
                 watch: 'Keep NAFNet off intentional macro bokeh.',
               },
               cpu: {
                 model: '1× FBCNN Color or RealPLKSR Denoise',
                 why: 'Cleans compression blocks at full size on CPU.',
-                runner: '<strong>Downscale 2×, then LocalSR Photo M</strong>: fast CPU alternative.',
+                runner: '<strong>Natural sharpen</strong>: crisper leaf edges at native size without bright halos.',
                 watch: 'Kandinsky 1× does not run on CPU.',
               },
             },
@@ -2106,7 +2106,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             damaged: {
               high: {
                 model: 'Kandinsky ImageSR 2.0 (Balanced on fur/birds, Faithful on wool)',
-                why: 'Kandinsky’s clearest 4× victory: it reconnected broken cat whiskers end-to-end (DISTS 0.1076 on fur_cat/deg) and was the only model family to restore the adult gannet’s dark pupil where every classical model left a milky eyeball.',
+                why: 'Kandinsky’s clearest 4× victory: it reconnected broken cat whiskers end-to-end (DISTS 0.1076 on fur_cat/deg) and was the only model family to restore the adult gannet’s dark pupil where every classical model left a milky eyeball (though both Kandinsky and Best lost the chick’s eye).',
                 runner: '<strong>SwinIR ×4 Real</strong>: best non-diffusion fur recovery on degraded inputs (0.1871 on fur_cat/deg in 2.62 s).',
                 watch: 'On degraded sheep wool (fur_sheep/deg) Faithful scored best (0.1358), though no setting restores the curls; check small details (Kandinsky turned a beak crumb into a grey pin).',
               },
@@ -2127,19 +2127,19 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               high: {
                 model: 'Kandinsky ImageSR 2.0 (1× Balanced)',
                 why: 'Improved DISTS and won all 5 blind pet/wildlife 1× comparisons (fur_cat, fur_sheep, fur_gannet, site_noise/cat, and site_clean/longhair), restoring crisp whisker strands and feather speckles in ~1 minute per megapixel on M1 Pro.',
-                runner: '<strong>Downscale 2×, then RealPLKSR ×4 at 2×</strong>: fast Neural Engine alternative.',
+                runner: '<strong>Same size + FBCNN Color or Light Noise (RealPLKSR Denoise)</strong>: non-generative block and grain cleanup.',
                 watch: '1× Faithful barely sharpens soft fur; use 1× Balanced.',
               },
               mid: {
-                model: 'Kandinsky Q8 1× Balanced (4–8 GB CUDA/ROCm), or downscale 2× + RealPLKSR',
-                why: '4–8 GB CUDA/ROCm cards can stream Kandinsky Q8; on 8 GB Macs, downscaling an oversampled pet photo 2× and running RealPLKSR restores cleaner hair edges.',
-                runner: '<strong>1× RealPLKSR Denoise (Light)</strong>: if high-ISO grain dominates.',
+                model: 'Kandinsky Q8 1× Balanced (4–8 GB CUDA/ROCm), or Same size + FBCNN / Light Noise',
+                why: '4–8 GB CUDA/ROCm cards can stream Kandinsky Q8; 8 GB Macs and DirectML cards cannot load Kandinsky, so pair 1× FBCNN or Light RealPLKSR Denoise with Natural sharpen.',
+                runner: '<strong>1× RealPLKSR Denoise (Light) + Natural sharpen</strong>: cleans high-ISO grain without bright rims.',
                 watch: 'Avoid heavy 1× denoising on fine whiskers.',
               },
               cpu: {
-                model: 'Downscale 2×, then LocalSR Photo M (or 1× Light Noise fix)',
-                why: 'Practical CPU refresh for oversampled blurry pet photos.',
-                runner: '<strong>SwinIR ×4 Real</strong>: for a single small crop.',
+                model: 'Same size + FBCNN Color or 1× RealPLKSR Denoise (Light)',
+                why: 'Cleans compression blocks or mild sensor grain at native dimensions on CPU.',
+                runner: '<strong>Natural sharpen</strong>: crisper fur edges at Same size without halos.',
                 watch: 'Kandinsky 1× does not run on CPU.',
               },
             },
@@ -2190,21 +2190,21 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             },
             already_upscaled: {
               high: {
-                model: 'Same size + FBCNN Color (JPEG artifacts), or downscale + HAT-L / Real-ESRGAN Anime',
-                why: 'Illustrations were excluded from the blind 1× Kandinsky recommendation because 1× diffusion adds 2.5D shading to flat cel fills and alters small kanji on prints. If an anime frame was merely bicubic-upscaled, downscaling to native size and running HAT-L or ESRGAN HFA2k keeps true 2D lines.',
+                model: 'Same size + FBCNN Color (JPEG artifacts)',
+                why: 'Illustrations were excluded from the 1× blind check and Kandinsky 1× recommendations for content risk (all three 1× illustration tasks improved on DISTS, but at 4× diffusion added 2.5D shading to flat cel fills and altered small kanji on prints). Use 1× FBCNN Color to clean JPEG mosquito ringing at native size.',
                 runner: '<strong>Kandinsky 1× Balanced (cross-hatched engravings without text only)</strong>: improved DISTS on illus_heron/x1soft (0.1958 vs 0.2794).',
                 watch: 'Never run NAFNet GoPro Deblur on line art or screentones.',
               },
               mid: {
-                model: 'Same size + FBCNN Color, or downscale + Real-ESRGAN ×4 Anime / ESRGAN HFA2k',
-                why: 'Keeps flat cel colours and line weights crisp within 0.9–2.5 GB memory estimate.',
-                runner: '<strong>LocalSR Anime S / Illustration S</strong>: fast compact upscalers after downscaling.',
-                watch: 'Check white paper tone after any GAN pass.',
+                model: 'Same size + FBCNN Color (JPEG artifacts)',
+                why: 'Removes 8 × 8 JPEG blocks and mosquito halos around 2D lines within about 2.5 GB memory estimate.',
+                runner: '<strong>Dehalo + Natural sharpen</strong>: cleans bright edge rims on already-enlarged cel art.',
+                watch: 'Never run NAFNet GoPro Deblur on line art or screentones.',
               },
               cpu: {
-                model: 'Same size + FBCNN Color, or downscale + Real-ESRGAN ×4 Anime',
-                why: 'Fast, clean 2D line restoration on CPU.',
-                runner: '<strong>LocalSR Illustration S</strong>: 2.5 MB CPU-friendly line-art model.',
+                model: 'Same size + FBCNN Color (JPEG artifacts)',
+                why: 'Cleans compression ringing around 2D lines at native size on CPU.',
+                runner: '<strong>Light JPEG strength + Dehalo</strong>: removes oversharpening rims without blurring ink lines.',
                 watch: 'None.',
               },
             },
@@ -2256,14 +2256,14 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             already_upscaled: {
               high: {
                 model: 'Same size + Dust & scratches brush + FBCNN JPEG artifacts (skip Kandinsky 1×)',
-                why: 'High-DPI flatbed and drum scans are often optically soft at huge pixel dimensions, but archival scans are excluded from Kandinsky 1× because diffusion heals historical emulsion marks into clothing flaps, alters distant workers, and changes fabric weaves.',
-                runner: '<strong>Downscale 2× to optical resolution, then DAT2 ×4 BHI Real at 2×</strong>: sharpens oversampled drum scans honestly.',
+                why: 'High-DPI flatbed and drum scans are often optically soft at huge pixel dimensions; archival scans were excluded from Kandinsky 1× recommendations for content risk (both 1× scan tasks improved on DISTS, but at 4× diffusion turned emulsion flecks into clothing flaps, altered distant workers, and changed fabric weaves).',
+                runner: '<strong>MI-GAN (Dust &amp; scratches) or Light Natural sharpen</strong>: repairs wider blemishes or gently crisps soft scan edges without altering subjects.',
                 watch: 'Optional DDColor guesses plausible colours on B&W scans, never historical fact.',
               },
               mid: {
                 model: 'Same size + Dust & scratches brush + FBCNN Color',
                 why: 'Removes isolated dust specks and JPEG blocks while preserving silver-halide grain across the rest of the frame.',
-                runner: '<strong>Downscale 2×, then DAT2 ×4 BHI Real</strong>: when scanner DPI exceeded lens resolution.',
+                runner: '<strong>MI-GAN (Dust &amp; scratches)</strong>: for wider painted blemishes where thin-mark fill is not enough.',
                 watch: 'Do not run NAFNet SIDD full-strength on film grain.',
               },
               cpu: {
@@ -2409,7 +2409,6 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             rx_s_per_in_mp: 0.142 / 0.065536,
             m1_s_per_in_mp: 0.485,
             m1_gpu_s_per_in_mp: 0.85,
-            cpu_lap_s_per_in_mp: 4.8,
             ane: true,
             measured_m1: 'Measured on Apple M1 Pro 16 GB (Neural Engine, 0.485 s/MP, Nov–Dec 2026).',
             measured_rx: 'Measured on AMD RX 9060 XT 16 GB (0.142 s per 256×256 tile, 12–13 Dec 2026).',
@@ -2546,7 +2545,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
           gpu8: { label: 'Discrete GPU (8 GB VRAM)', kind: 'gpu', vram: 8, ratio: 0.76, measured: false },
           gpu4: { label: 'Discrete GPU (4 GB VRAM)', kind: 'gpu', vram: 4, ratio: 1.15, measured: false },
           cpu_desk: { label: 'Desktop CPU (Intel / AMD)', kind: 'cpu', ram: 32, ratio: 6.5, measured: false },
-          cpu_lap: { label: 'Laptop CPU (CPU-only mode)', kind: 'cpu', ram: 16, ratio: 9.8, measured: true },
+          cpu_lap: { label: 'Laptop CPU (CPU-only mode)', kind: 'cpu', ram: 16, ratio: 9.8, measured: false, derived: true },
         };
 
         function tileAxisCount(len, tile, stride) {
@@ -2693,6 +2692,8 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             } else if (hw.kind === 'mac' && perf.ane) {
               sPerInMp = perf.m1_s_per_in_mp * hw.ratio;
               basisHtml = `<strong>Scaled</strong> from Apple M1 Pro measurement × ${hw.ratio}× tier factor.`;
+            } else if (hw.derived) {
+              basisHtml = `<strong>Derived</strong> from M1 Pro GPU baseline × ${hw.ratio}× derived laptop-CPU ratio.`;
             } else {
               basisHtml = `<strong>Scaled</strong> from M1 Pro GPU baseline × ${hw.ratio}× hardware-tier factor.`;
             }
@@ -2721,9 +2722,11 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             } else {
               const streamPenalty = hw.kind === 'gpu' && hw.vram < 8 ? 1.35 : 1.0;
               tileSec = perf.m1_tile_s * hw.ratio * streamPenalty;
+              const tierKind = hw.derived ? 'Derived' : 'Scaled';
+              const tierNoun = hw.derived ? 'derived laptop-CPU ratio' : 'tier factor';
               basisHtml = perf.unmeasured
-                ? `<strong>Not measured.</strong> The benchmark ran the Q8 weights (projected from Q8 × ${hw.ratio}× tier factor).`
-                : `<strong>Scaled</strong> from M1 Pro Q8 tile time (${perf.m1_tile_s} s/tile) × ${hw.ratio}× tier factor${streamPenalty > 1 ? ' (+ block streaming on <8 GB VRAM)' : ''}.`;
+                ? `<strong>Not measured.</strong> The benchmark ran the Q8 weights (projected from Q8 × ${hw.ratio}× ${tierNoun}).`
+                : `<strong>${tierKind}</strong> from M1 Pro Q8 tile time (${perf.m1_tile_s} s/tile) × ${hw.ratio}× ${tierNoun}${streamPenalty > 1 ? ' (+ block streaming on <8 GB VRAM)' : ''}.`;
             }
             frameSeconds = tilesPerFrame * tileSec + 0.066 * outMp;
             workNote = `${(tilesPerFrame * frames).toLocaleString('en-US')} overlapping 1024 px tiles (${tx} × ${ty} per frame), ${outW} × ${outH}`;
@@ -2733,7 +2736,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             frameSeconds = perFrameM1 * hw.ratio;
             basisHtml = eHw.value === 'm1pro'
               ? `<strong>App baseline</strong>: ${perf.measured_m1}`
-              : `<strong>Scaled</strong>: ${perf.measured_rx.replace('16 GB GPU ratio (0.38×', `${hw.label} ratio (${hw.ratio}×`)}`;
+              : `<strong>${hw.derived ? 'Derived' : 'Scaled'}</strong>: ${perf.measured_rx.replace('16 GB GPU ratio (0.38×', `${hw.label} ${hw.derived ? 'derived ratio' : 'ratio'} (${hw.ratio}×`)}`;
             workNote = `${frames.toLocaleString('en-US')} frames, ${w} × ${h} to ${outW} × ${outH} (${areaRatio.toFixed(1)}× 1080p pixel area)`;
           }
 
