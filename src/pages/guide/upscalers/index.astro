@@ -1743,7 +1743,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               mid: {
                 model: 'Same size + JPEG artifacts (FBCNN) or Noise at Light (SCUNet Color)',
                 why: 'Removes compression artifacts at native resolution inside 1.5–2.5 GB memory estimate.',
-                runner: '<strong>RealPLKSR Denoise</strong>: tile-consistent 1× denoising.',
+                runner: '<strong>Leave it untouched</strong>: if the file shows no JPEG blocks or grain, skip both steps.',
                 watch: 'Skip generative redraws on distant people.',
               },
               cpu: {
@@ -2003,7 +2003,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
               mid: {
                 model: 'Same size + FBCNN Color (JPEG artifacts)',
                 why: 'Smooths 8 × 8 JPEG blocks in skies at native size; not generative.',
-                runner: '<strong>RealPLKSR Denoise</strong>: tile-shared statistics prevent tone steps across sky tiles.',
+                runner: '<strong>Noise at Light (SCUNet Color)</strong>: if the sky also shows colour grain.',
                 watch: 'None.',
               },
               cpu: {
@@ -2332,9 +2332,9 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
                 watch: 'Tick Noise alongside Low light if brightening reveals shadow grain.',
               },
               cpu: {
-                model: '1× RealPLKSR Denoise or SCUNet Color + FBCNN Color',
-                why: 'Tile-consistent 1× noise and JPEG block cleanup on CPU.',
-                runner: '<strong>Medium strength</strong>: balances detail and smoothness.',
+                model: 'Same size + Noise at Light (SCUNet Color) + FBCNN Color',
+                why: 'Non-generative 1× noise and JPEG block cleanup on CPU.',
+                runner: '<strong>Leave it untouched</strong>: if the file shows no JPEG blocks or grain.',
                 watch: 'Kandinsky 1× does not run on CPU.',
               },
             },
