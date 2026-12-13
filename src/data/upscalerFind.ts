@@ -1,4 +1,4 @@
-/* Question options and print arithmetic for /guide/upscalers/find/.
+/* Question options and print arithmetic for Find yours on /models/.
    Nothing here says anything about a model: picks come from upscalerPicker.ts,
    times from upscalerEstimator.ts. Sizes below are paper, screen and sensor arithmetic. */
 import type { PickerCondition, PickerSubjectKey, PickerTier } from './upscalerPicker';

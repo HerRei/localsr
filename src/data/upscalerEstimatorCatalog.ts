@@ -1,6 +1,6 @@
 /* Catalog facts for the models the guide's estimator can time (names, downloads, app memory
    estimates, device gates), read from the exported app catalog at build time.
-   Used by /guide/upscalers/ and /guide/upscalers/find/. Build-time only: it imports the catalog. */
+   Used by /guide/upscalers/ and Find yours on /models/. Build-time only: it imports the catalog. */
 import {
   PRESET_BADGES,
   cleanModelName,

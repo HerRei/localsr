@@ -11,6 +11,7 @@ export default defineConfig({
         !page.endsWith('/demo/') &&
         !page.endsWith('/support/') &&
         !page.endsWith('/models/guide/') &&
+        !page.endsWith('/guide/upscalers/find/') &&
         !page.endsWith('/whats-new/'),
     }),
   ],

@@ -1,5 +1,5 @@
 /* Measured picks for the upscaler guide: 12 subjects × condition × hardware tier.
-   One source for the quick picker on /guide/upscalers/ and the question flow on /guide/upscalers/find/.
+   One source for the quick picker on /guide/upscalers/ and the question flow of Find yours on /models/.
    Pure data (no catalog import), so a client script can import it directly. */
 
 export type PickerCondition = 'clean' | 'damaged' | 'already_upscaled';

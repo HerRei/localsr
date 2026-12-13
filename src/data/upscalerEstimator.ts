@@ -1,5 +1,5 @@
 /* Timing anchors and hardware classes for the guide's time & hardware estimator.
-   One source for the estimator on /guide/upscalers/ and the time lines on /guide/upscalers/find/.
+   One source for the estimator on /guide/upscalers/ and the time lines of Find yours on /models/.
    Pure data plus arithmetic (no catalog import), so a client script can import it directly. */
 
 export interface EstPerfTiled {
@@ -197,7 +197,7 @@ export const HW_CLASSES: Record<string, HwClass> = {
   cpu_lap: { label: 'Laptop CPU (CPU-only mode)', kind: 'cpu', ram: 16, ratio: 9.8, measured: false, derived: true },
 };
 
-/* ----- Photo-time arithmetic for /guide/upscalers/find/ -----
+/* ----- Photo-time arithmetic for Find yours on /models/ -----
    Same formulas as the estimator script on /guide/upscalers/ (single photo only). */
 
 export interface EstGateMeta {

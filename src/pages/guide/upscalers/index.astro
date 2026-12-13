@@ -592,7 +592,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
           I ran 11 classical upscalers and Kandinsky ImageSR 2.0, a 4-billion-parameter diffusion model, at its three settings on 79 photo tasks. On clean, downscaled photos a classical model came closer to the original than Kandinsky Faithful on 25 of 29, at 2× to 79× the speed. On damaged photos (blur, noise, JPEG) Kandinsky Faithful came closer on 26 of 29, and in a blind side-by-side it was preferred over LocalSR’s Best model on 22 of 25; on soft, already-upscaled photos kept at the same size (1×), Kandinsky Balanced was preferred on 22 of 24. It gets there by redrawing: it changes faces, small lettering, stars, and people in old scans, so check those crops below.
         </p>
         <nav class="ug-ways" aria-label="Two ways to use this guide">
-          <a class="ug-way" href="/guide/upscalers/find/">
+          <a class="ug-way" href="/models/">
             <strong>Find yours</strong>
             <span>Five questions about your photo, the guide’s pick</span>
           </a>
@@ -1513,7 +1513,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
         'use strict';
 
         /* ===== 1. 30-Second Quick Picker ===== */
-        /* The picks live in src/data/upscalerPicker.ts (shared with /guide/upscalers/find/). */
+        /* The picks live in src/data/upscalerPicker.ts (shared with Find yours on /models/). */
         const PICKER = JSON.parse(document.getElementById('ug-picker-data').textContent || '{}');
 
         const subjEl = document.getElementById('ug-p-subject');
@@ -1568,7 +1568,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
         const catalogJsonEl = document.getElementById('ug-est-catalog');
         const EST_CATALOG = catalogJsonEl ? JSON.parse(catalogJsonEl.textContent || '{}') : {};
 
-        /* Timing anchors and hardware classes live in src/data/upscalerEstimator.ts (shared with /guide/upscalers/find/). */
+        /* Timing anchors and hardware classes live in src/data/upscalerEstimator.ts (shared with Find yours on /models/). */
         const EST_PERF = JSON.parse(document.getElementById('ug-est-perf').textContent || '{}');
 
         const HW_CLASSES = JSON.parse(document.getElementById('ug-est-hw').textContent || '{}');
