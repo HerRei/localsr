@@ -29,7 +29,7 @@ export const CONDITION_OPTIONS: { key: PickerCondition; label: string; hint: str
 ];
 
 export const TIER_OPTIONS: { key: PickerTier; label: string; hint: string }[] = [
-  { key: 'high', label: 'Strong', hint: '8 GB+ CUDA/ROCm graphics card, or Apple Silicon Mac with 16 GB+' },
+  { key: 'high', label: 'Strong', hint: '10 GB+ CUDA/ROCm graphics card, or Apple Silicon Mac with 16 GB+' },
   { key: 'mid', label: 'Mid', hint: '4–8 GB graphics card, or Mac with 8 GB' },
   { key: 'cpu', label: 'CPU only', hint: 'No supported graphics card' },
 ];

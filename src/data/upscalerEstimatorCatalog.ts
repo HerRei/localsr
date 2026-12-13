@@ -8,6 +8,7 @@ import {
   formatDownloadApproxGb,
   formatMemoryEstimate,
   getCatalogModel,
+  isLabsModel,
   numericMemoryGb,
 } from './guideCatalog';
 
@@ -62,7 +63,7 @@ function buildEstSelectOption(spec: EstOptionSpec) {
   else if (spec.catalogId === 'localsr_best_x4_v1') tagParts.push('Quick 6 GB+ / Best CPU');
   else if (preset?.label.startsWith('Best')) tagParts.push('Best');
   else if (preset?.label === 'Illustration Quick') tagParts.push('Illustration Quick');
-  if (entry.support_tier === 'labs') tagParts.push('Labs');
+  if (isLabsModel(entry)) tagParts.push('Labs');
   if (spec.group === 'video') tagParts.unshift('video');
   tagParts.push(dl);
   return {

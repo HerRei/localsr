@@ -57,7 +57,7 @@ export const PICKER = {
       },
       mid: {
         model: 'FBCNN JPEG artifacts fix, then RealPLKSR ×4 NomosWebPhoto (or DAT2 ×4 BHI Real)',
-        why: 'Cleaning 8 × 8 blocks with FBCNN first lets RealPLKSR or DAT2 sharpen facades cleanly on 8 GB Macs and DirectML cards (4–8 GB CUDA/ROCm cards can also stream Kandinsky Q8).',
+        why: 'Cleaning 8 × 8 blocks with FBCNN first lets RealPLKSR or DAT2 sharpen facades cleanly on 8 GB Macs and DirectML cards.',
         runner: '<strong>SwinIR ×4 Real</strong>: strong single-step deblocking on noisy dark storefronts (2.64 s/tile).',
         watch: 'Real-ESRGAN ×4 erases dense perspective mullions into grey plastic slabs.',
       },
@@ -76,8 +76,8 @@ export const PICKER = {
         watch: 'Inspect shop lettering at 1:1 (the Text step does nothing at Same size).',
       },
       mid: {
-        model: '1× Blur (NAFNet) or JPEG artifacts (FBCNN), or Kandinsky Q8 1× Balanced on CUDA/ROCm',
-        why: '8 GB Macs and DirectML cards cannot load Kandinsky; 1× NAFNet/FBCNN cleans shake and blockiness at native resolution, while 4–8 GB CUDA/ROCm cards can stream Kandinsky Q8.',
+        model: '1× Blur (NAFNet) or JPEG artifacts (FBCNN)',
+        why: '8 GB Macs and graphics cards under 10 GB cannot load Kandinsky; 1× NAFNet/FBCNN cleans shake and blockiness at native resolution.',
         runner: '<strong>Natural sharpen</strong>: finish step that makes edges crisper and is built not to add bright rims.',
         watch: 'Do not run NAFNet GoPro Deblur on already-crisp line drawings.',
       },
@@ -336,9 +336,9 @@ export const PICKER = {
         watch: 'Check tiny 6–8 px labels and map text at 1:1.',
       },
       mid: {
-        model: 'Same size + FBCNN JPEG artifacts (or Kandinsky Q8 1× Balanced on CUDA/ROCm)',
+        model: 'Same size + FBCNN JPEG artifacts',
         why: 'Cleans JPEG mosquito halos around UI type inside 2–2.5 GB memory estimate.',
-        runner: '<strong>Kandinsky Q8 1× Balanced</strong>: available via block streaming on 4–8 GB CUDA/ROCm cards (skip on tiny map labels).',
+        runner: '<strong>Kandinsky Q8 1× Balanced</strong>: from LocalSR 0.8.0, via block streaming on 4–8 GB CUDA/ROCm cards (skip on tiny map labels).',
         watch: 'Skip NAFNet GoPro Deblur on screenshots.',
       },
       cpu: {
@@ -531,7 +531,7 @@ export const PICKER = {
         watch: 'Do not use 1× Faithful (near no-op) or Creative (over-sharpens bokeh).',
       },
       mid: {
-        model: '1× Blur (NAFNet REDS) or FBCNN Color (or Kandinsky Q8 1× Balanced on CUDA/ROCm)',
+        model: '1× Blur (NAFNet REDS) or FBCNN Color',
         why: 'Gently cleans soft full-size landscapes when unified Mac memory is 8 GB.',
         runner: '<strong>Natural sharpen</strong>: adds mild edge crispness at native size without bright rims.',
         watch: 'Keep NAFNet off intentional macro bokeh.',
@@ -596,8 +596,8 @@ export const PICKER = {
         watch: '1× Faithful barely sharpens soft fur; use 1× Balanced.',
       },
       mid: {
-        model: 'Kandinsky Q8 1× Balanced (4–8 GB CUDA/ROCm), or Same size + FBCNN / Light Noise (SCUNet)',
-        why: '4–8 GB CUDA/ROCm cards can stream Kandinsky Q8; 8 GB Macs and DirectML cards cannot load Kandinsky, so pair 1× FBCNN or Light SCUNet Color with Natural sharpen.',
+        model: 'Same size + FBCNN / Light Noise (SCUNet)',
+        why: '8 GB Macs and graphics cards under 10 GB cannot load Kandinsky, so pair 1× FBCNN or Light SCUNet Color with Natural sharpen.',
         runner: '<strong>1× Noise at Light (SCUNet Color) + Natural sharpen</strong>: cleans high-ISO grain without bright rims.',
         watch: 'Avoid heavy 1× denoising on fine whiskers.',
       },
@@ -791,7 +791,7 @@ export const PICKER = {
         watch: 'Verify small prices and book-spine titles, or use 1× FBCNN + SCUNet where text must not change.',
       },
       mid: {
-        model: '1× Noise at Light (SCUNet Color) + FBCNN Color (or Kandinsky Q8 1× Balanced on CUDA/ROCm)',
+        model: '1× Noise at Light (SCUNet Color) + FBCNN Color',
         why: 'Cleans noisy or blocky web photos at native size inside 1.5–2.5 GB memory estimate.',
         runner: '<strong>HVI-CIDNet (Labs)</strong>: 7.9 MB low-light brightener (~7.5 GB GPU est., 16 GB+ Mac).',
         watch: 'Tick Noise alongside Low light if brightening reveals shadow grain.',

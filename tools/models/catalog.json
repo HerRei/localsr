@@ -1470,7 +1470,7 @@
    "quality_tier": 4,
    "speed_tier": 0,
    "min_unified_memory_gb": 16,
-   "min_vram_gb": 4,
+   "min_vram_gb": 10,
    "family": "kandinsky_imagesr_2",
    "variant": "",
    "gpu_only": true,

@@ -205,6 +205,14 @@ export interface PresetBadge {
   solid: boolean;
 }
 
+/* The released 0.7.4 ships the Best model with a Labs tag (as tools/models/notes.json says for /models/);
+   the catalog export on this branch already carries 0.8.0's tier for it. */
+const LABS_IN_RELEASE = new Set(['realplksr_nomoswebphoto_x4']);
+
+export function isLabsModel(entry: CatalogEntry): boolean {
+  return entry.support_tier === 'labs' || LABS_IN_RELEASE.has(entry.model_id);
+}
+
 function computePresetBadges(): Map<string, PresetBadge> {
   const upscalers = ALL_ENTRIES.filter(
     (m) =>

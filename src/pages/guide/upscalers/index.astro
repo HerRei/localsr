@@ -9,6 +9,7 @@ import {
   formatMemoryEstimate,
   formatScale,
   getCatalogModel,
+  isLabsModel,
   numericMemoryGb,
 } from '../../../data/guideCatalog';
 import { PICKER } from '../../../data/upscalerPicker';
@@ -503,7 +504,7 @@ const TABLE_SPECS: TableRowSpec[] = [
 const TABLE_ROWS = TABLE_SPECS.map((spec) => {
   const entry = getCatalogModel(spec.id);
   const preset = PRESET_BADGES.get(spec.id);
-  const isLabs = entry.support_tier === 'labs';
+  const isLabs = isLabsModel(entry);
   return {
     ours: Boolean(spec.ours),
     name: spec.titleOverride || cleanModelName(entry),
@@ -663,7 +664,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             <div class="ug-field">
               <label for="ug-p-hw">Your computer</label>
               <select id="ug-p-hw" class="ug-select">
-                <option value="high">8 GB+ CUDA/ROCm GPU or 16 GB+ Apple Silicon Mac</option>
+                <option value="high">10 GB+ CUDA/ROCm GPU or 16 GB+ Apple Silicon Mac</option>
                 <option value="mid">4–8 GB GPU or 8 GB Mac</option>
                 <option value="cpu">CPU only (no supported GPU)</option>
               </select>
@@ -1002,7 +1003,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             <h3>What Kandinsky costs per photo</h3>
             <ul>
               <li><strong>Time (25 tiles for a 1000 × 1000 photo at 4×):</strong> one <code>1024 × 1024</code> output tile takes <strong>10.07–10.08 s</strong> on an AMD RX 9060 XT 16 GB and <strong>28.7 s</strong> on an Apple M1 Pro 16 GB. With 25 % tile overlap (<code>256 px</code> LQ tile, <code>192 px</code> stride at 4×, giving 5 × 5 = 25 tiles), a 1 MP photo takes <strong>about 4 minutes</strong> on an RX 9060 XT and <strong>about 12–13 minutes</strong> on an M1 Pro, versus <strong>0.5 s</strong> for <code>Photo M</code> or <strong>6.3 s</strong> for <code>RealPLKSR (Best)</code> on the M1 Pro Neural Engine.</li>
-              <li><strong>Download &amp; memory:</strong> <strong>{formatDownload(catQ8.size_bytes)}</strong> in Q8 and <strong>{formatDownload(catBf16.size_bytes)}</strong> in BF16 (two files each). Working memory is <strong>about {catQ8Mem.gpuGb} GB (Q8) / {catBf16Mem.gpuGb} GB (BF16) on a graphics card, and {catQ8Mem.macGb} GB / {catBf16Mem.macGb} GB on a Mac</strong>. Q8 runs on a {catQ8.min_unified_memory_gb} GB+ Apple Silicon Mac or a {catQ8.min_vram_gb} GB+ NVIDIA CUDA / Linux AMD ROCm card (streaming blocks below 8 GB VRAM); BF16 requires a {catBf16.min_unified_memory_gb} GB+ Mac or {catBf16.min_vram_gb} GB+ GPU. Not offered on CPU, DirectML, Intel GPUs, or 8 GB Macs.</li>
+              <li><strong>Download &amp; memory:</strong> <strong>{formatDownload(catQ8.size_bytes)}</strong> in Q8 and <strong>{formatDownload(catBf16.size_bytes)}</strong> in BF16 (two files each). Working memory is <strong>about {catQ8Mem.gpuGb} GB (Q8) / {catBf16Mem.gpuGb} GB (BF16) on a graphics card, and {catQ8Mem.macGb} GB / {catBf16Mem.macGb} GB on a Mac</strong>. Q8 runs on a {catQ8.min_unified_memory_gb} GB+ Apple Silicon Mac or a {catQ8.min_vram_gb} GB+ NVIDIA CUDA / Linux AMD ROCm card; BF16 requires a {catBf16.min_unified_memory_gb} GB+ Mac or {catBf16.min_vram_gb} GB+ GPU. Not offered on CPU, DirectML, Intel GPUs, or 8 GB Macs.</li>
               <li><strong>2× tiling &amp; border note:</strong> at 2× (<code>512 px</code> LQ tile, <code>384 px</code> stride), a 1 MP photo needs far fewer tiles (~1.5 min on RX 9060 XT, ~3–4 min on M1 Pro), though our 17-task 2× run showed a ~5–8 px band of smeared pixels along the right and bottom edges on <code>fur_cat/deg</code> and <code>fol_canopy/deg</code>.</li>
             </ul>
           </div>
