@@ -2,6 +2,26 @@
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
 import { MODEL_GROUPS, LICENCE_ROWS_HTML } from '../../data/modelsLibrary';
 import { thumb } from '../../data/thumbs';
+import { EST_CATALOG } from '../../data/upscalerEstimatorCatalog';
+import {
+  CONDITION_OPTIONS,
+  PPI_OPTIONS,
+  PURPOSES,
+  SIZE_PRESETS,
+  SUBJECT_OPTIONS,
+  TIER_OPTIONS,
+} from '../../data/upscalerFind';
+
+const EST_CATALOG_JSON = JSON.stringify(EST_CATALOG);
+const GUIDE = '/guide/upscalers/';
+const SCREENS = PURPOSES.filter((p) => p.kind === 'screen');
+const PRINTS = PURPOSES.filter((p) => p.kind === 'print');
+/* The small drawing on a size preset: the picture next to the largest preset, 32 px wide. */
+const GLYPH_W = 32;
+const BIGGEST = SIZE_PRESETS.reduce((a, b) => (b.w > a.w ? b : a));
+const glyph = (w: number, h: number) =>
+  `--fh:${((BIGGEST.h / BIGGEST.w) * GLYPH_W).toFixed(1)}px;--gw:${Math.max(3, (w / BIGGEST.w) * GLYPH_W).toFixed(1)}px;--gh:${Math.max(2.5, (h / BIGGEST.w) * GLYPH_W).toFixed(1)}px`;
+const STEPS = ['Subject', 'State', 'Size', 'Purpose', 'Computer'];
 
 const shippedGroups = MODEL_GROUPS.filter((g) => !g.held);
 const totalShipped = shippedGroups.reduce((acc, g) => acc + g.rows.length, 0);
@@ -209,72 +229,206 @@ const FILTER_PILLS = [
 ---
 <SubpageLayout
   title="AI upscaling models for photos, anime and video · LocalSR"
-  description="Every upscaling, denoising and deblurring model LocalSR can run: which to take first, what each is for and not for, download size, memory, author and licence, and what you may do with the results."
+  description="Five questions find the upscaling model for your photo, with the scale it needs for a screen or print. Below: every upscaling, denoising and deblurring model LocalSR can run, with download size, memory, author and licence, and what you may do with the results."
   canonical="https://localsr.com/models/"
-  css={['product', 'models']}
+  css={['product', 'models', 'find']}
   scripts={['/models/models.js']}
 >
   <main id="main" class="k-page mm">
-    <!-- Iconic 5-band full-bleed Nuremberg bridge model comparison hero -->
-    <section class="k-hero k-dark mm-hero">
-      <div class="mm-stage" data-mm-stage>
-        <div class="mm-stage-in">
-          <img
-            src="/assets/models/bridge-strip.webp"
-            srcset="/assets/models/r/bridge-strip-720.webp 720w, /assets/models/r/bridge-strip-1024.webp 1024w, /assets/models/r/bridge-strip-1600.webp 1600w, /assets/models/bridge-strip.webp 2048w"
-            sizes="100vw"
-            width="2048"
-            height="1152"
-            alt="A stone bridge and its reflection in a river, in five vertical bands: enlarged by Photo S, by Photo M, the small copy as it went in, enlarged by HAT-S and by the Best model"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <div class="mm-bands" role="group" aria-label="The whole picture from one model">
-            <button type="button" class="mm-band" aria-pressed="false">
-              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-photo-s.webp" data-srcset="/assets/models/r/bridge-photo-s-720.webp 720w, /assets/models/r/bridge-photo-s-1024.webp 1024w, /assets/models/r/bridge-photo-s-1600.webp 1600w, /assets/models/bridge-photo-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
-              <span class="mm-band-name">Photo S</span>
-              <span class="mm-band-sub">Quick · 2.5 MB · 188 ms/MP</span>
-            </button>
-            <button type="button" class="mm-band" aria-pressed="false">
-              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-photo-m.webp" data-srcset="/assets/models/r/bridge-photo-m-720.webp 720w, /assets/models/r/bridge-photo-m-1024.webp 1024w, /assets/models/r/bridge-photo-m-1600.webp 1600w, /assets/models/bridge-photo-m.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
-              <span class="mm-band-name">Photo M</span>
-              <span class="mm-band-sub">8.1 MB · 485 ms/MP</span>
-            </button>
-            <button type="button" class="mm-band mm-band-copy" aria-pressed="false">
-              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-copy.webp" data-srcset="/assets/models/r/bridge-copy-720.webp 720w, /assets/models/r/bridge-copy-1024.webp 1024w, /assets/models/r/bridge-copy-1600.webp 1600w, /assets/models/bridge-copy.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" decoding="async" />
-              <span class="mm-band-name">The copy</span>
-              <span class="mm-band-sub">512 × 288 input</span>
-            </button>
-            <button type="button" class="mm-band" aria-pressed="false">
-              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-hat-s.webp" data-srcset="/assets/models/r/bridge-hat-s-720.webp 720w, /assets/models/r/bridge-hat-s-1024.webp 1024w, /assets/models/r/bridge-hat-s-1600.webp 1600w, /assets/models/bridge-hat-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
-              <span class="mm-band-name">HAT-S</span>
-              <span class="mm-band-sub">81.1 MB · Transformer</span>
-            </button>
-            <button type="button" class="mm-band" aria-pressed="false">
-              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-best.webp" data-srcset="/assets/models/r/bridge-best-720.webp 720w, /assets/models/r/bridge-best-1024.webp 1024w, /assets/models/r/bridge-best-1600.webp 1600w, /assets/models/bridge-best.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
-              <span class="mm-band-name">Best</span>
-              <span class="mm-band-sub">NomosWebPhoto · 29.7 MB</span>
-            </button>
-          </div>
-        </div>
-        <div class="mm-stage-fade"></div>
-      </div>
-      <div class="wrap k-hero-over">
+    <div class="wrap">
+      <header class="mf-head">
         <h1 class="k-title">Models</h1>
         <p class="k-lead">{totalShipped} specialised neural networks, each trained for one job, SHA-256 pinned and run completely offline. None is a chatbot; only Edit takes a prompt.</p>
-        <div class="k-actions">
-          <a class="btn btn-primary btn-large" href="#library">Browse all {totalShipped} models</a>
-          <a class="btn btn-large" href="#pick">Pick by damage</a>
+      </header>
+    </div>
+
+    <!-- Find yours: five questions, the guide's pick, the scale and the arithmetic -->
+    <section class="mf" id="pick" aria-labelledby="mf-h">
+      <div class="wrap">
+        <div class="mf-layout">
+          <div class="mf-ask">
+            <div class="mf-intro">
+              <h2 class="k-h2" id="mf-h">Find yours</h2>
+              <p class="k-lead">
+                Five questions about the photo and what you want it for. The answer is the full guide’s pick, the scale it needs, and the arithmetic behind it.
+              </p>
+              <div class="k-links">
+                <a class="k-link" href={GUIDE}>The full guide: every pick, crop, score and timing</a>
+                <a class="k-link" href="#library">Browse all {totalShipped} models</a>
+              </div>
+            </div>
+
+            <form class="mf-form" id="mf-form" aria-label="Questions about your photo" novalidate>
+              <noscript>
+                <p class="mf-note">
+                  The questions need JavaScript. Without it, the <a href={`${GUIDE}#picker`}>table of all 12 subjects in the full guide</a> summarises the same picks.
+                </p>
+              </noscript>
+
+              <fieldset class="mf-q" id="q1">
+                <legend><span class="mf-n">1</span>What is in the photo?</legend>
+                <div class="mf-chips">
+                  {SUBJECT_OPTIONS.map((o) => (
+                    <label class="mf-chip">
+                      <input type="radio" name="s" value={o.key} />
+                      <span>{o.label}</span>
+                    </label>
+                  ))}
+                </div>
+                <p class="mf-hint">Pick the closest one.</p>
+              </fieldset>
+
+              <fieldset class="mf-q" id="q2">
+                <legend><span class="mf-n">2</span>What state is it in?</legend>
+                <div class="mf-chips mf-rows">
+                  {CONDITION_OPTIONS.map((o) => (
+                    <label class="mf-chip">
+                      <input type="radio" name="c" value={o.key} />
+                      <span><b>{o.label}</b><small>{o.hint}</small></span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset class="mf-q" id="q3">
+                <legend><span class="mf-n">3</span>How big is it now?</legend>
+                <div class="mf-chips mf-chips-2">
+                  {SIZE_PRESETS.map((p) => (
+                    <button type="button" class="mf-size" data-w={p.w} data-h={p.h} aria-pressed="false">
+                      <i aria-hidden="true" style={glyph(p.w, p.h)}></i>
+                      <b>{p.label}</b>
+                      <small>{p.w} × {p.h} px</small>
+                    </button>
+                  ))}
+                </div>
+                <div class="mf-row">
+                  <label for="mf-w">Or exact pixels</label>
+                  <input id="mf-w" name="w" class="mf-input" type="number" inputmode="numeric" min="16" max="32768" step="1" aria-label="Width in pixels" />
+                  <span class="mf-x" aria-hidden="true">×</span>
+                  <input id="mf-h" name="h" class="mf-input" type="number" inputmode="numeric" min="16" max="32768" step="1" aria-label="Height in pixels" />
+                  <span class="mf-unit" aria-hidden="true">px</span>
+                  <span class="mf-mp" id="mf-mp"></span>
+                </div>
+              </fieldset>
+
+              <fieldset class="mf-q" id="q4">
+                <legend><span class="mf-n">4</span>What is it for?</legend>
+                <p class="mf-sub" aria-hidden="true">A screen</p>
+                <div class="mf-chips">
+                  {SCREENS.map((p) => (
+                    <label class="mf-chip">
+                      <input type="radio" name="for" value={p.key} />
+                      <span><b>{p.label}</b><small>{p.long} × {p.short} px</small></span>
+                    </label>
+                  ))}
+                </div>
+                <p class="mf-sub" aria-hidden="true">A print</p>
+                <div class="mf-chips">
+                  {PRINTS.map((p) => (
+                    <label class="mf-chip">
+                      <input type="radio" name="for" value={p.key} />
+                      <span><b>{p.key !== '50x70' ? `Print ${p.label}` : p.label}</b><small>{p.inches}</small></span>
+                    </label>
+                  ))}
+                  <label class="mf-chip">
+                    <input type="radio" name="for" value="custom" />
+                    <span><b>Other print size</b><small>in cm or inches</small></span>
+                  </label>
+                </div>
+                <div class="mf-row" id="mf-custom-row" hidden>
+                  <span class="mf-lbl" id="mf-custom-lbl">Print size</span>
+                  <input name="pw" class="mf-input" type="number" inputmode="decimal" min="1" max="1000" step="any" aria-label="Print width" />
+                  <span class="mf-x" aria-hidden="true">×</span>
+                  <input name="ph" class="mf-input" type="number" inputmode="decimal" min="1" max="1000" step="any" aria-label="Print height" />
+                  <select name="u" class="mf-select" aria-label="Unit">
+                    <option value="cm">cm</option>
+                    <option value="in">inches</option>
+                  </select>
+                </div>
+                <fieldset class="mf-ppi" id="mf-ppi" hidden>
+                  <legend>Print sharpness</legend>
+                  <div class="mf-chips mf-chips-1m">
+                    {PPI_OPTIONS.map((o) => (
+                      <label class="mf-chip">
+                        <input type="radio" name="ppi" value={String(o.ppi)} checked={o.ppi === 300} />
+                        <span><b>{o.ppi} ppi</b><small>{o.hint}</small></span>
+                      </label>
+                    ))}
+                  </div>
+                  <p class="mf-hint">300 pixels per inch is the usual standard for prints. Big prints seen from further away get by with fewer.</p>
+                </fieldset>
+              </fieldset>
+
+              <fieldset class="mf-q" id="q5">
+                <legend><span class="mf-n">5</span>What computer will run it?</legend>
+                <div class="mf-chips mf-rows">
+                  {TIER_OPTIONS.map((o) => (
+                    <label class="mf-chip">
+                      <input type="radio" name="hw" value={o.key} />
+                      <span><b>{o.label}</b><small>{o.hint}</small></span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+          <section class="mf-out" id="mf-out" aria-labelledby="mf-out-h">
+            <div class="mf-out-top">
+              <h3 id="mf-out-h">Your answer</h3>
+              <ol class="mf-steps" aria-label="The five questions">
+                {STEPS.map((name, i) => (
+                  <li>
+                    <a href={`#q${i + 1}`} data-step={i + 1}>
+                      <i aria-hidden="true">{i + 1}</i>
+                      <span>{name}<span class="mf-vh">, not answered yet</span></span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p class="mf-vh" role="status" id="mf-status"></p>
+
+            <div class="mf-scale k-dark" id="mf-scale" data-kind="wait">
+              <p class="mf-kicker">Scale</p>
+              <p class="mf-big" id="mf-big" hidden></p>
+              <div class="mf-ruler" aria-hidden="true">
+                <div class="mf-ruler-track">
+                  <span class="mf-ruler-base"></span>
+                  <span class="mf-ruler-far"></span>
+                  <span class="mf-ruler-fill"></span>
+                  <span class="mf-ruler-gap"></span>
+                  <span class="mf-ruler-pin" id="mf-pin"><span id="mf-pin-l"></span></span>
+                </div>
+                <div class="mf-ruler-ticks">
+                  <span data-x="1">×1</span><span data-x="2">×2</span><span data-x="4">×4</span>
+                </div>
+              </div>
+              <div class="mf-scale-body" id="mf-scale-body">
+                <p class="mf-wait">Answer questions 3 and 4 to see how much enlargement the photo needs.</p>
+              </div>
+            </div>
+            <div class="mf-block" id="mf-pick">
+              <p class="mf-wait"><strong>Model.</strong> Answer questions 1, 2 and 5 to see the guide’s pick.</p>
+            </div>
+            <div class="mf-block" id="mf-time" hidden></div>
+            <div class="mf-block mf-actions" id="mf-actions" hidden>
+              <button type="button" class="mf-btn" id="mf-copy">Copy link to this answer</button>
+              <button type="button" class="mf-btn" id="mf-reset">Start over</button>
+            </div>
+          </section>
         </div>
-        <p class="k-meta">Hover or tap a band to see that model’s 4× result of a 512 × 288 copy (Nuremberg, M1 Pro, ungraded).</p>
       </div>
+      <a class="mf-bar" id="mf-bar" href="#mf-out"><span id="mf-bar-text">0 of 5 answered</span><span aria-hidden="true">Answer ↓</span></a>
+      <script type="application/json" id="mf-est-catalog" set:html={EST_CATALOG_JSON} />
     </section>
 
     <!-- Sticky Pro-App Sub-Navigation Bar -->
     <div class="ms-subbar" aria-label="Models sections">
       <div class="wrap ms-subbar-in">
         <nav class="ms-subnav" aria-label="On this page">
-          <a href="#pick">Task Matrix</a>
+          <a href="#pick">Find yours</a>
+          <a href="#examples">Examples</a>
           <a href="#own">Photo S &amp; M</a>
           <a href="#neural-engine">Benchmarks</a>
           <a href="#library">Model Bench ({totalShipped})</a>
@@ -288,15 +442,18 @@ const FILTER_PILLS = [
       </div>
     </div>
 
-    <!-- Dense 3-Column Pro Task Matrix -->
-    <section class="ms-sec" id="pick">
+    <!-- Before-and-after examples (the old task matrix; the picker is Find yours above) -->
+    <section class="ms-sec mf-examples" id="examples">
       <div class="wrap">
         <div class="ms-head">
           <div>
-            <h2>Start from what is wrong with the frame</h2>
-            <p class="ms-sub">Every recommendation below is backed by measured runs on damaged test sets. Click any model to jump straight to its pinned spec sheet.</p>
+            <h2>What each fix looks like</h2>
+            <p class="ms-sub">{TASK_CARDS.length} before-and-after pairs to open full screen, by what is wrong with the frame. Every recommendation below is backed by measured runs on damaged test sets. Click any model to jump straight to its pinned spec sheet.</p>
           </div>
-          <a class="k-link" href="/models/which/">Side-by-side damage tests</a>
+          <div class="k-links">
+            <a class="k-link" href="#pick">Find yours: five questions</a>
+            <a class="k-link" href="/models/which/">Side-by-side damage tests</a>
+          </div>
         </div>
 
         <div class="ms-task-grid">
@@ -345,6 +502,61 @@ const FILTER_PILLS = [
           <strong>Reconstructions</strong>
           <p>Super-resolution networks invent plausible detail. Edges, text, eyes and skin can look sharp and still differ from the real scene. LocalSR never overwrites your original.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- One photo in five bands, one per model (was the page's hero) -->
+    <section class="k-dark mm-bridge" id="bridge" aria-labelledby="bridge-h">
+      <div class="wrap">
+        <div class="ms-head">
+          <div>
+            <h2 id="bridge-h">One small copy, four models</h2>
+            <p class="ms-sub">Hover or tap a band to see that model’s 4× result of a 512 × 288 copy (Nuremberg, M1 Pro, ungraded).</p>
+          </div>
+          <a class="k-link" href="#library">Browse all {totalShipped} models</a>
+        </div>
+      <div class="mm-stage" data-mm-stage>
+        <div class="mm-stage-in">
+          <img
+            src="/assets/models/bridge-strip.webp"
+            srcset="/assets/models/r/bridge-strip-720.webp 720w, /assets/models/r/bridge-strip-1024.webp 1024w, /assets/models/r/bridge-strip-1600.webp 1600w, /assets/models/bridge-strip.webp 2048w"
+            sizes="100vw"
+            width="2048"
+            height="1152"
+            alt="A stone bridge and its reflection in a river, in five vertical bands: enlarged by Photo S, by Photo M, the small copy as it went in, enlarged by HAT-S and by the Best model"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="mm-bands" role="group" aria-label="The whole picture from one model">
+            <button type="button" class="mm-band" aria-pressed="false">
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-photo-s.webp" data-srcset="/assets/models/r/bridge-photo-s-720.webp 720w, /assets/models/r/bridge-photo-s-1024.webp 1024w, /assets/models/r/bridge-photo-s-1600.webp 1600w, /assets/models/bridge-photo-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <span class="mm-band-name">Photo S</span>
+              <span class="mm-band-sub">Quick · 2.5 MB · 188 ms/MP</span>
+            </button>
+            <button type="button" class="mm-band" aria-pressed="false">
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-photo-m.webp" data-srcset="/assets/models/r/bridge-photo-m-720.webp 720w, /assets/models/r/bridge-photo-m-1024.webp 1024w, /assets/models/r/bridge-photo-m-1600.webp 1600w, /assets/models/bridge-photo-m.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <span class="mm-band-name">Photo M</span>
+              <span class="mm-band-sub">8.1 MB · 485 ms/MP</span>
+            </button>
+            <button type="button" class="mm-band mm-band-copy" aria-pressed="false">
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-copy.webp" data-srcset="/assets/models/r/bridge-copy-720.webp 720w, /assets/models/r/bridge-copy-1024.webp 1024w, /assets/models/r/bridge-copy-1600.webp 1600w, /assets/models/bridge-copy.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" decoding="async" />
+              <span class="mm-band-name">The copy</span>
+              <span class="mm-band-sub">512 × 288 input</span>
+            </button>
+            <button type="button" class="mm-band" aria-pressed="false">
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-hat-s.webp" data-srcset="/assets/models/r/bridge-hat-s-720.webp 720w, /assets/models/r/bridge-hat-s-1024.webp 1024w, /assets/models/r/bridge-hat-s-1600.webp 1600w, /assets/models/bridge-hat-s.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <span class="mm-band-name">HAT-S</span>
+              <span class="mm-band-sub">81.1 MB · Transformer</span>
+            </button>
+            <button type="button" class="mm-band" aria-pressed="false">
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/models/bridge-best.webp" data-srcset="/assets/models/r/bridge-best-720.webp 720w, /assets/models/r/bridge-best-1024.webp 1024w, /assets/models/r/bridge-best-1600.webp 1600w, /assets/models/bridge-best.webp 2048w" sizes="100vw" width="2048" height="1152" alt="" loading="lazy" decoding="async" />
+              <span class="mm-band-name">Best</span>
+              <span class="mm-band-sub">NomosWebPhoto · 29.7 MB</span>
+            </button>
+          </div>
+        </div>
+        <div class="mm-stage-fade"></div>
+      </div>
       </div>
     </section>
 
@@ -665,6 +877,8 @@ const FILTER_PILLS = [
 </SubpageLayout>
 
 <script>
+  import '../../scripts/modelsFind';
+
   // The five full pictures behind the hero's bands only show on hover or tap, so they load after the
   // page (or at the first touch of the stage) instead of competing with the strip picture on first paint.
   const stage = document.querySelector<HTMLElement>('[data-mm-stage]');

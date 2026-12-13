@@ -13,8 +13,9 @@ import guideCss from '../styles/pages-guide.css?inline';
 import helpCss from '../styles/pages-help.css?inline';
 import modelsCss from '../styles/pages-models.css?inline';
 import upscalersCss from '../styles/pages-upscalers.css?inline';
+import findCss from '../styles/pages-find.css?inline';
 
-export type CssBundleKey = 'docs' | 'product' | 'get' | 'guide' | 'help' | 'models' | 'upscalers';
+export type CssBundleKey = 'docs' | 'product' | 'get' | 'guide' | 'help' | 'models' | 'upscalers' | 'find';
 
 const CSS_MAP: Record<CssBundleKey, string> = {
   docs: docsCss,
@@ -24,6 +25,7 @@ const CSS_MAP: Record<CssBundleKey, string> = {
   help: helpCss,
   models: modelsCss,
   upscalers: upscalersCss,
+  find: findCss,
 };
 
 interface Props {
