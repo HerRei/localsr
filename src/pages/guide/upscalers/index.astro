@@ -1,0 +1,2377 @@
+---
+import SubpageLayout from '../../../layouts/SubpageLayout.astro';
+
+interface CompareOption {
+  file: string;
+  label: string;
+  group: 'Reference' | 'Classical upscalers' | 'Kandinsky ImageSR 2.0';
+}
+
+interface CompareSpec {
+  slug: string;
+  runsLine: string;
+  defaultLeft: string;
+  defaultRight: string;
+  hasGroundTruth: boolean;
+  eager?: boolean;
+  options: CompareOption[];
+  captionHtml: string;
+}
+
+const FIGURES: Record<string, CompareSpec> = {
+  archGlass: {
+    slug: 'arch-glass-clean',
+    runsLine: '4× upscale (256 × 256 to 1024 × 1024), 200 % pixel-exact crop (320 × 240 px at x=544, y=320)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'hat-l.webp',
+    hasGroundTruth: true,
+    eager: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'realplksr-nomos.webp', label: 'RealPLKSR ×4 NomosWebPhoto (Best)', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Reflective skyscraper curtain wall. <code>HAT-L ×4</code> keeps dense perspective mullions straight and wavy glass reflections intact; <code>Real-ESRGAN ×4</code> wipes six mullions into flat grey plastic, <code>DAT2 ×4 BHI Real</code> tangles the bottom-left corner into cobwebs, and <code>Kandinsky Creative</code> stair-steps the roofline. Photo by Guillaume Bolduc (<a href="https://commons.wikimedia.org/wiki/File:Reflective_skyscraper_facade_(Unsplash).jpg">Wikimedia Commons</a>, CC0).',
+  },
+  uiEhst: {
+    slug: 'ui-ehst-clean',
+    runsLine: '4× upscale (320 × 209 to 1280 × 836), 200 % pixel-exact crop (320 × 240 px at x=0, y=0)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'hat-l.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'realplksr-nomos.webp', label: 'RealPLKSR ×4 NomosWebPhoto (Best)', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Web interface header. Even on <code>Faithful</code>, Kandinsky rewrites <code>eHST</code> into <code>aRLT</code> and <code>and visible light / telescope in orbit</code> into <code>and viaible light / teiescepe in crbit</code>; <code>HAT-L ×4</code> keeps every word spelled right. Credit: <a href="https://commons.wikimedia.org/wiki/File:EHST_User_Interface_(ann2201a).png">EHST User Interface (ann2201a)</a> by ESA/Hubble, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> (cropped, downscaled 4× and upscaled).',
+  },
+  marketJpeg: {
+    slug: 'market-jpeg-q55',
+    runsLine: '4× upscale (256 × 192 JPEG Q=55 to 1024 × 768), 1:1 crop (640 × 480 px at x=0, y=268)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'dat2-bhi.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'realplksr-nomos.webp', label: 'RealPLKSR ×4 NomosWebPhoto (Best)', group: 'Classical upscalers' },
+      { file: 'realwebphoto-dat2.webp', label: 'DAT2 ×4 RealWebPhoto v4', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Pike Place Market compressed at JPEG Q=55. All three Kandinsky settings turn the flat sugar snap peas at bottom-left into round spaghetti noodles and draw a Mason jar around <code>$9.99</code>; <code>Creative</code> also rewrites <code>$2.99 to $2.90</code> and <code>$9.99 to $9.00</code>. Photo by <a href="https://unsplash.com/photos/GZoEfNZHJhY">Hans</a> on Unsplash.',
+  },
+  hurleyReal: {
+    slug: 'hurley-portrait-real',
+    runsLine: '4× upscale of native web JPEG (256 × 256 to 1024 × 1024, no ground truth), 200 % pixel-exact crop (320 × 240 px)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'realwebphoto-dat2.webp',
+    hasGroundTruth: false,
+    options: [
+      { file: 'input.webp', label: 'Web JPEG input (256 × 256)', group: 'Reference' },
+      { file: 'realwebphoto-dat2.webp', label: 'DAT2 ×4 RealWebPhoto v4', group: 'Classical upscalers' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'photo-m.webp', label: 'LocalSR Photo M', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Antarctic expedition portrait in deep hood shadow. Even on <code>Faithful</code>, Kandinsky misreads the dark sepia exposure and wool chin-wrap as bare lips and replaces the historical subject with a new face; <code>DAT2 ×4 RealWebPhoto v4</code> removes the 8 × 8 JPEG blocks without inventing features. Photo by Frank Hurley (<a href="https://commons.wikimedia.org/wiki/File:WildAndShackletonInTheHeavyPressure.jpg">Wikimedia Commons</a>, public domain).',
+  },
+  romingerDeg: {
+    slug: 'rominger-face-deg',
+    runsLine: '4× upscale of degraded portrait (256 × 256 to 1024 × 1024), 200 % pixel-exact crop (320 × 240 px)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'dat2-bhi.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'realwebphoto-dat2.webp', label: 'DAT2 ×4 RealWebPhoto v4', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Degraded studio portrait of Kent Rominger. <code>Real-ESRGAN ×4</code> erases most of both eyebrows into plastic skin; <code>Kandinsky Faithful</code> recovers sharp hair and skin pores, but click <em>Show input</em> to compare with the original: it un-hoods his upper eyelids and lightens his dark-brown irises. NASA portrait (<a href="https://commons.wikimedia.org/wiki/File:NASA_Astronaut_Kent_Rominger.jpg">Wikimedia Commons</a>, public domain).',
+  },
+  menuTextDeg: {
+    slug: 'menu-text-deg',
+    runsLine: '4× upscale of degraded menu scan (256 × 256 to 1024 × 1024), 1:1 crop (640 × 480 px at x=260, y=220)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'photo-m.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'photo-m.webp', label: 'LocalSR Photo M', group: 'Classical upscalers' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'realplksr-nomos.webp', label: 'RealPLKSR ×4 NomosWebPhoto (Best)', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Hotel Paris menu scan. Kandinsky takes #1–#3 on DISTS while turning tulip ornaments into barber-pole stripes, rewriting <code>DURANTE</code> and <code>21 DE</code> into <code>LOPAN</code> and <code>BL DE</code>, and changing <code>.15</code> / <code>.40</code> prices into <code>.18</code> / <code>.16</code>; <code>LocalSR Photo M</code> (0.14 s) stays soft and honest. U.S. National Archives (<a href="https://commons.wikimedia.org/wiki/File:Menu_for_the_Hotel_Paris_-_NARA_-_6341086.jpg">Wikimedia Commons</a>, public domain).',
+  },
+  plateMetalClean: {
+    slug: 'plate-metal-clean',
+    runsLine: '4× upscale (256 × 256 to 1024 × 1024), 200 % pixel-exact crop (320 × 240 px at x=32, y=512)',
+    defaultLeft: 'kandinsky-balanced.webp',
+    defaultRight: 'realwebphoto-dat2.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'realwebphoto-dat2.webp', label: 'DAT2 ×4 RealWebPhoto v4', group: 'Classical upscalers' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'photo-m.webp', label: 'LocalSR Photo M', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Painted sheet-metal license plate. <code>Kandinsky Faithful</code> and <code>Balanced</code> stamp a woven fabric mesh across smooth painted aluminum (SSIM-Y drops to 0.6615); <code>DAT2 ×4 RealWebPhoto v4</code> and <code>HAT-L ×4</code> keep real metallic paint and shallow macro focus. Photo by 2538O (<a href="https://commons.wikimedia.org/wiki/File:1990s_Mexico_license_plate_Puebla.jpg">Wikimedia Commons</a>, CC0).',
+  },
+  skyTwilight: {
+    slug: 'sky-twilight-clean',
+    runsLine: '4× upscale (256 × 256 to 1024 × 1024), 1:1 crop (640 × 480 px at x=256, y=80)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'realwebphoto-dat2.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'realwebphoto-dat2.webp', label: 'DAT2 ×4 RealWebPhoto v4', group: 'Classical upscalers' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'photo-s.webp', label: 'LocalSR Photo S', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Smooth twilight gradient. Even on <code>Faithful</code>, Kandinsky carves wavy horizontal corduroy grooves across the sky; <code>DAT2 ×4 RealWebPhoto v4</code> (3.67 s), <code>HAT-L ×4</code> (42.91 dB), and <code>LocalSR Photo S</code> (0.13 s) keep the gradient smooth. Photo by Bhavyesh Acharya (<a href="https://commons.wikimedia.org/wiki/File:Twilight_atmosphere_and_sky_(Unsplash).jpg">Wikimedia Commons</a>, CC0).',
+  },
+  astroCluster: {
+    slug: 'astro-cluster-clean',
+    runsLine: '4× upscale (256 × 256 to 1024 × 1024), 1:1 crop (640 × 480 px at x=256, y=384)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'hat-l.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'swinir-gan.webp', label: 'SwinIR ×4 Real', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Hubble globular star cluster. <code>HAT-L ×4</code> (+5.36 dB PSNR-Y over Kandinsky Faithful) separates close binaries at exact coordinates and keeps Hubble <code>+</code> diffraction spikes; pick <code>Real-ESRGAN ×4</code> or <code>SwinIR ×4 Real</code> above to see terrestrial GANs hallucinate tree branches in space. Credit: <a href="https://commons.wikimedia.org/wiki/File:Scrutinising_a_star-studded_cluster_(potw2320a).jpg">Scrutinising a star-studded cluster (potw2320a)</a> by ESA/Hubble &amp; NASA, E. Noyola, R. Cohen, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> (cropped, downscaled 4× and upscaled).',
+  },
+  delanoFarmers: {
+    slug: 'delano-farmers-deg',
+    runsLine: '4× upscale of degraded 1941 Kodachrome (256 × 256 to 1024 × 1024), 200 % pixel-exact crop (320 × 240 px at x=120, y=628)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'dat2-bhi.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'swinir-gan.webp', label: 'SwinIR ×4 Real', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-x2-balanced.webp', label: 'Kandinsky ImageSR 2.0 (2× Balanced)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      '1941 FSA Kodachrome in Georgia. Kandinsky takes #1–#4 on full-frame DISTS from the sky and soil, while replacing the two Black farm workers plowing behind mules (click <em>Show input</em> to see the original) with grazing calves at 4× and a wooden hitching rack at 2×. Photo by Jack Delano (<a href="https://commons.wikimedia.org/wiki/File:A_negro_Farm_Security_Administration_borrower_plowing_on_the_Jones_farm,_vicinity_of_Greshamville,_Ga._LCCN2017877530.jpg">Library of Congress / Wikimedia Commons</a>, public domain).',
+  },
+  animeCel: {
+    slug: 'anime-cel-clean',
+    runsLine: '4× upscale (256 × 256 to 1024 × 1024), 200 % pixel-exact crop (320 × 240 px at x=704, y=56)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'hat-l.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'esrgan-anime6b.webp', label: 'Real-ESRGAN ×4 Anime', group: 'Classical upscalers' },
+      { file: 'realplksr-nomos.webp', label: 'RealPLKSR ×4 NomosWebPhoto (Best)', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Clean digital cel illustration. <code>HAT-L ×4</code> (DISTS 0.0098, 37.15 dB) preserves crossing hair lines and the subtle diagonal cheek-blush strokes; Kandinsky turns the blush into glossy 2.5D airbrushing with wet nose highlights, and <code>Real-ESRGAN ×4 Anime</code> posterizes the blush flat. Credit: <a href="https://commons.wikimedia.org/wiki/File:Anime_Girl.png">Anime Girl</a> by User:Niabot, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> (cropped, downscaled 4× and upscaled).',
+  },
+  shopNoise: {
+    slug: 'shop-noise-site',
+    runsLine: '4× upscale of noisy storefront (256 × 192 to 1024 × 768), 1:1 crop (640 × 480 px at x=192, y=240)',
+    defaultLeft: 'kandinsky-faithful.webp',
+    defaultRight: 'swinir-gan.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'swinir-gan.webp', label: 'SwinIR ×4 Real', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'realwebphoto-dat2.webp', label: 'DAT2 ×4 RealWebPhoto v4', group: 'Classical upscalers' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Basel storefront under simulated camera shot and read noise. <code>SwinIR ×4 Real</code> (2.40 s) and <code>Real-ESRGAN ×4</code> (0.35 s) clean the dark matte fascia and lower display window better and faster than Kandinsky (9.92 s), which leaves sandy glass grit and turns rectangular retail boxes into hollow loops. Photo by <a href="https://unsplash.com/photos/Q6-z_J7aJhQ">Revendo</a> on Unsplash.',
+  },
+  catFurDeg: {
+    slug: 'cat-fur-deg',
+    runsLine: '4× upscale of degraded fur & whiskers (256 × 256 to 1024 × 1024), 1:1 crop (640 × 480 px at x=384, y=288)',
+    defaultLeft: 'esrgan-x4plus.webp',
+    defaultRight: 'kandinsky-balanced.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'swinir-gan.webp', label: 'SwinIR ×4 Real', group: 'Classical upscalers' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'realwebphoto-dat2.webp', label: 'DAT2 ×4 RealWebPhoto v4', group: 'Classical upscalers' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Where Kandinsky genuinely pulls ahead: heavily compressed tabby coat and whiskers. Classical models either tile 8 × 8 blocks (<code>HAT-L</code>), blur (<code>DAT2</code>), or snap whiskers mid-shaft (<code>SwinIR</code>, <code>Real-ESRGAN</code>); <code>Kandinsky Balanced</code> and <code>Faithful</code> rebuild a coherent fur coat and continuous whiskers. Credit: <a href="https://commons.wikimedia.org/wiki/File:Close-up,_portrait_of_a_big_red_cat_in_the_rays_of_the_evening_sun._Pets_in_the_nature_-_Flickr_-_Yuliya_Sergeevna.jpg">Close-up, portrait of a big red cat</a> by Julia Dryagina from Ukraine, Ukraine, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> (cropped, degraded and upscaled).',
+  },
+  gannetEyeDeg: {
+    slug: 'gannet-eye-deg',
+    runsLine: '4× upscale of degraded wildlife photo (256 × 256 to 1024 × 1024), 200 % pixel-exact crop (320 × 240 px at x=96, y=96)',
+    defaultLeft: 'esrgan-x4plus.webp',
+    defaultRight: 'kandinsky-balanced.webp',
+    hasGroundTruth: true,
+    options: [
+      { file: 'input.webp', label: 'Damaged input', group: 'Reference' },
+      { file: 'original.webp', label: 'Original', group: 'Reference' },
+      { file: 'esrgan-x4plus.webp', label: 'Real-ESRGAN ×4', group: 'Classical upscalers' },
+      { file: 'swinir-gan.webp', label: 'SwinIR ×4 Real', group: 'Classical upscalers' },
+      { file: 'dat2-bhi.webp', label: 'DAT2 ×4 BHI Real', group: 'Classical upscalers' },
+      { file: 'hat-l.webp', label: 'HAT-L ×4 ImageNet', group: 'Classical upscalers' },
+      { file: 'kandinsky-faithful.webp', label: 'Kandinsky ImageSR 2.0 (Faithful)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-balanced.webp', label: 'Kandinsky ImageSR 2.0 (Balanced)', group: 'Kandinsky ImageSR 2.0' },
+      { file: 'kandinsky-creative.webp', label: 'Kandinsky ImageSR 2.0 (Creative)', group: 'Kandinsky ImageSR 2.0' },
+    ],
+    captionHtml:
+      'Northern Gannet feeding chick. Every classical model, including PSNR-Y winner <code>Real-ESRGAN ×4</code> (27.11 dB), leaves the adult bird with a milky, pupil-less eye; <code>Kandinsky Balanced</code> and <code>Faithful</code> restore the dark pupil and chick down (while misreading a blurred crumb inside the open beak as a grey pin). Photo by Pseudopanax (<a href="https://commons.wikimedia.org/wiki/File:Close-up_of_gannet_feeding_chick.jpg">Wikimedia Commons</a>, public domain).',
+  },
+};
+
+function renderCompareHtml(spec: CompareSpec): string {
+  const base = `/guide/assets/${spec.slug}`;
+  const groups: Array<'Reference' | 'Classical upscalers' | 'Kandinsky ImageSR 2.0'> = [
+    'Reference',
+    'Classical upscalers',
+    'Kandinsky ImageSR 2.0',
+  ];
+  const leftOpt = spec.options.find((o) => o.file === spec.defaultLeft) ?? spec.options[0];
+  const rightOpt = spec.options.find((o) => o.file === spec.defaultRight) ?? spec.options[1];
+
+  const buildSelect = (side: 'left' | 'right', selectedFile: string, aria: string) => {
+    const optgroups = groups
+      .map((g) => {
+        const items = spec.options.filter((o) => o.group === g);
+        if (!items.length) return '';
+        const opts = items
+          .map(
+            (o) =>
+              `<option value="${base}/${o.file}"${o.file === selectedFile ? ' selected' : ''}>${o.label}</option>`
+          )
+          .join('');
+        return `<optgroup label="${g}">${opts}</optgroup>`;
+      })
+      .join('');
+    return `<select data-side="${side}" aria-label="${aria}">${optgroups}</select>`;
+  };
+
+  const toggleBtn = spec.hasGroundTruth
+    ? `<button type="button" data-toggle-input aria-pressed="false" aria-label="Show input">Show input</button>`
+    : `<span></span>`;
+
+  const imgLoadAttr = spec.eager
+    ? `loading="eager" fetchpriority="high" decoding="async"`
+    : `loading="lazy" decoding="async"`;
+
+  return `<p class="mw-runs">${spec.runsLine}</p>
+<figure class="compare-figure pp-compare-figure" data-compare>
+  <div class="compare-pick" hidden>${buildSelect('left', leftOpt.file, 'Left image')}${toggleBtn}${buildSelect('right', rightOpt.file, 'Right image')}</div>
+  <div class="comparison" style="--split: 50%">
+    <img class="before-image" src="${base}/${leftOpt.file}" width="640" height="480" alt="${leftOpt.label}" ${imgLoadAttr}>
+    <img class="after-image" src="${base}/${rightOpt.file}" width="640" height="480" alt="${rightOpt.label}" ${imgLoadAttr}>
+    <div class="image-labels" aria-hidden="true" hidden><span data-label="left">${leftOpt.label}</span><span data-label="right">${rightOpt.label}</span></div>
+    <div class="comparison-line" aria-hidden="true" hidden><span>↔</span></div>
+    <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="Divider between the left and right image" hidden>
+  </div>
+  <div class="stacked">
+    <p class="micro">${leftOpt.label}</p>
+    <img src="${base}/${leftOpt.file}" width="640" height="480" alt="${leftOpt.label}" loading="lazy">
+    <p class="micro">${rightOpt.label}</p>
+    <img src="${base}/${rightOpt.file}" width="640" height="480" alt="${rightOpt.label}" loading="lazy">
+  </div>
+  <p class="sr-only" data-status role="status"></p>
+  <figcaption>${spec.captionHtml}</figcaption>
+</figure>`;
+}
+---
+<SubpageLayout
+  title="Which upscaler for what · LocalSR guide"
+  description="Measured comparison of 11 local upscaling models plus Kandinsky ImageSR 2.0 across 79 tasks: when classical transformers and CNNs beat diffusion, where diffusion wins, and how long your hardware takes."
+  canonical="https://localsr.com/guide/upscalers/"
+  css={['product', 'models', 'upscalers']}
+  scripts={['/compare/compare.js']}
+>
+  <main id="main" class="k-page mw ug-page">
+    <div class="wrap">
+      <header class="k-head">
+        <p class="k-label"><a href="../">User guide</a> · Measured model comparison</p>
+        <h1 class="k-title">Which upscaler for what</h1>
+        <p class="k-lead">
+          I ran 11 classical CNN and transformer upscalers alongside all three settings of the 3-billion-parameter diffusion model Kandinsky ImageSR 2.0 across 79 photo tasks. Classical models were closer to the original by DISTS on 33 of 69 scored tasks and won by eye on 45 of 79, at 3× to 79× the speed; Kandinsky pulled clearly ahead on heavily degraded fur, wildlife, foliage, and block-damaged facades. Pick your photo below to get an answer in under 30 seconds, then check the crops yourself.
+        </p>
+        <p class="ug-head-meta">
+          <span>79 tasks, 1,119 scored runs</span>
+          <span>Timed on AMD RX 9060 XT 16 GB &amp; Apple M1 Pro 16 GB</span>
+          <span>12–13 December 2026</span>
+        </p>
+        <nav class="mw-jump" aria-label="On this page">
+          <a href="#picker">Quick picker</a>
+          <a href="#head-to-head">Where classical beats Kandinsky</a>
+          <a href="#where-kandinsky-wins">Where Kandinsky wins</a>
+          <a href="#all-models">Every shipped model &amp; fix</a>
+          <a href="#estimator">Time &amp; hardware estimator</a>
+          <a href="#video">Video</a>
+          <a href="#why">Why models fail &amp; other apps</a>
+          <a href="#method">How I tested</a>
+        </nav>
+      </header>
+    </div>
+    <section class="k-sec k-tint" id="picker">
+      <div class="wrap">
+        <div class="k-sec-head">
+          <div>
+            <p class="k-label">30-second answer</p>
+            <h2 class="k-h2">Pick your subject, goal, and hardware</h2>
+            <p class="k-lead">
+              Choose what is in the photo, whether you need strict accuracy or synthetic rescue, and what computer you have. The table underneath lists all 12 subjects at once.
+            </p>
+          </div>
+        </div>
+
+        <div class="ug-tool" id="ug-picker-box">
+          <div class="ug-controls">
+            <div class="ug-field">
+              <label for="ug-p-subject">Subject</label>
+              <select id="ug-p-subject" class="ug-select">
+                <option value="buildings">Buildings, brick &amp; straight lines</option>
+                <option value="portraits">Portraits &amp; close-up faces</option>
+                <option value="groups">Group photos &amp; small or shadowed faces</option>
+                <option value="text">Text, signs &amp; documents</option>
+                <option value="ui">Screenshots, web UI &amp; maps</option>
+                <option value="astro">Night sky &amp; astrophotography</option>
+                <option value="sky">Skies &amp; smooth gradients</option>
+                <option value="foliage">Landscapes, foliage &amp; shallow bokeh</option>
+                <option value="fur">Pets, fur &amp; feathers</option>
+                <option value="anime">Anime, drawings &amp; woodblock prints</option>
+                <option value="scans">Old film &amp; print scans</option>
+                <option value="jpeg_low">Low-light &amp; compressed web JPEGs</option>
+              </select>
+            </div>
+            <div class="ug-field">
+              <label for="ug-p-goal">Condition &amp; goal</label>
+              <select id="ug-p-goal" class="ug-select">
+                <option value="faithful">Clean or archival (keep real pixels true)</option>
+                <option value="damaged">Damaged / JPEG web photo (balanced print)</option>
+                <option value="rescue">Heavily degraded 4× rescue (check inventions)</option>
+              </select>
+            </div>
+            <div class="ug-field">
+              <label for="ug-p-hw">Your computer</label>
+              <select id="ug-p-hw" class="ug-select">
+                <option value="high">10 GB+ GPU or 16 GB+ Apple Silicon Mac</option>
+                <option value="mid">4–8 GB GPU or 8 GB Mac</option>
+                <option value="cpu">CPU only (no supported GPU)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ug-answer" id="ug-p-out" aria-live="polite">
+            <div class="ug-rec-main">
+              <p class="ug-rec-kicker" id="ug-p-kicker">Recommended model</p>
+              <h3 class="ug-rec-title" id="ug-p-model">HAT-L ×4 ImageNet (or DAT2 ×4 BHI Real on stone)</h3>
+              <p class="ug-rec-why" id="ug-p-why">
+                On clean glass and repeating mullions, HAT-L kept every perspective line straight (27.21 dB PSNR-Y, LPIPS 0.0618 #1). On weathered Romanesque stone and concrete facades, DAT2 ×4 BHI Real and DAT2 ×4 RealWebPhoto v4 keep real mortar grit without inventing modern bricks or split-AC fans.
+              </p>
+              <p class="ug-rec-kicker"><a class="k-link" id="ug-p-jump" href="#ev-architecture">See the crop evidence below</a></p>
+            </div>
+            <dl class="ug-rec-meta">
+              <div>
+                <dt>Runner-up</dt>
+                <dd id="ug-p-runner"><strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.25 s per tile on RX 9060 XT (6.3 s/MP on M1 Pro Neural Engine), 15× faster than DAT2.</dd>
+              </div>
+              <div>
+                <dt>Fixes to pair</dt>
+                <dd id="ug-p-fixes">Tick <strong>Blur</strong> (NAFNet) first if camera shake is present; tick <strong>Text</strong> protection if the facade has shop signs.</dd>
+              </div>
+              <div>
+                <dt>Watch out for</dt>
+                <dd id="ug-p-watch">Do not feed an 8 × 8-blocked JPEG straight into HAT-L without JPEG cleanup; avoid Kandinsky Creative on historic stone (it paves Romanesque sandstone in red clay brick).</dd>
+              </div>
+            </dl>
+          </div>
+
+          <details class="ug-cheat">
+            <summary>Show all 12 subjects in one table</summary>
+            <div class="k-table-wrap" tabindex="0" role="region" aria-label="Recommended upscaler by photo subject">
+              <table class="k-table k-tstack">
+                <thead>
+                  <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Clean / archival pick</th>
+                    <th scope="col">Damaged / JPEG pick</th>
+                    <th scope="col">Fast / CPU-friendly pick</th>
+                    <th scope="col">Fixes &amp; Kandinsky note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><a href="#ev-architecture">Buildings &amp; straight lines</a></th>
+                    <td data-label="Clean / archival pick">HAT-L ×4 (glass/lines), DAT2 ×4 BHI Real (stone/concrete)</td>
+                    <td data-label="Damaged / JPEG pick">Kandinsky Balanced (modern), Kandinsky Faithful (historic stone)</td>
+                    <td data-label="Fast / CPU-friendly pick">RealPLKSR ×4 NomosWebPhoto (Best)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Pair NAFNet Blur fix for shake. Kandinsky Creative bricks over medieval stone.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-portraits">Portraits &amp; close-up faces</a></th>
+                    <td data-label="Clean / archival pick">DAT2 ×4 RealWebPhoto v4, RealPLKSR (Best)</td>
+                    <td data-label="Damaged / JPEG pick">Kandinsky Faithful (check eyes/moles), DAT2 ×4 BHI Real (forensic)</td>
+                    <td data-label="Fast / CPU-friendly pick">RealPLKSR (Best, 0.25 s), LocalSR Photo M (0.14 s)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Optional LocalSR Faces (Labs). Real-ESRGAN makes plastic skin; Kandinsky Creative ages faces 5–10 years.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-portraits">Group photos &amp; shadowed faces</a></th>
+                    <td data-label="Clean / archival pick">DAT2 ×4 RealWebPhoto v4</td>
+                    <td data-label="Damaged / JPEG pick">DAT2 ×4 RealWebPhoto v4, LocalSR Photo M</td>
+                    <td data-label="Fast / CPU-friendly pick">LocalSR Photo M (0.14 s)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Do not use Kandinsky on small or heavily shadowed faces: even Faithful replaces identity.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-text">Text, signs &amp; documents</a></th>
+                    <td data-label="Clean / archival pick">HAT-L ×4. DAT2 ×4 RealWebPhoto v4</td>
+                    <td data-label="Damaged / JPEG pick">LocalSR Photo M + Text protection (small type), Kandinsky Faithful (letters ≥ 20 LR px only)</td>
+                    <td data-label="Fast / CPU-friendly pick">LocalSR Photo M (0.14 s)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Tick Text protection (PP-OCRv4) and NAFNet Blur first. Kandinsky rewrites small words and prices.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-ui">Screenshots, web UI &amp; maps</a></th>
+                    <td data-label="Clean / archival pick">HAT-L ×4. HAT-S ×4</td>
+                    <td data-label="Damaged / JPEG pick">LocalSR Photo M (readable UI text), DAT2 ×4 RealWebPhoto v4 (maps)</td>
+                    <td data-label="Fast / CPU-friendly pick">LocalSR Photo M (0.15 s)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Even on clean UI, Kandinsky Faithful introduces English typos and fake map contours.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-astro">Night sky &amp; astrophotography</a></th>
+                    <td data-label="Clean / archival pick">HAT-L ×4 (star clusters), DAT2 ×4 RealWebPhoto v4 (wide Milky Way / nebulae)</td>
+                    <td data-label="Damaged / JPEG pick">DAT2 ×4 RealWebPhoto v4, DAT2 ×4 BHI Real</td>
+                    <td data-label="Fast / CPU-friendly pick">SPAN ×4 NomosUni (phone night sky), Photo S</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Never use Kandinsky (invents fake stars) or Real-ESRGAN (erases 95 % of stars or draws trees).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-skies">Skies &amp; smooth gradients</a></th>
+                    <td data-label="Clean / archival pick">DAT2 ×4 RealWebPhoto v4, HAT-S / HAT-L ×4</td>
+                    <td data-label="Damaged / JPEG pick">DAT2 ×4 RealWebPhoto v4, SwinIR ×4 Real</td>
+                    <td data-label="Fast / CPU-friendly pick">LocalSR Photo S (0.13 s)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Kandinsky combs corduroy grooves across smooth skies and paints fake clouds on clear blue gradients.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-skies">Landscapes, foliage &amp; bokeh</a></th>
+                    <td data-label="Clean / archival pick">LocalSR Photo M (0.14 s), DAT2 ×4 BHI Real</td>
+                    <td data-label="Damaged / JPEG pick">Kandinsky Faithful / Balanced (heavy JPEG foliage)</td>
+                    <td data-label="Fast / CPU-friendly pick">LocalSR Photo M (0.14 s)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Photo M won DISTS on 3 foliage tasks and keeps foreground bokeh smooth; Kandinsky Creative sharpens bokeh.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#where-kandinsky-wins">Pets, fur &amp; feathers</a></th>
+                    <td data-label="Clean / archival pick">DAT2 ×4 RealWebPhoto v4, RealPLKSR (Best)</td>
+                    <td data-label="Damaged / JPEG pick">Kandinsky Balanced (fur/feathers), Kandinsky Faithful (curly wool)</td>
+                    <td data-label="Fast / CPU-friendly pick">RealPLKSR (Best, 0.22 s), Photo M (clean wool)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Kandinsky’s strongest category on degraded photos. Keep Faithful on curly wool (Creative straightens it).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-anime">Anime, drawings &amp; prints</a></th>
+                    <td data-label="Clean / archival pick">HAT-L ×4 (clean cel art), DAT2 ×4 BHI Real (engravings &amp; woodblocks)</td>
+                    <td data-label="Damaged / JPEG pick">Kandinsky Balanced (cel JPEG), Kandinsky Faithful (engravings), Real-ESRGAN ×4 Anime (fast 2D)</td>
+                    <td data-label="Fast / CPU-friendly pick">Real-ESRGAN ×4 Anime (0.21 s on degraded cel), RealPLKSR (clean)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Do not run Real-ESRGAN Anime on clean PNGs or woodblocks (strips paper texture); check kanji on Kandinsky.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-scans">Old film &amp; print scans</a></th>
+                    <td data-label="Clean / archival pick">DAT2 ×4 RealWebPhoto v4, DAT2 ×4 BHI Real</td>
+                    <td data-label="Damaged / JPEG pick">DAT2 ×4 BHI Real, DAT2 ×4 RealWebPhoto v4</td>
+                    <td data-label="Fast / CPU-friendly pick">LocalSR Photo M (0.14 s)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Use Dust &amp; scratches brush + optional DDColor. Real-ESRGAN scrubs film grain to plastic; Kandinsky alters tiny figures.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#ev-noise">Low-light &amp; web JPEGs</a></th>
+                    <td data-label="Clean / archival pick">DAT2 ×4 RealWebPhoto v4</td>
+                    <td data-label="Damaged / JPEG pick">SwinIR ×4 Real / DAT2 ×4 BHI Real (dark noise &amp; bokeh), Kandinsky Balanced (large clean geometry)</td>
+                    <td data-label="Fast / CPU-friendly pick">Real-ESRGAN ×4 (0.35 s dark signs), RealPLKSR (0.22 s web JPEG)</td>
+                    <td data-label="Fixes &amp; Kandinsky note">Pair SCUNet / NAFNet Noise fix, FBCNN JPEG fix, or HVI-CIDNet (Labs) for underexposed shots.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="ug-stats" aria-label="Headline benchmark numbers">
+          <div class="k-num">
+            <span class="k-num-n">33 / 69</span>
+            <p class="k-num-p"><strong>Scored tasks won by classical SR</strong>Closer to the original by DISTS than Kandinsky Faithful (24 of 29 on clean inputs).</p>
+          </div>
+          <div class="k-num">
+            <span class="k-num-n">45 / 79</span>
+            <p class="k-num-p"><strong>Tasks won by eye by classical SR</strong>Includes 14 degraded tasks where DISTS rewarded sharp hallucinated text, stars, or figures.</p>
+          </div>
+          <div class="k-num">
+            <span class="k-num-n">28 / 29</span>
+            <p class="k-num-p"><strong>Clean tasks where HAT-L led PSNR-Y</strong>Highest pixel fidelity on architecture, UI text, anime cel lines, and star coordinates.</p>
+          </div>
+          <div class="k-num">
+            <span class="k-num-n">3×–79×</span>
+            <p class="k-num-p"><strong>Per-tile speed advantage</strong>0.13–3.68 s for classical models vs 10.07–10.09 s per tile for Kandinsky on RX 9060 XT.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="k-sec" id="head-to-head">
+      <div class="wrap">
+        <div class="k-sec-head">
+          <div>
+            <p class="k-label">Head-to-head evidence</p>
+            <h2 class="k-h2">Where classical upscalers beat Kandinsky, even on Faithful</h2>
+            <p class="k-lead">
+              Kandinsky ImageSR 2.0 runs every image through an 8× latent autoencoder and a 3-billion-parameter diffusion transformer. Even at its zero-guidance setting (<code>Faithful</code>, with <code>Balanced</code> beside it in every menu below), that bottleneck costs detail or invents wrong structure on ten common photo types. Pick any two models above a crop and drag the divider.
+            </p>
+          </div>
+        </div>
+
+        <!-- Case 1: Architecture -->
+        <article class="ug-case" id="ev-architecture">
+          <div class="ug-case-grid">
+            <div>
+              <Fragment set:html={renderCompareHtml(FIGURES.archGlass)} />
+            </div>
+            <div class="ug-case-notes">
+              <p class="k-label">1. Buildings, glass &amp; stone masonry</p>
+              <h3>HAT-L ×4 and DAT2 keep straight mullions and real stonework</h3>
+              <p>
+                On zoomed-in glass architecture, <strong>HAT-L ×4 ImageNet</strong> keeps every vertical perspective mullion straight and preserves the real S-curved optical reflections in the glass panels. <strong>Real-ESRGAN ×4</strong> wipes six dense mullions into a grey plastic slab, <strong>DAT2 ×4 BHI Real</strong> tangles the lower-left corner into cobwebs (while edging HAT-L by 0.0024 on DISTS via glass grain), and <strong>Kandinsky</strong> softens or stair-steps the roofline.
+              </p>
+              <p>
+                On textured facades, <strong>DAT2 ×4 RealWebPhoto v4</strong> won <code>arch_conjunto/clean</code> (DISTS 0.1108 vs Kandinsky Faithful 0.1585, rows <code>L341</code> / <code>L337</code>), where even Kandinsky Faithful turned a rectangular grey window air conditioner into a white split unit with a round fan grille. On 11th-century Romanesque sandstone (<code>arch_speyer/clean</code>), <strong>DAT2 ×4 BHI Real</strong> led by eye (DISTS 0.1232, LPIPS 0.1984 #1, <code>L388</code>) while HAT-L alone resolved all eight copper dormer louvers (<code>L390</code>) and Kandinsky Creative paved the medieval cathedral in machine-cut red brick (DISTS 0.2702, worse than bicubic 0.2130, <code>L393</code> / <code>L401</code>).
+              </p>
+              <p>
+                <strong>When the input has 8 × 8 JPEG blocks:</strong> non-blind HAT-L magnifies the blocks (DISTS 0.3367 on <code>arch_glass/deg</code>, <code>L376</code>), and the result flips to <strong>Kandinsky Balanced</strong> (0.1021, <code>L378</code>) on modern glass or <strong>Kandinsky Faithful</strong> (0.2201, <code>L408</code>) on historic stone.
+              </p>
+              <div class="ug-scorebox">
+                <strong>arch_glass/clean:</strong> HAT-L DISTS 0.0825. LPIPS 0.0618 (#1), 27.21 dB (#1, L362), ~3.7 s uncontended (10.51 s contended) &nbsp;|&nbsp; Kandinsky Faithful 0.0956. 23.51 dB, 10.09 s (L366) &nbsp;|&nbsp; Balanced 0.0982 (L364) &nbsp;|&nbsp; Real-ESRGAN 0.1517. 0.43 s (L361)
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 2: UI & Maps -->
+        <article class="ug-case" id="ev-ui">
+          <div class="ug-case-grid">
+            <div>
+              <Fragment set:html={renderCompareHtml(FIGURES.uiEhst)} />
+            </div>
+            <div class="ug-case-notes">
+              <p class="k-label">2. Screenshots, web interfaces &amp; maps</p>
+              <h3>HAT-L ×4 keeps interface text readable; Photo M rescues compressed UI</h3>
+              <p>
+                On clean interface captures, <strong>HAT-L ×4</strong> won both DISTS and visual inspection on <code>ui_ehst/clean</code> (0.0664, 33.77 dB, <code>L1038</code>) and Cyrillic Wikipedia <code>ui_mkwiki/clean</code> (0.0222, SSIM-Y 0.9974, <code>L1067</code>). Even on <code>Faithful</code>, Kandinsky’s 8× latent bottleneck turns <code>eHST</code> into <code>aRLT</code>, mutates <code>visible</code> and <code>telescope in orbit</code> into typos, and converts Cyrillic double quotes <code>„…“</code> into a comma and degree sign.
+              </p>
+              <p>
+                When the Wikipedia screenshot was JPEG-degraded (<code>ui_mkwiki/deg</code>), Kandinsky swept #1–#3 on DISTS (0.1160–0.1297, <code>L1083–L1085</code>) while rewriting <code>Facebook!</code> into <code>Fecebooi!</code> / <code>Pecobook!</code> and digit <code>3</code> into <code>Э</code>; <strong>LocalSR Photo M</strong> (DISTS 0.3540, <strong>0.15 s</strong>, <code>L1087</code>) was 68× faster and kept every word human-readable. On USGS topographic contours (<code>ui_topo</code>), Kandinsky invented false elevation contours at twice the true spacing (<code>L1097</code>) and turned vertical county-line labels into rocky outcrops (<code>L1111</code>), while <code>RealPLKSR</code> took #1 DISTS on <code>ui_topo/deg</code> (0.4328, <code>L1116</code>) despite dead-last PSNR-Y and SSIM-Y by covering the map in sandpaper scratches; <strong>HAT-L</strong> (clean, <code>L1095</code>) and <strong>DAT2 ×4 RealWebPhoto v4</strong> (degraded, <code>L1117</code>) stayed cartographically honest.
+              </p>
+              <div class="ug-scorebox">
+                <strong>ui_ehst/clean:</strong> HAT-L DISTS 0.0664 (#1), 33.77 dB (L1038) &nbsp;|&nbsp; HAT-S 0.0747. 5.45 s (L1039) &nbsp;|&nbsp; Kandinsky Faithful 0.1093. 26.47 dB, 10.06 s (L1042) &nbsp;|&nbsp; Balanced 0.1180 (L1040) &nbsp;|&nbsp; Real-ESRGAN 0.1575 (L1037)
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 3: Compressed Web JPEGs & Market Signage -->
+        <article class="ug-case" id="ev-web-jpeg">
+          <div class="ug-case-grid">
+            <div>
+              <Fragment set:html={renderCompareHtml(FIGURES.marketJpeg)} />
+            </div>
+            <div class="ug-case-notes">
+              <p class="k-label">3. Compressed web photos with small signs</p>
+              <h3>RealPLKSR (0.22 s) and DAT2 (2.96 s) beat Kandinsky on both DISTS and price truth</h3>
+              <p>
+                On recompressed web photos of Pike Place Market at both JPEG Q=35 and Q=55, classical blind-SR models beat every 4× Kandinsky setting by DISTS and by eye at 3.4× to 45× higher speed. <strong>RealPLKSR ×4 NomosWebPhoto</strong> (LocalSR’s <code>Best</code> preset) won 4× DISTS in <strong>0.22 s</strong> (0.1588 at Q=35 <code>L99</code>; 0.1551 at Q=55 <code>L113</code>), while <strong>DAT2 ×4 BHI Real</strong> (0.1569, 2.96 s, <code>L104</code>) and <strong>DAT2 ×4 RealWebPhoto v4</strong> (0.1602, <code>L114</code>) produced the cleanest marker lettering on <code>FRESH SUGAR SNAP PEAS</code>.
+              </p>
+              <p>
+                All four Kandinsky runs (<code>Faithful</code> (0.1676, <code>L110</code>), <code>Balanced</code> (0.1806, <code>L108</code>), <code>Creative</code> (0.1860, <code>L109</code>), and <code>2× Balanced</code>, <code>L96</code>) turned the pile of flat sugar snap pea pods into long extruded spaghetti noodles, drew a Mason-jar rim around <code>$9.99</code>, rewrote <code>ORGANIC BUNCH CARROTS</code> into <code>ORLFIALIC SNNÓI CAROETS</code>, and on <code>Creative</code> and <code>2×</code> falsified <code>$2.99 to $2.90</code> and <code>$9.99 to $9.00</code>.
+              </p>
+              <div class="ug-scorebox">
+                <strong>site_jpeg/market/site_q55:</strong> RealPLKSR DISTS 0.1551 (#1), 0.22 s (L113) &nbsp;|&nbsp; DAT2 BHI 0.1569. 22.29 dB (#1), 2.96 s (L104) &nbsp;|&nbsp; Kandinsky Faithful 0.1676. 9.99 s (L110) &nbsp;|&nbsp; Balanced 0.1806 (L108) &nbsp;|&nbsp; HAT-L 0.1909 (L106, 32×32 blocks)
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 4: Portraits & Human Identity (2-up) -->
+        <article class="ug-case" id="ev-portraits">
+          <div class="ug-case-notes">
+            <p class="k-label">4. Portraits, group shots &amp; human identity</p>
+            <h3>DAT2 and RealPLKSR keep real faces on clean &amp; shadowed portraits; diffusion alters eyes and identity</h3>
+            <p>
+              On all three clean NASA portraits (<code>face_kim/clean</code>, <code>face_moghbeli/clean</code>, <code>face_rominger/clean</code>), <strong>DAT2 ×4 RealWebPhoto v4</strong> won DISTS and visual review (0.0683 <code>L256</code>, 0.0650 <code>L285</code>, 0.0998 <code>L313</code> in 3.67 s), matched within a hair by <strong>RealPLKSR ×4 NomosWebPhoto</strong> in <strong>0.25 s</strong> (0.0715 <code>L255</code>, 0.0724 <code>L284</code>, 40× faster than Kandinsky). Raising Kandinsky to <code>Balanced</code> or <code>Creative</code> on clean portraits etched non-existent crow’s-feet wrinkles and rough pores, aging subjects by 5 to 10 years (<code>L280</code>).
+            </p>
+            <p>
+              Under heavy compression or deep shadow, the two crops below show the real trade-off. On Frank Hurley’s compressed Antarctic portrait (left), <strong>even Kandinsky Faithful replaces the shadowed explorer and his dark wool chin-guard with a modern studio face and bare lips</strong>, whereas <strong>DAT2 ×4 RealWebPhoto v4</strong> (3.69 s, <code>L806</code>) and <strong>LocalSR Photo M</strong> (0.14 s, <code>L804</code>) clean the JPEG blocks honestly. On degraded close-up studio portraits (right, <code>face_rominger/deg</code>), <code>Real-ESRGAN ×4</code> (0.1983, <code>L318</code>) erases eyebrows into wax horror, while <code>Kandinsky Faithful</code> (0.1162 #1 DISTS, <code>L323</code>) looks natural at first glance yet un-hoods Kent Rominger’s eyelids and lightens his dark-brown irises (and on <code>face_moghbeli/deg</code> <code>L295</code> darkens amber irises to brown and erases moles). Use <code>DAT2 ×4 BHI Real</code> (31.10 dB #1 PSNR-Y, <code>L317</code>) when biometric likeness cannot drift.
+            </p>
+          </div>
+          <div class="ug-figs-2">
+            <div><Fragment set:html={renderCompareHtml(FIGURES.hurleyReal)} /></div>
+            <div><Fragment set:html={renderCompareHtml(FIGURES.romingerDeg)} /></div>
+          </div>
+        </article>
+
+        <!-- Case 5: Printed Text & Flat Metal (2-up) -->
+        <article class="ug-case" id="ev-text">
+          <div class="ug-case-notes">
+            <p class="k-label">5. Printed text, prices &amp; painted surfaces</p>
+            <h3>Why DISTS fails on small type, and why flat painted metal turns into woven cloth</h3>
+            <p>
+              Character height in the low-resolution input decides whether diffusion can read a sign. When letters are at least ~18–20 input pixels tall (<code>text_neon/deg</code> <code>L181</code>, <code>jpeg_nps/real</code> <code>L773</code>, <code>bicycle/site_q35</code> <code>L124</code>), Kandinsky keeps the spelling right. Below ~8 input pixels, even on a <em>clean</em> scan (<code>text_menu/clean</code>), <strong>HAT-L ×4</strong> preserved every Spanish accent and letter (28.17 dB #1, LPIPS 0.0995 #1, <code>L220</code>) while <code>Kandinsky Faithful</code> already dropped the tilde on <code>Piña to Pina</code> and changed <code>Pitipois to Pitipols</code> (<code>L224</code>).
+            </p>
+            <p>
+              On the degraded menu scan (left, <code>text_menu/deg</code>), DISTS awarded #1, #2, and #3 to Kandinsky (0.2318–0.2486, <code>L236–L238</code>) because crisp forged serifs match ink texture statistics, even though Kandinsky falsified both the Spanish text and the prices (<code>.15 to .18</code>, <code>.40 to .16</code>). <strong>LocalSR Photo M</strong> (0.2811, <strong>0.14 s</strong>, <code>L240</code>) kept the real words and digits decipherable at 72× the speed, and ticking LocalSR’s <strong>Text</strong> finish step runs <code>PP-OCRv4</code> detection to keep text regions on clean bicubic scaling. On clean painted metal (right, <code>text_plate/clean</code>), <strong>DAT2 ×4 RealWebPhoto v4</strong> won both DISTS (0.0760, 3.69 s, <code>L200</code>) and eye (and beat Kandinsky on <code>text_plate/deg</code> too, 0.1510 vs 0.1658, <code>L214</code> / <code>L210</code>), whereas Kandinsky Faithful and Balanced embossed a diagonal woven-fabric mesh across the smooth aluminum plate.
+            </p>
+          </div>
+          <div class="ug-figs-2">
+            <div><Fragment set:html={renderCompareHtml(FIGURES.menuTextDeg)} /></div>
+            <div><Fragment set:html={renderCompareHtml(FIGURES.plateMetalClean)} /></div>
+          </div>
+        </article>
+
+        <!-- Case 6: Skies, Smooth Gradients & Shallow Bokeh -->
+        <article class="ug-case" id="ev-skies">
+          <div class="ug-case-grid">
+            <div>
+              <Fragment set:html={renderCompareHtml(FIGURES.skyTwilight)} />
+            </div>
+            <div class="ug-case-notes">
+              <p class="k-label">6. Skies, smooth gradients &amp; shallow depth of field</p>
+              <h3>DAT2, HAT, and Photo S/M keep clean skies and optical bokeh uncorrupted</h3>
+              <p>
+                Smooth gradients expose latent autoencoder grids immediately. On <code>sky_twilight/clean</code>, <strong>DAT2 ×4 RealWebPhoto v4</strong> won DISTS and LPIPS (0.0666 / 0.0689, 3.67 s, <code>L596</code>) while <strong>HAT-L ×4</strong> (42.91 dB, <code>L588</code>) and <strong>LocalSR Photo S</strong> (41.70 dB in <strong>0.13 s</strong>, <code>L593</code>, 77× faster) rendered spotless gradients; even <code>Kandinsky Faithful</code> (0.1489, 10.04 s, <code>L592</code>) combed horizontal corduroy waves across the sky. On clear blue sky (<code>sky_blue/clean</code>), DISTS inverted completely, ranking <code>Kandinsky Creative</code> #1 (0.1168, <code>L648</code>) for painting invented white contrail clouds and a −3.9 dB violet hue shift while penalising 45.28 dB <strong>HAT-S ×4</strong> (<code>L646</code>) and 44.75 dB <strong>Photo S</strong> (<code>L650</code>) for averaging out downscaled sensor grain.
+              </p>
+              <p>
+                The same rule governs shallow depth of field: on clean meadow bokeh (<code>fol_meadow/clean</code>), <strong>LocalSR Photo M</strong> beat every model including Kandinsky on DISTS and LPIPS in <strong>0.14 s</strong> (0.0537 / 0.1113 #1, <code>L481</code>), and on glossy spring oak leaves (<code>fol_oak/clean</code>), <strong>DAT2 ×4 BHI Real</strong> won (0.1342 #1, <code>L445</code>) while all three Kandinsky stops drew dry white spiderweb veins right across a wet specular reflection. On out-of-focus night foliage bokeh (<code>low_thursday/real</code>), <strong>DAT2 ×4 BHI Real</strong> (3.66 s, <code>L836</code>) and <strong>Real-ESRGAN ×4</strong> (0.43 s, <code>L837</code>) removed 8 × 8 blocks cleanly where Kandinsky Faithful and Balanced injected CCTV-like sandpaper static (<code>L840</code>, <code>L842</code>).
+              </p>
+              <div class="ug-scorebox">
+                <strong>sky_twilight/clean:</strong> DAT2 RealWebPhoto v4 DISTS 0.0666 (#1), 3.67 s (L596) &nbsp;|&nbsp; HAT-L 42.91 dB (#1, L588) &nbsp;|&nbsp; Photo S 41.70 dB, 0.13 s (L593) &nbsp;|&nbsp; Kandinsky Faithful 0.1489. 37.12 dB, 10.04 s (L592)
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 7: Night Sky & Astrophotography -->
+        <article class="ug-case" id="ev-astro">
+          <div class="ug-case-grid">
+            <div>
+              <Fragment set:html={renderCompareHtml(FIGURES.astroCluster)} />
+            </div>
+            <div class="ug-case-notes">
+              <p class="k-label">7. Night sky &amp; astrophotography</p>
+              <h3>HAT-L and DAT2 preserve real star charts; GANs draw trees and diffusion invents stars</h3>
+              <p>
+                In astrophotography, every 1–3 px bright dot is a star at a real celestial coordinate. On Hubble’s globular cluster (<code>astro_cluster/clean</code>), <strong>HAT-L ×4</strong> (26.24 dB #1, SSIM-Y 0.8350 #1, <code>L730</code>) and <strong>HAT-S ×4</strong> (26.05 dB, 4.40 s, <code>L731</code>) separated tight binary stars at true coordinates and kept Hubble’s <code>+</code> diffraction spikes intact, beating <code>Kandinsky Faithful</code> by <strong>+5.36 dB PSNR-Y</strong> (20.89 dB, <code>L734</code>, which merged blue core binaries and shifted faint stars). Terrestrial GANs failed dramatically: <strong>Real-ESRGAN ×4</strong> (<code>L729</code>) and <strong>SwinIR ×4 Real</strong> (<code>L740</code>) interpreted the blue core and golden red-giant stars as daylight sky behind bare oak branches, and on wide Milky Way fields (<code>astro_eso/clean</code>, where <strong>DAT2 ×4 RealWebPhoto v4</strong> won DISTS 0.1600, <code>L681</code>) both GANs erased ~95 % of the stars as noise (<code>L672</code>, <code>L683</code>).
+              </p>
+              <p>
+                On degraded and smartphone night skies (<code>astro_eso/deg</code>, <code>astro_orion/deg</code>, <code>astro_phone/real</code>), Kandinsky won DISTS while posting <em>worse PSNR-Y than plain bicubic</em> (21.11–21.94 dB vs 22.60 dB on <code>astro_eso/deg</code>, <code>L689–L691</code> / <code>L699</code>) because it fabricated 40 to 150+ sharp stars at fictional coordinates out of JPEG blocks and phone ISP noise. <strong>DAT2 ×4 RealWebPhoto v4</strong> (3.66 s, <code>L766</code>, <code>L724</code>) deblocked smartphone and nebula JPEGs with zero fake stars.
+              </p>
+              <div class="ug-scorebox">
+                <strong>astro_cluster/clean:</strong> HAT-L DISTS 0.1557. 26.24 dB (#1), SSIM-Y 0.8350 (#1, L730) &nbsp;|&nbsp; HAT-S 26.05 dB, 4.40 s (L731) &nbsp;|&nbsp; Kandinsky Faithful 0.1532. 20.89 dB, 10.11 s (L734) &nbsp;|&nbsp; Real-ESRGAN 0.2286 (L729, tree branches)
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 8: Archival Scans -->
+        <article class="ug-case" id="ev-scans">
+          <div class="ug-case-grid">
+            <div>
+              <Fragment set:html={renderCompareHtml(FIGURES.delanoFarmers)} />
+            </div>
+            <div class="ug-case-notes">
+              <p class="k-label">8. Old film &amp; print scans</p>
+              <h3>DAT2 preserves silver-halide grain and documentary truth where diffusion rewrites subjects</h3>
+              <p>
+                Archival scans punish both aggressive denoisers and generative priors. On native 1938 35 mm silver-halide film grain (<code>scan_lee/real</code>) and 1943 Chicago Union Station halation (<code>scan_chicago/real</code>), <strong>DAT2 ×4 BHI Real</strong> (3.69 s, <code>L919</code>) and <strong>DAT2 ×4 RealWebPhoto v4</strong> (3.68 s, <code>L929</code>, <code>L942</code>; also #1 DISTS 0.0788 on <code>scan_delano/clean</code>, <code>L859</code>) subdivided film grain naturally and left archival negative scratches and dust specks honest. By contrast, <code>Real-ESRGAN ×4</code> scrubbed 1938 cotton into smooth PVC plastic (<code>L920</code>) and gave a monochrome infant glowing cyan eyes on <code>scan_lee/deg</code> (<code>L906</code>), <code>HAT-L ×4</code> magnified 1-px grain crystals into 4-px tapioca dots (<code>L921</code>), and <code>Kandinsky Creative</code> turned film grain into waffle-knit sweater mesh (<code>L924</code>) and turned a negative dust speck into a sewn shirt button (<code>L896</code>).
+              </p>
+              <p>
+                On Jack Delano’s degraded 1941 Kodachrome scan (left, <code>scan_delano/deg</code>), Kandinsky swept #1–#4 on full-image DISTS (0.1384–0.1551, <code>L867–L870</code>) from the sky and plowed clay, while <strong>every Kandinsky setting, Faithful, Balanced, Creative, and 2× Balanced, erased the two Black farmers walking behind their mule plow and replaced them with grazing calves or a wooden hitching rack</strong>.
+              </p>
+              <div class="ug-scorebox">
+                <strong>scan_delano/deg:</strong> DAT2 BHI DISTS 0.2519. 29.99 dB, 3.69 s (L863, keeps silhouettes honest) &nbsp;|&nbsp; SwinIR 0.2038. 2.65 s (L876) &nbsp;|&nbsp; Kandinsky Faithful 0.1551. 10.09 s (L869, farmers to calves) &nbsp;|&nbsp; 2× Balanced 0.1384 (L870, farmers to wooden rack)
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 9: Anime & Illustration -->
+        <article class="ug-case" id="ev-anime">
+          <div class="ug-case-grid">
+            <div>
+              <Fragment set:html={renderCompareHtml(FIGURES.animeCel)} />
+            </div>
+            <div class="ug-case-notes">
+              <p class="k-label">9. Anime, engravings &amp; woodblock prints</p>
+              <h3>HAT-L ×4 wins clean cel art; DAT2 BHI wins clean engravings and woodblock kanji</h3>
+              <p>
+                A common mistake is running a blind anime GAN on a clean low-resolution PNG. On <code>illus_anime/clean</code>, <strong>HAT-L ×4</strong> led every metric and visual check (DISTS 0.0098, LPIPS 0.0064, 37.15 dB, SSIM-Y 0.9896, <code>L948</code>), keeping thin hair lines, a double-line sheer green wrist cuff, and diagonal cheek-blush strokes that <strong>Real-ESRGAN ×4 Anime</strong> (DISTS 0.0672, 0.24 s, <code>L946</code>) melted or posterized away and Kandinsky (0.0489–0.0866, <code>L950–L952</code>) restyled into glossy 2.5D shading.
+              </p>
+              <p>
+                On Utagawa Kuniyoshi’s woodblock print (<code>illus_kuniyoshi/clean</code>) and 19th-century heron engraving (<code>illus_heron/clean</code>), <strong>DAT2 ×4 BHI Real</strong> won by eye and LPIPS (0.1236 #1 DISTS on heron <code>L976</code>; 0.2620 #1 LPIPS on Kuniyoshi <code>L1006</code>), preserving real washi paper grain and kanji strokes (<code>九紋龍史進</code>) where <code>Real-ESRGAN ×4 Anime</code> stripped 100 % of the woodblock grain into flat vector plastic (DISTS 0.2097, #14 of 15, <code>L1007</code>) and DISTS-#1 <code>Kandinsky Balanced</code> (0.1115, <code>L1011</code>) mutated <code>史 to 夫</code>. When line art is <em>heavily JPEG-damaged</em>, however, classical models either tile blocks or hallucinate granite rocks out of hatching (<code>esrgan_x4plus</code> #3 DISTS on <code>illus_heron/deg</code>, <code>L993</code>), and <strong>Kandinsky Faithful</strong> (engravings/ukiyo-e, <code>L998</code>, <code>L1028</code>) or <strong>Kandinsky Balanced / Real-ESRGAN ×4 Anime</strong> (0.21 s flat cel cleanup, <code>L965</code> / <code>L961</code>) takes over.
+              </p>
+              <div class="ug-scorebox">
+                <strong>illus_anime/clean:</strong> HAT-L DISTS 0.0098 (#1), 37.15 dB (#1), SSIM-Y 0.9896 (L948) &nbsp;|&nbsp; RealPLKSR 0.0417. 0.26 s (L955) &nbsp;|&nbsp; Kandinsky Faithful 0.0489. 10.09 s (L952) &nbsp;|&nbsp; Real-ESRGAN Anime 0.0672. 0.24 s (L946)
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 10: Low-light Storefront Noise & Motion-Blur Fix Note -->
+        <article class="ug-case" id="ev-noise">
+          <div class="ug-case-grid">
+            <div>
+              <Fragment set:html={renderCompareHtml(FIGURES.shopNoise)} />
+            </div>
+            <div class="ug-case-notes">
+              <p class="k-label">10. Sensor noise &amp; why blur needs a fix step first</p>
+              <h3>SwinIR and Real-ESRGAN denoise dark storefronts 4× to 28× faster than Kandinsky</h3>
+              <p>
+                On noisy dark architectural surfaces (<code>site_noise/shop/site</code>), <strong>SwinIR ×4 Real</strong> won DISTS, LPIPS, and SSIM-Y in <strong>2.40 s</strong> (0.1134, <code>L58</code>), with <strong>Real-ESRGAN ×4</strong> right behind in <strong>0.35 s</strong> (0.1187, <code>L47</code>, 28× faster than Kandinsky) and <strong>DAT2 ×4 RealWebPhoto v4</strong> at 0.1285 (<code>L56</code>). All three wiped the dark matte signboard clean while keeping the large <code>revendo</code> lettering sharp; Kandinsky Faithful (0.1173, 9.92 s, <code>L52</code>) and Balanced (0.1279, <code>L50</code>) left sandy grit across the lower shop window and turned rectangular phone-case boxes on pegs into hollow loops, while non-blind <code>HAT-L</code> (0.2415, <code>L48</code>) amplified sensor chroma noise into rainbow labyrinths.
+              </p>
+              <p>
+                <strong>Heraldry, book spines &amp; motion blur on the other live-site scenes:</strong> on <code>site_structure/guildhouse</code> and <code>books</code>, Kandinsky Faithful edged DISTS (0.1023 <code>L66</code>; 0.1700 <code>L81</code>) via plaster grit while painting purple-and-green ribbons over Chur’s black-and-white heraldic Ibex flag and erasing white polka-dot book bindings that <strong>DAT2 ×4 BHI Real</strong> (0.1265 <code>L60</code>; 0.1725 <code>L75</code>, 2.95 s) preserved cleanly. And on directional motion blur (<code>site_blur/sign</code>), feeding a 5-px blurred hiking sign straight into Kandinsky won DISTS (0.1588, <code>L7</code>) while crystallising the motion ghost into 3D double-stroked gibberish (<code>Hunzigenbrügg to Hemcigentrīgg</code>), which is why LocalSR runs <strong>NAFNet deblur</strong> before upscaling (<a href="/models/which/#blur">closer on 28 of 29 blurred photos</a>).
+              </p>
+              <div class="ug-scorebox">
+                <strong>site_noise/shop/site:</strong> SwinIR ×4 Real DISTS 0.1134 (#1), SSIM-Y 0.8012 (#1), 2.40 s (L58) &nbsp;|&nbsp; Kandinsky Faithful 0.1173. 9.92 s (L52) &nbsp;|&nbsp; Real-ESRGAN ×4 0.1187. 0.35 s (L47) &nbsp;|&nbsp; Kandinsky Balanced 0.1279 (L50)
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="k-sec k-tint" id="where-kandinsky-wins">
+      <div class="wrap">
+        <div class="k-sec-head">
+          <div>
+            <p class="k-label">Where diffusion earns its cost</p>
+            <h2 class="k-h2">Where Kandinsky ImageSR 2.0 comes out clearly ahead, and what it costs</h2>
+            <p class="k-lead">
+              Across the 79 tasks, Kandinsky ImageSR 2.0 won both DISTS and visual inspection on 28 tasks (and tied or led 6 more): heavily degraded fur and feathers, wildlife eyes, compressed foliage, block-damaged facades, degraded engravings, and large-letter signage (≥ 18–20 input pixels tall) where 8 × 8 JPEG compression had already destroyed the fine structure classical models rely on.
+            </p>
+          </div>
+        </div>
+
+        <div class="ug-figs-2">
+          <div><Fragment set:html={renderCompareHtml(FIGURES.catFurDeg)} /></div>
+          <div><Fragment set:html={renderCompareHtml(FIGURES.gannetEyeDeg)} /></div>
+        </div>
+
+        <div class="ug-why-grid mm-gap">
+          <div class="ug-card">
+            <h3>Why it wins these 28 tasks</h3>
+            <ul>
+              <li><strong>Stochastic organic coats &amp; anatomy (<code>fur_cat/deg</code> <code>L519</code>, <code>fur_gannet/deg</code> <code>L576</code>, <code>fol_oak/deg</code> <code>L463</code>, <code>longhair</code> <code>L150</code>):</strong> when blur and JPEG blocks wipe out individual hairs or fuse a bird’s pupil into its iris, classical models can only deblock or sharpen surviving edges, leaving <code>fur_gannet/deg</code> completely blind even on PSNR-Y #1 <code>Real-ESRGAN ×4</code> (27.11 dB, <code>L573</code>). Kandinsky’s 3B DiT regenerates layered hair coats, continuous whiskers, and round pupils.</li>
+              <li><strong>Block-damaged facades &amp; large signs (<code>arch_glass/deg</code> <code>L378</code>, <code>jpeg_nps/real</code> <code>L773</code>, <code>bicycle/site_q35</code> <code>L124</code>, <code>text_neon/deg</code> <code>L181</code>):</strong> where classical GANs leave stepped arrow diagonals and turn round sign bolts into apostrophes (<code>J’amestow</code>), Kandinsky reconstructs straight curtain-wall grids, round bolt heads, 3D saddle springs, and clean large capitals (<code>NO BICYCLES PLEASE</code>).</li>
+              <li><strong>Which stop to pick (<code>Faithful</code> vs <code>Balanced</code> vs <code>Creative</code>):</strong> <code>Faithful</code> (<code>c=0</code>) is safest on historic stone (<code>arch_speyer/deg</code> <code>L408</code>), curly wool (<code>fur_sheep/deg</code> <code>L550</code>), engravings (<code>illus_heron/deg</code> <code>L998</code>), and large signs. <code>Balanced</code> (<code>c=4</code>) sharpens degraded fur, modern glass, and cel art. Reserve <code>Creative</code> (<code>c=8</code>) for noisy backlit metal (<code>low_coolidge/real</code> <code>L814</code>); on clean photos it frequently scores worse than bicubic.</li>
+            </ul>
+          </div>
+          <div class="ug-card">
+            <h3>What you pay every time you run it</h3>
+            <ul>
+              <li><strong>Time (30 to 36 tiles per megapixel at 4×):</strong> one <code>1024 × 1024</code> output tile takes <strong>10.1 s</strong> on an AMD RX 9060 XT 16 GB and <strong>28.7 s</strong> on an Apple M1 Pro 16 GB. Because LocalSR tiles Kandinsky with 25 % overlap (<code>192 px</code> LQ stride at 4×) to hide tile seams, a single 1 MP photo (<code>1000 × 1000 to 4000 × 4000</code>, 36 tiles) takes <strong>~6 minutes</strong> on RX 9060 XT and <strong>~17 minutes</strong> on M1 Pro, compared with <strong>0.5 seconds</strong> for <code>Photo M</code> or <strong>6.3 seconds</strong> for <code>RealPLKSR (Best)</code> on the M1 Pro Neural Engine.</li>
+              <li><strong>Memory &amp; hardware floor:</strong> Kandinsky is a <strong>3.97 GB</strong> download in Q8 (needs a <strong>16 GB+</strong> Apple Silicon Mac or <strong>10 GB+</strong> NVIDIA CUDA / Linux AMD ROCm GPU) and <strong>6.77 GB</strong> in BF16 (<strong>24 GB+</strong> Mac or <strong>16 GB+</strong> GPU). It does not run on CPU, Windows DirectML, Intel GPUs, or 4–8 GB cards.</li>
+              <li><strong>Mandatory human check (&amp; 2× border note):</strong> inspect every small word, digit, star, and shadowed face at 1:1 before keeping a result (even in the winning gannet crop above, Kandinsky turned a blurred crumb inside the beak into a grey pin). In our 17-task 2× run, <code>kandinsky_x2_balanced</code> used 4× fewer tiles per megapixel than 4×, but showed a 6–16 px mirror-reflection band on the right/bottom edges of <code>fur_cat/deg</code> and <code>fol_canopy/deg</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="k-sec" id="all-models">
+      <div class="wrap">
+        <div class="k-sec-head">
+          <div>
+            <p class="k-label">Catalog reference</p>
+            <h2 class="k-h2">Every photo upscaler and fix step LocalSR ships</h2>
+            <p class="k-lead">
+              Facts below come directly from LocalSR’s model catalog (<code>tools/models/catalog.json</code>) and preset logic, paired with median single-tile times (<code>256 × 256 to 1024 × 1024</code>) from the 79-task run on an AMD RX 9060 XT 16 GB. Five specialist/2× models are in the second measurement pass and carry no quality claims yet.
+            </p>
+          </div>
+        </div>
+
+        <div class="k-table-wrap" tabindex="0" role="region" aria-label="Every shipped photo upscaler in LocalSR">
+          <table class="k-table k-tstack">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Architecture &amp; role</th>
+                <th scope="col" class="k-n">Scale</th>
+                <th scope="col" class="k-n">Download</th>
+                <th scope="col" class="k-n">Memory est.</th>
+                <th scope="col" class="k-n">RX 9060 XT tile</th>
+                <th scope="col">Licence &amp; status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-ours">
+                <th scope="row">LocalSR Photo S <span class="k-tag">Quick, low/CPU</span></th>
+                <td data-label="Architecture &amp; role">Compact CNN, fast everyday previews, clean gradients &amp; CPU/laptop batches (0.36 s/MP M1 Pro ANE)</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">2.4 MB</td>
+                <td class="k-n" data-label="Memory est.">0.75 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">0.13 s</td>
+                <td data-label="Licence &amp; status">CC BY 4.0. Measured (79 tasks)</td>
+              </tr>
+              <tr class="is-ours">
+                <th scope="row">LocalSR Photo M <span class="k-tag">Quick, 6 GB+ / Mac</span></th>
+                <td data-label="Architecture &amp; role">Compact CNN, DISTS #1 on 3 foliage tasks; best readable text on degraded UI &amp; menus (0.49 s/MP M1 Pro ANE)</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">5.3 MB</td>
+                <td class="k-n" data-label="Memory est.">0.9 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">0.14 s</td>
+                <td data-label="Licence &amp; status">CC BY 4.0. Measured (79 tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">SPAN ×4 NomosUni</th>
+                <td data-label="Architecture &amp; role">Swift Parameter-free Attention CNN, fast general photos; shows 4 × 4 grid on flat white UI &amp; bright skies</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">1.9 MB</td>
+                <td class="k-n" data-label="Memory est.">1.2 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">0.13 s</td>
+                <td data-label="Licence &amp; status">CC BY 4.0. Measured (79 tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">RealPLKSR ×4 NomosWebPhoto <span class="k-tag k-tag-solid">Best, ≤8 GB / Mac</span></th>
+                <td data-label="Architecture &amp; role">Large-kernel CNN, DISTS #1 on web market JPEGs; near-DAT2 quality on clean portraits &amp; fur at 15× speed (6.29 s/MP M1 Pro ANE)</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">29.7 MB</td>
+                <td class="k-n" data-label="Memory est.">2.0 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">0.25 s</td>
+                <td data-label="Licence &amp; status">CC BY 4.0. Measured (79 tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">DAT2 ×4 RealWebPhoto v4</th>
+                <td data-label="Architecture &amp; role">Dual-Aggregation Transformer, DISTS #1 on 15 tasks (clean portraits, fur, twilight/blue skies, plates, smartphone night sky, scans)</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">59.1 MB</td>
+                <td class="k-n" data-label="Memory est.">3.5 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">3.68 s</td>
+                <td data-label="Licence &amp; status">CC BY 4.0. Measured (79 tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">DAT2 ×4 BHI Real <span class="k-tag k-tag-solid">Best, 10 GB+ GPU</span></th>
+                <td data-label="Architecture &amp; role">Dual-Aggregation Transformer, Eye #1 on Romanesque stone, engravings, ukiyo-e kanji, 1938 film grain, heraldry &amp; books (~73 s/MP M1 Pro)</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">59.1 MB</td>
+                <td class="k-n" data-label="Memory est.">3.5 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">3.68 s</td>
+                <td data-label="Licence &amp; status">MIT, Measured (79 tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">HAT-L ×4 ImageNet</th>
+                <td data-label="Architecture &amp; role">Hybrid Attention Transformer (non-blind), PSNR-Y #1 on 28/29 clean tasks; Eye #1 on glass mullions, UI screenshots, clean anime &amp; Hubble stars</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">83.3 MB</td>
+                <td class="k-n" data-label="Memory est.">4.0 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">~3.7 s*</td>
+                <td data-label="Licence &amp; status">MIT, Measured (79 tasks; *10.57 s under VRAM contention)</td>
+              </tr>
+              <tr>
+                <th scope="row">HAT-S ×4</th>
+                <td data-label="Architecture &amp; role">Lighter Hybrid Attention Transformer (non-blind), within 0.01–0.2 dB of HAT-L on clean skies, UI, and star clusters</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">24.8 MB</td>
+                <td class="k-n" data-label="Memory est.">2.8 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">4.42 s</td>
+                <td data-label="Licence &amp; status">MIT, Measured (79 tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">SwinIR ×4 Real</th>
+                <td data-label="Architecture &amp; role">Shifted-Window Transformer GAN, DISTS &amp; Eye #1 on noisy dark storefronts (<code>shop</code>); plastic skin on faces</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">56.9 MB</td>
+                <td class="k-n" data-label="Memory est.">3.2 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">2.64 s</td>
+                <td data-label="Licence &amp; status">Apache-2.0. Measured (79 tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">Real-ESRGAN ×4</th>
+                <td data-label="Architecture &amp; role">23-block RRDB GAN, fast heavy-noise/bokeh smoother (0.35 s on <code>shop</code>); avoid on faces, fur, small text &amp; starfields</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">67.0 MB</td>
+                <td class="k-n" data-label="Memory est.">2.5 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">0.43 s</td>
+                <td data-label="Licence &amp; status">BSD-3-Clause, Measured (79 tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">Real-ESRGAN ×2</th>
+                <td data-label="Architecture &amp; role">Native 2× 23-block RRDB GAN for modest photo enlargements without 4× downsampling</td>
+                <td class="k-n" data-label="Scale">2×</td>
+                <td class="k-n" data-label="Download">67.0 MB</td>
+                <td class="k-n" data-label="Memory est.">2.2 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">pending</td>
+                <td data-label="Licence &amp; status">BSD-3-Clause, Second data run pending</td>
+              </tr>
+              <tr>
+                <th scope="row">Real-ESRGAN ×4 Anime <span class="k-tag">Illustration default</span></th>
+                <td data-label="Architecture &amp; role">6-block RRDB GAN, fast 2D cel JPEG cleanup on <code>illus_anime/deg</code>; avoid on clean anime PNGs &amp; woodblock prints</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">17.9 MB</td>
+                <td class="k-n" data-label="Memory est.">1.5 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">0.21 s</td>
+                <td data-label="Licence &amp; status">BSD-3-Clause, Measured (6 illustration tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">ESRGAN ×4 HFA2k</th>
+                <td data-label="Architecture &amp; role">23-block RRDB trained on HFA2k anime art for modern cel shading and line art</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">67.0 MB</td>
+                <td class="k-n" data-label="Memory est.">2.5 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">pending</td>
+                <td data-label="Licence &amp; status">CC0-1.0. Second data run pending</td>
+              </tr>
+              <tr>
+                <th scope="row">RealPLKSR ×4 HFA2k <span class="k-tag">Labs</span></th>
+                <td data-label="Architecture &amp; role">Large-kernel CNN trained on HFA2k anime illustrations</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">29.7 MB</td>
+                <td class="k-n" data-label="Memory est.">2.0 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">pending</td>
+                <td data-label="Licence &amp; status">CC BY-SA 4.0. Second data run pending</td>
+              </tr>
+              <tr class="is-ours">
+                <th scope="row">LocalSR Anime S</th>
+                <td data-label="Architecture &amp; role">Compact CNN for Quick anime &amp; cel illustration upscaling</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">2.4 MB</td>
+                <td class="k-n" data-label="Memory est.">0.75 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">pending</td>
+                <td data-label="Licence &amp; status">CC BY 4.0. Second data run pending</td>
+              </tr>
+              <tr class="is-ours">
+                <th scope="row">LocalSR Illustration S</th>
+                <td data-label="Architecture &amp; role">Compact CNN for Quick drawings, diagrams &amp; graphic art</td>
+                <td class="k-n" data-label="Scale">4×</td>
+                <td class="k-n" data-label="Download">2.4 MB</td>
+                <td class="k-n" data-label="Memory est.">0.75 GB</td>
+                <td class="k-n" data-label="RX 9060 XT tile">pending</td>
+                <td data-label="Licence &amp; status">CC BY 4.0. Second data run pending</td>
+              </tr>
+              <tr>
+                <th scope="row">Kandinsky ImageSR 2.0 (Q8) <span class="k-tag">Labs</span></th>
+                <td data-label="Architecture &amp; role">3.0 B 1-step Flow-Matching DiT + 8× FLUX VAE (8-bit quantized), <code>Faithful</code>, <code>Balanced</code> &amp; <code>Creative</code> stops; needs ≥10 GB VRAM or ≥16 GB Mac</td>
+                <td class="k-n" data-label="Scale">2× / 4×</td>
+                <td class="k-n" data-label="Download">3.97 GB</td>
+                <td class="k-n" data-label="Memory est.">5.5 GB (≥10/16 GB req.)</td>
+                <td class="k-n" data-label="RX 9060 XT tile">10.07–10.09 s</td>
+                <td data-label="Licence &amp; status">MIT, Measured (79 4× + 17 2× tasks)</td>
+              </tr>
+              <tr>
+                <th scope="row">Kandinsky ImageSR 2.0 (BF16) <span class="k-tag">Labs</span></th>
+                <td data-label="Architecture &amp; role">Full-precision BF16 weights of the same 3.0 B DiT + FLUX VAE, needs ≥16 GB VRAM or ≥24 GB Mac</td>
+                <td class="k-n" data-label="Scale">2× / 4×</td>
+                <td class="k-n" data-label="Download">6.77 GB</td>
+                <td class="k-n" data-label="Memory est.">9.0 GB (≥16/24 GB req.)</td>
+                <td class="k-n" data-label="RX 9060 XT tile">10.07–10.09 s</td>
+                <td data-label="Licence &amp; status">MIT, Measured (BF16 PyTorch run)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ug-why-grid mm-gap">
+          <div class="ug-card">
+            <h3>Pre-upscale 1× fixes (tick what is wrong first)</h3>
+            <ul>
+              <li><strong>Blur:</strong> <code>NAFNet Deblur (GoPro)</code> (68.0 MB, MIT) or <code>NAFNet Deblur (REDS)</code> removes camera shake and motion ghosts before the upscaler runs, crucial for lettered signs like <code>site_blur/sign</code>.</li>
+              <li><strong>JPEG artifacts:</strong> <code>FBCNN Color</code> (287.7 MB, Apache-2.0) removes 8 × 8 DCT blocks at 1× when you want to feed a compressed JPEG into a clean-trained transformer such as <code>HAT-L</code> or <code>HAT-S</code>.</li>
+              <li><strong>Noise &amp; dark shots:</strong> <code>SCUNet PSNR / GAN</code> (71.8 MB), <code>NAFNet Denoise (SIDD)</code> (116.8 MB), or <code>RealPLKSR Denoise</code> (29.0 MB) clean sensor grain at 1×; <code>HVI-CIDNet</code> (7.8 MB, <code>Labs</code>) lifts dark underexposed photos.</li>
+            </ul>
+          </div>
+          <div class="ug-card">
+            <h3>Finish steps &amp; restoration helpers</h3>
+            <ul>
+              <li><strong>Text protection:</strong> runs <code>PP-OCRv4</code> text detection (4.7 MB, Apache-2.0) and blends detected small-text masks back to clean bicubic scaling so generative or GAN upscalers cannot rewrite words or prices.</li>
+              <li><strong>Faces &amp; Colour:</strong> <code>LocalSR Faces</code> (167.2 MB, CC BY 4.0, <code>Labs</code>) restores degraded human faces selectively; <code>DDColor</code> (911.8 MB, Apache-2.0) guesses colour on black-and-white photos.</li>
+              <li><strong>Dust &amp; scratches / background:</strong> manual brush inpainting (patch fill or <code>MI-GAN</code>, 29.0 MB, MIT) removes scan specks without erasing real film grain across the rest of the frame; <code>BiRefNet</code> (444.2 MB, MIT) removes backgrounds.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="k-sec k-tint" id="estimator">
+      <div class="wrap">
+        <div class="k-sec-head">
+          <div>
+            <p class="k-label">Order-of-magnitude calculator</p>
+            <h2 class="k-h2">How long will your hardware take?</h2>
+            <p class="k-lead">
+              Anchored to measured photo tile times on the AMD RX 9060 XT 16 GB (12–13 Dec 2026) and Apple M1 Pro 16 GB (29 Nov &amp; 13 Dec 2026), plus LocalSR’s benchmark yardstick (<code>seconds_per_input_mp</code>, Kandinsky’s 25 %-overlap 1024 px tile grid, and cold-start video frame rates). Classes marked <em>Scaled</em> multiply measured M1 Pro throughput by LocalSR’s <code>speed_classes.json</code> ratios until the full device matrix (<code>speed.csv</code>) lands.
+            </p>
+          </div>
+        </div>
+
+        <div class="ug-tool" id="ug-est-box">
+          <div class="ug-presets" aria-label="Example workloads">
+            <button type="button" class="ug-preset-btn" data-est-preset="phone12mp">12 MP phone photo to 4× on M1 Pro (Best vs Kandinsky)</button>
+            <button type="button" class="ug-preset-btn" data-est-preset="clip1080p">1080p to 4K video, 30 fps, 2 min on RX 9060 XT (Photo M)</button>
+            <button type="button" class="ug-preset-btn" data-est-preset="extreme16k">4K to 16K, 240 fps, 16 h on Intel CPU (SeedVR2 7B)</button>
+          </div>
+
+          <div class="ug-controls ug-controls-est">
+            <div class="ug-field">
+              <label for="ug-e-media">Media</label>
+              <select id="ug-e-media" class="ug-select">
+                <option value="photo">Single photo</option>
+                <option value="video">Video clip</option>
+              </select>
+            </div>
+
+            <div class="ug-field">
+              <label for="ug-e-res">Input resolution</label>
+              <select id="ug-e-res" class="ug-select">
+                <option value="640x480">640 × 480 (SD, 0.31 MP)</option>
+                <option value="1000x1000">1000 × 1000 (1.0 MP square)</option>
+                <option value="1280x720">1280 × 720 (720p, 0.92 MP)</option>
+                <option value="1920x1080">1920 × 1080 (1080p, 2.07 MP)</option>
+                <option value="3840x2160">3840 × 2160 (4K UHD, 8.29 MP)</option>
+                <option value="4032x3024" selected>4032 × 3024 (12 MP phone photo)</option>
+                <option value="6000x4000">6000 × 4000 (24 MP camera RAW)</option>
+                <option value="custom">Custom width × height…</option>
+              </select>
+            </div>
+
+            <div class="ug-field" id="ug-e-custom-wrap" hidden>
+              <span class="ug-lbl">Custom input pixels (W × H)</span>
+              <div class="ug-inline-pair">
+                <input id="ug-e-w" class="ug-input" type="number" min="16" max="32768" value="4032" aria-label="Input width in pixels" />
+                <span>×</span>
+                <input id="ug-e-h" class="ug-input" type="number" min="16" max="32768" value="3024" aria-label="Input height in pixels" />
+              </div>
+            </div>
+
+            <div class="ug-field">
+              <label for="ug-e-scale">Scale</label>
+              <select id="ug-e-scale" class="ug-select">
+                <option value="2">2× (4× pixel area)</option>
+                <option value="4" selected>4× (16× pixel area)</option>
+              </select>
+            </div>
+
+            <div class="ug-field" id="ug-e-fps-wrap" hidden>
+              <label for="ug-e-fps">Video frame rate (fps)</label>
+              <input id="ug-e-fps" class="ug-input" type="number" min="1" max="1000" step="1" value="30" />
+            </div>
+
+            <div class="ug-field" id="ug-e-dur-wrap" hidden>
+              <label for="ug-e-dur">Video duration</label>
+              <div class="ug-dur-pair">
+                <input id="ug-e-dur" class="ug-input" type="number" min="1" max="100000" step="1" value="2" />
+                <select id="ug-e-dur-unit" class="ug-select" aria-label="Duration unit">
+                  <option value="s">seconds</option>
+                  <option value="m" selected>minutes</option>
+                  <option value="h">hours</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ug-field">
+              <label for="ug-e-model">Model</label>
+              <select id="ug-e-model" class="ug-select">
+                <optgroup label="Photo &amp; frame-by-frame models">
+                  <option value="photo_s">LocalSR Photo S (Quick, 2.4 MB)</option>
+                  <option value="photo_m">LocalSR Photo M (Quick, 5.3 MB)</option>
+                  <option value="span">SPAN ×4 NomosUni (1.9 MB)</option>
+                  <option value="realplksr" selected>RealPLKSR ×4 NomosWebPhoto (Best, 29.7 MB)</option>
+                  <option value="anime6b">Real-ESRGAN ×4 Anime (17.9 MB)</option>
+                  <option value="esrgan">Real-ESRGAN ×4 / ×2 (67.0 MB)</option>
+                  <option value="swinir">SwinIR ×4 Real (56.9 MB)</option>
+                  <option value="dat2_bhi">DAT2 ×4 BHI Real (59.1 MB)</option>
+                  <option value="dat2_rwp">DAT2 ×4 RealWebPhoto v4 (59.1 MB)</option>
+                  <option value="hat_s">HAT-S ×4 (24.8 MB)</option>
+                  <option value="hat_l">HAT-L ×4 ImageNet (83.3 MB)</option>
+                  <option value="kandinsky_q8">Kandinsky ImageSR 2.0 Q8 (Labs, 3.97 GB)</option>
+                  <option value="kandinsky_bf16">Kandinsky ImageSR 2.0 BF16 (Labs, 6.77 GB)</option>
+                </optgroup>
+                <optgroup label="Temporal video models (Labs)">
+                  <option value="seedvr2_3b_q4">SeedVR2 3B Q4 (video, ~2.5 GB)</option>
+                  <option value="flashvsr">FlashVSR v1.1 (video, ~5.7 GB)</option>
+                  <option value="seedvr2_3b_fp16">SeedVR2 3B FP16 (video, ~8.3 GB)</option>
+                  <option value="seedvr2_7b_q4">SeedVR2 7B Q4 / Sharp Q4 (video, ~4.8 GB)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="ug-field">
+              <label for="ug-e-hw">Hardware class</label>
+              <select id="ug-e-hw" class="ug-select">
+                <option value="rx9060xt">AMD Radeon RX 9060 XT 16 GB, Measured</option>
+                <option value="m1pro" selected>Apple M1 Pro 16 GB (Neural Engine / Metal), Measured</option>
+                <option value="m_base8">Apple M1–M4 Base 8 GB (Air / mini), Scaled</option>
+                <option value="m_max36">Apple M3 / M4 Max 36 GB+, Scaled</option>
+                <option value="gpu16">Discrete GPU, 16 GB+ VRAM (RTX / Radeon), Scaled</option>
+                <option value="gpu8">Discrete GPU, 8 GB VRAM, Scaled</option>
+                <option value="gpu4">Discrete GPU, 4 GB VRAM, Scaled</option>
+                <option value="cpu_desk">Desktop CPU (Intel / AMD 8–16 cores), Scaled</option>
+                <option value="cpu_lap">Laptop CPU (CPU-only mode), Measured / Scaled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ug-est-out" aria-live="polite">
+            <div>
+              <p class="ug-est-block" id="ug-e-block" hidden></p>
+              <p class="ug-rec-kicker" id="ug-e-kicker">Estimated wall-clock range</p>
+              <p class="ug-est-time" id="ug-e-time">~1 to 2 minutes</p>
+              <p class="ug-est-sub" id="ug-e-sub">
+                4032 × 3024 (12.19 MP) to 16128 × 12096 (195.08 MP), Apple M1 Pro 16 GB Neural Engine (measured 6.29 s / input MP on 13 Dec 2026).
+              </p>
+            </div>
+            <dl class="ug-rec-meta">
+              <div>
+                <dt>Work size</dt>
+                <dd id="ug-e-work">1 frame, 12.19 input MP to 195.08 output MP</dd>
+              </div>
+              <div>
+                <dt>Memory &amp; gate</dt>
+                <dd id="ug-e-mem">Model needs ~2.0 GB. Fits in 16 GB unified memory (note: LocalSR caps single-image input at 178.96 MP).</dd>
+              </div>
+              <div>
+                <dt>Basis</dt>
+                <dd id="ug-e-basis"><strong>Measured</strong> on Apple M1 Pro 16 GB (Core ML Neural Engine, 5-run median 6.286 s/MP, 13 Dec 2026).</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="k-sec" id="video">
+      <div class="wrap">
+        <div class="k-sec-head">
+          <div>
+            <p class="k-label">Video upscaling</p>
+            <h2 class="k-h2">Frame-by-frame models vs temporal video models</h2>
+            <p class="k-lead">
+              LocalSR processes video in two ways. Multi-clip video quality scores and measured frames-per-second tables are running in the second benchmark pass and will slot directly into this section; the architectural rules and hardware floors from the app catalog apply today.
+            </p>
+          </div>
+        </div>
+
+        <div class="ug-why-grid">
+          <div class="ug-card">
+            <h3>1. Fast frame-by-frame (Photo S/M, Real-ESRGAN Anime + De-flicker)</h3>
+            <p>
+              By default, LocalSR runs an image upscaler on each frame while keeping audio, rotation, and variable frame timestamps intact. For clean or lightly compressed clips, <strong>LocalSR Photo S</strong>, <strong>Photo M</strong>, and <strong>Real-ESRGAN ×4 Anime</strong> are the practical choices because a 2-minute 1080p clip has 3,600 frames; tick <strong>De-flicker</strong> when a single-frame GAN shimmers on fine textures.
+            </p>
+            <p><a class="k-link" href="/guide/video/">Codecs, HDR, frame rate &amp; video guide</a></p>
+          </div>
+          <div class="ug-card">
+            <h3>2. Temporal diffusion video (FlashVSR v1.1 &amp; SeedVR2 3B/7B, Labs)</h3>
+            <p>
+              Temporal models read neighboring frames together so detail stays locked to moving objects instead of boiling from frame to frame. <strong>FlashVSR v1.1</strong> (~5.7 GB, MIT) and <strong>SeedVR2 3B / 7B</strong> (~2.5–8.3 GB, Apache-2.0) run on NVIDIA/AMD GPUs (≥8–16 GB VRAM) and Apple Silicon Metal/MLX (≥16–24 GB unified memory) at tens of seconds per 1080p frame; test a 3-second trim first, and use the <a href="#estimator">estimator above</a> before queuing long footage. <strong>RIFE 4.26</strong> (<code>Labs</code>) handles frame-rate doubling and slow motion separately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="k-sec k-tint" id="why">
+      <div class="wrap">
+        <div class="k-sec-head">
+          <div>
+            <p class="k-label">Under the hood</p>
+            <h2 class="k-h2">Why each model family wins and fails, and how other apps compare</h2>
+            <p class="k-lead">
+              Every failure mode in the crops above comes down to four engineering choices made before the model ever saw your photo.
+            </p>
+          </div>
+        </div>
+
+        <div class="ug-why-grid">
+          <div class="ug-card">
+            <h3>1. Objective: pixel accuracy vs invented sharpness</h3>
+            <p>
+              Blau and Michaeli proved in <a href="https://arxiv.org/abs/1711.06077"><em>The Perception–Distortion Tradeoff</em> (CVPR 2018)</a> that no model can minimise pixel error (PSNR/SSIM) and perceptual sharpness at the same time when high frequencies are missing. Models trained only with L1 pixel loss (such as <a href="https://arxiv.org/abs/2205.04437">HAT-L and HAT-S (Chen et al., CVPR 2023)</a>) output the average of all plausible sharp images: exact letters, exact star coordinates, and straight mullions, but soft sandstone and fur. Models trained with adversarial GAN and VGG/DISTS texture losses (<a href="https://arxiv.org/abs/1809.00219">ESRGAN</a>, <a href="https://arxiv.org/abs/2004.07728">DISTS</a>) commit to one sharp texture, which looks crisp on fur and catastrophic when that guess alters a letter or an eye.
+            </p>
+          </div>
+          <div class="ug-card">
+            <h3>2. Training degradations: clean bicubic vs blind web damage</h3>
+            <p>
+              <code>HAT-L</code> and <code>HAT-S</code> were trained on clean bicubic downscales, so they treat 8 × 8 JPEG block seams and high-ISO chroma dots as real detail to be sharpened 4×. Blind models (<a href="https://arxiv.org/abs/2103.14006">BSRGAN</a>, <a href="https://arxiv.org/abs/2107.10833">Real-ESRGAN</a>, and Philip Hofmann’s <a href="https://github.com/Phhofm/models">RealWebPhoto / Nomos pipelines</a>) train on randomised chains of blur, camera noise, resizing, and double JPEG compression. When a subject lies outside that training set (such as Hubble star clusters fed into terrestrial-trained <code>Real-ESRGAN ×4</code>), the model maps unfamiliar dots onto familiar daytime tree branches.
+            </p>
+          </div>
+          <div class="ug-card">
+            <h3>3. Architecture: why Kandinsky’s 8× VAE loses small letters</h3>
+            <p>
+              Compact CNNs (<a href="https://arxiv.org/abs/2311.12770">SPAN</a>, <code>LocalSR Photo S/M</code>) and large-kernel CNNs (<a href="https://arxiv.org/abs/2405.11848">RealPLKSR</a>) work directly on image pixels in 0.13–0.25 s; windowed transformers (<a href="https://arxiv.org/abs/2108.10257">SwinIR</a>, <a href="https://arxiv.org/abs/2308.03364">DAT</a>) add spatial and channel self-attention to align repeating lines and film grain across wider neighbourhoods in 2.6–3.7 s. <a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0">Kandinsky ImageSR 2.0</a> first compresses the canvas through a frozen <strong>8× FLUX.1-schnell VAE</strong> into 16-channel latents, runs a 3.0 B Flow-Matching DiT trained on <code>1024 to 128</code> (8×) downscales with a 5-term loss (<code>L1 + LPIPS + DISTS + Haar DWT + PatchGAN</code>), and decodes back to pixels. That 8× latent bottleneck is why it regenerates whole fur coats and bird eyes while losing 3-px letters (<code>visible to viaible</code>) and striping smooth twilight skies even at zero guidance (<code>Faithful</code>).
+            </p>
+          </div>
+          <div class="ug-card">
+            <h3>4. How other desktop upscalers compare (Dec 2026)</h3>
+            <ul>
+              <li><strong><a href="https://github.com/juansebsol/re-pixel">RePixel v0.3.0</a></strong> (MIT/Apache-2.0 local Rust app, checked 12 Dec 2026): features <code>Kandinsky ImageSR 2.0</code> (<em>Fine detail</em>) in its hero comparison alongside six classical slots (<code>realesr-general-x4v3</code>, <code>4xBHI_dat2_real</code>, <code>RealESRGAN_x4plus</code>, <code>4xNomosWebPhoto_RealPLKSR</code>, <code>realesr-animevideov3</code>, <code>2x_Text2HD</code>) plus <code>1xDeJPG</code> and <code>GFPGANv1.4</code>. It does not ship <code>HAT-L/S</code>, <code>DAT2 RealWebPhoto v4</code>, <code>NAFNet</code>/<code>SCUNet</code>/<code>FBCNN</code> pre-fixes, OCR text protection, RAW/16-bit TIFF, or video.</li>
+              <li><strong><a href="https://github.com/upscayl/upscayl">Upscayl v2.15.0</a>:</strong> local NCNN Vulkan wrapper around Real-ESRGAN and community checkpoints; tested head-to-head on the same 60-photo damage benchmark on <a href="/compare/">LocalSR vs Upscayl</a>.</li>
+              <li><strong><a href="https://github.com/chaiNNer-org/chaiNNer">chaiNNer v0.26.1</a> &amp; commercial suites:</strong> chaiNNer offers a flexible node graph for users managing their own PyTorch/NCNN/ONNX checkpoints; commercial apps such as Topaz Gigapixel / Photo AI combine classical and generative diffusion modes (not benchmarked here).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="k-sec mw-sec" id="method">
+      <div class="wrap">
+        <div class="k-sec-head">
+          <div>
+            <p class="k-label">Method &amp; provenance</p>
+            <h2 class="k-h2">How I tested</h2>
+          </div>
+        </div>
+        <ul class="mw-method">
+          <li>
+            <strong>79 tasks across 55 photos (1,119 scored runs):</strong> 46 Wikimedia Commons sources (accepted licences: Public domain, CC0, and CC BY only) plus the 9 Unsplash live-site scenes from <a href="/compare/"><code>/compare/</code></a>. 69 Regime A tasks have a ground-truth reference: 29 clean 4× bicubic downscales (<code>256 × 256 to 1024 × 1024</code>, <code>320 × 209 to 1280 × 836</code> on <code>ui_ehst</code>), 29 blind-degraded 4× inputs (deterministic per-photo seed applying Gaussian/anisotropic blur, linear-light shot + read noise, and 4:2:0 JPEG compression at Q=40–70), and 11 live-site <code>256 × 192 to 1024 × 768</code> tasks. 10 Regime B tasks upscale native <code>256 × 256</code> crops of real archival film scans, compressed web JPEGs, and night phone photos where no higher-resolution truth exists (judged visually only). A 17-task subset also ran <code>Kandinsky ImageSR 2.0 (2× Balanced)</code>.
+          </li>
+          <li>
+            <strong>Metrics and visual review:</strong> every Regime A output was scored on BT.601 luma <code>PSNR-Y</code> and <code>SSIM-Y</code>, <code>LPIPS</code> (AlexNet), and <code>DISTS</code> (<code>piq</code>, lower is closer to the original), and every single crop of every model across all 17 folders was inspected at 100 % (1:1) and 200 % (2:1 nearest-neighbor) zoom.
+          </li>
+          <li>
+            <strong>Metric overlap disclosure:</strong> both <code>Kandinsky ImageSR 2.0</code> and <code>RealPLKSR ×4 NomosWebPhoto</code> include <code>DISTS</code> directly in their training loss functions. That gives them a systematic advantage on DISTS whenever they synthesize high-frequency texture, which is why every DISTS win on text, faces, starfields, skies, and archival scans was cross-checked by eye and against <code>PSNR-Y</code> / <code>LPIPS</code>.
+          </li>
+          <li>
+            <strong>Hardware &amp; timing disclosures:</strong> all 79-task GPU runs executed on Linux (<code>ddp</code>) on an AMD Radeon RX 9060 XT 16 GB (ROCm 7.2, PyTorch 2.10). During the first half of worker batch <code>guide_a_cnn1</code>, a background <code>llama-server</code> process still occupied VRAM, inflating <code>HAT-L ×4</code>’s recorded <code>256 × 256</code> median to <code>10.57 s</code> (<code>7.82 s</code> on <code>256 × 192</code>); uncontended <code>HAT-L ×4</code> on the same RX 9060 XT fp32 card measured <code>3.7 s</code> on <a href="/models/which/">Choose a model</a>. Apple Silicon figures in the estimator come from 5-run warm medians on an Apple M1 Pro 16 GB (29 Nov &amp; 13 Dec 2026) and LocalSR’s <code>speed_classes.json</code> multipliers. Also note that <code>ui_ehst</code> and <code>ui_mkwiki</code> were cropped from 1280 px and 960 px Wikimedia Commons PNG thumbnails rather than raw OS framebuffers.
+          </li>
+          <li>
+            <strong>Provenance &amp; credits:</strong> full SHA-256 hashes, crop boxes, degradation parameters, and licence URLs for every WebP crop on this page are published in <a href="/guide/assets/provenance.json"><code>/guide/assets/provenance.json</code></a>. CC BY 4.0 model checkpoints: <code>RealPLKSR ×4 NomosWebPhoto</code>, <code>SPAN ×4 NomosUni</code>, and <code>DAT2 ×4 RealWebPhoto v4</code> by <a href="https://github.com/Phhofm/models">Philip Hofmann</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <code>LocalSR Photo S</code>, <code>LocalSR Photo M</code>, <code>LocalSR Anime S</code>, and <code>LocalSR Illustration S</code> by <a href="https://github.com/HerRei/local-upscale">Hermes Reisner</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). CC BY photographs displayed above are credited beside each figure: <em>EHST User Interface (ann2201a)</em> by ESA/Hubble (<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>), <em>Scrutinising a star-studded cluster (potw2320a)</em> by ESA/Hubble &amp; NASA, E. Noyola, R. Cohen (<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>), <em>Anime Girl</em> by User:Niabot (<a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>), and <em>Close-up, portrait of a big red cat</em> by Julia Dryagina from Ukraine, Ukraine (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap mm-next">
+      <nav class="pn" aria-label="Next">
+        <span class="pn-label">Next</span>
+        <div class="pn-grid">
+          <a class="pn-card" href="/models/which/">
+            <span class="pn-title">Choose a model by damage</span>
+            <span class="pn-desc">60-photo split-half tables for blur, noise, lettering, JPEG and clean inputs.</span>
+          </a>
+          <a class="pn-card" href="/models/">
+            <span class="pn-title">Model library</span>
+            <span class="pn-desc">Every model LocalSR downloads, its size, SHA-256 and licence.</span>
+          </a>
+          <a class="pn-card" href="/download/">
+            <span class="pn-title">Download LocalSR</span>
+            <span class="pn-desc">Free MIT desktop app for macOS, Windows and Linux.</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <script is:inline>
+      (() => {
+        'use strict';
+
+        /* ===== 1. 30-Second Quick Picker ===== */
+        const PICKER = {
+          buildings: {
+            jump: '#ev-architecture',
+            jumpText: 'See the skyscraper & masonry crop below',
+            fixes: 'Tick <strong>Blur</strong> (NAFNet) first if camera shake is present; tick <strong>Text</strong> protection if shop signs appear on the facade.',
+            faithful: {
+              high: {
+                model: 'HAT-L ×4 ImageNet (glass/lines), DAT2 ×4 BHI Real (stone/concrete)',
+                why: 'On clean curtain-wall geometry, HAT-L kept every perspective mullion straight (27.21 dB, LPIPS 0.0618 #1) and alone resolved all 8 dormer louvers on Speyer Cathedral. On rough stone or pebbledash concrete, DAT2 ×4 BHI Real and RealWebPhoto v4 preserve authentic aggregate grit.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.25 s/tile on RX 9060 XT (6.3 s/MP M1 Pro ANE), 15× faster than DAT2.',
+                watch: 'Do not feed an 8 × 8-blocked JPEG straight into HAT-L without FBCNN JPEG cleanup first.',
+              },
+              mid: {
+                model: 'DAT2 ×4 BHI Real (or HAT-S ×4 on pure glass lines)',
+                why: 'Fits comfortably in 4–8 GB GPUs and 8 GB Macs while preserving straight architectural geometry and stone mortar without diffusion memory overhead.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: built-in Best preset on ≤8 GB hardware, 15× faster.',
+                watch: 'Kandinsky ImageSR 2.0 will not run on 4–8 GB cards or 8 GB Macs (needs ≥10 GB VRAM or ≥16 GB Mac).',
+              },
+              cpu: {
+                model: 'LocalSR Photo M (or RealPLKSR ×4 NomosWebPhoto for single hero shots)',
+                why: 'Photo M keeps clean architectural geometry without invented hardware at ~15× higher CPU speed than RealPLKSR and ~150× higher speed than DAT2.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: sharper stone & mortar if you can wait ~1–2 min per megapixel on CPU.',
+                watch: 'Avoid heavy transformers (HAT-L, DAT2) on large CPU batches; Kandinsky is GPU/Apple-Silicon only.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'Kandinsky ImageSR 2.0 (Balanced on modern glass, Faithful on historic stone)',
+                why: 'When 8 × 8 JPEG blocks wipe out fine mullions (arch_glass/deg), Kandinsky Balanced (DISTS 0.1021) rebuilds continuous curtain walls where classical models blur or tile blocks. Switch to Faithful (c=0) on historic masonry so sandstone is not paved in modern red brick.',
+                runner: '<strong>FBCNN JPEG fix, then DAT2 ×4 BHI Real</strong>: 3× faster and zero invented AC fans or stained-glass motifs.',
+                watch: 'Never use Kandinsky Creative (c=8) on historic buildings; check window units and signage at 1:1.',
+              },
+              mid: {
+                model: 'FBCNN JPEG fix, then RealPLKSR ×4 NomosWebPhoto (or DAT2 ×4 BHI Real)',
+                why: 'Kandinsky needs ≥10 GB VRAM / ≥16 GB Mac. Cleaning 8 × 8 blocks with FBCNN first lets RealPLKSR or DAT2 sharpen facades cleanly inside 4–8 GB.',
+                runner: '<strong>SwinIR ×4 Real</strong>: strong single-step deblocking on noisy dark storefronts (2.64 s/tile).',
+                watch: 'Real-ESRGAN ×4 erases dense perspective mullions into grey plastic slabs.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M (with Light/Medium JPEG fix if blocky)',
+                why: 'Fastest CPU path (~3–5 s/MP on modern desktop CPUs) that keeps window grids straight without GAN window-melting.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: crisper facade micro-contrast for single photos.',
+                watch: 'Kandinsky is unavailable on CPU.',
+              },
+            },
+          },
+          portraits: {
+            jump: '#ev-portraits',
+            jumpText: 'See the portrait identity comparison below',
+            fixes: 'Optional <strong>Faces</strong> (LocalSR Faces, Labs) only when eyes are severely blurred; avoid Real-ESRGAN without face restoration.',
+            faithful: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4',
+                why: 'Won DISTS and visual inspection on all three clean studio portraits (0.0650–0.0998), preserving real skin pores, iris colour, asymmetrical eyelid creases, moles, and stray hairs with zero identity drift.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 98 % of DAT2’s portrait quality in 0.25 s/tile (15× faster).',
+                watch: 'Kandinsky Balanced and Creative invent crow’s-feet wrinkles and orange-peel pores, aging clean portraits by 5–10 years.',
+              },
+              mid: {
+                model: 'RealPLKSR ×4 NomosWebPhoto (Best)',
+                why: 'Runs fast on 4–8 GB GPUs and 8 GB Apple Silicon Neural Engine (6.3 s/MP on M1 Pro) with natural skin texture and accurate eye highlights.',
+                runner: '<strong>DAT2 ×4 RealWebPhoto v4</strong>: slightly finer analog film grain and pore gradation when time allows.',
+                watch: 'Never use Real-ESRGAN ×4 or SwinIR ×4 Real on portraits (wax-mannequin skin and glassy doll eyes).',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Beat HAT-L on DISTS across all three clean portraits while running ~75× faster, keeping honest likeness and smooth natural skin.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: sharper hair strands and eyelashes for single portraits (~77 s/MP on M1 Pro CPU).',
+                watch: 'Skip GANs and heavy transformers on CPU.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'Kandinsky ImageSR 2.0 (Faithful), or DAT2 ×4 BHI Real for strict biometric truth',
+                why: 'On compressed close-up portraits, Kandinsky Faithful (DISTS 0.0866–0.1162 #1) avoids Real-ESRGAN’s melted doll eyes and restores realistic hair and skin, but compare eyes and moles against the input, because it un-hooded Kent Rominger’s eyelids and shifted Jasmin Moghbeli’s iris shade.',
+                runner: '<strong>DAT2 ×4 BHI Real</strong>: softer on heavy JPEG blur, but 100 % faithful to eye shape, iris hue, and moles.',
+                watch: 'Keep Kandinsky strictly on Faithful (c=0) for faces; Balanced and Creative add synthetic wrinkles and stubble.',
+              },
+              mid: {
+                model: 'DAT2 ×4 BHI Real (with LocalSR Faces Labs if eyes are lost)',
+                why: 'Deblocks degraded portraits smoothly inside 4–8 GB without the barcode-teeth and foil-hair artifacts RealPLKSR showed on heavy JPEG faces.',
+                runner: '<strong>LocalSR Photo M</strong>: fast, undistorted preview in under 1 second per megapixel.',
+                watch: 'Avoid Real-ESRGAN ×4 and SwinIR ×4 Real (erased eyebrows and cross-eyed black marbles on degraded faces).',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Cleanest fast CPU portrait enlargement with zero uncanny facial distortion.',
+                runner: '<strong>LocalSR Photo S</strong>: fastest batch preview (~3.0 s/MP measured on 10-core CPU).',
+                watch: 'Kandinsky does not run on CPU.',
+              },
+            },
+          },
+          groups: {
+            jump: '#ev-portraits',
+            jumpText: 'See the Frank Hurley shadowed-face crop below',
+            fixes: 'Tick <strong>JPEG artifacts</strong> (FBCNN) or <strong>Noise</strong> (SCUNet) lightly if needed; inspect every small face at 1:1.',
+            faithful: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4',
+                why: 'Preserves small and shadowed human faces honestly without guessing new eyes, lips, or ethnicities when a face is only 20–40 pixels across.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: fast, crisp clothing and hair on clean group photos.',
+                watch: 'Even Kandinsky Faithful replaced Frank Hurley’s shadowed explorer and Jack Delano’s distant farmers with different people or animals.',
+              },
+              mid: {
+                model: 'RealPLKSR ×4 NomosWebPhoto (Best), or DAT2 ×4 RealWebPhoto v4',
+                why: 'Keeps group likenesses intact on 4–8 GB hardware without synthetic face replacement.',
+                runner: '<strong>LocalSR Photo M</strong>: safest fast option when group photos are heavily JPEG-compressed.',
+                watch: 'On heavily compressed JPEGs, RealPLKSR can etch scratchy lines on dark faces; switch to DAT2 RealWebPhoto v4 or Photo M.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Honest, fast enlargement on CPU with zero invented facial features.',
+                runner: '<strong>LocalSR Photo S</strong>: for multi-photo event batches on a laptop.',
+                watch: 'Never rely on generative upscalers for small crowd or family-group faces.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4 (or LocalSR Photo M)',
+                why: 'Won visual inspection outright on jpeg_hurley/real (3.69 s): removes 8 × 8 macroblocks and mosquito halos while keeping shadowed faces authentic.',
+                runner: '<strong>LocalSR Photo M</strong>: 0.14 s/tile, zero plastic skin and zero identity replacement.',
+                watch: 'Do not use Kandinsky (even Faithful) on shadowed or distant people unless replacing their faces is acceptable.',
+              },
+              mid: {
+                model: 'DAT2 ×4 RealWebPhoto v4',
+                why: 'Fits in 4–8 GB VRAM and deblocks compressed web group shots cleanly without GAN wax faces.',
+                runner: '<strong>LocalSR Photo M</strong>: 26× faster for quick previews.',
+                watch: 'Avoid Real-ESRGAN ×4 (melts overlapping people and eyes).',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Removes mild blockiness while keeping every person’s real expression intact.',
+                runner: '<strong>LocalSR Photo S</strong>: fastest CPU fallback.',
+                watch: 'No generative face guessing.',
+              },
+            },
+          },
+          text: {
+            jump: '#ev-text',
+            jumpText: 'See the menu prices & license plate crops below',
+            fixes: 'Tick <strong>Text</strong> protection (PP-OCRv4 bicubic mask) on small type, and tick <strong>Blur</strong> (NAFNet) first if motion-blurred.',
+            faithful: {
+              high: {
+                model: 'HAT-L ×4 ImageNet (documents/menus), DAT2 ×4 RealWebPhoto v4 (signs/plates)',
+                why: 'HAT-L kept every Spanish word, tilde (Piña), accent (Jamón), and price on text_menu/clean (28.17 dB #1), while DAT2 RealWebPhoto v4 won text_plate/clean (DISTS 0.0760) without Kandinsky’s woven-cloth metal artifact.',
+                runner: '<strong>LocalSR Photo M</strong>: 0.14 s/tile, kept every menu word and price truthful with zero invented strokes.',
+                watch: 'Even on clean input, Kandinsky Faithful dropped the ñ tilde and mutated Pitipois to Pitipols.',
+              },
+              mid: {
+                model: 'HAT-S ×4 (clean scans), DAT2 ×4 RealWebPhoto v4 (photos with signs)',
+                why: 'Matches HAT-L/DAT2 accuracy inside 4–8 GB memory.',
+                runner: '<strong>LocalSR Photo M</strong>: instant, clean serif preservation.',
+                watch: 'Avoid Real-ESRGAN ×4 and SwinIR ×4 Real on small print (they hollow letters into picket fences and turned .40 / .50 into .10 / .60).',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Ranked #2 DISTS on text_menu/clean (0.1431) and #3 on text_plate/clean (0.0892) at compact-CNN speed, with zero altered digits.',
+                runner: '<strong>LocalSR Photo S</strong>: nearly identical legibility for fast document batches.',
+                watch: 'Avoid SPAN on pure white pages (faint periodic grid).',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'LocalSR Photo M + Text protection (small print), DAT2 ×4 RealWebPhoto v4 (plates/medium signs)',
+                why: 'On text_menu/deg, Kandinsky falsified words and prices (.15 to .18, 21 to BL) while Photo M kept them readable in 0.14 s. Use Kandinsky Faithful only on large degraded display signs (≥20 LR px tall, such as text_neon/deg or jpeg_nps/real).',
+                runner: '<strong>DAT2 ×4 BHI Real / RealPLKSR</strong>: sharpest large inline headers (HOTEL) and market cards.',
+                watch: 'Never trust unverified numbers or dates from diffusion SR; tick NAFNet Blur first on camera-shaken signs.',
+              },
+              mid: {
+                model: 'LocalSR Photo M + Text protection (or DAT2 ×4 RealWebPhoto v4)',
+                why: 'Fast, low-memory, and refuses to invent fake digits or prices.',
+                runner: '<strong>SwinIR ×4 Real</strong>: strong on large degraded road signs (jpeg_nps/real) without small body copy.',
+                watch: 'DAT2 BHI can hollow degraded medium-sized UI letters into lacy bubbles; Photo M avoids that.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M + Text protection',
+                why: 'Best human readability on degraded text across all 14 tested models, and fast enough for CPU.',
+                runner: '<strong>LocalSR Photo S</strong>: lightweight fallback.',
+                watch: 'Add NAFNet Blur fix first if directional motion blur is visible.',
+              },
+            },
+          },
+          ui: {
+            jump: '#ev-ui',
+            jumpText: 'See the web UI & typography crop below',
+            fixes: 'Tick <strong>Text</strong> protection if upscaling mixed photo + UI banners.',
+            faithful: {
+              high: {
+                model: 'HAT-L ×4 ImageNet',
+                why: 'Won DISTS and eye on both clean UI screenshots (0.0664 on ui_ehst/clean, 0.0222 and SSIM-Y 0.9974 on ui_mkwiki/clean) and kept 1 px survey grids unbroken on USGS maps.',
+                runner: '<strong>HAT-S ×4</strong>: 2× faster than HAT-L with 0.9951 SSIM-Y on clean UI.',
+                watch: 'Kandinsky Faithful introduces typos on clean English UI (telescope in orbit to teiescepe in crbit); SPAN tints #ffffff white panels with a pink/green grid.',
+              },
+              mid: {
+                model: 'HAT-S ×4',
+                why: '24.8 MB transformer that delivers near-HAT-L UI text sharpness inside 4–8 GB memory.',
+                runner: '<strong>DAT2 ×4 BHI Real</strong>: best non-hallucinated line contrast on clean maps.',
+                watch: 'Do not use Real-ESRGAN ×4 on screenshots (melts menu labels).',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Keeps pure white UI panels untinted and all fonts legible at CPU-friendly speed.',
+                runner: '<strong>HAT-S ×4</strong>: worth the wait on CPU for a single clean archival screenshot.',
+                watch: 'Avoid SPAN and RealPLKSR on pure #ffffff backgrounds.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'LocalSR Photo M (compressed UI text), DAT2 ×4 RealWebPhoto v4 (compressed maps/banners)',
+                why: 'On ui_mkwiki/deg, Photo M (0.15 s) was the only model that kept Macedonian sentences, Facebook!, and dates readable while Kandinsky (#1 DISTS) wrote Fecebooi! and GANs melted letters into barcodes.',
+                runner: '<strong>DAT2 ×4 RealWebPhoto v4</strong>: cleanest deblocking on degraded maps and dark teal UI cards.',
+                watch: 'Do not use HAT-L/S directly on JPEG-compressed screenshots (sharpens mosquito noise around every letter).',
+              },
+              mid: {
+                model: 'LocalSR Photo M',
+                why: 'Runs in milliseconds on any 4–8 GB GPU or 8 GB Mac while preserving UI text legibility.',
+                runner: '<strong>DAT2 ×4 RealWebPhoto v4</strong>: for map graphics without readable small text.',
+                watch: 'DAT2 BHI hollows degraded black-on-white font stems into sponge-like holes.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Top visual winner on degraded UI screenshots and runs fast on CPU.',
+                runner: '<strong>LocalSR Photo S</strong>: virtually tied at 0.13 s.',
+                watch: 'None, compact CNNs outshine 3B diffusion here.',
+              },
+            },
+          },
+          astro: {
+            jump: '#ev-astro',
+            jumpText: 'See the Hubble star cluster crop below',
+            fixes: 'Use <strong>Noise</strong> (SCUNet) lightly only on severe smartphone chroma blotches; never use face or generative enhancers.',
+            faithful: {
+              high: {
+                model: 'HAT-L ×4 ImageNet (pinpoint clusters), DAT2 ×4 RealWebPhoto v4 (wide Milky Way & nebulae)',
+                why: 'HAT-L beat Kandinsky Faithful by +5.36 dB on astro_cluster/clean with exact binary star positions and Hubble + spikes; DAT2 RealWebPhoto v4 won DISTS on astro_eso/clean (0.1600) and astro_orion/clean (0.1055) with zero fake stars.',
+                runner: '<strong>HAT-S ×4</strong>: 26.05 dB on Hubble clusters in half the memory of HAT-L.',
+                watch: 'Never use Real-ESRGAN ×4 or SwinIR ×4 Real (erased 95 % of Milky Way stars and drew oak branches in the globular cluster) or Kandinsky (shifts and invents stars).',
+              },
+              mid: {
+                model: 'DAT2 ×4 RealWebPhoto v4, or HAT-S ×4',
+                why: 'Zero fabricated stars, accurate broadband star colours, and clean fits in 4–8 GB memory.',
+                runner: '<strong>DAT2 ×4 BHI Real</strong>: co-leader on clean Milky Way fields.',
+                watch: 'RealPLKSR caused diagonal Moiré corduroy across the Orion Nebula (astro_orion/clean).',
+              },
+              cpu: {
+                model: 'LocalSR Photo S (or HAT-S ×4 for single telescope crops)',
+                why: 'Preserves true star positions without twig bridges or fake stars.',
+                runner: '<strong>LocalSR Photo M</strong>: for wide-field landscape night shots.',
+                watch: 'Skip GANs and diffusion completely on astrophotography.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4',
+                why: 'Won visual inspection on both astro_orion/deg and smartphone Milky Way astro_phone/real (3.66 s): removes 8 × 8 phone JPEG blocks while keeping close double stars intact and inventing zero fake stars.',
+                runner: '<strong>DAT2 ×4 BHI Real</strong>: #1 LPIPS (0.4111) on degraded Orion Nebula.',
+                watch: 'Kandinsky turned 40+ smartphone ISP noise bumps into fake purple bokeh stars and scored worse PSNR-Y than bicubic on astro_eso/deg.',
+              },
+              mid: {
+                model: 'DAT2 ×4 RealWebPhoto v4',
+                why: 'Cleanest honest night-sky deblocker on 4–8 GB GPUs and Macs.',
+                runner: '<strong>SPAN ×4 NomosUni</strong>: fast 0.13 s deblocking on smartphone night sky (astro_phone/real).',
+                watch: 'Do not use HAT-L/S on compressed night JPEGs (locks in 8 × 8 sky tiles).',
+              },
+              cpu: {
+                model: 'SPAN ×4 NomosUni (smartphone night sky), LocalSR Photo S',
+                why: 'Clean, round soft stars and fast JPEG smoothing on CPU without fake bokeh bubbles.',
+                runner: '<strong>DAT2 ×4 RealWebPhoto v4</strong>: worth waiting on CPU for a single prized astro frame.',
+                watch: 'Avoid RealPLKSR on noisy smartphone night skies (white orange-peel pore stipple).',
+              },
+            },
+          },
+          sky: {
+            jump: '#ev-skies',
+            jumpText: 'See the twilight corduroy-sky crop below',
+            fixes: 'Tick <strong>JPEG artifacts</strong> (FBCNN) if 8 × 8 sky banding is visible.',
+            faithful: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4, or HAT-S / HAT-L ×4',
+                why: 'DAT2 RealWebPhoto v4 won sky_twilight/clean (DISTS 0.0666 #1) and HAT-S/L hit 45.28 dB on sky_blue/clean; Kandinsky carved horizontal corduroy grooves into twilight gradients and painted fake clouds onto clear blue sky.',
+                runner: '<strong>LocalSR Photo S</strong>: 44.75 dB on clear blue sky in 0.13 s (90× faster than HAT-L).',
+                watch: 'Avoid Kandinsky (all 3 stops), SPAN (4 × 4 dot grid on bright sunset orange), and Real-ESRGAN (cyan halo on utility wires).',
+              },
+              mid: {
+                model: 'LocalSR Photo S, or DAT2 ×4 RealWebPhoto v4',
+                why: 'Velvety, artifact-free sky gradients in minimal memory.',
+                runner: '<strong>HAT-S ×4</strong>: 45.28 dB reference smoothness on clean gradients.',
+                watch: 'SwinIR invented a pale lavender streak on sky_blue/clean.',
+              },
+              cpu: {
+                model: 'LocalSR Photo S',
+                why: 'Matches 83 MB transformers within ~0.5 dB on clean skies while running in ~3 s/MP on CPU.',
+                runner: '<strong>LocalSR Photo M</strong>: better if foreground foliage shares the frame.',
+                watch: 'Do not use SPAN on bright sunset gradients.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4',
+                why: 'Led 4× LPIPS on both sky_twilight/deg (0.1761) and sky_blue/deg (0.1058), erasing 4:2:0 JPEG macroblocks without turning floating clouds into forest trees (Real-ESRGAN, Kandinsky Creative) or leaving 64 × 64 chroma seams (Kandinsky).',
+                runner: '<strong>SwinIR ×4 Real</strong>: clean block removal on noisy/compressed blue skies (2.67 s).',
+                watch: 'Photo S/M and HAT-L/S retain 8 × 8 block seams on heavy Q=40–45 sky JPEGs unless FBCNN runs first.',
+              },
+              mid: {
+                model: 'DAT2 ×4 RealWebPhoto v4, or SwinIR ×4 Real',
+                why: 'Complete luma and 4:2:0 chroma sky deblocking inside 4–8 GB memory.',
+                runner: '<strong>FBCNN JPEG fix, then LocalSR Photo M</strong>: fast two-step alternative.',
+                watch: 'Real-ESRGAN ×4 and RealPLKSR turned degraded mid-air twilight clouds into leafy tree canopies.',
+              },
+              cpu: {
+                model: 'FBCNN JPEG fix, then LocalSR Photo S',
+                why: 'Removes sky macroblocks first so fast Photo S keeps a smooth gradient on CPU.',
+                runner: '<strong>SwinIR ×4 Real</strong>: single-step option for small images.',
+                watch: 'Plain Photo S alone will not erase Q=40 sky blocks.',
+              },
+            },
+          },
+          foliage: {
+            jump: '#ev-skies',
+            jumpText: 'See the skies, bokeh & foliage findings',
+            fixes: 'Tick <strong>Blur</strong> (NAFNet) only for camera shake, never to sharpen intentional background lens bokeh.',
+            faithful: {
+              high: {
+                model: 'LocalSR Photo M (shallow bokeh), DAT2 ×4 BHI Real (macro leaves)',
+                why: 'LocalSR Photo M won DISTS and LPIPS outright on fol_meadow/clean (0.0537 / 0.1113 in 0.14 s), keeping foreground bokeh smooth alongside crisp straw; DAT2 BHI won fol_oak/clean (0.1342) without Kandinsky’s fake dry veins across wet leaf highlights.',
+                runner: '<strong>DAT2 ×4 RealWebPhoto v4</strong>: close #2 on macro leaves and meadow grass.',
+                watch: 'Kandinsky Creative destroys shallow depth of field by drawing sharp veins inside defocused bokeh blades; Real-ESRGAN lifts dark tree shadows into milky haze.',
+              },
+              mid: {
+                model: 'LocalSR Photo M, or DAT2 ×4 BHI Real',
+                why: 'Both run cleanly on 4–8 GB GPUs and 8 GB Macs.',
+                runner: '<strong>LocalSR Photo S</strong>: 0.0561 DISTS (#2) on clean meadow foliage.',
+                watch: 'RealPLKSR over-sharpens fine mulch and bokeh rims on clean meadow shots.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Beat 70× slower transformers on clean natural foliage with optical bokeh, making CPU runs nearly painless.',
+                runner: '<strong>LocalSR Photo S</strong>: for multi-hundred-photo landscape folders.',
+                watch: 'None on clean landscapes.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'Kandinsky ImageSR 2.0 (Faithful or Balanced)',
+                why: 'On heavily blurred, JPEG-blocked foliage (fol_canopy/deg, fol_oak/deg, fol_meadow/deg), classical models either go soft (Photo M, DAT2) or melt grass into beige clay blobs (Real-ESRGAN); Kandinsky Faithful and Balanced rebuild crisp leaves while keeping foreground bokeh soft.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: sharpest fast non-diffusion option on degraded leaves (0.1942 on fol_oak/deg in 0.25 s).',
+                watch: 'Stay off Kandinsky Creative (c=8) on landscapes (aliases backlit branches and invents rigid reed tips).',
+              },
+              mid: {
+                model: 'FBCNN / NAFNet fix, then RealPLKSR ×4 NomosWebPhoto (or DAT2 ×4 BHI Real)',
+                why: 'Best non-diffusion path when Kandinsky’s 10/16 GB memory floor rules it out.',
+                runner: '<strong>LocalSR Photo M</strong>: honest soft fallback without GAN clay clumping.',
+                watch: 'Real-ESRGAN ×4 melted degraded meadow straw into flat amoeba shapes despite ranking #2 on DISTS.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Avoids GAN oil-paint clumping on CPU, though heavily blurred twigs will remain soft.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: for single compressed nature photos.',
+                watch: 'Kandinsky requires a ≥10 GB GPU or ≥16 GB Mac.',
+              },
+            },
+          },
+          fur: {
+            jump: '#where-kandinsky-wins',
+            jumpText: 'See the ginger cat & gannet eye crops below',
+            fixes: 'Tick <strong>Noise</strong> only lightly, strong denoisers wipe out fine fur and whiskers.',
+            faithful: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4',
+                why: 'Swept #1 DISTS across all three clean wildlife tasks: cat fur (0.0938), crimped sheep wool (0.0572), and gannet feathers (0.0813), keeping translucent whisker tips and curly fleece geometry true.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.1005 DISTS on clean cat fur in 0.22 s (17× faster).',
+                watch: 'On clean sheep wool, Kandinsky Balanced and Creative uncurled C-shaped wool ringlets into straight combed dog hair (Creative scored worse than bicubic).',
+              },
+              mid: {
+                model: 'RealPLKSR ×4 NomosWebPhoto (Best), or DAT2 ×4 RealWebPhoto v4',
+                why: 'Top clean fur and feather fidelity on 4–8 GB cards and 8 GB Macs.',
+                runner: '<strong>LocalSR Photo M</strong>: 0.0764 DISTS on clean curly sheep wool in 0.14 s.',
+                watch: 'HAT-L/S (despite #1 PSNR) collapse stochastic fur into soft blobs with tiny dark pinholes; Real-ESRGAN truncates faint whisker tips.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M (wool/soft coats), RealPLKSR (Best, single pet portraits)',
+                why: 'Photo M beat HAT-L on DISTS on clean cat and sheep fur at ~80× higher speed; RealPLKSR adds individual hair separation.',
+                runner: '<strong>LocalSR Photo S</strong>: fast batch previews.',
+                watch: 'Skip SPAN on dense fur (watercolor smearing).',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'Kandinsky ImageSR 2.0 (Balanced on fur/birds, Faithful on curly wool)',
+                why: 'Kandinsky’s clearest victory in the entire benchmark: it reconnected broken cat whiskers end-to-end (DISTS 0.1076) and was the only model family to restore the adult gannet’s dark pupil where every classical model left a blind milky eyeball.',
+                runner: '<strong>SwinIR ×4 Real</strong>: best non-diffusion fur recovery on degraded inputs (0.1871 on fur_cat/deg in 2.65 s).',
+                watch: 'Use Faithful (c=0) on sheep wool, and check small details inside beaks/eyes (Kandinsky turned a blurred beak crumb into a grey pin).',
+              },
+              mid: {
+                model: 'SwinIR ×4 Real',
+                why: 'Best classical model on degraded fur and wool when Kandinsky does not fit in memory (2.65 s/tile, 3.2 GB est.).',
+                runner: '<strong>DAT2 ×4 RealWebPhoto v4</strong>: softer, zero harsh GAN artifacts.',
+                watch: 'RealPLKSR produced green chroma blotches and terraced contour fur on heavy Q=40–50 pet JPEGs.',
+              },
+              cpu: {
+                model: 'SwinIR ×4 Real (single photo), LocalSR Photo M (fast fallback)',
+                why: 'If you only have a CPU and one badly compressed pet photo, SwinIR recovers directional fur best; Photo M is 18× faster.',
+                runner: '<strong>LocalSR Photo M</strong>: fast preview.',
+                watch: 'Run FBCNN JPEG fix first if Photo M shows greenish chroma blocks.',
+              },
+            },
+          },
+          anime: {
+            jump: '#ev-anime',
+            jumpText: 'See the anime cel line-art crop below',
+            fixes: 'Choose <strong>Illustration</strong> in LocalSR; tick <strong>JPEG artifacts</strong> only on compressed web saves, never on clean PNG art.',
+            faithful: {
+              high: {
+                model: 'HAT-L ×4 ImageNet (clean cel/anime), DAT2 ×4 BHI Real (engravings & woodblocks)',
+                why: 'HAT-L hit 0.0098 DISTS and 37.15 dB on clean anime cel art, preserving crossing hair lines and cheek blush strokes that Real-ESRGAN Anime melted; DAT2 BHI preserved ukiyo-e washi grain and kanji radicals.',
+                runner: '<strong>HAT-S ×4</strong>: 0.0147 DISTS on clean anime at half the size, or <strong>RealPLKSR</strong> (0.0417 in 0.26 s).',
+                watch: 'Do not run Real-ESRGAN ×4 Anime on clean PNGs or textured woodblock prints (strips 100 % of paper grain into flat vector plastic).',
+              },
+              mid: {
+                model: 'HAT-S ×4 (clean cel), DAT2 ×4 BHI Real (prints/engravings)',
+                why: 'Fits easily in 4–8 GB memory while keeping clean line weights and paper grain.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto</strong>: 0.26 s fast clean cel option.',
+                watch: 'SPAN imprints a faint dot grid on pure #ffffff engraving paper.',
+              },
+              cpu: {
+                model: 'RealPLKSR ×4 NomosWebPhoto (or LocalSR Anime S / Illustration S for Quick batches)',
+                why: 'Sharp cel contours without transformer CPU wait times.',
+                runner: '<strong>HAT-S ×4</strong>: for a single clean illustration print.',
+                watch: 'Avoid photo GANs (Real-ESRGAN ×4, SwinIR) on drawings.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'Kandinsky Balanced (degraded anime), Kandinsky Faithful (degraded engravings/ukiyo-e)',
+                why: 'On JPEG-damaged cel art (illus_anime/deg), Kandinsky Balanced (0.1007) recovered crisp irises, fingers, and soft sakura bokeh; on degraded engravings (illus_heron/deg), Kandinsky Faithful (0.2245) was the only model to restore parallel ink hatching while photo GANs drew granite boulders.',
+                runner: '<strong>Real-ESRGAN ×4 Anime</strong>: 48× faster (0.21 s, DISTS 0.1191) and keeps flatter 2D cel fills, though it simplifies hands and bokeh.',
+                watch: 'Kandinsky mutates small Japanese kanji cartouches into fake glyphs and adds 2.5D gloss at Creative (c=8).',
+              },
+              mid: {
+                model: 'Real-ESRGAN ×4 Anime (degraded cel), FBCNN + DAT2 ×4 BHI Real (prints)',
+                why: 'Real-ESRGAN ×4 Anime (17.9 MB) cleans JPEG-blocked anime in 0.21 s on any 4–8 GB GPU or 8 GB Mac.',
+                runner: '<strong>ESRGAN ×4 HFA2k / RealPLKSR ×4 HFA2k (Labs)</strong>: modern anime library options.',
+                watch: 'Never use photo Real-ESRGAN ×4 on degraded anime (mutated the character’s open mouth into jagged brown fangs).',
+              },
+              cpu: {
+                model: 'Real-ESRGAN ×4 Anime',
+                why: 'Only 6 RRDB blocks (17.9 MB), so it runs briskly even on CPU while wiping out JPEG mosquito noise on 2D art.',
+                runner: '<strong>LocalSR Anime S / Illustration S</strong>: lightest 2.4 MB compact models.',
+                watch: 'Use only on 2D cel art, not cross-hatched engravings (turns hatching into manga halftone dots).',
+              },
+            },
+          },
+          scans: {
+            jump: '#ev-scans',
+            jumpText: 'See the 1941 Kodachrome documentary crop below',
+            fixes: 'Use the manual <strong>Dust &amp; scratches</strong> brush on isolated spots and optional <strong>Colour</strong> (DDColor) on B&amp;W scans.',
+            faithful: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4, or DAT2 ×4 BHI Real',
+                why: 'Subdivided native 1938 silver-halide and 1941 Kodachrome film grain naturally in 3.68 s while preserving optical halation, negative scratches, and tiny distant human figures.',
+                runner: '<strong>LocalSR Photo M</strong>: fast, grain-neutral preview without plastic skin.',
+                watch: 'Real-ESRGAN ×4 and SwinIR scrub historical film grain into PVC plastic; HAT-L turns native 1-px grain crystals into 4-px tapioca dots.',
+              },
+              mid: {
+                model: 'DAT2 ×4 RealWebPhoto v4, or DAT2 ×4 BHI Real',
+                why: 'Runs cleanly in 3.5 GB memory on 4–8 GB GPUs and Macs with full archival grain integrity.',
+                runner: '<strong>LocalSR Photo M</strong>: 26× faster for contact-sheet batches.',
+                watch: 'On already-oversampled blurry colour drum scans (scan_delano/real), prefer DAT2 BHI over RealWebPhoto v4.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M (batches), DAT2 ×4 RealWebPhoto v4 (single archival print)',
+                why: 'Photo M never plasticizes historical faces; DAT2 is worth a 1–2 minute CPU run for a framed archival print.',
+                runner: '<strong>LocalSR Photo S</strong>: fastest batch proof.',
+                watch: 'Do not run aggressive GAN denoisers on B&W silver-halide scans.',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'DAT2 ×4 BHI Real, or DAT2 ×4 RealWebPhoto v4',
+                why: 'Removes JPEG macroblocks from compressed archival scans without rewriting history, unlike Kandinsky, which erased two 1941 Black farm workers into grazing cows (scan_delano/deg) and invented modern plaid and facial moles on 1938 children (scan_lee/deg).',
+                runner: '<strong>SwinIR ×4 Real</strong>: clean treeline and sky deblocking on colour Kodachrome JPEGs (avoid on B&W grain).',
+                watch: 'Real-ESRGAN ×4 injected glowing cyan eyes onto a grayscale 1938 baby under 4:2:0 JPEG compression.',
+              },
+              mid: {
+                model: 'DAT2 ×4 BHI Real, or DAT2 ×4 RealWebPhoto v4',
+                why: 'Same top archival choice, well within 4–8 GB memory.',
+                runner: '<strong>LocalSR Photo M</strong>: safe fast fallback.',
+                watch: 'Avoid RealPLKSR on damaged historical scans (hallucinated concrete office towers on a 1941 pine horizon).',
+              },
+              cpu: {
+                model: 'LocalSR Photo M',
+                why: 'Honest tone and facial preservation on CPU without false colour injection.',
+                runner: '<strong>DAT2 ×4 BHI Real</strong>: for single high-value restorations.',
+                watch: 'Keep B&W scans neutral.',
+              },
+            },
+          },
+          jpeg_low: {
+            jump: '#ev-noise',
+            jumpText: 'See the Basel low-light storefront crop below',
+            fixes: 'Tick <strong>Noise</strong> (SCUNet / NAFNet SIDD), <strong>JPEG artifacts</strong> (FBCNN), or <strong>Low light</strong> (HVI-CIDNet Labs).',
+            faithful: {
+              high: {
+                model: 'DAT2 ×4 RealWebPhoto v4 (general), SwinIR ×4 Real (dark noisy signs)',
+                why: 'SwinIR won DISTS and eye on site_noise/shop (0.1134 in 2.40 s) and DAT2 RealWebPhoto v4 led 27 of 29 noisy photos on /models/which/, denoising without inventing fake textures.',
+                runner: '<strong>Real-ESRGAN ×4</strong>: 0.35 s/tile fast dark-sign denoiser (only when no faces, fur, or stars are in frame).',
+                watch: 'Kandinsky Faithful and Balanced re-synthesize high-ISO sensor noise into gritty CCTV static on dark bokeh (low_thursday/real).',
+              },
+              mid: {
+                model: 'SwinIR ×4 Real, or DAT2 ×4 RealWebPhoto v4',
+                why: 'Both fit in 4–8 GB hardware and outperform 3B diffusion on dark sensor noise and night bokeh.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.22 s on daylight web JPEGs (market).',
+                watch: 'Avoid RealPLKSR on dark night foliage noise (hallucinated animal fur out of shadow blotches on low_thursday/real).',
+              },
+              cpu: {
+                model: 'Real-ESRGAN ×4 (dark signs without faces), LocalSR Photo M (general)',
+                why: 'Fastest clean noise/block suppression on CPU when faces are absent; Photo M when people or small text are present.',
+                runner: '<strong>SCUNet denoise, then LocalSR Photo S</strong>: fast modular cleanup.',
+                watch: 'Never use HAT-L/S on noisy low-light JPEGs (rainbow chroma worms).',
+              },
+            },
+            damaged: {
+              high: {
+                model: 'SwinIR ×4 Real / DAT2 (night bokeh & signs), Kandinsky Balanced (large clean geometry only)',
+                why: 'Pick by content: on dark storefronts and night bokeh, SwinIR (2.40 s) and DAT2 BHI (3.66 s) beat Kandinsky cleanly; on structured night metal or large road signs without faces (low_coolidge/real, jpeg_nps/real), Kandinsky Creative/Balanced straightens noisy flutes and arrows.',
+                runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.22 s winner on compressed daylight market photos.',
+                watch: 'Check any small text or shadowed people before using Kandinsky on web JPEGs.',
+              },
+              mid: {
+                model: 'SwinIR ×4 Real, or RealPLKSR ×4 NomosWebPhoto (daylight web JPEG)',
+                why: 'Covers both low-light noise (SwinIR) and compressed web photos (RealPLKSR / DAT2) on 4–8 GB GPUs and 8 GB Macs.',
+                runner: '<strong>Real-ESRGAN ×4</strong>: 0.35–0.43 s/tile fast smoother on non-portrait night shots.',
+                watch: 'Tick NAFNet Blur first if low-light shutter drag caused motion blur.',
+              },
+              cpu: {
+                model: 'LocalSR Photo M (with Noise or JPEG fix ticked)',
+                why: 'Practical CPU runtime without GAN fur hallucinations in dark shadows.',
+                runner: '<strong>Real-ESRGAN ×4</strong>: for graphic night signs with no people.',
+                watch: 'Kandinsky does not run on CPU.',
+              },
+            },
+          },
+        };
+
+        const subjEl = document.getElementById('ug-p-subject');
+        const goalEl = document.getElementById('ug-p-goal');
+        const hwEl = document.getElementById('ug-p-hw');
+        const outModel = document.getElementById('ug-p-model');
+        const outWhy = document.getElementById('ug-p-why');
+        const outRunner = document.getElementById('ug-p-runner');
+        const outFixes = document.getElementById('ug-p-fixes');
+        const outWatch = document.getElementById('ug-p-watch');
+        const outJump = document.getElementById('ug-p-jump');
+        const outKicker = document.getElementById('ug-p-kicker');
+
+        function updatePicker() {
+          if (!subjEl || !goalEl || !hwEl) return;
+          const s = PICKER[subjEl.value] || PICKER.buildings;
+          const gKey = goalEl.value === 'faithful' ? 'faithful' : 'damaged';
+          const hKey = hwEl.value || 'high';
+          const entry = (s[gKey] && s[gKey][hKey]) || s.faithful.high;
+
+          let modelText = entry.model;
+          let whyText = entry.why;
+          if (goalEl.value === 'rescue' && hKey === 'high' && ['buildings', 'fur', 'foliage', 'anime'].includes(subjEl.value)) {
+            outKicker.textContent = 'Recommended model, 4× degraded rescue';
+          } else if (goalEl.value === 'rescue' && hKey !== 'high') {
+            outKicker.textContent = 'Best model within your hardware limit';
+          } else {
+            outKicker.textContent = 'Recommended model';
+          }
+
+          outModel.textContent = modelText;
+          outWhy.textContent = whyText;
+          outRunner.innerHTML = entry.runner;
+          outFixes.innerHTML = s.fixes;
+          outWatch.textContent = entry.watch;
+          outJump.setAttribute('href', s.jump);
+          outJump.textContent = s.jumpText;
+        }
+
+        if (subjEl && goalEl && hwEl) {
+          subjEl.addEventListener('change', updatePicker);
+          goalEl.addEventListener('change', updatePicker);
+          hwEl.addEventListener('change', updatePicker);
+          updatePicker();
+        }
+
+        /* ===== 2. Time & Hardware Estimator ===== */
+        /* Anchored to:
+           - RX 9060 XT 16 GB 256x256 (0.065536 input MP) medians from guide/results/metrics.csv (12-13 Dec 2026)
+             and uncontended hat_l 3.7s on 256x192 (0.049152 MP) from /models/which/.
+           - Apple M1 Pro 16 GB 5-run warm medians from ext-bench-cal/calibration.md (13 Dec 2026),
+             modelsLibrary.ts (29 Nov 2026), speed_classes.json (kandinsky_tile_seconds=28.7, png8=0.066s/out_mp),
+             queue_timing.rs (Kandinsky 1024px output tiles with 25% overlap), and estimate.rs (SeedVR2/FlashVSR).
+           - Relative hardware multipliers from desktop/src-tauri/resources/speed_classes.json. */
+        const EST_MODELS = {
+          photo_s: {
+            name: 'LocalSR Photo S',
+            kind: 'tiled',
+            rx_s_per_in_mp: 0.128 / 0.065536,
+            m1_s_per_in_mp: 0.358,
+            m1_gpu_s_per_in_mp: 0.598,
+            cpu_lap_s_per_in_mp: 3.001,
+            mem_gb: 0.75,
+            ane: true,
+            measured_m1: 'Measured on Apple M1 Pro 16 GB (Neural Engine, 5-run median 0.358 s/MP, 13 Dec 2026).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (0.128 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          photo_m: {
+            name: 'LocalSR Photo M',
+            kind: 'tiled',
+            rx_s_per_in_mp: 0.143 / 0.065536,
+            m1_s_per_in_mp: 0.485,
+            m1_gpu_s_per_in_mp: 0.85,
+            cpu_lap_s_per_in_mp: 4.8,
+            mem_gb: 0.9,
+            ane: true,
+            measured_m1: 'Measured on Apple M1 Pro 16 GB (Neural Engine, 0.485 s/MP, Nov–Dec 2026).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (0.143 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          span: {
+            name: 'SPAN ×4 NomosUni',
+            kind: 'tiled',
+            rx_s_per_in_mp: 0.134 / 0.065536,
+            m1_s_per_in_mp: 0.388 * 16,
+            m1_gpu_s_per_in_mp: 0.834 * 16 * 0.12,
+            mem_gb: 1.2,
+            ane: true,
+            measured_m1: 'Scaled from LocalSR M1 Pro Neural Engine SPAN calibration (speed_classes.json).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (0.134 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          realplksr: {
+            name: 'RealPLKSR ×4 NomosWebPhoto (Best)',
+            kind: 'tiled',
+            rx_s_per_in_mp: 0.245 / 0.065536,
+            m1_s_per_in_mp: 6.286,
+            m1_gpu_s_per_in_mp: 7.683,
+            cpu_lap_s_per_in_mp: 76.552,
+            mem_gb: 2.0,
+            ane: true,
+            measured_m1: 'Measured on Apple M1 Pro 16 GB (Neural Engine, 5-run median 6.286 s/MP, 13 Dec 2026).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (0.245 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          anime6b: {
+            name: 'Real-ESRGAN ×4 Anime',
+            kind: 'tiled',
+            rx_s_per_in_mp: 0.209 / 0.065536,
+            m1_s_per_in_mp: 4.9,
+            m1_gpu_s_per_in_mp: 6.5,
+            mem_gb: 1.5,
+            ane: true,
+            measured_m1: 'Scaled from M1 Pro Neural Engine ratio and RX 9060 XT tile median.',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (0.209 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          esrgan: {
+            name: 'Real-ESRGAN ×4 / ×2',
+            kind: 'tiled',
+            rx_s_per_in_mp: 0.426 / 0.065536,
+            m1_s_per_in_mp: 13.5,
+            m1_gpu_s_per_in_mp: 17.1,
+            mem_gb: 2.5,
+            ane: true,
+            measured_m1: 'Scaled from RX 9060 XT measured tile time via LocalSR speed_classes.json (0.38× M1 Pro GPU).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (0.426 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          swinir: {
+            name: 'SwinIR ×4 Real',
+            kind: 'tiled',
+            rx_s_per_in_mp: 2.641 / 0.065536,
+            m1_s_per_in_mp: 62.0,
+            m1_gpu_s_per_in_mp: 62.0,
+            mem_gb: 3.2,
+            ane: false,
+            measured_m1: 'Scaled from RX 9060 XT measured tile time and M1 Pro transformer throughput.',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (2.641 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          dat2_bhi: {
+            name: 'DAT2 ×4 BHI Real',
+            kind: 'tiled',
+            rx_s_per_in_mp: 3.675 / 0.065536,
+            m1_s_per_in_mp: 73.0,
+            m1_gpu_s_per_in_mp: 73.0,
+            mem_gb: 3.5,
+            ane: false,
+            measured_m1: 'Measured on Apple M1 Pro 16 GB Metal (~73 s/MP, modelsLibrary.ts).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (3.675 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          dat2_rwp: {
+            name: 'DAT2 ×4 RealWebPhoto v4',
+            kind: 'tiled',
+            rx_s_per_in_mp: 3.677 / 0.065536,
+            m1_s_per_in_mp: 73.0,
+            m1_gpu_s_per_in_mp: 73.0,
+            mem_gb: 3.5,
+            ane: false,
+            measured_m1: 'Matched to measured DAT2 ×4 architecture on Apple M1 Pro 16 GB (~73 s/MP).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (3.677 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          hat_s: {
+            name: 'HAT-S ×4',
+            kind: 'tiled',
+            rx_s_per_in_mp: 4.419 / 0.065536,
+            m1_s_per_in_mp: 68.0,
+            m1_gpu_s_per_in_mp: 68.0,
+            mem_gb: 2.8,
+            ane: false,
+            measured_m1: 'Scaled from RX 9060 XT measured tile time via LocalSR speed_classes.json.',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (4.419 s per 256×256 tile, 12–13 Dec 2026).',
+          },
+          hat_l: {
+            name: 'HAT-L ×4 ImageNet',
+            kind: 'tiled',
+            rx_s_per_in_mp: 3.7 / 0.049152,
+            m1_s_per_in_mp: 115.0,
+            m1_gpu_s_per_in_mp: 115.0,
+            mem_gb: 4.0,
+            ane: false,
+            measured_m1: 'Scaled from uncontended RX 9060 XT fp32 measurement (3.7 s per 256×192, /models/which/) via speed_classes.json.',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (3.7 s uncontended 256×192; 10.57 s under VRAM contention in GD-0).',
+          },
+          kandinsky_q8: {
+            name: 'Kandinsky ImageSR 2.0 (Q8)',
+            kind: 'kandinsky',
+            rx_tile_s: 10.07,
+            m1_tile_s: 28.7,
+            mem_gb: 5.5,
+            min_vram: 10,
+            min_unified: 16,
+            gpu_only: true,
+            measured_m1: 'Measured on Apple M1 Pro 16 GB (28.7 s per 1024×1024 output tile, speed_classes.json).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (10.07 s per 1024×1024 output tile, 12–13 Dec 2026).',
+          },
+          kandinsky_bf16: {
+            name: 'Kandinsky ImageSR 2.0 (BF16)',
+            kind: 'kandinsky',
+            rx_tile_s: 10.08,
+            m1_tile_s: 34.0,
+            mem_gb: 9.0,
+            min_vram: 16,
+            min_unified: 24,
+            gpu_only: true,
+            measured_m1: 'Scaled from M1 Pro Q8 tile measurement (requires ≥24 GB unified memory for BF16).',
+            measured_rx: 'Measured on AMD RX 9060 XT 16 GB (10.08 s per 1024×1024 output tile, 12–13 Dec 2026).',
+          },
+          seedvr2_3b_q4: {
+            name: 'SeedVR2 3B Q4',
+            kind: 'video_temporal',
+            m1_1080p_frame_s: 36.0,
+            mem_gb: 8.0,
+            min_vram: 8,
+            min_unified: 16,
+            gpu_only: true,
+            measured_m1: 'LocalSR cold-start M1 Pro baseline (36 s per 1080p target frame, estimate.rs; speed.csv pending).',
+            measured_rx: 'Scaled from LocalSR M1 Pro baseline via 16 GB GPU ratio (0.38×, speed_classes.json; speed.csv pending).',
+          },
+          flashvsr: {
+            name: 'FlashVSR v1.1',
+            kind: 'video_temporal',
+            m1_1080p_frame_s: 42.0,
+            mem_gb: 8.0,
+            min_vram: 8,
+            min_unified: 16,
+            gpu_only: true,
+            measured_m1: 'LocalSR cold-start M1 Pro baseline (42 s per 1080p target frame, estimate.rs; speed.csv pending).',
+            measured_rx: 'Scaled from LocalSR M1 Pro baseline via 16 GB GPU ratio (0.38×, speed_classes.json; speed.csv pending).',
+          },
+          seedvr2_3b_fp16: {
+            name: 'SeedVR2 3B FP16',
+            kind: 'video_temporal',
+            m1_1080p_frame_s: 44.0,
+            mem_gb: 16.0,
+            min_vram: 16,
+            min_unified: 24,
+            gpu_only: true,
+            measured_m1: 'LocalSR cold-start baseline (44 s per 1080p target frame, estimate.rs; requires ≥24 GB Mac).',
+            measured_rx: 'Scaled from LocalSR baseline via 16 GB GPU ratio (0.38×, speed_classes.json; speed.csv pending).',
+          },
+          seedvr2_7b_q4: {
+            name: 'SeedVR2 7B Q4 / Sharp Q4',
+            kind: 'video_temporal',
+            m1_1080p_frame_s: 68.0,
+            mem_gb: 12.0,
+            min_vram: 8,
+            min_unified: 24,
+            gpu_only: true,
+            measured_m1: 'LocalSR cold-start baseline (68 s per 1080p target frame, estimate.rs; requires ≥24 GB Mac).',
+            measured_rx: 'Scaled from LocalSR baseline via 16 GB GPU ratio (0.38×, speed_classes.json; speed.csv pending).',
+          },
+        };
+
+        /* speed_classes.json multipliers relative to M1 Pro GPU (= 1.0) */
+        const HW_CLASSES = {
+          rx9060xt: { label: 'AMD Radeon RX 9060 XT 16 GB', kind: 'gpu', vram: 16, ratio: 0.38, measured: true },
+          m1pro: { label: 'Apple M1 Pro 16 GB', kind: 'mac', unified: 16, ratio: 1.0, measured: true },
+          m_base8: { label: 'Apple M1–M4 Base 8 GB', kind: 'mac', unified: 8, ratio: 1.35, measured: false },
+          m_max36: { label: 'Apple M3 / M4 Max 36 GB+', kind: 'mac', unified: 36, ratio: 0.43, measured: false },
+          gpu16: { label: 'Discrete GPU (16 GB+ VRAM)', kind: 'gpu', vram: 16, ratio: 0.38, measured: false },
+          gpu8: { label: 'Discrete GPU (8 GB VRAM)', kind: 'gpu', vram: 8, ratio: 0.76, measured: false },
+          gpu4: { label: 'Discrete GPU (4 GB VRAM)', kind: 'gpu', vram: 4, ratio: 1.15, measured: false },
+          cpu_desk: { label: 'Desktop CPU (Intel / AMD)', kind: 'cpu', ram: 32, ratio: 6.5, measured: false },
+          cpu_lap: { label: 'Laptop CPU (CPU-only mode)', kind: 'cpu', ram: 16, ratio: 9.8, measured: true },
+        };
+
+        function tileAxisCount(len, tile, stride) {
+          if (len <= tile) return 1;
+          return 1 + Math.ceil((len - tile) / stride);
+        }
+
+        function formatUnitRange(secCenter) {
+          const low = secCenter * 0.75;
+          const high = secCenter * 1.35;
+          const MINUTE = 60;
+          const HOUR = 3600;
+          const DAY = 86400;
+          const MONTH = 86400 * 30.4375;
+          const YEAR = 86400 * 365.25;
+          const CENTURY = YEAR * 100;
+
+          function roundNice(x) {
+            if (x < 10) return Math.max(0.1, Math.round(x * 10) / 10);
+            if (x < 100) return Math.round(x);
+            if (x < 1000) return Math.round(x / 5) * 5;
+            return Math.round(x / 10) * 10;
+          }
+
+          if (secCenter < 1.5) return 'under 2 seconds';
+          if (secCenter < 90) return `~${Math.max(1, Math.round(low))} to ${Math.max(2, Math.round(high))} seconds`;
+          if (secCenter < 90 * MINUTE) return `~${roundNice(low / MINUTE)} to ${roundNice(high / MINUTE)} minutes`;
+          if (secCenter < 36 * HOUR) return `~${roundNice(low / HOUR)} to ${roundNice(high / HOUR)} hours`;
+          if (secCenter < 45 * DAY) return `~${roundNice(low / DAY)} to ${roundNice(high / DAY)} days`;
+          if (secCenter < 18 * MONTH) return `~${roundNice(low / MONTH)} to ${roundNice(high / MONTH)} months`;
+          if (secCenter < 150 * YEAR) return `~${roundNice(low / YEAR).toLocaleString('en-US')} to ${roundNice(high / YEAR).toLocaleString('en-US')} years`;
+          return `~${roundNice(low / CENTURY).toLocaleString('en-US')} to ${roundNice(high / CENTURY).toLocaleString('en-US')} centuries (${Math.round(secCenter / YEAR).toLocaleString('en-US')} years)`;
+        }
+
+        const eMedia = document.getElementById('ug-e-media');
+        const eRes = document.getElementById('ug-e-res');
+        const eCustomWrap = document.getElementById('ug-e-custom-wrap');
+        const eW = document.getElementById('ug-e-w');
+        const eH = document.getElementById('ug-e-h');
+        const eScale = document.getElementById('ug-e-scale');
+        const eFpsWrap = document.getElementById('ug-e-fps-wrap');
+        const eFps = document.getElementById('ug-e-fps');
+        const eDurWrap = document.getElementById('ug-e-dur-wrap');
+        const eDur = document.getElementById('ug-e-dur');
+        const eDurUnit = document.getElementById('ug-e-dur-unit');
+        const eModel = document.getElementById('ug-e-model');
+        const eHw = document.getElementById('ug-e-hw');
+
+        const eBlock = document.getElementById('ug-e-block');
+        const eKicker = document.getElementById('ug-e-kicker');
+        const eTime = document.getElementById('ug-e-time');
+        const eSub = document.getElementById('ug-e-sub');
+        const eWork = document.getElementById('ug-e-work');
+        const eMem = document.getElementById('ug-e-mem');
+        const eBasis = document.getElementById('ug-e-basis');
+
+        function updateEstimator() {
+          if (!eMedia || !eRes || !eScale || !eModel || !eHw) return;
+          const isVideo = eMedia.value === 'video';
+          eFpsWrap.hidden = !isVideo;
+          eDurWrap.hidden = !isVideo;
+          const isCustom = eRes.value === 'custom';
+          eCustomWrap.hidden = !isCustom;
+
+          let w = 4032, h = 3024;
+          if (isCustom) {
+            w = Math.max(16, Math.min(32768, Number(eW.value) || 1920));
+            h = Math.max(16, Math.min(32768, Number(eH.value) || 1080));
+          } else {
+            const parts = eRes.value.split('x').map(Number);
+            w = parts[0] || 1920;
+            h = parts[1] || 1080;
+          }
+
+          const scale = Number(eScale.value) || 4;
+          const outW = w * scale;
+          const outH = h * scale;
+          const inMp = (w * h) / 1e6;
+          const outMp = (outW * outH) / 1e6;
+
+          let frames = 1;
+          if (isVideo) {
+            const fps = Math.max(1, Number(eFps.value) || 30);
+            const durVal = Math.max(0.1, Number(eDur.value) || 1);
+            const mult = eDurUnit.value === 'h' ? 3600 : eDurUnit.value === 'm' ? 60 : 1;
+            frames = Math.max(1, Math.round(fps * durVal * mult));
+          }
+
+          const m = EST_MODELS[eModel.value] || EST_MODELS.realplksr;
+          const hw = HW_CLASSES[eHw.value] || HW_CLASSES.m1pro;
+
+          /* Memory & capability checks from tools/models/catalog.json */
+          const blocks = [];
+          if (m.gpu_only && hw.kind === 'cpu') {
+            const req = m.min_vram ? `needs at least ${m.min_vram} GB GPU VRAM (or ${m.min_unified} GB unified memory on an Apple Silicon Mac)` : 'requires a supported GPU';
+            blocks.push(`Will not run in LocalSR: ${m.name} is GPU-only and ${req}.`);
+          } else if (hw.kind === 'gpu' && m.min_vram && hw.vram < m.min_vram) {
+            blocks.push(`Will not run: ${m.name} needs ${m.min_vram} GB VRAM (${hw.label} has ${hw.vram} GB).`);
+          } else if (hw.kind === 'mac' && m.min_unified && hw.unified < m.min_unified) {
+            blocks.push(`Will not run: ${m.name} needs ${m.min_unified} GB unified memory (${hw.label} has ${hw.unified} GB).`);
+          }
+          if (!isVideo && m.kind === 'video_temporal') {
+            blocks.push(`${m.name} is a temporal video upscaler in LocalSR (switch Media to Video clip, or pick a photo model).`);
+          }
+          if (!isVideo && w * h > 178956970) {
+            blocks.push(`Input exceeds LocalSR’s 178.96 MP single-photo safety limit.`);
+          }
+
+          /* Compute seconds per frame */
+          let frameSeconds = 0;
+          let basisHtml = '';
+          let workNote = '';
+
+          if (m.kind === 'tiled') {
+            let sPerInMp = m.m1_gpu_s_per_in_mp * hw.ratio;
+            if (eHw.value === 'rx9060xt') {
+              sPerInMp = m.rx_s_per_in_mp;
+              basisHtml = `<strong>Measured</strong>: ${m.measured_rx}`;
+            } else if (eHw.value === 'm1pro') {
+              sPerInMp = m.m1_s_per_in_mp;
+              basisHtml = m.measured_m1.startsWith('Measured')
+                ? `<strong>Measured</strong>: ${m.measured_m1}`
+                : `<strong>Scaled</strong>: ${m.measured_m1}`;
+            } else if (eHw.value === 'cpu_lap' && m.cpu_lap_s_per_in_mp) {
+              sPerInMp = m.cpu_lap_s_per_in_mp;
+              basisHtml = `<strong>Measured</strong> on 10-core CPU (${m.cpu_lap_s_per_in_mp.toFixed(2)} s/input MP, 13 Dec 2026).`;
+            } else if (hw.kind === 'mac' && m.ane) {
+              sPerInMp = m.m1_s_per_in_mp * hw.ratio;
+              basisHtml = `<strong>Scaled</strong> from Apple M1 Pro measurement × ${hw.ratio}× tier factor (speed_classes.json).`;
+            } else {
+              basisHtml = `<strong>Scaled</strong> from M1 Pro GPU baseline × ${hw.ratio}× hardware class ratio (speed_classes.json).`;
+            }
+            /* Native 2x models vs 4x models downscaled to 2x: 4x checkpoints still run at 1x input area */
+            const scaleFactor = (eModel.value === 'esrgan' && scale === 2) ? 0.36 : 1.0;
+            const saveSec = 0.066 * outMp * (hw.kind === 'cpu' ? 1.4 : 1.0);
+            frameSeconds = inMp * sPerInMp * scaleFactor + saveSec;
+            workNote = `${frames.toLocaleString('en-US')} ${frames === 1 ? 'frame' : 'frames'}, ${inMp.toFixed(2)} MP to ${outMp.toFixed(2)} MP (${outW} × ${outH})`;
+          } else if (m.kind === 'kandinsky') {
+            const lqTile = Math.floor(1024 / scale);
+            const stride = Math.floor((lqTile * 3) / 4);
+            const tx = tileAxisCount(w, lqTile, stride);
+            const ty = tileAxisCount(h, lqTile, stride);
+            const tilesPerFrame = tx * ty;
+            let tileSec = m.m1_tile_s * hw.ratio;
+            if (eHw.value === 'rx9060xt') {
+              tileSec = m.rx_tile_s;
+              basisHtml = `<strong>Measured</strong>: ${m.measured_rx}`;
+            } else if (eHw.value === 'm1pro') {
+              tileSec = m.m1_tile_s;
+              basisHtml = m.measured_m1.startsWith('Measured')
+                ? `<strong>Measured</strong>: ${m.measured_m1}`
+                : `<strong>Scaled</strong>: ${m.measured_m1}`;
+            } else {
+              basisHtml = `<strong>Scaled</strong> from M1 Pro tile time (${m.m1_tile_s} s/tile) × ${hw.ratio}× class ratio (speed_classes.json).`;
+            }
+            frameSeconds = tilesPerFrame * tileSec + 0.066 * outMp;
+            workNote = `${(tilesPerFrame * frames).toLocaleString('en-US')} overlapping 1024 px tiles (${tx} × ${ty} per frame), ${outW} × ${outH}`;
+          } else {
+            /* Temporal video model: anchored at 1080p output (2.0736 MP) on M1 Pro */
+            const areaRatio = Math.max(0.35, outMp / 2.0736);
+            const perFrameM1 = m.m1_1080p_frame_s * areaRatio;
+            frameSeconds = perFrameM1 * hw.ratio;
+            basisHtml = eHw.value === 'm1pro'
+              ? `<strong>App baseline</strong>: ${m.measured_m1}`
+              : `<strong>Scaled</strong>: ${m.measured_rx.replace('16 GB GPU ratio (0.38×', `${hw.label} ratio (${hw.ratio}×`)}`;
+            workNote = `${frames.toLocaleString('en-US')} frames, ${w} × ${h} to ${outW} × ${outH} (${areaRatio.toFixed(1)}× 1080p pixel area)`;
+          }
+
+          const totalSec = frameSeconds * frames;
+
+          if (blocks.length > 0) {
+            eBlock.hidden = false;
+            eBlock.textContent = blocks.join(' ');
+            eKicker.textContent = 'Theoretical time at scaled throughput (if not blocked)';
+          } else {
+            eBlock.hidden = true;
+            eBlock.textContent = '';
+            eKicker.textContent = 'Estimated wall-clock range';
+          }
+
+          eTime.textContent = formatUnitRange(totalSec);
+          eSub.textContent = `${w} × ${h} to ${outW} × ${outH} (${scale}×) on ${hw.label}${isVideo ? `, ${frames.toLocaleString('en-US')} frames` : ''}.`;
+          eWork.textContent = workNote;
+
+          if (blocks.length > 0) {
+            eMem.textContent = blocks[0];
+          } else if (hw.kind === 'gpu' && hw.vram <= 4 && m.mem_gb >= 3.0) {
+            eMem.textContent = `Model estimates ~${m.mem_gb} GB; fits on 4 GB VRAM only with smaller tiles / Safe memory mode.`;
+          } else {
+            eMem.textContent = `Model estimates ~${m.mem_gb} GB working memory, fits on ${hw.label}.`;
+          }
+          eBasis.innerHTML = basisHtml;
+        }
+
+        [eMedia, eRes, eW, eH, eScale, eFps, eDur, eDurUnit, eModel, eHw].forEach((el) => {
+          if (!el) return;
+          el.addEventListener('change', updateEstimator);
+          el.addEventListener('input', updateEstimator);
+        });
+
+        document.querySelectorAll('[data-est-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = btn.getAttribute('data-est-preset');
+            if (p === 'phone12mp') {
+              eMedia.value = 'photo';
+              eRes.value = '4032x3024';
+              eScale.value = '4';
+              eModel.value = 'kandinsky_q8';
+              eHw.value = 'm1pro';
+            } else if (p === 'clip1080p') {
+              eMedia.value = 'video';
+              eRes.value = '1920x1080';
+              eScale.value = '2';
+              eFps.value = '30';
+              eDur.value = '2';
+              eDurUnit.value = 'm';
+              eModel.value = 'photo_m';
+              eHw.value = 'rx9060xt';
+            } else if (p === 'extreme16k') {
+              eMedia.value = 'video';
+              eRes.value = '3840x2160';
+              eScale.value = '4';
+              eFps.value = '240';
+              eDur.value = '16';
+              eDurUnit.value = 'h';
+              eModel.value = 'seedvr2_7b_q4';
+              eHw.value = 'cpu_desk';
+            }
+            updateEstimator();
+          });
+        });
+
+        updateEstimator();
+      })();
+    </script>
+  </main>
+</SubpageLayout>
