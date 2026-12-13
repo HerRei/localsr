@@ -10,11 +10,12 @@ import json, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-KEEP = ("model_id", "name", "display_name", "architecture", "author", "license_name", "license_url", "source_url",
-        "description", "role", "stage", "fixes", "content", "native_scale", "scales", "size_bytes", "sha256", "filename",
-        "vram_estimate_mb", "support_tier", "commercial_use_allowed", "attribution_required",
-        "automated_download_allowed", "preset_eligible", "min_unified_memory_gb", "min_vram_gb", "quantization", "family",
-        "default_steps", "variant", "gpu_only")
+KEEP = ("model_id", "name", "display_name", "architecture", "author", "license_name", "license_url", "licenses",
+        "source_url", "description", "role", "stage", "fixes", "content", "native_scale", "scales", "size_bytes",
+        "sha256", "filename", "vram_estimate_mb", "peak_vram_bytes", "peak_memory_bytes", "support_tier",
+        "availability", "commercial_use_allowed", "attribution_required", "automated_download_allowed",
+        "preset_eligible", "quality_tier", "speed_tier", "speed_factor", "memory_factor", "min_unified_memory_gb",
+        "min_vram_gb", "quantization", "family", "default_steps", "variant", "gpu_only")
 
 
 def trim(entry, kind):

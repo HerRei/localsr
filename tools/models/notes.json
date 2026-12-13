@@ -26,8 +26,7 @@
      "id": "realplksr_nomoswebphoto_x4",
      "slug": "best",
      "tags": [
-      "Best",
-      "Labs"
+      "Best"
      ],
      "for": "What the Best preset uses for photos. Trained on real-world JPEG damage; it brings out more detail than Quick and takes longer.",
      "runs": "Mac: Apple GPU, through Core ML.",
@@ -37,7 +36,7 @@
      "id": "localsr_best_x4_v1",
      "slug": "photo-m",
      "tags": [],
-     "for": "Detailed photos and soft camera shots. Trained on CC0 photos with an added lens-blur regime. It is in the library; no preset picks it.",
+     "for": "Detailed photos and soft camera shots. Trained on CC0 photos with an added lens-blur regime. Quick picks it on graphics cards with 6 GB or more, and Best picks it on the CPU; on Macs and smaller cards, choose it in the library.",
      "not": "Photos only: not trained for illustration, anime or pixel art.",
      "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.",
      "speed": "485 ms per input megapixel on an M1 Pro’s Neural Engine.",
@@ -130,7 +129,7 @@
      "for": "Redraws a photo in one step, without a prompt: at the same size with more detail, or enlarged 2× or 4×. Creativity has three stops: Faithful, Balanced (the start) and Creative. It is listed under Generative · Labs in the Model library.",
      "not": "It adds fine detail of its own (hairs, skin, fabric), made up to fit the photo and not recovered from it. At 4× it redraws faces at every stop, so they are not the real people, and at Creative they look older. At Creative, damaged lettering can turn into other letters (in one test \"903-A\" became \"9035A\"); the Text step keeps the photo's own lettering. Quick and Best never choose it. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video.",
      "speed": "On a 16 GB M1 Pro (Q8): about 1 minute for a 1 MP photo at the same size, 3 minutes at 2× and 13 minutes at 4×. Much slower than the other upscalers.",
-     "runs": "Mac: Apple GPU (16 GB of memory for Q8, 24 GB for BF16). NVIDIA and AMD graphics cards (10 GB for Q8, 16 GB for BF16). Not the CPU.",
+     "runs": "Mac: Apple GPU (16 GB of memory for Q8, 24 GB for BF16). NVIDIA and AMD graphics cards (4 GB or more for Q8, streaming blocks below 8 GB; 16 GB for BF16). Not the CPU.",
      "licence_note": "The transformer is MIT; the VAE, from FLUX.1-schnell, is Apache-2.0.",
      "size_labels": {
       "kandinsky_imagesr_2_q8": "Q8",
@@ -222,6 +221,26 @@
      "not": "On some scanned documents its output turns unstable. LocalSR detects that and does not write the result. With DirectML on Windows its results can differ from the CPU’s.",
      "runs": "Mac: Apple GPU. Runs on the Intel NPU too.",
      "sum": "Strongest camera-noise removal, large download"
+    },
+    {
+     "id": "rawdenoise_treenet",
+     "slug": "treenet",
+     "tags": [
+      "Labs"
+     ],
+     "task": "RAW denoise",
+     "for": "Cleans the sensor data of a Bayer camera RAW file before the photo is developed, keeping more shadow and fine detail than denoising the developed picture. Used by RAW denoise (Labs).",
+     "sum": "Camera RAW sensor denoise before development"
+    },
+    {
+     "id": "rawdenoise_treenet_xtrans",
+     "slug": "treenet-xtrans",
+     "tags": [
+      "Labs"
+     ],
+     "task": "RAW denoise",
+     "for": "Cleans the sensor data of Fujifilm X-Trans camera RAW files before development. RAW denoise (Labs) uses it automatically in place of the Bayer model.",
+     "sum": "Fujifilm X-Trans RAW sensor denoise"
     }
    ]
   },

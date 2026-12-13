@@ -187,9 +187,10 @@ def family(entries, note):
 
 def licences(catalog, notes):
     """One row per licence and credit rule, with every model under it."""
-    by_id = {m["model_id"]: m for m in catalog["models"]}
+    shipped = [m for m in catalog["models"] if m.get("availability") != "coming_soon"]
+    by_id = {m["model_id"]: m for m in shipped}
     by_family = {}
-    for m in reversed(catalog["models"]):
+    for m in reversed(shipped):
         by_family.setdefault(m.get("family"), m)
     rows = {}
     for group in notes["groups"]:
@@ -226,9 +227,10 @@ def plain(markup):
 def build():
     catalog = json.loads((DATA / "catalog.json").read_text())
     notes = json.loads((DATA / "notes.json").read_text())
-    by_id = {m["model_id"]: m for m in catalog["models"]}
+    shipped = [m for m in catalog["models"] if m.get("availability") != "coming_soon"]
+    by_id = {m["model_id"]: m for m in shipped}
     by_family = {}
-    for m in catalog["models"]:
+    for m in shipped:
         if m.get("family"):
             by_family.setdefault(m["family"], []).append(m)
     used, groups = set(), []
