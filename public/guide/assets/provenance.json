@@ -292,24 +292,20 @@
       "pixel_zoom": 1,
       "modification_note": "Cropped (640×480 region at x=0, y=268 of 1024×768 scene), downscaled 4× to 256×192 and JPEG-compressed at Q=55 (4:2:0), then upscaled 4× by each model.",
       "source_provenance": {
-        "category": "jpeg",
+        "category": "site_jpeg",
+        "regime": "A",
+        "title": "Pike Place Market in Seattle (Unsplash GZoEfNZHJhY)",
+        "file_page": "https://unsplash.com/photos/GZoEfNZHJhY",
         "unsplash_id": "GZoEfNZHJhY",
-        "source_file": "GZoEfNZHJhY.jpg",
-        "crop_xy": [
+        "author": "Hans",
+        "license": "Unsplash License",
+        "license_url": "https://unsplash.com/license",
+        "crop_in_source": [
           630,
           2150
         ],
-        "crop_size": null,
         "seed": 20261114,
-        "degradation": {
-          "jpeg_subsampling": "4:2:0",
-          "jpeg_decoder": "Pillow/libjpeg",
-          "jpeg_qualities": [
-            35,
-            55
-          ]
-        },
-        "note": "Unsplash photo as already published on localsr.com/compare; HR = the site's original.webp (1024x768, lossy WebP); licence: Unsplash licence (see site's own record)"
+        "compare_provenance": "/compare/assets/provenance.json"
       },
       "input_preparation": {
         "task": "site_jpeg/market/site_q55",
@@ -1435,27 +1431,20 @@
       "pixel_zoom": 1,
       "modification_note": "Cropped (640×480 storefront fascia and window region at x=192, y=240 of 1024×768 scene), downscaled 4× to 256×192 with simulated shot/read/chroma sensor noise + JPEG Q=90, and upscaled 4× by each model.",
       "source_provenance": {
-        "category": "noise",
+        "category": "site_noise",
+        "regime": "A",
+        "title": "Shop front in Basel (Unsplash Q6-z_J7aJhQ)",
+        "file_page": "https://unsplash.com/photos/Q6-z_J7aJhQ",
         "unsplash_id": "Q6-z_J7aJhQ",
-        "source_file": "Q6-z_J7aJhQ.jpg",
-        "crop_xy": [
+        "author": "Revendo",
+        "license": "Unsplash License",
+        "license_url": "https://unsplash.com/license",
+        "crop_in_source": [
           660,
           2300
         ],
-        "crop_size": null,
         "seed": 20261111,
-        "degradation": {
-          "jpeg_subsampling": "4:2:0",
-          "jpeg_decoder": "Pillow/libjpeg",
-          "electrons": 769.8969142024612,
-          "read_sigma_linear": 0.007935182576555561,
-          "chroma_sigma_linear": 0.00905595874023573,
-          "noise_domain": "linear sRGB",
-          "jpeg_qualities": [
-            90
-          ]
-        },
-        "note": "Unsplash photo as already published on localsr.com/compare; HR = the site's original.webp (1024x768, lossy WebP); licence: Unsplash licence (see site's own record)"
+        "compare_provenance": "/compare/assets/provenance.json"
       },
       "input_preparation": {
         "task": "site_noise/shop/site",
