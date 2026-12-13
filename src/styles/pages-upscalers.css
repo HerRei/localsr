@@ -455,6 +455,30 @@
   gap: 6px;
 }
 
+/* ===== All-models 7-column reference table fit on desktop ===== */
+@media (min-width: 701px) {
+  .ug-page #all-models .k-table :is(th, td) {
+    padding: 11px 11px;
+  }
+
+  .ug-page #all-models .k-table tbody th {
+    max-width: 210px;
+  }
+
+  .ug-page #all-models .k-table tbody th .k-tag {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.35;
+    height: auto;
+    min-height: 22px;
+    padding: 3px 9px;
+  }
+
+  .ug-page #all-models .k-table td[data-label="Memory (app est.)"] {
+    white-space: normal;
+  }
+}
+
 /* Responsive adjustments */
 @media (max-width: 980px) {
   .ug-stats {
