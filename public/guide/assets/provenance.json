@@ -1,0 +1,1810 @@
+{
+  "generated": "2026-12-13",
+  "page": "/guide/upscalers/",
+  "benchmark_device": "AMD Radeon RX 9060 XT 16 GB (ROCm 7.2, PyTorch 2.10)",
+  "note": "All displayed crops are 640×480 WebP cutouts from actual GD-0 model outputs in ~/.cache/lsr-guide-raw/ and guide/results/. Crops with zoom=2 use 2× nearest-neighbor pixel zoom on a 320×240 high-resolution ROI so individual glyph strokes, stars, and pixel artifacts are readable without browser blur.",
+  "model_checkpoint_credits": [
+    {
+      "models": [
+        "RealPLKSR ×4 NomosWebPhoto",
+        "SPAN ×4 NomosUni",
+        "DAT2 ×4 RealWebPhoto v4"
+      ],
+      "author": "Philip Hofmann (Phhofm)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://github.com/Phhofm/models"
+    },
+    {
+      "models": [
+        "LocalSR Photo S",
+        "LocalSR Photo M",
+        "LocalSR Anime S",
+        "LocalSR Illustration S"
+      ],
+      "author": "Hermes Reisner",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://github.com/HerRei/local-upscale"
+    }
+  ],
+  "showcases": {
+    "arch-glass-clean": {
+      "task": "architecture/arch_glass/clean",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        544,
+        320,
+        864,
+        560
+      ],
+      "pixel_zoom": 2,
+      "modification_note": "Cropped (320×240 region at x=544, y=320 of 1024×1024 reference), downscaled 4× bicubic to 256×256 input, upscaled 4× by each model, and displayed at 200% pixel-exact zoom (640×480).",
+      "source_provenance": {
+        "category": "architecture",
+        "regime": "A",
+        "title": "File:Reflective skyscraper facade (Unsplash).jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Reflective_skyscraper_facade_(Unsplash).jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Reflective_skyscraper_facade_%28Unsplash%29.jpg",
+        "thumb_url": null,
+        "author": "Guillaume Bolduc guibolduc",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "9543d788367c62dccd72a9d37d1abb0030c7fdb2",
+        "original_pixels": [
+          3760,
+          2507
+        ],
+        "files": {
+          "original": {
+            "file": "arch_glass.jpg",
+            "sha256": "ccdaef856cb584db57dd36cca90f29778fb73c4ebb37b9e85fa3cdd3e6ce0f81",
+            "bytes": 1009967
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "architecture/arch_glass/clean",
+        "category": "architecture",
+        "image": "arch_glass",
+        "regime": "A",
+        "variant": "clean",
+        "source": {
+          "source_id": "arch_glass",
+          "file_used": "arch_glass.jpg",
+          "resize_factor": 0.6383,
+          "crop_xy_in_resized": [
+            640,
+            384
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {}
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 5996,
+          "sha256": "f01601bc5f6b3c1f48791ee37d7381e3d6b2da7ff64f7954784afadaf0156689"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 49288,
+          "sha256": "538fde3aa66c2bbd6b61f5185fb152891f805a4408f9a8b701901a5c95dbd9d5"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "3da2084efd5c415d47824b2b7d9f1d4f1184b552965752080cd7a1ee38e3d68f",
+          "bytes": 41928,
+          "sha256": "a6ae437d644c801a0cc672372fa69935db024d961ca0b566c08529ff5aabd98c"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "3f83bf9c45713c19d11802deeba79693df4a234573fe3b25d01161cea2d42b08",
+          "bytes": 55054,
+          "sha256": "b25a5e2689808bda2ce59c005043ca8c65d8ca6e505b7e0582cd86805daed43f"
+        },
+        "realplksr-nomos.webp": {
+          "model_id": "realplksr_nomos",
+          "label": "RealPLKSR ×4 NomosWebPhoto (Best)",
+          "source_png_sha256": "b7ea0680d5b6af45084941d058b2a30edf4f097ed99e1986087be397f02fe702",
+          "bytes": 45904,
+          "sha256": "e91115f59b7ac027d23f5d909591916b78b53404101e64044409aefbcc08adfe"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "4266ba7ac5a23ae78cc12398ad7b454887759ae9cef14ae85e4166cca592c984",
+          "bytes": 49624,
+          "sha256": "fe3b1da616d834fdc31046f2a8694ea81b99d6b525e0cdaf626b2ebf805c1115"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "f790c0b4ec66127730ef30515fc1e92aadcf14e5a223bccd74e21d3b0dc82de1",
+          "bytes": 43470,
+          "sha256": "7c6c23851d89b97d5f133a221a22bbc63c24cb0b31836846fa497b5dd4584ed0"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "b0bde7a008e448537bc6f152ed4e7c606b119a8e323f0f7fcf329878facfed72",
+          "bytes": 46218,
+          "sha256": "7356afca85f9e07aad775a8ac3de1ba83061565b64c618d79205cbebb1d41572"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "2b499c27bf1b079e669974b5e9ee4ddfd475db127ca9acad1c64f4c4d4342abb",
+          "bytes": 52998,
+          "sha256": "bf9de18d2bc0b3122a0bdda4b0a0442790ad8ea407cd135eb820060913427770"
+        }
+      }
+    },
+    "ui-ehst-clean": {
+      "task": "ui/ui_ehst/clean",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1280,
+        836
+      ],
+      "hr_crop_box_xyxy": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "pixel_zoom": 2,
+      "modification_note": "Cropped (320×240 top-left header region of 1280×836 Commons thumbnail), downscaled 4× bicubic to 320×209 input, upscaled 4× by each model, and displayed at 200% pixel-exact zoom (640×480).",
+      "source_provenance": {
+        "category": "ui",
+        "regime": "A",
+        "title": "File:EHST User Interface (ann2201a).png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:EHST_User_Interface_(ann2201a).png",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/EHST_User_Interface_%28ann2201a%29.png",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/EHST_User_Interface_%28ann2201a%29.png/1280px-EHST_User_Interface_%28ann2201a%29.png",
+        "author": "ESA/Hubble",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "82229b25ede4cf32d6f69bda5afe20fb64ff00ff",
+        "original_pixels": [
+          1917,
+          1017
+        ],
+        "files": {
+          "thumb": {
+            "file": "ui_ehst_thumb.png",
+            "sha256": "e55085abb1a02dbfdd35a59a41c8025bcd67a6a04d35e4b2d1253ef2ee83ad39",
+            "bytes": 744211
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "ui/ui_ehst/clean",
+        "category": "ui",
+        "image": "ui_ehst",
+        "regime": "A",
+        "variant": "clean",
+        "source": {
+          "source_id": "ui_ehst",
+          "file_used": "ui_ehst_thumb.png",
+          "resize_factor": 1.0,
+          "crop_xy_in_resized": [
+            0,
+            0
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {}
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 16044,
+          "sha256": "a73682d8a03bcab071827e294b62a5485eefe30f9572e87bce542bd9bb6238ba"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 25780,
+          "sha256": "dfa11f426650027006ba33c1c09c865b53409d7862e2051cf70e8ce10f53281c"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "5eba5e05a0e27d91258d759becaae5e6fcab48738bc867685d9264ddee306cef",
+          "bytes": 25204,
+          "sha256": "d21ea990fdb42219c53e3f54846b84e2f7c950be7898cb23bc37e7a746668ea6"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "52c9fa11ecf6b6dfe07cd1b2352869b474d17a403c7a8635f4103580724fce98",
+          "bytes": 36156,
+          "sha256": "ae1568cb788ab9c0a7d9161758b623b408ad3df26a472a9bf2d6101ba4a1d5e6"
+        },
+        "realplksr-nomos.webp": {
+          "model_id": "realplksr_nomos",
+          "label": "RealPLKSR ×4 NomosWebPhoto (Best)",
+          "source_png_sha256": "0549b7d07240d4270ea28e6381ba4e0a6ff0171c7e49f4a6ec5b81188c863fc7",
+          "bytes": 35388,
+          "sha256": "6260eed9da901dfe6ce42b0e969dbc10e6a1d2681369d92bb44ef4758bef102a"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "b7b67306d08db9fe96851b64d4c844b1ac3e05dde52ad9f61f9797614cd812ef",
+          "bytes": 29012,
+          "sha256": "b0fe70b35f7f708e4411ce5f0f5ececc4343d9e4cfd2ff8ce6bf9e61730770d3"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "b3f5400db181114ee9bacdd8572c5a16b12b41ea53d2954390744a5f5c0b32aa",
+          "bytes": 32526,
+          "sha256": "a6983fee3de9f053d66342ce351ea34e5750c1801ee5366eecc585fac84afe03"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "87a15d93e70f44db06ed630389a1e5c7b1848b81c61c1f10bb55ca0c1a82bde9",
+          "bytes": 34562,
+          "sha256": "47812442b817478cf85b301a5ae132ee5bfd849ca94ceac7c5d1ae3516fe4776"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "e9e89a848ec1ad0696cc59f5cbabbcf84691823a5b97447a14f4b305b3666d23",
+          "bytes": 38838,
+          "sha256": "f915844a4fa5d5a3b0bd5b32f1a918ab6a89ed647d3cae6d53d1dfbc98e5640b"
+        }
+      }
+    },
+    "market-jpeg-q55": {
+      "task": "site_jpeg/market/site_q55",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        768
+      ],
+      "hr_crop_box_xyxy": [
+        0,
+        268,
+        640,
+        748
+      ],
+      "pixel_zoom": 1,
+      "modification_note": "Cropped (640×480 region at x=0, y=268 of 1024×768 scene), downscaled 4× to 256×192 and JPEG-compressed at Q=55 (4:2:0), then upscaled 4× by each model.",
+      "source_provenance": {
+        "category": "jpeg",
+        "unsplash_id": "GZoEfNZHJhY",
+        "source_file": "GZoEfNZHJhY.jpg",
+        "crop_xy": [
+          630,
+          2150
+        ],
+        "crop_size": null,
+        "seed": 20261114,
+        "degradation": {
+          "jpeg_subsampling": "4:2:0",
+          "jpeg_decoder": "Pillow/libjpeg",
+          "jpeg_qualities": [
+            35,
+            55
+          ]
+        },
+        "note": "Unsplash photo as already published on localsr.com/compare; HR = the site's original.webp (1024x768, lossy WebP); licence: Unsplash licence (see site's own record)"
+      },
+      "input_preparation": {
+        "task": "site_jpeg/market/site_q55",
+        "category": "site_jpeg",
+        "image": "market",
+        "regime": "A",
+        "variant": "site_q55",
+        "source": {
+          "unsplash_id": "GZoEfNZHJhY",
+          "crop_xy": [
+            630,
+            2150
+          ],
+          "crop_size": null,
+          "site_asset": "compare/assets/market/original.webp"
+        },
+        "degradation": {
+          "jpeg_q": 55,
+          "subsampling": "4:2:0",
+          "jpeg_bytes": 12157,
+          "mean_abs_diff_vs_site_input_255": 9.79
+        }
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 22916,
+          "sha256": "7bb8cbc412de562583a9fa2abe2f5925cf1a32d568aea74e5c5a7835099c0943"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 106820,
+          "sha256": "747d44c2536b29db1910354bed7fcac644479d25d2a1d5d68cb94651d1a220c2"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "a185a43496af63e4ad9263f8445856a3bef264c94039fa295d6a82cb91c47667",
+          "bytes": 54238,
+          "sha256": "56b68ef6f68ec2c7abeb5d1290f0f4e6af4e4f353d8790cf8c09afc905ba8320"
+        },
+        "realplksr-nomos.webp": {
+          "model_id": "realplksr_nomos",
+          "label": "RealPLKSR ×4 NomosWebPhoto (Best)",
+          "source_png_sha256": "8b064df44c6b569290c50ff036a220b79654210990acb71882d97383f5f3fb2e",
+          "bytes": 64372,
+          "sha256": "050977d433eea6f26d0da31aa2cff9e9a96f0974b1a89808050e4caea3f4eb04"
+        },
+        "realwebphoto-dat2.webp": {
+          "model_id": "realwebphoto_dat2",
+          "label": "DAT2 ×4 RealWebPhoto v4",
+          "source_png_sha256": "0af8437430ed7786b33667400ccf4a0db9c0fd1f1372f9725d9013b003d4d182",
+          "bytes": 59094,
+          "sha256": "85f08202aae4d4b235dd93631987d31c9fc450dcd6805ffc0b8f97fd3eae7238"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "cd8a591b7cfc52f4df37e87f97671d3cfa74558589207743ed8eb109194d1734",
+          "bytes": 48090,
+          "sha256": "d4ef0d66420dee6667cf0415ff4fdce52628fecac2c7e55d78a191301782f408"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "a79dc4be46e5a55c8dbc4d37835d1af55bec8d45505cb63df9a14f60f7df47da",
+          "bytes": 57362,
+          "sha256": "60d541d1d35587f502cc1a0c6793121dd2087e1c23f502ce1eeaee1dc720e9f8"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "f3b33fca508e55cfbac11730578b83798b4de37a4d10780fdca23ab23de2c23e",
+          "bytes": 83764,
+          "sha256": "5690d65c9e486ad16f9c28b1623d9a898612407ca208d3611d80c567f5ce438b"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "c9f640efb0b12a0d1c6fd8764d8dab06b22400cc1368f5591ac1e84e41ec4c7d",
+          "bytes": 89852,
+          "sha256": "534fb4778f4da1309e0510c9e268b7809b820094721a8805b715868337c9daf0"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "5045860b0248032f39535182e2b97e80acb45af7858f2250ab4fd3600a1cb452",
+          "bytes": 97424,
+          "sha256": "7637c8b65cbb074538f3a6b3564402b135e037b7dc1c597a2a930495a5be9a4d"
+        }
+      }
+    },
+    "hurley-portrait-real": {
+      "task": "jpeg_web/jpeg_hurley/real",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        160,
+        0,
+        480,
+        240
+      ],
+      "pixel_zoom": 2,
+      "modification_note": "Native 256×256 crop from original web JPEG upscaled 4× to 1024×1024 by each model; 320×240 hood/face region (x=160, y=0) displayed at 200% pixel-exact zoom (640×480).",
+      "source_provenance": {
+        "category": "jpeg_web",
+        "regime": "B",
+        "title": "File:WildAndShackletonInTheHeavyPressure.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:WildAndShackletonInTheHeavyPressure.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/WildAndShackletonInTheHeavyPressure.jpg",
+        "thumb_url": null,
+        "author": "Frank Hurley",
+        "license": "Public domain",
+        "license_url": "",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "bfc9dc770a753421186e7b692ac2629c1328b2fb",
+        "original_pixels": [
+          1500,
+          1114
+        ],
+        "files": {
+          "original": {
+            "file": "jpeg_hurley.jpg",
+            "sha256": "74d1b007115caf0c0cc87b4fe41077858768e0e29480070188043fd6ed4fb8b7",
+            "bytes": 299970
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "jpeg_web/jpeg_hurley/real",
+        "category": "jpeg_web",
+        "image": "jpeg_hurley",
+        "regime": "B",
+        "variant": "real",
+        "source": {
+          "source_id": "jpeg_hurley",
+          "file_used": "jpeg_hurley.jpg",
+          "resize_factor": 1.0,
+          "crop_xy_in_resized": [
+            448,
+            384
+          ],
+          "crop_size": 256
+        },
+        "degradation": {}
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 4322,
+          "sha256": "36d936c304ed462a66222b1761a83030e389f8d683f80c7d9bc85dfab48928e8"
+        },
+        "realwebphoto-dat2.webp": {
+          "model_id": "realwebphoto_dat2",
+          "label": "DAT2 ×4 RealWebPhoto v4",
+          "source_png_sha256": "20f7f26949dd8e023daa8ae69923d81591ac145ca24bbcc010fe5bd60ece9a99",
+          "bytes": 17872,
+          "sha256": "a4140ee611683576497fff3134de05558a18aa651b3392cb151270b3f6a34f4b"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "fa9ab6547709134220fc361bbce415e4ed0c5c3c2dd2d50e32f565a38cf7a610",
+          "bytes": 14954,
+          "sha256": "c7e33ddba9486c57c2a24f8562fbc0d22c042575f622fc79accc74cc91149f04"
+        },
+        "photo-m.webp": {
+          "model_id": "pulse96_photo_m",
+          "label": "LocalSR Photo M",
+          "source_png_sha256": "e9ae51f70eb6792caffd092fb1edc77792c5b72d15e252a3e48e32493073cd32",
+          "bytes": 14684,
+          "sha256": "40a775162a72ae1de44a6c6f34f3dcaf79c1a36ed17c0b65ec52a851425b76d5"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "5c340add37f97686ee26a88b7961122704052f1e42257fd31303c097e1f7ffb8",
+          "bytes": 12860,
+          "sha256": "3ef92575040f5526a2060a53daff1aeda90ec5d72cb45de94c274faca70df192"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "813b9d2a2edeef10e4b1138ca4b916137d75a3b59debdd1f92c6098e94ed4b29",
+          "bytes": 13478,
+          "sha256": "ef2555f3a8480bc5d1e53b6c4be9acdfda09b3ed9fcc9609ccd67ed76f7c3919"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "460554ae305ddf029f396bce6958836eb8e289c1df96c1edad059615edb7f45d",
+          "bytes": 26100,
+          "sha256": "555293d465bef2e6a143e3b90b2c83a4f4771c3e4ddcfb492a391ffd389b5578"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "042e91ac265643c4fe57566fc935bd2667b2e7940fa56628b7be5922b4b87a54",
+          "bytes": 31252,
+          "sha256": "aa447eac41cc13d096bd5b0af6c82deded29d18b992ee0fe502367030de71f49"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "de1e467e63ff9ed32110913795c8a7f316be2a4bc4dff9fbf3628a5f4e654f41",
+          "bytes": 33568,
+          "sha256": "6b02a0da457bf5945521e6d4297f7dd796fb7f1abc5f3952956b5ea6c8430186"
+        }
+      }
+    },
+    "rominger-face-deg": {
+      "task": "faces/face_rominger/deg",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        416,
+        504,
+        736,
+        744
+      ],
+      "pixel_zoom": 2,
+      "modification_note": "Cropped (320×240 eye-to-mustache region at x=416, y=504 of 1024×1024 portrait), degraded (4× downscale + blur + noise + JPEG), upscaled 4× by each model, and displayed at 200% pixel-exact zoom (640×480).",
+      "source_provenance": {
+        "category": "faces",
+        "regime": "A",
+        "title": "File:NASA Astronaut Kent Rominger.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:NASA_Astronaut_Kent_Rominger.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/NASA_Astronaut_Kent_Rominger.jpg",
+        "thumb_url": null,
+        "author": "NASA",
+        "license": "Public domain",
+        "license_url": "",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "879460bece3cffdd2159ebe3c8d9f9201967436c",
+        "original_pixels": [
+          2626,
+          3282
+        ],
+        "files": {
+          "original": {
+            "file": "face_rominger.jpg",
+            "sha256": "066767a8a15008d630daaaa747c3e3893a13a46352bec8069e07563e34f35786",
+            "bytes": 1161662
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "faces/face_rominger/deg",
+        "category": "faces",
+        "image": "face_rominger",
+        "regime": "A",
+        "variant": "deg",
+        "source": {
+          "source_id": "face_rominger",
+          "file_used": "face_rominger.jpg",
+          "resize_factor": 0.73126,
+          "crop_xy_in_resized": [
+            403,
+            43
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {
+          "blur_sigma_lr": 1.025,
+          "noise_sigma_255": 4.945,
+          "jpeg_q": 46,
+          "order": "blur>noise>jpeg",
+          "subsampling": "4:2:0",
+          "seed": 1811515715,
+          "jpeg_bytes": 5395
+        }
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 4590,
+          "sha256": "dbce37624223d42debb8c72f805e94aff0134f80a756ad42e21a8fff7a2f8ff5"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 34978,
+          "sha256": "1d5521b89698a31f2e4b7d00303d3cd2e29f113471aaf3c66ef0beceeddcdd40"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "693f0a650f04fe6a7d7864fc133e7b6afbdc4379a8270dc97139909b4636cefc",
+          "bytes": 14116,
+          "sha256": "a03d26f289a37da34991128110a7320e195291825a35e076e1213b452d619b2c"
+        },
+        "realwebphoto-dat2.webp": {
+          "model_id": "realwebphoto_dat2",
+          "label": "DAT2 ×4 RealWebPhoto v4",
+          "source_png_sha256": "876a8d2790bfacead9ae9ce5bf4290da98b82e7eb872a3818833577bb7fcdd7a",
+          "bytes": 28826,
+          "sha256": "106b4a72f0431a25e788d3c5ff6f5d55b1e11169c50f5f745e6db31c6a9c9a39"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "84f95d8f4ff4c6dfb61c66e4d17dfb68bb0d5581dc46da3f41fb7bce785ea7f5",
+          "bytes": 8444,
+          "sha256": "fcfdab73213fc391f064cb3ecb22b9f78db5d4945fa92303355e9078d38b522a"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "00a4a3a96b327a388320a1c518e7fe04e599927df53e5746fc4b33d1789ebed9",
+          "bytes": 14890,
+          "sha256": "de217593e966cb3f928cc2d0b1b5fa4e77dbb891abe7cc71f51b86df6ddeddfd"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "c176395cfb5fc0449c6fee4338a3616abf9a1594bcb5d6e1bf3f509c24470da4",
+          "bytes": 34878,
+          "sha256": "13c35639190cbbb3e2b922614c4338ef9297af974394c153ae6bcd1d1fcaac70"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "e6a14a717a84f0da414708685b38c90b1383c56d5e23694d4fef73ce63076b5c",
+          "bytes": 40482,
+          "sha256": "3c7d7562964cb2b3965fdacbd1044da4a8f6a21e621190528310db9e198bd1a0"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "202f12fd08fb16f2852febc5f74543c739b87bf64f0e86ef961ac5400401aca0",
+          "bytes": 46138,
+          "sha256": "f62a611999861d8087771dc3ca92a720c22d4d66ae1699cfd60d12f9e13c5482"
+        }
+      }
+    },
+    "menu-text-deg": {
+      "task": "text/text_menu/deg",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        260,
+        220,
+        900,
+        700
+      ],
+      "pixel_zoom": 1,
+      "modification_note": "Cropped (640×480 region at x=260, y=220 of 1024×1024 scan), degraded (4× downscale + blur + noise + JPEG), and upscaled 4× by each model.",
+      "source_provenance": {
+        "category": "text",
+        "regime": "A",
+        "title": "File:Menu for the Hotel Paris - NARA - 6341086.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Menu_for_the_Hotel_Paris_-_NARA_-_6341086.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Menu_for_the_Hotel_Paris_-_NARA_-_6341086.jpg",
+        "thumb_url": null,
+        "author": "Unknown authorUnknown author or not provided",
+        "license": "Public domain",
+        "license_url": "",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "92a2f5d795403948288512fafe7131540e576108",
+        "original_pixels": [
+          3393,
+          3679
+        ],
+        "files": {
+          "original": {
+            "file": "text_menu.jpg",
+            "sha256": "a98ed91b347fe3f0c339a73c68ff9a5acb5b56a496b9f453108a89f9a4b6f4da",
+            "bytes": 1005669
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "text/text_menu/deg",
+        "category": "text",
+        "image": "text_menu",
+        "regime": "A",
+        "variant": "deg",
+        "source": {
+          "source_id": "text_menu",
+          "file_used": "text_menu.jpg",
+          "resize_factor": 0.65235,
+          "crop_xy_in_resized": [
+            128,
+            128
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {
+          "blur_sigma_lr": 0.732,
+          "noise_sigma_255": 4.428,
+          "jpeg_q": 43,
+          "order": "blur>noise>jpeg",
+          "subsampling": "4:2:0",
+          "seed": 1228253036,
+          "jpeg_bytes": 8800
+        }
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 11464,
+          "sha256": "ae3075ed8c69f9fcd1f5f80b1eef639ce7e0193a9e1cc9f15c3492fe5d111c10"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 52422,
+          "sha256": "812d1bac976d24aea19258761aff59e13b0fd63470d72d3583e641054e829d40"
+        },
+        "photo-m.webp": {
+          "model_id": "pulse96_photo_m",
+          "label": "LocalSR Photo M",
+          "source_png_sha256": "920d12c9f9a8e88a0516daed018148e0470c60ae437d9f9d58de846a0de3e525",
+          "bytes": 24858,
+          "sha256": "4b4641b67fd0e12b1f724cbe7030152586f97c691d21f64ca48fabbd2cb11dc9"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "6eb710d19dd9aa360e6956391cabaaa4163d50c2bdcd4a2c95d15a3aaac44f50",
+          "bytes": 47520,
+          "sha256": "2c59aeaaf907267c49a1c626e1e9dd45239c3ed2b1f723323a0a880b569570b1"
+        },
+        "realplksr-nomos.webp": {
+          "model_id": "realplksr_nomos",
+          "label": "RealPLKSR ×4 NomosWebPhoto (Best)",
+          "source_png_sha256": "5ba4d38f81ed4e10596a12a8b49252f3761beffc79b64f506d436053c7c55e7b",
+          "bytes": 40386,
+          "sha256": "7a17220543cc3aad0bbfd946f6338f7e5ae317f2f38912e8a6dc1d8373be6ce0"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "7aee1b006679ae42576b0b737834ebab0ecd53599e7ac4f63a6841c087552b40",
+          "bytes": 36616,
+          "sha256": "898a45418cb607eadad92f42b42a1bc01bb2d61ebe3f18ec0bb93afbfa9b57e7"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "81a24928f301175da30feb042c5cedca00b24d4c225349874dff663e911d8fe8",
+          "bytes": 33196,
+          "sha256": "92f60be0e00dcb2e7a868ecef395d6072e8d773210c49593b90a933e1caf2de9"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "bcb76c2c8047130a057c1d73b44b4ae43a80ea581f29541c6d8690ee9c8ab985",
+          "bytes": 34972,
+          "sha256": "986a3c2b2378ba8fd52edf1d464a27361a9833c0a97ae380f6c489fcb2b37881"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "6744e6bdf59506578c893a8ad2895e803a29d3ca61e57dccea70fb46f773a82a",
+          "bytes": 40162,
+          "sha256": "c1c799a27f99865cef99e79aad47c0661a90f6fb38ea492c437277d3ffb2abc7"
+        }
+      }
+    },
+    "plate-metal-clean": {
+      "task": "text/text_plate/clean",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        32,
+        512,
+        352,
+        752
+      ],
+      "pixel_zoom": 2,
+      "modification_note": "Cropped (320×240 macro region at x=32, y=512 of 1024×1024 plate), downscaled 4× bicubic to 256×256 input, upscaled 4× by each model, and displayed at 200% pixel-exact zoom (640×480).",
+      "source_provenance": {
+        "category": "text",
+        "regime": "A",
+        "title": "File:1990s Mexico license plate Puebla.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:1990s_Mexico_license_plate_Puebla.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/1990s_Mexico_license_plate_Puebla.jpg",
+        "thumb_url": null,
+        "author": "2538O",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "9ff0bde90a55ad2a895ca74f85a6383eb280c5b8",
+        "original_pixels": [
+          3785,
+          1838
+        ],
+        "files": {
+          "original": {
+            "file": "text_plate.jpg",
+            "sha256": "36d19f9a29c3869b4d06f4d9a9789f7bcdecaed928a10286d96ed775157f7e2d",
+            "bytes": 1050115
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "text/text_plate/clean",
+        "category": "text",
+        "image": "text_plate",
+        "regime": "A",
+        "variant": "clean",
+        "source": {
+          "source_id": "text_plate",
+          "file_used": "text_plate.jpg",
+          "resize_factor": 0.63408,
+          "crop_xy_in_resized": [
+            0,
+            0
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {}
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 5174,
+          "sha256": "e325a33be36d1258239f47bdddb910e7c71beb7650055daee90be0cd5aab0338"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 19916,
+          "sha256": "6762c87c479d7ce995a19509809ff474c0768fafb0008b6f1c9dc078067fd7fb"
+        },
+        "realwebphoto-dat2.webp": {
+          "model_id": "realwebphoto_dat2",
+          "label": "DAT2 ×4 RealWebPhoto v4",
+          "source_png_sha256": "54e34890eeba9ac6b49f268a6a9b352e752527c3f300660b13c9e8585bc8219d",
+          "bytes": 16870,
+          "sha256": "bba409f1e5a3fa85c8a735630e1e3f4537c9d6539d5ba5d4f8538b9343a98b79"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "cd25c6bc289700e40816a3ce3c22d1f62fa54b94829627ad0f4c132355e28e2c",
+          "bytes": 17308,
+          "sha256": "3f0ae2f57985001f100fb6743c7cfe25b57f89ca06a13488ac5fa602800e0fbb"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "c796506555a1a1875734dee1d8b3605c04aebf837be2247ef2eab74fb8fbcef9",
+          "bytes": 10474,
+          "sha256": "1200c09c0ed0170b057c6bf151944ead7922743f4ec475f57439e81b85230426"
+        },
+        "photo-m.webp": {
+          "model_id": "pulse96_photo_m",
+          "label": "LocalSR Photo M",
+          "source_png_sha256": "704d6f714b7fbc6a6856623ce92837002f016d8e0973b5648977246ff292d402",
+          "bytes": 13342,
+          "sha256": "41cb1042787e12b2763f36df040667f38c72b077a8d74b72ba2595f5654881c5"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "5759a8d9656babb37e60046f9c16e85df080504da9ce9d5c9a30063f4e79cb80",
+          "bytes": 7222,
+          "sha256": "14e316bc9a4e7f32b25628d040be5e8a57f8f15ebdccae3ede2e62da27e45169"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "a0f01bbf345240e59037dc99be1a8e81fd09c5f87cfd7cd3f76a36eaee443df4",
+          "bytes": 22516,
+          "sha256": "675da2928ae8c8b6141768ecc6e9f07ee16cd4117f597fdd48438c3e9a0c1a77"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "bddae4613b4ffe6bd88900ab44ee0324c8f360bd5721884a7c9d1efbd13bf809",
+          "bytes": 28718,
+          "sha256": "3488fecd3f0dadcefd2e1e6df9b8c6dc17db94c8dd6f68025a72135a7afa7c8a"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "6b1e1fae7ebd5c21aa0d86de183de7e8c74d0122496a919733c6df9f0b8594ab",
+          "bytes": 19412,
+          "sha256": "e90ee88e66cbac188ac208d282527220986db6db38c23d8647288abbf6c2b51a"
+        }
+      }
+    },
+    "sky-twilight-clean": {
+      "task": "sky/sky_twilight/clean",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        256,
+        80,
+        896,
+        560
+      ],
+      "pixel_zoom": 1,
+      "modification_note": "Cropped (640×480 sky/cloud region at x=256, y=80 of 1024×1024 reference), downscaled 4× bicubic to 256×256 input, and upscaled 4× by each model.",
+      "source_provenance": {
+        "category": "sky",
+        "regime": "A",
+        "title": "File:Twilight atmosphere and sky (Unsplash).jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Twilight_atmosphere_and_sky_(Unsplash).jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Twilight_atmosphere_and_sky_%28Unsplash%29.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Twilight_atmosphere_and_sky_%28Unsplash%29.jpg/3840px-Twilight_atmosphere_and_sky_%28Unsplash%29.jpg",
+        "author": "Bhavyesh Acharya bhavyeshacharya",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "fdfe5cf2ee7914c4b2789f9eb430ad775f4fb670",
+        "original_pixels": [
+          5184,
+          3456
+        ],
+        "files": {
+          "thumb": {
+            "file": "sky_twilight_thumb.jpg",
+            "sha256": "e320c5faf222483ceae4741be554b6661661d47366e59fc877b019de01fb7a24",
+            "bytes": 1075401
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "sky/sky_twilight/clean",
+        "category": "sky",
+        "image": "sky_twilight",
+        "regime": "A",
+        "variant": "clean",
+        "source": {
+          "source_id": "sky_twilight",
+          "file_used": "sky_twilight_thumb.jpg",
+          "resize_factor": 0.625,
+          "crop_xy_in_resized": [
+            0,
+            576
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {}
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 14606,
+          "sha256": "6ded4f7eef479b33d9161d2694226273d50334454bbf93c3cbd43f855d403de9"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 24050,
+          "sha256": "b24915b67eb8ffd4d0e17b61cecf23448eb54cdfad85a846631bdb4df55b2d5c"
+        },
+        "realwebphoto-dat2.webp": {
+          "model_id": "realwebphoto_dat2",
+          "label": "DAT2 ×4 RealWebPhoto v4",
+          "source_png_sha256": "fe4d04f4473861c235f7a93a0e02450258e2a94a1b415d23aa4cdf2a2f116383",
+          "bytes": 29954,
+          "sha256": "f5d8ad7c15b6cb1e8e1086488c6b6ae3f0dde81b8a470882ac622e4447ad3547"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "e48332a22605204120403b5036cc3af294cc3e944bff74289cbb9fa5c3e647ed",
+          "bytes": 15936,
+          "sha256": "877ac51403f38ec0553463ce437d7b02a226c705a70cc58e3c9ea9e19858559e"
+        },
+        "photo-s.webp": {
+          "model_id": "pulse64_photo_s",
+          "label": "LocalSR Photo S",
+          "source_png_sha256": "4927e906bd1bbe168dfe5f4944a4036d94221a19ce3a94397bda943e6ae5fe2c",
+          "bytes": 17714,
+          "sha256": "e082499e4e8595f2d010749d0cb3bbe4edd8e8d92255b589d05b38c8e0e973e1"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "4ed1bbae26adb5fb7635b2c4c1c6812a7853f70dacc996355930ac025329f18b",
+          "bytes": 19566,
+          "sha256": "7c431bf703ea31c3c45d5df7b8a6a427f411586778d621647a0d5bbe3fe9bb03"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "6b586ba13ff006c3fc0169f61aa713c2f52708491c1a1b3e3519151c211eb673",
+          "bytes": 33888,
+          "sha256": "e2c5cfad234ba227af3b82fffff51be6d638f6b5d09a2e7a05d8298f8b4ee0a9"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "af664430efd66a1683112f6fc31eb8368e1a972554f8d40583a8fca81a6062fb",
+          "bytes": 42552,
+          "sha256": "b7ff78924756ae19a740224c601008152bdd53705086a93b3b11b4172fe355a8"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "b3159a83d0a72879f4b91d417b4c6d574ff044bca58fb8ed35b5d19086fb396c",
+          "bytes": 44190,
+          "sha256": "975214feba85fc0216c8fe2568ebbe56e60cd785453a1f124c4b507da48a46cf"
+        }
+      }
+    },
+    "astro-cluster-clean": {
+      "task": "astro/astro_cluster/clean",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        256,
+        384,
+        896,
+        864
+      ],
+      "pixel_zoom": 1,
+      "modification_note": "Cropped (640×480 globular cluster core at x=256, y=384 of 1024×1024 reference), downscaled 4× bicubic to 256×256 input, and upscaled 4× by each model.",
+      "source_provenance": {
+        "category": "astro",
+        "regime": "A",
+        "title": "File:Scrutinising a star-studded cluster (potw2320a).jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Scrutinising_a_star-studded_cluster_(potw2320a).jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Scrutinising_a_star-studded_cluster_%28potw2320a%29.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Scrutinising_a_star-studded_cluster_%28potw2320a%29.jpg/3840px-Scrutinising_a_star-studded_cluster_%28potw2320a%29.jpg",
+        "author": "ESA/Hubble & NASA, E. Noyola, R. Cohen",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "1a1fc6f0053772786c08f49b0ad70a824254f067",
+        "original_pixels": [
+          4094,
+          3192
+        ],
+        "files": {
+          "thumb": {
+            "file": "astro_cluster_thumb.jpg",
+            "sha256": "2d535d97c293ba24e7d6078223e9cfa0e81621edd0f4f5cbcf098e2a847d5726",
+            "bytes": 3380757
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "astro/astro_cluster/clean",
+        "category": "astro",
+        "image": "astro_cluster",
+        "regime": "A",
+        "variant": "clean",
+        "source": {
+          "source_id": "astro_cluster",
+          "file_used": "astro_cluster_thumb.jpg",
+          "resize_factor": 0.625,
+          "crop_xy_in_resized": [
+            128,
+            384
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {}
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 26922,
+          "sha256": "027142ae02958a48b12929bec89f5f2c545a2e464c5ed278601892ea3428cd72"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 108744,
+          "sha256": "aa6a00d92b7316994a094c452f17cee8d93ce07b5689451e2fd61698ab479e17"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "25379572b86dec5c634c4c40e6e0c266bbeea8cf44ebbc7a17ab2926071740b2",
+          "bytes": 76152,
+          "sha256": "fc22adc5250a3992f181f2af63bc16d2b12f5d0eaa8cbc0e737a761f50e9ac55"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "401c2b257357cf196d383e866b4896ef7c8aa5b474e3af0d27327e09a876e22b",
+          "bytes": 111534,
+          "sha256": "63aae9e52cc7dc05a7669d5999aec69c2ed908b8b4ddbf0772fb1b24d7e6d653"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "23410690b612486ad7d1dba9a47e16a5a19e2da0af02a0f5b59a3bcf350279e4",
+          "bytes": 80412,
+          "sha256": "0cf969109812f2f413dce36d6042da3779d061734952bd1e4df927b1d76631ea"
+        },
+        "swinir-gan.webp": {
+          "model_id": "swinir_gan",
+          "label": "SwinIR ×4 Real",
+          "source_png_sha256": "569f11fb1c3be49a15340311c647fe9a5c6605b36deb57e8a8d86fdb1a6bbf9c",
+          "bytes": 112716,
+          "sha256": "feed5baf4b09acf59ea0c7a9821bbd892e6b651f8eb3156ede1f5147cbb2108e"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "55479a9d0e65099ed2b68a6d0668a42ad1f98045555cb46b1a96955c04d2b79e",
+          "bytes": 105438,
+          "sha256": "f74d4e91646f6031b53981118eec7ccdc9f9a1e24455a6aad504b8d5e6e6cc4c"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "afb13f31deb647fa4d3a30643f6fc0b5e0527571eeb15a2eaa2d8c153a65af7b",
+          "bytes": 111582,
+          "sha256": "d5af977b5c84e19a8ada123ca40349e508975d2e590179f71c034615169271df"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "baeb8f5744390cfcf2888048946943f9272b2792e8f213ce18fd008c7e79938d",
+          "bytes": 131778,
+          "sha256": "96ee9f6fb12b0aa2b9812114dd116e1bd848d774ab6ff64fc4ded2cebe0c2905"
+        }
+      }
+    },
+    "delano-farmers-deg": {
+      "task": "scans/scan_delano/deg",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        120,
+        628,
+        440,
+        868
+      ],
+      "pixel_zoom": 2,
+      "modification_note": "Cropped (320×240 horizon region with plow team at x=120, y=628 of 1024×1024 scan), degraded (4× downscale + blur + noise + JPEG Q=44), upscaled by each model, and displayed at 200% pixel-exact zoom (640×480).",
+      "source_provenance": {
+        "category": "scans",
+        "regime": "AB",
+        "title": "File:A negro Farm Security Administration borrower plowing on the Jones farm, vicinity of Greshamville, Ga. LCCN2017877530.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:A_negro_Farm_Security_Administration_borrower_plowing_on_the_Jones_farm,_vicinity_of_Greshamville,_Ga._LCCN2017877530.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/A_negro_Farm_Security_Administration_borrower_plowing_on_the_Jones_farm%2C_vicinity_of_Greshamville%2C_Ga._LCCN2017877530.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/A_negro_Farm_Security_Administration_borrower_plowing_on_the_Jones_farm%2C_vicinity_of_Greshamville%2C_Ga._LCCN2017877530.jpg/3840px-A_negro_Farm_Security_Administration_borrower_plowing_on_the_Jones_farm%2C_vicinity_of_Greshamville%2C_Ga._LCCN2017877530.jpg",
+        "author": "Jack Delano",
+        "license": "Public domain",
+        "license_url": "",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "8c605d89baf12d20e1bc09fac0bb2abc6870e7cd",
+        "original_pixels": [
+          7677,
+          5909
+        ],
+        "files": {
+          "original": {
+            "file": "scan_delano.jpg",
+            "sha256": "18ac34600f4e456aa23f05181d86fd2b9c0c7b2117755e1a96dfd4582ee446d9",
+            "bytes": 3276768
+          },
+          "thumb": {
+            "file": "scan_delano_thumb.jpg",
+            "sha256": "624941ecde7b5c0c0b3957633abb13daf74acf55a0c65f1581ab3e3c76c0d161",
+            "bytes": 1313065
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "scans/scan_delano/deg",
+        "category": "scans",
+        "image": "scan_delano",
+        "regime": "A",
+        "variant": "deg",
+        "source": {
+          "source_id": "scan_delano",
+          "file_used": "scan_delano.jpg",
+          "resize_factor": 0.31262,
+          "crop_xy_in_resized": [
+            600,
+            700
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {
+          "blur_sigma_lr": 0.923,
+          "noise_sigma_255": 2.413,
+          "jpeg_q": 44,
+          "order": "blur>noise>jpeg",
+          "subsampling": "4:2:0",
+          "seed": 690801390,
+          "jpeg_bytes": 3541
+        }
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 3956,
+          "sha256": "9d0c122ee5eb02388fa6da89b8ade76afcb80eb84fca7c8567b3df6e5cc5e58f"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 27838,
+          "sha256": "2a7baf790a42c6f4cd7ced7880a071d18e055850ea3a07da49e9f5efd8b83b17"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "4ebd520ff3afffd40e52cc0086e40d017c6e22ebd99bf7f4d852ff0bc3d9be83",
+          "bytes": 24216,
+          "sha256": "423fdfdbb796acb9545bb9dcc04d7034f6450ea37fbb7aa3bff224aaacbfd8c9"
+        },
+        "swinir-gan.webp": {
+          "model_id": "swinir_gan",
+          "label": "SwinIR ×4 Real",
+          "source_png_sha256": "7fcd88225a54f2f8ef9da50fc812423e18b98de5f8ff2c7f76289b6e5f1a0454",
+          "bytes": 21186,
+          "sha256": "9874106074d8fc0ba1e85e76b9e19910d9ff6c08abd1ab85c903ef6594864d18"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "00d538e41e0aff15a36c2dc9216766afa7a3ebab3ea93d56bbc4bc6a533eadcf",
+          "bytes": 24882,
+          "sha256": "70ca4dba5619a3470d05a313692e350d73ac9d9422cc171c185279493ce9663f"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "8e8d64aafbd9cd4403c6541be3efa182edbae8a6226888b46fc935a03946255f",
+          "bytes": 27016,
+          "sha256": "a2a3f5c0bb11315f11dc865bc653b45fc782302435ce32a1ed154007d22027a2"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "d8c56979fc14252d940bbfb308e5f42eb8bfc7160279543790b5eaf52cc6b04c",
+          "bytes": 28806,
+          "sha256": "2c56a33272f18f0e600f4d97f0504084fcade2859fb86c4ccc76832a022f401f"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "44a90b0aecd0f118bb0d85d48c609899819f8ff7b7951ff84ca0fab89b934ce5",
+          "bytes": 27840,
+          "sha256": "ebec319d0a1a8b4ed71dd4aa2717a0a0301455cd1b6bf25c31971590730aea3f"
+        },
+        "kandinsky-x2-balanced.webp": {
+          "model_id": "kandinsky_x2_balanced",
+          "label": "Kandinsky ImageSR 2.0 (2× Balanced)",
+          "source_png_sha256": "95906ca8c9f0e2712f6697c39ff0e4e53abea86fcedf0814a759247c7c9dfb97",
+          "bytes": 17326,
+          "sha256": "ff3357472c9f19ec1e5e576e6392c7e97110e4af02e1c4ea59fb20ea7eef2595"
+        }
+      }
+    },
+    "anime-cel-clean": {
+      "task": "illustration/illus_anime/clean",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        704,
+        56,
+        1024,
+        296
+      ],
+      "pixel_zoom": 2,
+      "modification_note": "Cropped (320×240 character face region at x=704, y=56 of 1024×1024 illustration), downscaled 4× bicubic to 256×256 input, upscaled 4× by each model, and displayed at 200% pixel-exact zoom (640×480).",
+      "source_provenance": {
+        "category": "illustration",
+        "regime": "A",
+        "title": "File:Anime Girl.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Anime_Girl.png",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Anime_Girl.png",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Anime_Girl.png/1920px-Anime_Girl.png",
+        "author": "User:Niabot",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "cbd9499295d5e79635e7c81149473018f5311e29",
+        "original_pixels": [
+          3000,
+          2120
+        ],
+        "files": {
+          "thumb": {
+            "file": "illus_anime_thumb.png",
+            "sha256": "a8765fefce1bc3b2ba4e0f092ae2bf97643143b8d51a00d2fafb56372fa4df72",
+            "bytes": 2378625
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "illustration/illus_anime/clean",
+        "category": "illustration",
+        "image": "illus_anime",
+        "regime": "A",
+        "variant": "clean",
+        "source": {
+          "source_id": "illus_anime",
+          "file_used": "illus_anime_thumb.png",
+          "resize_factor": 1.0,
+          "crop_xy_in_resized": [
+            384,
+            128
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {}
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 10406,
+          "sha256": "966b91815bdb4b1d6af28fcc30db915ff7053b2dbc45ef791640a5abcdaafdb1"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 68340,
+          "sha256": "dc1cea3b3d17f861ecb9310e911b87e7833479e34e8c70fdfa855065c66eb294"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "c2e61d5a8e3ba22cbf37492caf5049a08fa752ab94c2953f5a84e233f97bfac4",
+          "bytes": 65708,
+          "sha256": "c812c03b886f5be0446590f9ed994f59848615ce240201dc97cad47f5e5791f4"
+        },
+        "esrgan-anime6b.webp": {
+          "model_id": "esrgan_anime6b",
+          "label": "Real-ESRGAN ×4 Anime",
+          "source_png_sha256": "d0f38246cbc6a2eb70318ef1648c4bcccf9c94de8cb9ddbe32ae706faf4d82b3",
+          "bytes": 61044,
+          "sha256": "400cf5fa449ee65be37094ea9ae95bf79b8c42127231c9259e4e7d70250e4779"
+        },
+        "realplksr-nomos.webp": {
+          "model_id": "realplksr_nomos",
+          "label": "RealPLKSR ×4 NomosWebPhoto (Best)",
+          "source_png_sha256": "c26ff1f6ea4a20aab3e36590e4b9ca6379e64d7b7c897c35d82ca1c64cd8793b",
+          "bytes": 61854,
+          "sha256": "b41b8a887452c814a2344cc53f2a67a0c0cdafc78b929e6d5cfd0139cfefa559"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "9ee361b93867d9a8de4f746c4fbd95c5d461bca22320d7e1d25c6b5544e3b51d",
+          "bytes": 57902,
+          "sha256": "74c65cf8102c29dc92793e4f84775c25f00076ace0ed8af2a42227915ca31e9d"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "70dd4efef21bd3890f72d78cf016c1e221a4256339748f44147d56362bc4c139",
+          "bytes": 65392,
+          "sha256": "97eb6574e300f518182516674f0baa7e2cafd07508f8fc551a2893db97b639b4"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "3b3a38f5d26e1e6d43539b7edf710c23704d094974cc2711d531e7303473c40e",
+          "bytes": 68208,
+          "sha256": "811da53b6e635f85bc46afe734e317a598d4a5a55b46dd90deb791bd66d10055"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "f0f7433b9a5992bb7e86914a84d198e46f9ab68c9f750708276fa7c5421e8c26",
+          "bytes": 76682,
+          "sha256": "010fa224cb5176267f5096a6d551e38a6d25b4ce10dd4ff3be06b90699875830"
+        }
+      }
+    },
+    "shop-noise-site": {
+      "task": "site_noise/shop/site",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        768
+      ],
+      "hr_crop_box_xyxy": [
+        192,
+        240,
+        832,
+        720
+      ],
+      "pixel_zoom": 1,
+      "modification_note": "Cropped (640×480 storefront fascia and window region at x=192, y=240 of 1024×768 scene), downscaled 4× to 256×192 with simulated shot/read/chroma sensor noise + JPEG Q=90, and upscaled 4× by each model.",
+      "source_provenance": {
+        "category": "noise",
+        "unsplash_id": "Q6-z_J7aJhQ",
+        "source_file": "Q6-z_J7aJhQ.jpg",
+        "crop_xy": [
+          660,
+          2300
+        ],
+        "crop_size": null,
+        "seed": 20261111,
+        "degradation": {
+          "jpeg_subsampling": "4:2:0",
+          "jpeg_decoder": "Pillow/libjpeg",
+          "electrons": 769.8969142024612,
+          "read_sigma_linear": 0.007935182576555561,
+          "chroma_sigma_linear": 0.00905595874023573,
+          "noise_domain": "linear sRGB",
+          "jpeg_qualities": [
+            90
+          ]
+        },
+        "note": "Unsplash photo as already published on localsr.com/compare; HR = the site's original.webp (1024x768, lossy WebP); licence: Unsplash licence (see site's own record)"
+      },
+      "input_preparation": {
+        "task": "site_noise/shop/site",
+        "category": "site_noise",
+        "image": "shop",
+        "regime": "A",
+        "variant": "site",
+        "source": {
+          "unsplash_id": "Q6-z_J7aJhQ",
+          "crop_xy": [
+            660,
+            2300
+          ],
+          "crop_size": null,
+          "site_asset": "compare/assets/shop/original.webp"
+        },
+        "degradation": {
+          "noise": {
+            "electrons": 769.8969142024612,
+            "read_sigma_linear": 0.007935182576555561,
+            "chroma_sigma_linear": 0.00905595874023573
+          },
+          "jpeg_q": 90,
+          "subsampling": "4:2:0",
+          "jpeg_bytes": 22129,
+          "mean_abs_diff_vs_site_input_255": 7.98
+        }
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 17018,
+          "sha256": "cdef06b6dee2192268e1e76fee6326d92184d2610930be4bbba3f52535e57cde"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 29632,
+          "sha256": "2068135d4f8b95e1619500cd6d525fd22e1b24836851cef6dbe1a9def0d09cbd"
+        },
+        "swinir-gan.webp": {
+          "model_id": "swinir_gan",
+          "label": "SwinIR ×4 Real",
+          "source_png_sha256": "c90ec28b4476bfe20e5810c986e9b220134ba78357596c5aca7cd26978f05e98",
+          "bytes": 19824,
+          "sha256": "0ac2a2ad5a24330bcf5bbb2064abaa3cfbeae03d2932df22ed548faa34cc12ce"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "5d614d5722be044f7f31f91d589c8cf41ee48c7615ac376218fb402f9f2f98a0",
+          "bytes": 23122,
+          "sha256": "5da5cf938e3c9971971cdb194f368fbcb9d6c1b4839bc0a5deeb56c75f4cd94f"
+        },
+        "realwebphoto-dat2.webp": {
+          "model_id": "realwebphoto_dat2",
+          "label": "DAT2 ×4 RealWebPhoto v4",
+          "source_png_sha256": "7e949a2285573fd3aeb47530fefa257a7844f4976ed41094f9ab0a7883b076c1",
+          "bytes": 44040,
+          "sha256": "ec7d90a5d6574127a4327a0630f9a85b98be6dded67fadeecfdf1b380c38af1a"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "2675c49543c0029162058b190f9a251d1d271b69bd852ad33d43060372ce9678",
+          "bytes": 44594,
+          "sha256": "cc1af1f650e198ac5ccd5eb16e3201b47fbe51d5413416311e8544d7f8be66d9"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "2d7d2745e0594cf74d74a7fe2101da8af3737d1f130ed6bb00ea671065edbe3f",
+          "bytes": 38326,
+          "sha256": "fd1564f4f8e8af926ba625ded91d1a8cf0c31a340ee8adea78a770cced304619"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "39861645ab4654e6ec4cbde20b90c71c9cd1d7ae4a4f8a5f0ad147bc359fe5ae",
+          "bytes": 42266,
+          "sha256": "87e8359a08a5c8155f2783d9d8397002b240dfa73cbaf156fa90a33886f295ef"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "95539127ba48fb741d7c5bd87e406677eca0c952aff950cdef60127ac183320b",
+          "bytes": 45530,
+          "sha256": "6076c85e53dd77a0a04843cef43f55891e55086ba16bebb6a23c8a79faee97b6"
+        }
+      }
+    },
+    "cat-fur-deg": {
+      "task": "fur/fur_cat/deg",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        384,
+        288,
+        1024,
+        768
+      ],
+      "pixel_zoom": 1,
+      "modification_note": "Cropped (640×480 eye, cheek fur, and whisker region at x=384, y=288 of 1024×1024 reference), degraded (4× downscale + blur + noise + JPEG), and upscaled 4× by each model.",
+      "source_provenance": {
+        "category": "fur",
+        "regime": "A",
+        "title": "File:Close-up, portrait of a big red cat in the rays of the evening sun. Pets in the nature - Flickr - Yuliya Sergeevna.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Close-up,_portrait_of_a_big_red_cat_in_the_rays_of_the_evening_sun._Pets_in_the_nature_-_Flickr_-_Yuliya_Sergeevna.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Close-up%2C_portrait_of_a_big_red_cat_in_the_rays_of_the_evening_sun._Pets_in_the_nature_-_Flickr_-_Yuliya_Sergeevna.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Close-up%2C_portrait_of_a_big_red_cat_in_the_rays_of_the_evening_sun._Pets_in_the_nature_-_Flickr_-_Yuliya_Sergeevna.jpg/3840px-Close-up%2C_portrait_of_a_big_red_cat_in_the_rays_of_the_evening_sun._Pets_in_the_nature_-_Flickr_-_Yuliya_Sergeevna.jpg",
+        "author": "Julia Dryagina from Ukraine, Ukraine",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "12d8e89beddb605ab343384673c6f96600707132",
+        "original_pixels": [
+          5014,
+          3456
+        ],
+        "files": {
+          "thumb": {
+            "file": "fur_cat_thumb.jpg",
+            "sha256": "3b9557d5de208cd8e0c1ed05c812fd54e16f986b467b8354254354b316b781d0",
+            "bytes": 1690403
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "fur/fur_cat/deg",
+        "category": "fur",
+        "image": "fur_cat",
+        "regime": "A",
+        "variant": "deg",
+        "source": {
+          "source_id": "fur_cat",
+          "file_used": "fur_cat_thumb.jpg",
+          "resize_factor": 0.625,
+          "crop_xy_in_resized": [
+            384,
+            320
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {
+          "blur_sigma_lr": 0.946,
+          "noise_sigma_255": 3.659,
+          "jpeg_q": 59,
+          "order": "blur>noise>jpeg",
+          "subsampling": "4:2:0",
+          "seed": 1571071164,
+          "jpeg_bytes": 7423
+        }
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 11204,
+          "sha256": "d87899468245d950449f5aecb95ed92b03102076218086937c4159d445377ca6"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 104628,
+          "sha256": "0270816fc9a4a7a46478dcf5af10a584d68b97457d69b027685fb87f31cd3f4c"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "237d89072ba1c455a78f20af397b7b36f0a4fabc947fbfee0d2d7313bee54df6",
+          "bytes": 89022,
+          "sha256": "61234e87021fb7ba5073cbca4be503f92655587a7bfea181d1889385cc569aa7"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "63dd984889452806db342ed6f822deb4213ce5ab9393d25e2a7b67782a5b8a08",
+          "bytes": 74030,
+          "sha256": "7b960164aec542baee2cfaa48850894a4778a1177e8872bb1cc2f8b0ed0255d8"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "cc42b88ce055c24b7d347d55af9d4881c0e6be85d748839e624b4a7bd8620ba8",
+          "bytes": 107056,
+          "sha256": "dd29cca5b8cf52709a4543260e65b00cea1ac8091a946e7b18e076c1c1dc9581"
+        },
+        "swinir-gan.webp": {
+          "model_id": "swinir_gan",
+          "label": "SwinIR ×4 Real",
+          "source_png_sha256": "e0ef1ea43182f69d21f5c04c95f90e59c1210bceda56a698095e9e1e4a457d03",
+          "bytes": 48788,
+          "sha256": "ade07927c3c1fd248447b6088913ae42edb77fd3a8ae1237b48744a008a98cc6"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "3fb9bb928c8de9ef6e1dcb569409f30c95acd29113a662bce14077804acdbd91",
+          "bytes": 30256,
+          "sha256": "391b72dcfeaa5ab8a7a1b9aeda96edecd634b0fbe619a990eb00743ed34d0cb9"
+        },
+        "realwebphoto-dat2.webp": {
+          "model_id": "realwebphoto_dat2",
+          "label": "DAT2 ×4 RealWebPhoto v4",
+          "source_png_sha256": "8c06b5eb756b2b3b27c7b875f41741c82bfeb729854ea6b744027347ecaba9a1",
+          "bytes": 28624,
+          "sha256": "1892ee669167ad8a79e6bef5122f11167ab7bfdeab8c25d869260562bf5afffe"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "0a9ec0c20e1ee69fbdf18f0b88c16388eb9b27e73fc82793d41093cc21a9a2ec",
+          "bytes": 14806,
+          "sha256": "16adee7fa286939469c389148369f7122a548343b3d6449d65fec9a0c0987c1a"
+        }
+      }
+    },
+    "gannet-eye-deg": {
+      "task": "fur/fur_gannet/deg",
+      "display_pixels": [
+        640,
+        480
+      ],
+      "hr_canvas_pixels": [
+        1024,
+        1024
+      ],
+      "hr_crop_box_xyxy": [
+        96,
+        96,
+        416,
+        336
+      ],
+      "pixel_zoom": 2,
+      "modification_note": "Cropped (320×240 adult gannet eye, beak, and chick down region at x=96, y=96 of 1024×1024 reference), degraded (4× downscale + blur + noise + JPEG), upscaled 4× by each model, and displayed at 200% pixel-exact zoom (640×480).",
+      "source_provenance": {
+        "category": "fur",
+        "regime": "A",
+        "title": "File:Close-up of gannet feeding chick.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Close-up_of_gannet_feeding_chick.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Close-up_of_gannet_feeding_chick.jpg",
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Close-up_of_gannet_feeding_chick.jpg/3840px-Close-up_of_gannet_feeding_chick.jpg",
+        "author": "Pseudopanax at English Wikipedia",
+        "license": "Public domain",
+        "license_url": "",
+        "retrieved": "2026-12-12",
+        "commons_sha1": "dfea332b1881d8e346e02acd4cff780ddab706b7",
+        "original_pixels": [
+          4320,
+          2880
+        ],
+        "files": {
+          "thumb": {
+            "file": "fur_gannet_thumb.jpg",
+            "sha256": "1714b2497102eb261ccac41fb54270527b50c81d2cfe9df50d13380c2a87ed47",
+            "bytes": 1053047
+          }
+        }
+      },
+      "input_preparation": {
+        "task": "fur/fur_gannet/deg",
+        "category": "fur",
+        "image": "fur_gannet",
+        "regime": "A",
+        "variant": "deg",
+        "source": {
+          "source_id": "fur_gannet",
+          "file_used": "fur_gannet_thumb.jpg",
+          "resize_factor": 0.625,
+          "crop_xy_in_resized": [
+            640,
+            192
+          ],
+          "crop_size": 1024
+        },
+        "degradation": {
+          "blur_sigma_lr": 1.187,
+          "noise_sigma_255": 5.567,
+          "jpeg_q": 43,
+          "order": "blur>noise>jpeg",
+          "subsampling": "4:2:0",
+          "seed": 3282849815,
+          "jpeg_bytes": 5048
+        }
+      },
+      "files": {
+        "input.webp": {
+          "role": "input",
+          "bytes": 5216,
+          "sha256": "a86d0abc9b2a49ee7747848b124e8b3b87bf76107f01b71f1afc948c6a04e590"
+        },
+        "original.webp": {
+          "role": "ground_truth",
+          "bytes": 44274,
+          "sha256": "e7825516433fb64f3d84131df06754cf73a92b0e632b829b882c277eb06c8d70"
+        },
+        "kandinsky-balanced.webp": {
+          "model_id": "kandinsky_balanced",
+          "label": "Kandinsky ImageSR 2.0 (Balanced)",
+          "source_png_sha256": "3aa29f49b3e8146c585785e667741d334e7b110e9b0e79365aaac208c0d2f4c0",
+          "bytes": 34504,
+          "sha256": "ea843f7930295b7b8b72fee99fb76ea6fcc777005573452e2b3f935c8189287d"
+        },
+        "kandinsky-faithful.webp": {
+          "model_id": "kandinsky_faithful",
+          "label": "Kandinsky ImageSR 2.0 (Faithful)",
+          "source_png_sha256": "4e0e79ced17f45230a99587df2c23a37cfbe7476c388e205be9c2139778282b5",
+          "bytes": 31526,
+          "sha256": "0b0b2da482e8fad892224dec4c742977d22163dbbd794cb440ee54bd0a72273a"
+        },
+        "kandinsky-creative.webp": {
+          "model_id": "kandinsky_creative",
+          "label": "Kandinsky ImageSR 2.0 (Creative)",
+          "source_png_sha256": "6b147c66ec89ccc62fe770fbbe0e28439799d472f61f54dcd3218ff0539b1920",
+          "bytes": 41798,
+          "sha256": "2a2dafb46c05c91e18e2a63517d4d3ff81d27eb4e2507d49ad1311624a2f756e"
+        },
+        "esrgan-x4plus.webp": {
+          "model_id": "esrgan_x4plus",
+          "label": "Real-ESRGAN ×4",
+          "source_png_sha256": "c79225076f06603597be5c70d590ae2d92b21839b2465dc09d0217cd157672a0",
+          "bytes": 17212,
+          "sha256": "36fc534ac2b1a499b11fc2db814cc9c55fd6416b0c1be35773f53ff25339a415"
+        },
+        "swinir-gan.webp": {
+          "model_id": "swinir_gan",
+          "label": "SwinIR ×4 Real",
+          "source_png_sha256": "c67e4961448ed947a71ea5737628120d45e65d2a917acebc42b57eab4e2cb6ff",
+          "bytes": 18110,
+          "sha256": "0fdcc4cd5f13912273b3fa64c0a6e63bcf476494f190e1415ef5576ce956b642"
+        },
+        "dat2-bhi.webp": {
+          "model_id": "dat2_bhi",
+          "label": "DAT2 ×4 BHI Real",
+          "source_png_sha256": "6d8eb278ac07188e8e591b9b0fb4dfcd5fb053a5075d6d1f6fecae06703306ac",
+          "bytes": 13876,
+          "sha256": "d9f3040a4541c0f9270ba3b1f638d6f54febc549fbd56d4c539d3fa7ac280154"
+        },
+        "hat-l.webp": {
+          "model_id": "hat_l",
+          "label": "HAT-L ×4 ImageNet",
+          "source_png_sha256": "6dd331d28fc33f7ba39d5e03209af6ba40cf2979872f2a2c90d1d6e8fc38311f",
+          "bytes": 10960,
+          "sha256": "fd69fa2cfd44101b1a14985ada79232f3687bab3e2b1d22b7c1c9aa2b2df9cca"
+        }
+      }
+    }
+  }
+}
