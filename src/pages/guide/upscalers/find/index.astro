@@ -15,7 +15,7 @@ const GUIDE = '/guide/upscalers/';
 ---
 <SubpageLayout
   title="Find the right upscaler for your photo · LocalSR guide"
-  description="Five questions about your photo (subject, condition, size, screen or print, computer) and you get the measured pick from the LocalSR upscaler guide, the scale it needs at 300 ppi, and a time estimate."
+  description="Five questions about your photo (subject, condition, size, screen or print, computer) and you get the LocalSR upscaler guide’s pick, the scale it needs for your screen or print, and a time estimate."
   canonical="https://localsr.com/guide/upscalers/find/"
   css={['product', 'models', 'upscalers']}
 >
@@ -25,12 +25,12 @@ const GUIDE = '/guide/upscalers/';
         <p class="k-label"><a href="/guide/">User guide</a> · <a href={GUIDE}>Which upscaler for what</a></p>
         <h1 class="k-title">Find your upscaler</h1>
         <p class="k-lead">
-          Five questions about the photo and what you want it for. The answer is the measured pick from the full guide, the scale it needs, and the arithmetic behind it.
+          Five questions about the photo and what you want it for. The answer is the full guide’s pick, the scale it needs, and the arithmetic behind it.
         </p>
         <nav class="ug-ways" aria-label="Two ways to use this guide">
           <a class="ug-way" href="#uf-form" aria-current="page">
             <strong>Find yours</strong>
-            <span>Five questions about your photo, one measured pick</span>
+            <span>Five questions about your photo, the guide’s pick</span>
           </a>
           <a class="ug-way" href={GUIDE}>
             <strong>The full guide</strong>
@@ -45,7 +45,7 @@ const GUIDE = '/guide/upscalers/';
         <form class="uf-form" id="uf-form" aria-label="Questions about your photo" novalidate>
           <noscript>
             <p class="uf-note">
-              The questions need JavaScript. Without it, the <a href={`${GUIDE}#picker`}>table of all 12 subjects in the full guide</a> has the same picks.
+              The questions need JavaScript. Without it, the <a href={`${GUIDE}#picker`}>table of all 12 subjects in the full guide</a> summarises the same picks.
             </p>
           </noscript>
 
@@ -155,7 +155,7 @@ const GUIDE = '/guide/upscalers/';
             <p class="uf-wait"><strong>Scale.</strong> Answer questions 3 and 4 to see how much enlargement the photo needs.</p>
           </div>
           <div class="uf-block" id="uf-pick">
-            <p class="uf-wait"><strong>Model.</strong> Answer questions 1, 2 and 5 to see the guide’s measured pick.</p>
+            <p class="uf-wait"><strong>Model.</strong> Answer questions 1, 2 and 5 to see the guide’s pick.</p>
           </div>
           <div class="uf-block" id="uf-time" hidden></div>
           <div class="uf-block uf-actions" id="uf-actions" hidden>
@@ -176,7 +176,7 @@ const GUIDE = '/guide/upscalers/';
           </a>
           <a class="pn-card" href={`${GUIDE}#estimator`}>
             <span class="pn-title">Time &amp; hardware estimator</span>
-            <span class="pn-desc">Any model, any size, nine hardware classes, video included.</span>
+            <span class="pn-desc">13 photo and 4 video models, any size, nine hardware classes.</span>
           </a>
           <a class="pn-card" href="/download/">
             <span class="pn-title">Download LocalSR</span>
@@ -209,9 +209,9 @@ const GUIDE = '/guide/upscalers/';
       const CONDITIONS: PickerCondition[] = ['clean', 'damaged', 'already_upscaled'];
       const TIERS: PickerTier[] = ['high', 'mid', 'cpu'];
       const KICKER: Record<PickerCondition, string> = {
-        clean: 'Measured pick for a clean photo',
-        damaged: 'Measured pick for a damaged photo',
-        already_upscaled: 'Measured setup for a soft photo at the same size (1×)',
+        clean: 'Recommended model (clean input)',
+        damaged: 'Recommended model (damaged input)',
+        already_upscaled: 'Recommended setup (already-upscaled / soft, 1×)',
       };
 
       const form = document.getElementById('uf-form') as HTMLFormElement | null;
@@ -311,7 +311,7 @@ const GUIDE = '/guide/upscalers/';
           const at200 = reachablePrint(target, r, 1, 200);
           const fills =
             at300 && at200 && target.ppi
-              ? ` As it is, the photo fills ${at300} at 300 ppi or ${at200} at 200 ppi; at the size you chose it prints at about ${Math.floor(target.ppi / r.factor)} ppi.`
+              ? ` As it is, the photo is enough for a print of ${at300} at 300 ppi or ${at200} at 200 ppi; at the size you chose it prints at about ${Math.floor(target.ppi / r.factor)} ppi.`
               : '';
           html += `<p class="uf-note">The guide’s pick for a soft photo works at the same size and adds no pixels.${esc(fills)}</p>
             <p class="uf-note">If the photo is small and blurry rather than enlarged, that is damage, and the damaged picks enlarge 2× or 4×.</p>
@@ -324,7 +324,7 @@ const GUIDE = '/guide/upscalers/';
             at300 && at200
               ? `×4 is enough for a print of ${at300} at 300 ppi, or ${at200} at 200 ppi.`
               : `×4 stops short of that screen size.`;
-          html += `<p class="uf-note">${esc(reach)} The guide covers 1×, 2× and 4×, and documents no way to chain passes beyond that.</p>`;
+          html += `<p class="uf-note">${esc(reach)} Models add detail only up to ×4. LocalSR’s exact output size (pixels, or a print size in cm or inches at a PPI) can still make the full size: it runs ×4 and enlarges the rest with Lanczos resampling, which adds no detail.</p>`;
         }
         return { html, headline };
       }
@@ -404,7 +404,7 @@ const GUIDE = '/guide/upscalers/';
           } else if (noUpscale) {
             pickEl.innerHTML = `<p class="ug-rec-kicker">Same-size fixes (1×)</p>
               <h3 class="ug-rec-title">Keep the size, fix the damage</h3>
-              <p class="ug-rec-why">In LocalSR choose Same size and tick what is wrong: Blur, JPEG artifacts or Noise. The guide lists the model behind each fix; dust and scratches have a manual brush.</p>
+              <p class="ug-rec-why">In LocalSR choose Same size and tick what is wrong: Blur, JPEG artifacts or Noise (the guide’s same-size picks use Noise at Light). The guide lists the model behind each fix; Dust &amp; scratches has a brush and Find marks. Text does nothing at Same size.</p>
               <dl class="ug-rec-meta"><div><dt>For this subject</dt><dd>${subj.fixes}</dd></div></dl>
               <p class="uf-actions"><a class="k-link" href="${GUIDE}#all-models">The fix steps in the guide</a>
               <button type="button" class="uf-btn" data-set-c="already_upscaled">It is soft, not damaged</button></p>`;
@@ -420,6 +420,10 @@ const GUIDE = '/guide/upscalers/';
               a.condition !== 'already_upscaled' && r
                 ? `<p class="uf-note">Run it at ${scale}×.</p>`
                 : '';
+            const textNote =
+              a.condition === 'already_upscaled' && /\bText\b/.test(subj.fixes)
+                ? '<p class="uf-note">At Same size the Text step does nothing; it needs an enlargement.</p>'
+                : '';
             pickEl.innerHTML = `<p class="ug-rec-kicker">${esc(KICKER[a.condition])}</p>
               <h3 class="ug-rec-title">${esc(entry.model)}</h3>
               ${runAt}
@@ -429,14 +433,14 @@ const GUIDE = '/guide/upscalers/';
                 <div><dt>Runner-up</dt><dd>${entry.runner}</dd></div>
                 <div><dt>Fixes to pair</dt><dd>${subj.fixes}</dd></div>
                 <div><dt>Watch out for</dt><dd>${esc(entry.watch)}</dd></div>
-              </dl>`;
+              </dl>${textNote}`;
             status.push(entry.model);
             if (r) timeBlock = timeHtml(entry.model, a, scale);
           }
         } else {
           const missing = [!a.subject ? '1' : '', !a.condition ? '2' : '', !a.tier ? '5' : ''].filter(Boolean);
           const list = missing.length > 1 ? `${missing.slice(0, -1).join(', ')} and ${missing[missing.length - 1]}` : missing[0];
-          pickEl.innerHTML = `<p class="uf-wait"><strong>Model.</strong> Answer question${missing.length > 1 ? 's' : ''} ${list} to see the guide’s measured pick.</p>`;
+          pickEl.innerHTML = `<p class="uf-wait"><strong>Model.</strong> Answer question${missing.length > 1 ? 's' : ''} ${list} to see the guide’s pick.</p>`;
         }
 
         timeEl.innerHTML = timeBlock;

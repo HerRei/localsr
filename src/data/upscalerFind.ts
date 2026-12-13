@@ -110,20 +110,29 @@ export type ScaleKind = 'none' | 'x2' | 'x4' | 'beyond';
 
 export interface ScaleResult {
   kind: ScaleKind;
-  /** Enlargement needed so the photo covers the target */
+  /** Enlargement needed so the photo, kept whole, fits the target (LocalSR's print-size rule: no cropping) */
   factor: number;
   /** Scale to set in LocalSR for an enlarging pick */
   scale: 1 | 2 | 4;
   outW: number;
   outH: number;
-  /** True when photo and target shapes differ enough that filling the target crops */
-  crops: boolean;
+  /** Set when photo and target shapes differ: what the uncropped photo fills of the target */
+  fills: string | null;
+}
+
+function fittedSize(pLong: number, pShort: number, factor: number, target: Target): string {
+  const fl = (pLong * factor) / target.long;
+  const fs = (pShort * factor) / target.short;
+  if (target.kind === 'print' && target.longCm && target.shortCm) {
+    return formatPrintSize(target.longCm * fl, target.shortCm * fs);
+  }
+  return `${Math.round(target.long * fl)} × ${Math.round(target.short * fs)} px`;
 }
 
 export function neededScale(w: number, h: number, target: Target): ScaleResult {
   const pLong = Math.max(w, h);
   const pShort = Math.min(w, h);
-  const factor = Math.max(target.long / pLong, target.short / pShort);
+  const factor = Math.min(target.long / pLong, target.short / pShort);
   const kind: ScaleKind = factor <= 1 ? 'none' : factor <= 2 ? 'x2' : factor <= 4 ? 'x4' : 'beyond';
   const scale = kind === 'none' ? 1 : kind === 'x2' ? 2 : 4;
   const aspectP = pLong / pShort;
@@ -134,7 +143,7 @@ export function neededScale(w: number, h: number, target: Target): ScaleResult {
     scale,
     outW: w * scale,
     outH: h * scale,
-    crops: Math.abs(aspectP - aspectT) / aspectT > 0.02,
+    fills: Math.abs(aspectP - aspectT) / aspectT > 0.02 ? fittedSize(pLong, pShort, factor, target) : null,
   };
 }
 
@@ -145,7 +154,7 @@ export function formatPrintSize(longCm: number, shortCm: number): string {
   return `${trim1(longCm)} × ${trim1(shortCm)} cm (${trim1(longCm / CM_PER_INCH)} × ${trim1(shortCm / CM_PER_INCH)} in)`;
 }
 
-/** Largest print in the target's shape that `pixelScale` × the photo fills at `ppi`. */
+/** Largest print in the target's shape that `pixelScale` × the photo, kept whole, is enough for at `ppi`. */
 export function reachablePrint(
   target: Target,
   result: ScaleResult,
@@ -171,14 +180,18 @@ export function mathLines(w: number, h: number, target: Target, r: ScaleResult):
   );
   const f = `×${r.factor.toFixed(2)}`;
   if (r.kind === 'none') {
-    lines.push(`Your photo is ${px(w, h)}: that already covers it.`);
+    lines.push(`Your photo is ${px(w, h)}: that is already enough.`);
   } else if (r.kind === 'beyond') {
     lines.push(`Your photo is ${px(w, h)}, so it would need ${f}. ×4 reaches ${px(w * 4, h * 4)}.`);
   } else {
     lines.push(`Your photo is ${px(w, h)}, so it needs ${f}: ×${r.scale} reaches ${px(r.outW, r.outH)}.`);
   }
-  if (r.crops) {
-    lines.push('The shapes differ, so filling it edge to edge crops a little.');
+  if (r.fills) {
+    lines.push(
+      target.kind === 'print'
+        ? `The photo fits inside the print without cropping, as LocalSR’s print size does: it fills ${r.fills}.`
+        : `The photo fits inside the screen without cropping: it fills ${r.fills}.`,
+    );
   }
   return lines;
 }
