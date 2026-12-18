@@ -107,8 +107,8 @@
       "filename": "LocalSR-v0.7.4-beta-Windows-CUDA-x86_64.exe",
       "available": true,
       "version": "v0.7.4-beta",
-      "size_bytes": 11615435,
-      "sha256": "e9a36bb4a43b171801a48b777e2f8ec001b2dc9082d3636a6e85bcabbb4e248f",
+      "size_bytes": 11595914,
+      "sha256": "c0b46255a7ff715facce118286eab6295d9ea36f83b69cf1cc1e4efeeccb6c7a",
       "download_url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.4-beta/LocalSR-v0.7.4-beta-Windows-CUDA-x86_64.exe",
       "engine_parts": [
         {
@@ -117,8 +117,8 @@
           "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.4-beta/LocalSR-v0.7.4-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0001"
         },
         {
-          "size_bytes": 1746680473,
-          "sha256": "291d6b3200a494f8aeccd4106739c32465abc92fd4c4530aecd25a4c3396d6df",
+          "size_bytes": 1740393931,
+          "sha256": "427ca6536af7cff58ab6872e5203958652785c35e07ba7b81380bfd6f12c2aa0",
           "url": "https://github.com/HerRei/local-upscale/releases/download/v0.7.4-beta/LocalSR-v0.7.4-beta-Windows-CUDA-x86_64.engine.tar.gz.part-0002"
         }
       ],
