@@ -66,6 +66,10 @@ import tattiSpikesAfter from '../assets/creators/tatti-spikes-after.webp';
 import tattiSpikesBefore from '../assets/creators/tatti-spikes-before.webp';
 import tattiSpikesContext from '../assets/creators/tatti-spikes-context.webp';
 
+import buessBelchenflueAfter from '../assets/creators/buess-belchenflue-after.webp';
+import buessBelchenflueBefore from '../assets/creators/buess-belchenflue-before.webp';
+import buessBelchenflueContext from '../assets/creators/buess-belchenflue-context.webp';
+
 import kingfisherAfter from '../assets/creators/kingfisher-after.webp';
 import kingfisherBefore from '../assets/creators/kingfisher-before.webp';
 import kingfisherContext from '../assets/creators/kingfisher-context.webp';
@@ -119,7 +123,7 @@ export type ShowcaseMode = 'cc-by-standin' | 'hybrid-6' | 'approved-3';
 // Switch homepage showcase mode in one place:
 // - 'cc-by-standin': 4 pure CC BY 4.0 stand-in sets (12 plates, zero permission wait)
 // - 'hybrid-6':      3 directly approved photographers + 3 CC BY 4.0 stand-in sets (18 plates)
-// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub, Richard)
+// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub, Richard, Kevin)
 export const DEFAULT_SHOWCASE_MODE: ShowcaseMode = 'approved-3';
 
 export interface CreatorLink {
@@ -537,6 +541,34 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
         afterImg: tattiSpikesAfter,
         beforeImg: tattiSpikesBefore,
         contextImg: tattiSpikesContext,
+      },
+    ],
+  },
+  {
+    id: 'kevin',
+    name: 'Kevin Buess',
+    specialty: 'Landscape',
+    location: 'Baselland, Switzerland',
+    blurb:
+      'Landscape photographer from Baselland. Photographs Switzerland, from the Baselland hills across the Alps, and abroad.',
+    links: [{ label: 'buess-fotografie.ch', href: 'https://buess-fotografie.ch' }],
+    plates: [
+      {
+        id: 'belchenflue',
+        title: 'Swiss flag over a sea of fog at sunrise, Belchenflue',
+        shortTitle: 'Belchenflue in fog',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.0 s on Mac · From a 1800 × 1200 JPEG',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from a 1800 × 1200 JPEG) · RealPLKSR ×4 · 3.0 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Swiss flag on the rocky summit of the Belchenflue above a sea of fog at sunrise by Kevin Buess, resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame photograph of the Belchenflue above a sea of fog by Kevin Buess',
+        zoomOrigin: { x: '52%', y: '42%' },
+        afterImg: buessBelchenflueAfter,
+        beforeImg: buessBelchenflueBefore,
+        contextImg: buessBelchenflueContext,
       },
     ],
   },
