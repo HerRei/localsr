@@ -70,6 +70,13 @@ import buessBelchenflueAfter from '../assets/creators/buess-belchenflue-after.we
 import buessBelchenflueBefore from '../assets/creators/buess-belchenflue-before.webp';
 import buessBelchenflueContext from '../assets/creators/buess-belchenflue-context.webp';
 
+import cmoonMilkywayAfter from '../assets/creators/cmoon-milkyway-after.webp';
+import cmoonMilkywayBefore from '../assets/creators/cmoon-milkyway-before.webp';
+import cmoonMilkywayContext from '../assets/creators/cmoon-milkyway-context.webp';
+import cmoonSnowfieldAfter from '../assets/creators/cmoon-snowfield-after.webp';
+import cmoonSnowfieldBefore from '../assets/creators/cmoon-snowfield-before.webp';
+import cmoonSnowfieldContext from '../assets/creators/cmoon-snowfield-context.webp';
+
 import kingfisherAfter from '../assets/creators/kingfisher-after.webp';
 import kingfisherBefore from '../assets/creators/kingfisher-before.webp';
 import kingfisherContext from '../assets/creators/kingfisher-context.webp';
@@ -123,7 +130,7 @@ export type ShowcaseMode = 'cc-by-standin' | 'hybrid-6' | 'approved-3';
 // Switch homepage showcase mode in one place:
 // - 'cc-by-standin': 4 pure CC BY 4.0 stand-in sets (12 plates, zero permission wait)
 // - 'hybrid-6':      3 directly approved photographers + 3 CC BY 4.0 stand-in sets (18 plates)
-// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub, Richard, Kevin)
+// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub, Richard, Kevin, Simone)
 export const DEFAULT_SHOWCASE_MODE: ShowcaseMode = 'approved-3';
 
 export interface CreatorLink {
@@ -157,7 +164,7 @@ export interface FeaturedCreator {
   id: string;
   name: string;
   specialty: string;
-  location: string;
+  location?: string;
   licenseBadge?: string;
   blurb: string;
   links: CreatorLink[];
@@ -569,6 +576,49 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
         afterImg: buessBelchenflueAfter,
         beforeImg: buessBelchenflueBefore,
         contextImg: buessBelchenflueContext,
+      },
+    ],
+  },
+  {
+    id: 'simone',
+    name: 'Simone Cmoon',
+    specialty: 'Night photography',
+    blurb: 'Night and Milky Way photography. Two photos shared here: the Milky Way over agaves and hills, and rock towers above a snowfield under a starry sky.',
+    links: [{ label: 'cmoonview.ch', href: 'https://www.cmoonview.ch' }],
+    plates: [
+      {
+        id: 'milkyway',
+        title: 'Milky Way over agaves and dark hills',
+        shortTitle: 'Milky Way over agaves',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 4.1 s on Mac · From a 2048 × 1365 JPEG',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from a 2048 × 1365 JPEG) · RealPLKSR ×4 · 4.1 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'The Milky Way rising over agave plants and dark hills at night by Simone Cmoon, resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame night photograph of the Milky Way over agaves and hills by Simone Cmoon',
+        zoomOrigin: { x: '50%', y: '32%' },
+        afterImg: cmoonMilkywayAfter,
+        beforeImg: cmoonMilkywayBefore,
+        contextImg: cmoonMilkywayContext,
+      },
+      {
+        id: 'snowfield',
+        title: 'Rock towers above a snowfield under a starry sky',
+        shortTitle: 'Rock towers in snow',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 5.0 s on Mac · From a 2048 × 1365 JPEG',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from a 2048 × 1365 JPEG) · RealPLKSR ×4 · 5.0 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Rock towers above a snowfield under a starry night sky by Simone Cmoon, resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame night photograph of rock towers above a snowfield by Simone Cmoon',
+        zoomOrigin: { x: '51%', y: '27%' },
+        afterImg: cmoonSnowfieldAfter,
+        beforeImg: cmoonSnowfieldBefore,
+        contextImg: cmoonSnowfieldContext,
       },
     ],
   },

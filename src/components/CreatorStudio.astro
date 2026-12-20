@@ -36,7 +36,7 @@ const COPY_BY_MODE: Record<ShowcaseMode, { heading: string; lead: string }> = {
   },
   'approved-3': {
     heading: 'Tested on photographers’ own files',
-    lead: 'Seven photographers shared their photos for testing. Each photo was reduced to a small web copy, or cropped, and then enlarged 4× with LocalSR. Drag the divider to compare.',
+    lead: 'Eight photographers shared their photos for testing. Each photo was reduced to a small web copy, or cropped, and then enlarged 4× with LocalSR. Drag the divider to compare.',
   },
 };
 
@@ -85,7 +85,7 @@ const activeCopy = COPY_BY_MODE[mode];
                   <span class="cr-row-name">{creator.name}</span>
                   <span class="cr-row-spec">
                     {creator.specialty}
-                    {creator.licenseBadge ? ` · ${creator.licenseBadge}` : ` · ${creator.location}`}
+                    {creator.licenseBadge ? ` · ${creator.licenseBadge}` : creator.location ? ` · ${creator.location}` : ''}
                   </span>
                 </span>
               </button>
@@ -247,7 +247,7 @@ const activeCopy = COPY_BY_MODE[mode];
                       <span class="cr-row-main">
                         <span class="cr-row-name">{creator.name}</span>
                         <span class="cr-row-spec">
-                          {creator.specialty} · {creator.location}
+                          {creator.specialty}{creator.location ? ` · ${creator.location}` : ''}
                           {creator.licenseBadge ? ` · ${creator.licenseBadge}` : ''}
                         </span>
                       </span>
@@ -269,7 +269,7 @@ const activeCopy = COPY_BY_MODE[mode];
                   <div class:list={[layout === 'header-pills' ? 'cr-bio-head-visible' : 'cr-bio-head']}>
                     <h3 class="cr-bio-name">{creator.name}</h3>
                     <span class="cr-bio-loc">
-                      {creator.specialty} · {creator.location}
+                      {creator.specialty}{creator.location ? ` · ${creator.location}` : ''}
                       {creator.licenseBadge ? ` · ${creator.licenseBadge}` : ''}
                     </span>
                   </div>
