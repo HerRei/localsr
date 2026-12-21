@@ -61,6 +61,21 @@
       "sha256": "a16c6b2f051f13b6cfc422388b0b98a9346162253e927344777edeb549068bca"
     },
     {
+      "id": "macos-intel",
+      "legacy": true,
+      "name": "macOS",
+      "label": "Intel Mac (legacy build)",
+      "requirements": "Intel Mac · macOS 14+",
+      "backend": "CPU backend",
+      "extension": ".dmg",
+      "available": false,
+      "version": "",
+      "filename": "",
+      "download_url": "",
+      "size_bytes": 0,
+      "sha256": ""
+    },
+    {
       "id": "linux-rocm",
       "name": "Linux",
       "label": "AMD ROCm edition",

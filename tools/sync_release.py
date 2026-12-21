@@ -33,6 +33,52 @@ def edition_detail(item):
     return megabytes(item["size_bytes"])
 
 
+def check_legacy(item):
+    # An available legacy build must have everything a link and a checksum line need.
+    if item.get("available") and not (item.get("download_url") and item.get("size_bytes") and item.get("sha256")):
+        raise SystemExit(f'{item["id"]}: available but download_url, size_bytes or sha256 is empty')
+
+
+def legacy_row(item, release):
+    # Row under the macOS button. download_url is only read when the build is available.
+    check_legacy(item)
+    label = html.escape(item.get("label") or "Intel Mac (legacy build)")
+    if item.get("available"):
+        version = html.escape(item.get("version") or release["version"])
+        url = html.escape(item["download_url"], quote=True)
+        return (f'<li><a href="{url}">{label}</a> · {version} · {megabytes(item["size_bytes"])} '
+                f'<span class="k-tag">Labs</span></li>')
+    return f'<li>{label} · {html.escape(release["version"])} is in preparation</li>'
+
+
+def find_legacy(release):
+    for item in release.get("archives", []):
+        if item.get("legacy") and item["id"] == "macos-intel":
+            return item
+    return None
+
+
+def render_intel_note(release):
+    # Install note under "On a Mac". Nothing is rendered when release.json has no macos-intel entry.
+    item = find_legacy(release)
+    if item is None:
+        return ""
+    check_legacy(item)
+    if item.get("available"):
+        version = html.escape(item.get("version") or release["version"])
+        url = html.escape(item["download_url"], quote=True)
+        return ('          <p>On an Intel Mac with macOS 14 or later, take the '
+                f'<a href="{url}">Intel build of {version}</a> ({megabytes(item["size_bytes"])}) '
+                '<span class="k-tag">Labs</span>. It is a legacy build: it runs on the processor only and uses '
+                'PyTorch 2.2.2, the last version for Intel Macs, so newer models and speed features can be '
+                'missing. It updates itself like the other builds, and a version can arrive later than on '
+                'Apple Silicon. It does not show LocalSR as it is meant to run.</p>\n')
+    return ('          <p>On an Intel Mac: the legacy Intel build of '
+            f'{html.escape(release["version"])} <span class="k-tag">Labs</span> is in preparation and follows the '
+            'Apple Silicon build. It runs on the processor only and uses PyTorch 2.2.2, the last version for '
+            'Intel Macs, so newer models and speed features can be missing.</p>\n')
+
+
 def render_rows(release, *, direct):
     # One panel per platform. The newest available standard build provides the button; other
     # editions of this version (GPU builds) and older versions are listed under it.
@@ -44,6 +90,10 @@ def render_rows(release, *, direct):
             merged[pid] = {"current": None, "older": [], "pending": None}
             order.append(pid)
         entry = merged[pid]
+        if platform.get("legacy"):
+            # Legacy builds (Intel Mac) never provide the card button; they get one text row under it.
+            entry["legacy"] = platform
+            continue
         if platform.get("offline"):
             # GPU editions for computers without internet: listed under Offline installers.
             if platform.get("available"):
@@ -100,6 +150,9 @@ def render_rows(release, *, direct):
                 more.append(f'<li><a href="{parts_page}">Offline installers</a> · for a computer without internet</li>')
             if pending is not None:
                 more.append(f'<li>{html.escape(pending.get("version", release["version"]))} is in preparation</li>')
+            legacy = entry.get("legacy")
+            if legacy is not None:
+                more.append(legacy_row(legacy, release))
             if more:
                 lines.append(f'              <ul class="platform-more">{"".join(more)}</ul>')
         else:
@@ -206,6 +259,12 @@ def main():
     )
     if count != 1:
         raise SystemExit("Expected exactly one parts block on the download page")
+    body, count = re.subn(
+        r'(?<=<!-- intel:start -->\n).*?(?=          <!-- intel:end -->)',
+        lambda _: render_intel_note(release), body, flags=re.S
+    )
+    if count != 1:
+        raise SystemExit("Expected exactly one intel block on the download page")
     outputs[download] = with_body(source, match, body)
 
     for name in PAGES_WITH_VERSION:

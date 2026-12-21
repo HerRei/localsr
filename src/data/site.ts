@@ -71,6 +71,9 @@ export const FOOTER_COLUMNS = [
 
 export const RELEASE = releaseData;
 
+// Windows on ARM demand check. Empty = the line is not rendered anywhere. Set to the GitHub issue URL when the issue exists.
+export const WINDOWS_ARM_ISSUE_URL = '';
+
 export function formatMB(bytes: number): string {
   return `${Math.round(bytes / 1_000_000).toLocaleString('en-US')} MB`;
 }
@@ -122,7 +125,9 @@ export function getHomePlatforms(): PlatformSummary[] {
       primaryLabel: `Download .dmg${sized(mac)}`,
       primaryAria: `Download LocalSR ${RELEASE.version} for macOS${sizedAria(mac)}`,
       sizeLabel: mac?.size_bytes ? formatMB(mac.size_bytes) : '',
-      notes: [],
+      notes: byId('macos-intel')
+        ? [{ href: '/download/#macos', linkLabel: 'Intel Mac (legacy build)', suffix: ' · Labs' }]
+        : [],
     },
     {
       os: 'windows',
