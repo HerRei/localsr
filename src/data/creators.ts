@@ -77,6 +77,20 @@ import cmoonSnowfieldAfter from '../assets/creators/cmoon-snowfield-after.webp';
 import cmoonSnowfieldBefore from '../assets/creators/cmoon-snowfield-before.webp';
 import cmoonSnowfieldContext from '../assets/creators/cmoon-snowfield-context.webp';
 
+import peyerFrogfishAfter from '../assets/creators/peyer-frogfish-after.webp';
+import peyerFrogfishBefore from '../assets/creators/peyer-frogfish-before.webp';
+import peyerFrogfishContext from '../assets/creators/peyer-frogfish-context.webp';
+import peyerMorayAfter from '../assets/creators/peyer-moray-after.webp';
+import peyerMorayBefore from '../assets/creators/peyer-moray-before.webp';
+import peyerMorayContext from '../assets/creators/peyer-moray-context.webp';
+
+import waegliVultureAboveAfter from '../assets/creators/waegli-vulture-above-after.webp';
+import waegliVultureAboveBefore from '../assets/creators/waegli-vulture-above-before.webp';
+import waegliVultureAboveContext from '../assets/creators/waegli-vulture-above-context.webp';
+import waegliVultureSkyAfter from '../assets/creators/waegli-vulture-sky-after.webp';
+import waegliVultureSkyBefore from '../assets/creators/waegli-vulture-sky-before.webp';
+import waegliVultureSkyContext from '../assets/creators/waegli-vulture-sky-context.webp';
+
 import kingfisherAfter from '../assets/creators/kingfisher-after.webp';
 import kingfisherBefore from '../assets/creators/kingfisher-before.webp';
 import kingfisherContext from '../assets/creators/kingfisher-context.webp';
@@ -130,7 +144,7 @@ export type ShowcaseMode = 'cc-by-standin' | 'hybrid-6' | 'approved-3';
 // Switch homepage showcase mode in one place:
 // - 'cc-by-standin': 4 pure CC BY 4.0 stand-in sets (12 plates, zero permission wait)
 // - 'hybrid-6':      3 directly approved photographers + 3 CC BY 4.0 stand-in sets (18 plates)
-// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub, Richard, Kevin, Simone)
+// - 'approved-3':    directly approved photographers only (Thomas, Javier, Patrick, Philipp, Jakub, Richard, Kevin, Simone, Claudia, Bruno)
 export const DEFAULT_SHOWCASE_MODE: ShowcaseMode = 'approved-3';
 
 export interface CreatorLink {
@@ -619,6 +633,92 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
         afterImg: cmoonSnowfieldAfter,
         beforeImg: cmoonSnowfieldBefore,
         contextImg: cmoonSnowfieldContext,
+      },
+    ],
+  },
+  {
+    id: 'claudia',
+    name: 'Claudia Peyer',
+    specialty: 'Underwater photography',
+    blurb: 'Underwater and marine photography. Two close-ups shared here: a hairy frogfish and a snowflake moray eel.',
+    links: [{ label: 'fotomeer.ch', href: 'https://fotomeer.ch' }],
+    plates: [
+      {
+        id: 'frogfish',
+        title: 'Hairy frogfish close-up',
+        shortTitle: 'Hairy frogfish',
+        beforeBadge: '540 × 405 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 3.9 s on Mac · From a 5184 × 3888 JPEG',
+        lightboxMeta: '540 × 405 web copy to 2160 × 1620 (from a 5184 × 3888 JPEG) · RealPLKSR ×4 · 3.9 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Close-up of an orange hairy frogfish with fine filaments and a green eye by Claudia Peyer, resized to 540 by 405, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame underwater close-up of a hairy frogfish by Claudia Peyer',
+        zoomOrigin: { x: '49%', y: '46%' },
+        afterImg: peyerFrogfishAfter,
+        beforeImg: peyerFrogfishBefore,
+        contextImg: peyerFrogfishContext,
+      },
+      {
+        id: 'moray',
+        title: 'Snowflake moray eel, head portrait',
+        shortTitle: 'Snowflake moray',
+        beforeBadge: '540 × 405 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 5.5 s on Mac · From a 5184 × 3888 JPEG',
+        lightboxMeta: '540 × 405 web copy to 2160 × 1620 (from a 5184 × 3888 JPEG) · RealPLKSR ×4 · 5.5 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Head of a snowflake moray eel with yellow-spotted black skin and a yellow eye by Claudia Peyer, resized to 540 by 405, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame underwater portrait of a snowflake moray eel by Claudia Peyer',
+        zoomOrigin: { x: '54%', y: '37%' },
+        afterImg: peyerMorayAfter,
+        beforeImg: peyerMorayBefore,
+        contextImg: peyerMorayContext,
+      },
+    ],
+  },
+  {
+    id: 'bruno',
+    name: 'Bruno Wägli',
+    specialty: 'Wildlife photography',
+    blurb: 'Wildlife photographer. Two bearded vulture photos from his Bartgeier gallery are shown here: one from above, one in flight over a snowy ridge.',
+    links: [{ label: 'wildlifefoto.ch', href: 'https://wildlifefoto.ch' }],
+    plates: [
+      {
+        id: 'vulture-above',
+        title: 'Bearded vulture seen from above',
+        shortTitle: 'Vulture from above',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 4.7 s on Mac · From a 3736 × 2487 JPEG',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from a 3736 × 2487 JPEG) · RealPLKSR ×4 · 4.7 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Bearded vulture with spread wings seen from above against a pale sky by Bruno Wägli, resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame photograph of a bearded vulture seen from above by Bruno Wägli',
+        zoomOrigin: { x: '45%', y: '66%' },
+        afterImg: waegliVultureAboveAfter,
+        beforeImg: waegliVultureAboveBefore,
+        contextImg: waegliVultureAboveContext,
+      },
+      {
+        id: 'vulture-sky',
+        title: 'Bearded vulture in flight over a snowy ridge',
+        shortTitle: 'Vulture over snowy ridge',
+        beforeBadge: '540 × 360 web copy',
+        afterBadge: 'After · 4×',
+        captionNote: 'Upscaled 4× in 4.7 s on Mac · From a 2400 × 1597 JPEG',
+        lightboxMeta: '540 × 360 web copy to 2160 × 1440 (from a 2400 × 1597 JPEG) · RealPLKSR ×4 · 4.7 s on M1 Pro',
+        zoomScale: 2.4,
+        afterAlt:
+          'Bearded vulture in flight against a blue sky above a snowy ridge by Bruno Wägli, resized to 540 by 360, enlarged four times with LocalSR',
+        contextAlt: 'Full-frame photograph of a bearded vulture in flight over a snowy ridge by Bruno Wägli',
+        zoomOrigin: { x: '64%', y: '37%' },
+        afterImg: waegliVultureSkyAfter,
+        beforeImg: waegliVultureSkyBefore,
+        contextImg: waegliVultureSkyContext,
       },
     ],
   },
