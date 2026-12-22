@@ -417,11 +417,11 @@ const RESCUE_CASES: RescueCase[] = [
   <!-- Original LocalSR Hero Film -->
   <section id="overview" class="hero film-hero">
     <div class="film" data-film>
-      <div class="film-stage" role="img" aria-label="A short silent film of LocalSR results, one part for each thing it does: colour for a trail-camera fox, a small photo enlarged four times, a low-resolution face clip enlarged and restored, an animated clip enlarged, a blurred photo repaired, an old scan restored, a photo edited with a prompt, a night photo without its noise, and a video clip enlarged.">
+      <div class="film-stage" role="img" aria-label="A short silent film of LocalSR results, one part for each thing it does: two of the developer’s photos, Tokyo at night and a ridge above Lenk, enlarged four times with the Best preset, colour for a trail-camera fox, a small photo enlarged four times, a low-resolution face clip enlarged and restored, an animated clip enlarged, a blurred photo repaired, an old scan restored, a photo edited with a prompt, a night photo without its noise, and a video clip enlarged.">
         <div class="film-cam">
-          <img class="film-l film-a" src="/assets/pro/film/fox-camera.webp" width="1600" height="833" alt="" fetchpriority="high" decoding="async" style="object-position: 30% 50%" />
-          <img class="film-l film-b" src="/assets/pro/film/fox-denoised.webp" width="1600" height="833" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
-          <img class="film-l film-c" src="/assets/pro/film/fox-colour.webp" width="1600" height="833" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
+          <img class="film-l film-a" src="/assets/pro/film/tokyo-small.webp" width="480" height="250" alt="" fetchpriority="high" decoding="async" />
+          <img class="film-l film-b" src="/assets/pro/film/lenk-small.webp" width="480" height="250" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
+          <img class="film-l film-c" src="/assets/pro/film/tokyo.webp" width="1600" height="833" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
           <video class="film-l film-v" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
           <video class="film-l film-w" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
           <span class="film-edge"></span><span class="film-edge film-edge2"></span><span class="film-hedge"></span>
@@ -434,20 +434,22 @@ const RESCUE_CASES: RescueCase[] = [
       <div class="wrap film-over t-dark">
         <div class="film-main">
           <div class="film-lead">
-            <p class="film-title" aria-hidden="true">Add colour</p>
+            <p class="film-title" aria-hidden="true">Best, now standard</p>
             <div class="film-side">
               <button type="button" class="film-pause" aria-label="Pause the film" hidden><span></span></button>
-              <p class="film-cap num">A fox on a trail camera: noise removed, colour added (the model’s guess).</p>
+              <p class="film-cap num">Tokyo at night: a small copy, enlarged four times with Best.</p>
             </div>
           </div>
           <div class="film-promise">
             <h1 class="film-h1">Upscale and restore photos and video, on your own computer.</h1>
+            <p class="film-new">In 0.8.0: keep working while jobs run, give each photo its own settings, and Best leaves Labs.</p>
             <p>Free. No account. Nothing uploaded. 20k installs.</p>
             <a class="btn btn-primary btn-lg" href="#download"><span class="cta-desk">Download free</span><span class="cta-phone">Desktop downloads</span></a>
           </div>
         </div>
         <div class="film-rail" role="group" aria-label="Parts of the film">
-          <button type="button" aria-current="true">Colour</button>
+          <button type="button" aria-current="true">Best</button>
+          <button type="button" aria-current="false">Colour</button>
           <button type="button" aria-current="false">Upscale</button>
           <button type="button" aria-current="false">Faces</button>
           <button type="button" aria-current="false">Anime</button>

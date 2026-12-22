@@ -1,5 +1,6 @@
 // LocalSR home page: the moving hero.
-// Real stills and clips of real runs, one chapter per thing LocalSR does. Every picture carries the same colour grade. The large title, the lens, the wipes, the
+// Real stills and clips of real runs, one chapter per thing LocalSR does; the first shows 0.8.0's Best preset on two of
+// the developer's own photos. Every picture carries the same colour grade. The large title, the lens, the wipes, the
 // prompt and the chapter lines are drawn here, so there is no text inside any picture. Without script the page
 // shows the first picture as a still.
 (() => {
@@ -91,8 +92,12 @@
     lens.classList.remove('out');
   }
   const lensTo = (R, instant) => lensPct(pct(R), instant);
+  // While the next chapter fades in, its title and first caption wait until its picture is more than half there,
+  // so a title never stands over the last chapter's picture (it did at the loop point).
+  let holding = false, heldCap = null, heldTitle = null;
   let capTimer = 0;
   function say(text) {
+    if (holding) { heldCap = text; return; }
     if (cap.textContent === text) return;
     cap.classList.add('swap'); clearTimeout(capTimer);
     capTimer = setTimeout(() => { cap.textContent = text; cap.classList.remove('swap'); }, 150);
@@ -101,6 +106,7 @@
   const later = (ms, chapter, text) => setTimeout(() => { if (jump === null && CHAPTERS[index] && CHAPTERS[index].run === chapter) say(text); }, ms);
   let titleTimer = 0;
   function head(text) {
+    if (holding) { heldTitle = text; return; }
     if (title.textContent === text) return;
     title.classList.add('swap'); clearTimeout(titleTimer);
     titleTimer = setTimeout(() => { title.textContent = text; title.classList.remove('swap'); }, 170);
@@ -208,11 +214,23 @@
     if (S === shown) { use(stacks[1 - stacks.indexOf(shown)]); cam.style.zIndex = '2'; shown.cam.style.zIndex = '1'; }
     still(shown); empty(S); cam.style.opacity = '0';
     prompt.classList.remove('on');
+    holding = true; heldCap = heldTitle = null;
+  }
+  function release() {
+    if (!holding) return;
+    holding = false;
+    // head() and say() skip a text that is already there, so take the fade-out away by hand in that case
+    const t = heldTitle !== null ? heldTitle : CHAPTERS[index].title;
+    if (title.textContent === t) title.classList.remove('swap'); else head(t);
+    if (heldCap === null || cap.textContent === heldCap) cap.classList.remove('swap'); else say(heldCap);
   }
   async function enter() {
     head(CHAPTERS[index].title);
-    if (S === shown) { length -= FADE - 180; await sleep(180); return; }  // the first picture is already there: no wait
-    await tween(FADE, (k) => { cam.style.opacity = k.toFixed(3); });
+    if (S === shown) { release(); length -= FADE - 180; await sleep(180); return; }  // the first picture is already there: no wait
+    // the old title fades out at once (160 ms); the new one is set once the picture is more than half in
+    title.classList.add('swap'); cap.classList.add('swap');
+    try { await tween(FADE, (k) => { cam.style.opacity = k.toFixed(3); if (k > 0.45) release(); }); }
+    finally { release(); }
     settle();
   }
   function clipFirst() {                   // a chapter that opens on a clip: nothing of the last picture underneath
@@ -251,6 +269,27 @@
       frame(tick);
     });
     edge.classList.remove('on');
+  }
+
+  // 0. Best, standard in 0.8.0: two of the developer's own photos as small copies, enlarged four times by LocalSR's
+  // Best preset (RealPLKSR NomosWebPhoto). Tokyo at night first; then the result gives way to a daylight copy of a
+  // ridge above Lenk, and the line goes over that one too.
+  async function best() {
+    focus = [0.5, 0.5]; push = [1, 1.05];
+    if (!await pictures([[A, 'tokyo-small.webp'], [C, 'tokyo.webp']])) return;
+    place(); say('Tokyo at night: a small copy of the photo');
+    await enter(); await sleep(420);
+    say('Four times the size with Best (RealPLKSR NomosWebPhoto), standard from 0.8.0');
+    await reveal(C, 'r', 900); await sleep(1900);
+    if (!await pictures([[B, 'lenk.webp']])) return;
+    const lenkSmall = new Image(); lenkSmall.src = BASE + 'lenk-small.webp';
+    try { await lenkSmall.decode(); } catch { return; }
+    A.src = lenkSmall.src;                    // under the Tokyo result, which now gives way to it
+    hide(B); say('A ridge above Lenk: a small copy of the photo');
+    await tween(520, (k) => { C.style.opacity = String(1 - k); });
+    hide(C); await sleep(380);
+    say('Four times the size with Best');
+    await reveal(B, 'r', 900); await sleep(1900);
   }
 
   // 1. Colour: a trail-camera fox. Inside the lens the noise goes, then the colour comes; the lens opens and the clip runs on.
@@ -370,7 +409,8 @@
   }
 
   const CHAPTERS = [
-    { run: fox, title: 'Add colour', ms: 6240, files: ['fox-walk.mp4'] },
+    { run: best, title: 'Best, now standard', ms: 8400, files: ['tokyo-small.webp', 'tokyo.webp', 'lenk-small.webp', 'lenk.webp'] },
+    { run: fox, title: 'Add colour', ms: 6240, files: ['fox-camera.webp', 'fox-denoised.webp', 'fox-colour.webp', 'fox-walk.mp4'] },
     { run: upscale, title: 'Enlarge four times', ms: 3970, files: ['butterfly-small.webp', 'butterfly.webp'] },
     { run: faces, title: 'Restore faces', ms: 9900, files: ['faces-small.mp4', 'faces.mp4'] },
     { run: anime, title: 'Anime and line art', ms: 4360, files: ['anime-small.mp4', 'anime.mp4'] },
@@ -379,7 +419,7 @@
     { run: edit, title: 'Edit with a prompt', ms: 4940, files: ['edit-before.webp', 'edit-after.webp'] },
     { run: night, title: 'Remove noise', ms: 3560, files: ['night-before.webp', 'night-after.webp'] },
     { run: video, title: 'Upscale video', ms: 4300, files: ['street-small.mp4', 'street.mp4'] },
-  ].slice(0, rail.length || 9);
+  ].slice(0, rail.length || 10);
 
   function mark(i) {
     index = i; clock = 0; length = CHAPTERS[i].ms;
@@ -420,11 +460,11 @@
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 120); });
 
   root.classList.add('film-live');
-  if (calm) {                             // reduced motion or data saver: the finished fox as a still, and a Play button
-    focus = [0.36, 0.3]; pictures(FOX).then(() => { place(); hide(B); C.style.clipPath = 'none'; });
+  if (calm) {                             // reduced motion or data saver: Best's Tokyo result as a still, and a Play button
+    focus = [0.5, 0.5]; pictures([[A, 'tokyo-small.webp'], [C, 'tokyo.webp']]).then(() => { place(); hide(B); C.style.clipPath = 'none'; });
     lens.classList.add('out'); index = 0; rail.forEach((b, n) => b.setAttribute('aria-current', String(n === 0)));
     title.textContent = CHAPTERS[0].title;
-    cap.textContent = 'A fox on a trail camera: noise removed, colour added (the model’s guess).';
+    cap.textContent = 'Tokyo at night: a small copy, enlarged four times with Best.';
     btn.classList.add('is-paused'); btn.setAttribute('aria-label', 'Play the film');
   } else if ('IntersectionObserver' in window) {
     const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); run(); } }, { rootMargin: '600px 0px' });

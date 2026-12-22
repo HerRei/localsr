@@ -645,7 +645,8 @@ body{margin:0}
   .brand{ min-height:44px; }
   .site a.hdr-dl, .site a.hdr-app{ position:relative; height:36px; padding-inline:14px; text-shadow:none; }
   .hdr-dl::after, .hdr-app::after{ content:""; position:absolute; inset:-4px 0; }
-  .site .hdr-bar.over-film.is-scrolled{ background:rgba(0,0,0,.86); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  /* opaque: at 86 % the white text scrolling under the bar ("About the phone app" above the film) showed through by the logo */
+  .site .hdr-bar.over-film.is-scrolled{ background:#000; -webkit-backdrop-filter:none; backdrop-filter:none; }
   .site .hdr-bar{ transition:background-color 200ms ease; }
   .site .hdr-bar.is-stuck{ background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none; }
   .site .hdr-bar:has(.hdr-menu[open]){ background:var(--bg-raised); }
