@@ -5,11 +5,46 @@ import DownloadCards from '../components/DownloadCards.astro';
 import { RELEASE, formatReleaseDate } from '../data/site';
 import { MODEL_GROUPS } from '../data/modelsLibrary';
 import { thumb } from '../data/thumbs';
+import { faqPage, type FaqItem } from '../data/seo';
 
 // The hero film on this page already loads the full-size film frames, so the cards reuse them.
 const wallThumb = (path: string): string => (path.startsWith('/assets/pro/film/') ? path : thumb(path));
 
 const releaseDateHuman = formatReleaseDate(RELEASE.date);
+
+// The questions at the foot of the page. The same list is the page's FAQPage structured data.
+const HOME_FAQ: FaqItem[] = [
+  {
+    question: "Does it work offline?",
+    answerHtml:
+      "Yes. Once a model is downloaded, LocalSR upscales and repairs without a network connection, and nothing you open is uploaded. The update check and the anonymous count can be turned off. <a href=\"/privacy/\">Privacy</a> lists the connections it makes.",
+  },
+  {
+    question: "Is it an alternative to Topaz or Upscayl?",
+    answerHtml:
+      "For many jobs, yes. Like Upscayl, LocalSR is free and open source. Like Topaz Gigapixel and Topaz Video, it works on photos and video and runs on your own computer. <a href=\"/compare/\">LocalSR vs Upscayl</a> puts both on the same photos.",
+  },
+  {
+    question: "Will it run on my older laptop or graphics card?",
+    answerHtml:
+      "Yes. Photo S needs ~500 MB of memory and runs on Apple M1 Macs (2020), older NVIDIA GTX 10-series and Intel UHD 620 / Haswell GPUs via DirectML on Windows, Intel Skylake+ via OpenVINO on Linux, or on any 64-bit CPU as fallback. <a href=\"/compatibility/\">System requirements</a> lists every card.",
+  },
+  {
+    question: "Can it recover the original detail?",
+    answerHtml:
+      "Super-resolution estimates plausible detail. It cannot guarantee the recovery of information that was lost. Inspect small text, faces and fine patterns carefully.",
+  },
+  {
+    question: "What does beta mean here?",
+    answerHtml:
+      "Features can still change. The Mac build is tested the most. Keep your originals.",
+  },
+  {
+    question: "Are the models included?",
+    answerHtml:
+      "No. Each model downloads when you first choose it, so the app stays small. LocalSR checks every download against its expected size and SHA-256 checksum.",
+  },
+];
 const modelCount = MODEL_GROUPS.flatMap((g) => g.rows).filter((r) => !r.held).length;
 
 interface RescueFrame {
@@ -384,7 +419,7 @@ const RESCUE_CASES: RescueCase[] = [
   },
 ];
 ---
-<BaseLayout>
+<BaseLayout ldNodes={[faqPage(HOME_FAQ, 'https://localsr.com/')]}>
   <!-- Phone-first mobile app hero (shown on narrow coarse-pointer devices per pro.css) -->
   <section id="mobile" class="mhero t-dark" aria-labelledby="mobile-title">
     <div class="wrap">
@@ -845,12 +880,9 @@ const RESCUE_CASES: RescueCase[] = [
     <div class="wrap g12" style="row-gap: 18px">
       <h2 id="faq-title" class="ty-h2 c1-4">Questions</h2>
       <div class="c5-12 faq-list">
-        <details name="faq"><summary>Does it work offline?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">Yes. Once a model is downloaded, LocalSR upscales and repairs without a network connection, and nothing you open is uploaded. The update check and the anonymous count can be turned off. <a href="/privacy/">Privacy</a> lists the connections it makes.</p></details>
-        <details name="faq"><summary>Is it an alternative to Topaz or Upscayl?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">For many jobs, yes. Like Upscayl, LocalSR is free and open source. Like Topaz Gigapixel and Topaz Video, it works on photos and video and runs on your own computer. <a href="/compare/">LocalSR vs Upscayl</a> puts both on the same photos.</p></details>
-        <details name="faq"><summary>Will it run on my older laptop or graphics card?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">Yes. Photo S needs ~500 MB of memory and runs on Apple M1 Macs (2020), older NVIDIA GTX 10-series and Intel UHD 620 / Haswell GPUs via DirectML on Windows, Intel Skylake+ via OpenVINO on Linux, or on any 64-bit CPU as fallback. <a href="/compatibility/">System requirements</a> lists every card.</p></details>
-        <details name="faq"><summary>Can it recover the original detail?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">Super-resolution estimates plausible detail. It cannot guarantee the recovery of information that was lost. Inspect small text, faces and fine patterns carefully.</p></details>
-        <details name="faq"><summary>What does beta mean here?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">Features can still change. The Mac build is tested the most. Keep your originals.</p></details>
-        <details name="faq"><summary>Are the models included?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body">No. Each model downloads when you first choose it, so the app stays small. LocalSR checks every download against its expected size and SHA-256 checksum.</p></details>
+        {HOME_FAQ.map((q) => (
+          <details name="faq"><summary>{q.question}<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg></span></summary><p class="ty-body" set:html={q.answerHtml} /></details>
+        ))}
       </div>
     </div>
   </section>
