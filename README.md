@@ -70,6 +70,33 @@ catalogues: `python3 tools/models/export_models.py <LocalSR app checkout>` write
 entry without a note); `--check` fails when they are out of step. Copy both JSON files to
 `public/models/` as well, where they are served. On release day, export from the released tag.
 
+## Search and speed
+
+- **Titles, descriptions, canonical links**: each page passes them to its layout. Titles use the words people
+  search for ("free AI image and video upscaler", "offline", "Mac, Windows and Linux", "Upscayl alternative");
+  keep "AI" in them. Every page's canonical link is its own `https://localsr.com/...` address.
+- **Share cards and structured data**: `src/data/seo.ts` holds the share picture (`public/assets/og.png`) and the
+  JSON-LD: WebSite and SoftwareApplication on the home page (with a FAQPage made from the same list as the
+  visible questions), SoftwareApplication on Download, MobileApplication on Phone. `softwareVersion` comes from
+  `src/data/release.json`, so `tools/sync_release.py` moves it with each release.
+- **Sitemap**: `@astrojs/sitemap` writes `sitemap-index.xml` and `sitemap-0.xml`; the filter in
+  `astro.config.mjs` leaves out the redirect pages. `public/sitemap.xml` is the same index under the address
+  submitted to Search Console and Bing, and `public/robots.txt` points at it. A new page that should not be
+  found needs `<meta name="robots" content="noindex">` and an entry in that filter.
+- **Check**: after `npm run build`, `python3 tools/seo_check.py` checks every page in `dist/` offline: title,
+  description, canonical link, sitemap entry, one h1, heading order, alt text, share card, JSON-LD that
+  parses, and every internal link, picture and `#anchor`. It prints length warnings; `--strict` fails on them.
+- **Speed test**: `node tools/speed_test.mjs <base URL> [--runs 3] [--pages home,download]` runs Lighthouse
+  (mobile and desktop) on home, download, models, compare, guide, privacy, release notes and phone, and prints
+  the median scores, FCP, LCP, TBT, CLS and transfer size. Serve `dist/` through a server that compresses, as
+  GitHub Pages does: `npx -y serve -l tcp://127.0.0.1:8715 dist`. Scores move by a point or two between runs;
+  compare tables made with the same server, run count and machine load. Aim: desktop 98 or more, mobile 90 or
+  more on every key page.
+- **Caching**: GitHub Pages sends `Cache-Control: max-age=600` for every file and cannot be told otherwise. Files
+  under `/_astro/` carry a content hash in their name, so a change gets a new address. `pro.js` and
+  `hero-film.js` are loaded with a `?v=` number (`/pro.js?v=5`): raise it when the file changes. The other
+  scripts in `public/` have none, so browsers may keep an old copy for up to ten minutes after a deploy. Pictures in `public/assets/` keep their name: give a changed picture a new name.
+
 ## Rights
 
 The text, design and code of this website are © Hermes Reisner, all rights reserved; the repository
