@@ -32,13 +32,13 @@ export const PICKER = {
       high: {
         model: 'HAT-L ×4 ImageNet (glass/lines), DAT2 ×4 BHI Real (stone/concrete)',
         why: 'On clean curtain-wall geometry, HAT-L kept every perspective mullion straight (27.21 dB, LPIPS 0.0618 #1) and was the only model that drew Speyer Cathedral’s dormer louver as separate slats. On rough stone or concrete, DAT2 ×4 BHI Real and RealWebPhoto v4 keep authentic mortar grit.',
-        runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.25 s/tile on RX 9060 XT (6.3 s/MP on M1 Pro Neural Engine), 15× faster than DAT2.',
+        runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.25 s/tile on RX 9060 XT against 3.67 s for DAT2 (6.3 s/MP on M1 Pro Neural Engine).',
         watch: 'Do not feed an 8 × 8-blocked JPEG straight into HAT-L without FBCNN JPEG cleanup first.',
       },
       mid: {
         model: 'DAT2 ×4 BHI Real (or HAT-S ×4 on pure glass lines)',
         why: 'Fits inside 4–8 GB GPUs and 8 GB Macs (about 2–4 GB app memory estimate) while keeping straight architectural geometry and stone mortar.',
-        runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: Best preset on all GPUs and Macs, 15× faster.',
+        runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: Best preset on all GPUs and Macs, much faster than DAT2.',
         watch: 'Kandinsky ImageSR 2.0 does not run on 8 GB Macs or Windows DirectML cards.',
       },
       cpu: {
@@ -97,7 +97,7 @@ export const PICKER = {
       high: {
         model: 'DAT2 ×4 RealWebPhoto v4',
         why: 'Won DISTS on all three clean studio portraits (0.0650–0.0998), preserving real skin pores, iris colour, eyelid creases, moles, and stray hairs with zero identity drift.',
-        runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: close to DAT2 on two of the three clean portraits, in 0.25 s per tile (15× faster).',
+        runner: '<strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: close to DAT2 on two of the three clean portraits, in 0.25 s per tile against 3.67 s for DAT2 on RX 9060 XT.',
         watch: 'Kandinsky Balanced and Creative added crow’s-feet, forehead lines, and coarse pores, making subjects look older.',
       },
       mid: {

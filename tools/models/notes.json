@@ -100,20 +100,20 @@
      "slug": "dat2-bhi",
      "tags": [],
      "for": "Sharpest on lettering, masonry and clean photos. No preset picks it: choose it in the library.",
-     "not": "Foliage and fur can come out soft. On an M1 Pro it takes about ten times as long as Best: around 73 seconds per megapixel of input.",
+     "not": "Foliage and fur can come out soft. Much slower than Best: around 73 seconds per megapixel of input on an M1 Pro.",
      "runs": "Mac: Apple GPU.",
      "sum": "Lettering, buildings and clean photos, very slow",
-     "speed": "Roughly twenty times slower than Best, according to the catalogue; around 73 seconds per megapixel of input on an M1 Pro."
+     "speed": "Much slower than Best, so no preset picks it; around 73 seconds per megapixel of input on an M1 Pro."
     },
     {
      "id": "realwebphoto_v4_dat2_x4",
      "slug": "dat2-realwebphoto",
      "tags": [],
      "for": "For photos that were resized, compressed and noisy before upscaling, such as web and phone copies. No preset picks it: choose it in the library.",
-     "not": "On an M1 Pro it takes about ten times as long as Best: around 73 seconds per megapixel of input.",
+     "not": "Much slower than Best: around 73 seconds per megapixel of input on an M1 Pro.",
      "runs": "Mac: Apple GPU.",
      "sum": "Noisy, compressed web and phone photos, very slow",
-     "speed": "Roughly twelve times slower than Best, according to the catalogue; around 73 seconds per megapixel of input on an M1 Pro."
+     "speed": "Much slower than Best, so no preset picks it; around 73 seconds per megapixel of input on an M1 Pro."
     },
     {
      "family": "kandinsky_imagesr_2",

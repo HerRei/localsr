@@ -625,8 +625,8 @@ const FILTER_PILLS = [
       <div class="wrap">
         <div class="ms-head">
           <div>
-            <h2>5–11× less energy on the Neural Engine</h2>
-            <p class="ms-sub">Photo S, Photo M, SPAN, Real-ESRGAN and FBCNN default to Core ML on the Neural Engine — faster than PyTorch on the GPU while leaving the graphics chip free.</p>
+            <h2>1.9 to 3 times less energy on the Neural Engine</h2>
+            <p class="ms-sub">Photo S, Photo M, SPAN, Real-ESRGAN and FBCNN default to Core ML on the Neural Engine, and from 0.8.0 Best does too. In a 15-minute video test it used 1.9 to 3 times less energy per frame than PyTorch on the Apple GPU, left the graphics chip free and kept the fans at their idle speed.</p>
           </div>
           <a class="k-link" href="/compatibility/#engines">Engine selection &amp; older GPUs</a>
         </div>
@@ -635,93 +635,93 @@ const FILTER_PILLS = [
         <div class="ms-bars-grid">
           <article class="ms-bar-card sd-reveal">
             <div class="ms-bar-head">
-              <strong>FBCNN · 12 MP JPEG fix</strong>
-              <span class="ms-bar-gain">11.5× less energy</span>
+              <strong>Real-ESRGAN Compact ×4 · 1080p video</strong>
+              <span class="ms-bar-gain">3.0× less energy</span>
             </div>
             <div class="ms-bar-row">
-              <div class="ms-bar-meta"><span>Neural Engine</span><strong>48 J · 9.5 s</strong></div>
-              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 9%"></div></div>
+              <div class="ms-bar-meta"><span>Neural Engine</span><strong>22 J · 0.64 frames/s</strong></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 33%"></div></div>
             </div>
             <div class="ms-bar-row">
-              <div class="ms-bar-meta"><span>Apple GPU (FP32)</span><span>554 J · 26.0 s</span></div>
+              <div class="ms-bar-meta"><span>Apple GPU (FP32)</span><span>67 J · 0.52 frames/s</span></div>
               <div class="ms-bar-track"><div class="ms-bar-fill is-muted" style="inline-size: 100%"></div></div>
             </div>
           </article>
 
           <article class="ms-bar-card sd-reveal">
             <div class="ms-bar-head">
-              <strong>SPAN ×4 · 1024 × 768</strong>
-              <span class="ms-bar-gain">6.6× less energy</span>
+              <strong>SPAN ×4 · 1080p video</strong>
+              <span class="ms-bar-gain">2.6× less energy</span>
             </div>
             <div class="ms-bar-row">
-              <div class="ms-bar-meta"><span>Neural Engine</span><strong>1.1 J · 0.32 s</strong></div>
-              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 15%"></div></div>
+              <div class="ms-bar-meta"><span>Neural Engine</span><strong>12 J · 1.08 frames/s</strong></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 39%"></div></div>
             </div>
             <div class="ms-bar-row">
-              <div class="ms-bar-meta"><span>Apple GPU (FP32)</span><span>7.3 J · 0.49 s</span></div>
+              <div class="ms-bar-meta"><span>Apple GPU (FP16)</span><span>30 J · 1.13–1.20 frames/s</span></div>
               <div class="ms-bar-track"><div class="ms-bar-fill is-muted" style="inline-size: 100%"></div></div>
             </div>
           </article>
 
           <article class="ms-bar-card sd-reveal">
             <div class="ms-bar-head">
-              <strong>Real-ESRGAN Anime ×4</strong>
-              <span class="ms-bar-gain">5.0× less energy</span>
+              <strong>Photo S ×4 · 1080p video</strong>
+              <span class="ms-bar-gain">1.9× less energy</span>
             </div>
             <div class="ms-bar-row">
-              <div class="ms-bar-meta"><span>Neural Engine</span><strong>14 J · 1.5 s</strong></div>
-              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 20%"></div></div>
+              <div class="ms-bar-meta"><span>Neural Engine</span><strong>9.6 J · 1.12 frames/s</strong></div>
+              <div class="ms-bar-track"><div class="ms-bar-fill" style="inline-size: 51%"></div></div>
             </div>
             <div class="ms-bar-row">
-              <div class="ms-bar-meta"><span>Apple GPU (FP32)</span><span>70 J · 3.3 s</span></div>
+              <div class="ms-bar-meta"><span>Apple GPU (FP16)</span><span>18.1–18.8 J · 1.63–1.72 frames/s</span></div>
               <div class="ms-bar-track"><div class="ms-bar-fill is-muted" style="inline-size: 100%"></div></div>
             </div>
           </article>
         </div>
 
-        <div class="cq-table-wrap" tabindex="0" role="region" aria-label="Time and energy on the Neural Engine and graphics chip">
+        <div class="cq-table-wrap" tabindex="0" role="region" aria-label="Speed and energy per frame on the Neural Engine and graphics chip">
           <table>
             <thead>
               <tr>
                 <th scope="col">Job</th>
                 <th scope="col">Model</th>
-                <th scope="col" class="k-n">Time (ANE)</th>
-                <th scope="col" class="k-n">Time (GPU)</th>
-                <th scope="col" class="k-n">Energy (ANE)</th>
-                <th scope="col" class="k-n">Energy (GPU)</th>
+                <th scope="col" class="k-n">Frames/s (ANE)</th>
+                <th scope="col" class="k-n">Frames/s (GPU)</th>
+                <th scope="col" class="k-n">Energy per frame (ANE)</th>
+                <th scope="col" class="k-n">Energy per frame (GPU)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Enlarge 1024 × 768 four times</th>
+                <th scope="row">1080p video to 4×, 15 minutes</th>
+                <td data-label="Model">Real-ESRGAN Compact ×4 (general-x4v3)</td>
+                <td class="k-n" data-label="Frames/s (ANE)">0.64</td>
+                <td class="k-n" data-label="Frames/s (GPU)">0.52</td>
+                <td class="k-n" data-label="Energy per frame (ANE)">22.3 J</td>
+                <td class="k-n" data-label="Energy per frame (GPU)">66.6 J</td>
+              </tr>
+              <tr>
+                <th scope="row">1080p video to 4×, 15 minutes</th>
                 <td data-label="Model">SPAN ×4 NomosUni</td>
-                <td class="k-n" data-label="Time (ANE)">0.32 s</td>
-                <td class="k-n" data-label="Time (GPU)">0.49 s</td>
-                <td class="k-n" data-label="Energy (ANE)">1.1 J</td>
-                <td class="k-n" data-label="Energy (GPU)">7.3 J</td>
+                <td class="k-n" data-label="Frames/s (ANE)">1.08</td>
+                <td class="k-n" data-label="Frames/s (GPU)">1.13–1.20</td>
+                <td class="k-n" data-label="Energy per frame (ANE)">11.7 J</td>
+                <td class="k-n" data-label="Energy per frame (GPU)">29.9 J</td>
               </tr>
               <tr>
-                <th scope="row">Enlarge 1024 × 768 four times</th>
-                <td data-label="Model">Real-ESRGAN ×4 Anime</td>
-                <td class="k-n" data-label="Time (ANE)">1.5 s</td>
-                <td class="k-n" data-label="Time (GPU)">3.3 s</td>
-                <td class="k-n" data-label="Energy (ANE)">14 J</td>
-                <td class="k-n" data-label="Energy (GPU)">70 J</td>
-              </tr>
-              <tr>
-                <th scope="row">Remove JPEG damage, 12 MP</th>
-                <td data-label="Model">FBCNN Color</td>
-                <td class="k-n" data-label="Time (ANE)">9.5 s</td>
-                <td class="k-n" data-label="Time (GPU)">26.0 s</td>
-                <td class="k-n" data-label="Energy (ANE)">48 J</td>
-                <td class="k-n" data-label="Energy (GPU)">554 J</td>
+                <th scope="row">1080p video to 4×, 15 minutes</th>
+                <td data-label="Model">LocalSR Photo S (PULSE 64×8)</td>
+                <td class="k-n" data-label="Frames/s (ANE)">1.12</td>
+                <td class="k-n" data-label="Frames/s (GPU)">1.63–1.72</td>
+                <td class="k-n" data-label="Energy per frame (ANE)">9.6 J</td>
+                <td class="k-n" data-label="Energy per frame (GPU)">18.1–18.8 J</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <p class="ml-read" style="margin-top: 12px">
-          Measured on a MacBook Pro M1 Pro on 24 October 2026 (including tiling &amp; stitching). LocalSR verifies each model’s first tile on your Mac (≥45 dB PSNR vs PyTorch) before keeping Core ML. Video: a 15 s 720 × 1280 iPhone clip ran 4× in 2 min 8 s (3.6 fps) with SPAN on the Neural Engine.
+          Measured on a MacBook Pro M1 Pro (16 GB, macOS 27.2) on 21 December 2026, on mains power: 1920 × 1080 frames enlarged four times, for 15 minutes per route. Energy is the whole computer’s power draw above idle, per frame. On the Neural Engine the graphics chip stayed 14–33 °C cooler and the fans stayed at their idle speed of about 2,300 RPM; on the GPU they ran at 3,300–5,600 RPM. Photo S runs faster on the GPU as one whole frame, Compact faster on the Neural Engine. LocalSR verifies each model’s first tile on your Mac (≥45 dB PSNR vs PyTorch) before keeping Core ML. Video: a 15 s 720 × 1280 iPhone clip ran 4× in 2 min 8 s (3.6 fps) with SPAN on the Neural Engine.
         </p>
       </div>
     </section>

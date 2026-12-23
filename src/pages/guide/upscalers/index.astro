@@ -407,7 +407,7 @@ const TABLE_SPECS: TableRowSpec[] = [
   },
   {
     id: 'realplksr_nomoswebphoto_x4',
-    roleNote: 'Large-kernel CNN, DISTS #1 on web market JPEGs; close to DAT2 on clean fur & two of three clean portraits at 15× speed (6.29 s/MP on M1 Pro Neural Engine)',
+    roleNote: 'Large-kernel CNN, DISTS #1 on web market JPEGs; close to DAT2 on clean fur & two of three clean portraits, 0.25 s per tile against its 3.67 s on RX 9060 XT (6.29 s/MP on M1 Pro Neural Engine)',
     rxTile: '0.25 s',
     benchStatus: 'Measured (79 tasks)',
   },
@@ -683,7 +683,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             <dl class="ug-rec-meta">
               <div>
                 <dt>Runner-up</dt>
-                <dd id="ug-p-runner"><strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.25 s per tile on RX 9060 XT (6.3 s/MP on M1 Pro Neural Engine), 15× faster than DAT2.</dd>
+                <dd id="ug-p-runner"><strong>RealPLKSR ×4 NomosWebPhoto (Best)</strong>: 0.25 s per tile on RX 9060 XT, against 3.67 s for DAT2 (6.3 s/MP on M1 Pro Neural Engine).</dd>
               </div>
               <div>
                 <dt>Fixes to pair</dt>
@@ -1059,7 +1059,7 @@ const swinirModel = getCatalogModel('swinir_m_real_x4_gan');
             <p class="k-label">1. Portraits, group shots &amp; human identity</p>
             <h3>DAT2 and RealPLKSR keep real faces; diffusion alters eyes and shadowed likenesses</h3>
             <p>
-              On all three clean NASA portraits (<code>face_kim/clean</code>, <code>face_moghbeli/clean</code>, <code>face_rominger/clean</code>), <strong>DAT2 ×4 RealWebPhoto v4</strong> won DISTS (0.0683, 0.0650, 0.0998 in 3.67 s), with <strong>RealPLKSR ×4 NomosWebPhoto</strong> close behind on two of the three in <strong>0.25 s</strong> (0.0715 on Kim, 0.0724 on Moghbeli, 15× faster than DAT2; #11 on Rominger at 0.1487 for smoothing film grain). Raising Kandinsky to <code>Balanced</code> or <code>Creative</code> on clean portraits added crow’s-feet, forehead lines, and coarse pores, making subjects look older.
+              On all three clean NASA portraits (<code>face_kim/clean</code>, <code>face_moghbeli/clean</code>, <code>face_rominger/clean</code>), <strong>DAT2 ×4 RealWebPhoto v4</strong> won DISTS (0.0683, 0.0650, 0.0998 in 3.67 s), with <strong>RealPLKSR ×4 NomosWebPhoto</strong> close behind on two of the three in <strong>0.25 s</strong> (0.0715 on Kim, 0.0724 on Moghbeli, against 3.67 s for DAT2; #11 on Rominger at 0.1487 for smoothing film grain). Raising Kandinsky to <code>Balanced</code> or <code>Creative</code> on clean portraits added crow’s-feet, forehead lines, and coarse pores, making subjects look older.
             </p>
             <p>
               Under heavy compression or deep shadow, the two crops below show what redrawing changes. On Frank Hurley’s compressed Antarctic portrait (left, <code>jpeg_hurley/real</code>), <strong>even Kandinsky Faithful replaces the shadowed explorer and his dark wool chin-guard with an invented, sharply detailed face and bare lips</strong>, whereas <strong>DAT2 ×4 RealWebPhoto v4</strong> (3.69 s) and <strong>LocalSR Photo M</strong> (0.14 s) clean the 8 × 8 JPEG blocks honestly. On degraded close-up studio portraits (right, <code>face_rominger/deg</code>), Kandinsky Faithful won DISTS on all three portraits (0.0866–0.1162) and avoids <code>Real-ESRGAN ×4</code>’s erased eyebrows and wax skin (0.1983), yet un-hoods Kent Rominger’s eyelids and lightens his dark-brown irises (and on <code>face_moghbeli/deg</code> darkens amber irises to brown and erases moles). Pick <code>DAT2 ×4 BHI Real</code> (31.10 dB #1 PSNR-Y on Rominger) when likeness cannot drift.
