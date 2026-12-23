@@ -73,9 +73,10 @@
       };
       video.addEventListener('play', () => { if (!ticking && !phone.matches) { ticking = true; requestAnimationFrame(tick); } });
       video.addEventListener('timeupdate', mark);
-      // The whole clip is fetched once and played from memory, so a jump to a step works on any server.
+      // A jump to a step needs a server that answers range requests (GitHub Pages does). On one that does not, the
+      // whole clip is fetched once more and played from memory; on one that does, the video's own download is enough.
       const source = video.getAttribute('src');
-      if (source) fetch(source).then((r) => (r.ok ? r.blob() : Promise.reject())).then((blob) => {
+      if (source) fetch(source, { method: 'HEAD' }).then((h) => (h.ok && /bytes/i.test(h.headers.get('accept-ranges') || '') ? Promise.reject() : fetch(source))).then((r) => (r.ok ? r.blob() : Promise.reject())).then((blob) => {
         const at = video.currentTime;
         video.addEventListener('loadedmetadata', () => { video.currentTime = at; sync(); }, { once: true });
         video.src = URL.createObjectURL(blob);
