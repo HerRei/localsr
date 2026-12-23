@@ -325,7 +325,7 @@ export const APPROVED_CREATORS: FeaturedCreator[] = [
     blurb:
       'Swiss photographer and Head of UX in Zürich. Photographs alpine pass roads, cities under snow, coastlines from above, and sailing.',
     links: [
-      { label: 'federi.com', href: 'https://federi.com/photography' },
+      { label: 'federi.com', href: 'https://federi.com/' },
       { label: '@pfederi', href: 'https://www.instagram.com/pfederi/' },
     ],
     plates: [
