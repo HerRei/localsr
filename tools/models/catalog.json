@@ -1,5 +1,5 @@
 {
- "source": "LocalSR app, l/080-rc2 at e49e5904: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
+ "source": "LocalSR app, l/080-train at 86a862d8: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
  "models": [
   {
    "model_id": "hat_s_x4",
@@ -1723,7 +1723,7 @@
     }
    ],
    "source_url": "https://github.com/kandinskylab/kandinsky-image-sr",
-   "description": "Redraws a photo in one step, without a prompt: at the same size with more detail, or enlarged 2× or 4×. It adds fine detail of its own (single hairs, skin, fabric), which is made up to fit the photo and not recovered from it. Creativity has three stops, Faithful, Balanced (the default) and Creative. At 4× the model redraws faces at every creativity, so they are not the real people, and at Creative they look older. Clear lettering stays exact; at Creative, damaged lettering can turn into other letters (in one test \"903-A\" became \"9035A\"). It works in tiles of 1024 pixels of the result and is much slower than the other upscalers. Not for video. The release's INT8 ConvRot weights, 4.2 GB with the VAE, for AMD graphics cards with 16 GB on Linux; on other devices use Q8. Measured on a Radeon RX 9060 XT: 2.3 seconds per tile against 2.6 seconds with Q8, and within 0.4 dB of Q8's quality.",
+   "description": "Redraws a photo in one step, without a prompt: at the same size with more detail, or enlarged 2× or 4×. It adds fine detail of its own (single hairs, skin, fabric), which is made up to fit the photo and not recovered from it. Creativity has three stops, Faithful, Balanced (the default) and Creative. At 4× the model redraws faces at every creativity, so they are not the real people, and at Creative they look older. Clear lettering stays exact; at Creative, damaged lettering can turn into other letters (in one test \"903-A\" became \"9035A\"). It works in tiles of 1024 pixels of the result and is much slower than the other upscalers. Not for video. The release's INT8 ConvRot weights, 4.2 GB with the VAE, for supported AMD graphics cards with ROCm and 16 GB; on other devices use Q8. Measured on a Radeon RX 9060 XT: 2.3 seconds per tile against 2.6 seconds with Q8, and within 0.4 dB of Q8's quality.",
    "scales": [
     1,
     2,
@@ -1769,7 +1769,7 @@
     }
    ],
    "source_url": "https://github.com/kandinskylab/kandinsky-image-sr",
-   "description": "A smaller version of Kandinsky ImageSR 2.0 (2 billion parameters instead of 4) that Kandinsky Lab released to run faster: it redraws a photo in one step, without a prompt, at the same size with more detail or enlarged 2× or 4×. It adds fine detail of its own, which is made up to fit the photo and not recovered from it, and it can change faces and lettering. In LocalSR's own test on a 16 GB AMD graphics card it was about 3 to 5 times as fast as the 4B model for results of 4 to 16 megapixels, with similar detail, but it invents more skin texture on faces. It works on the whole photo at once rather than in tiles, so the memory it needs grows with the result: about 6.5 GB of graphics memory for a small photo and about 10 GB for a 4096-pixel result. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video. Q8 weights, 2.4 GB with the VAE: it needs a Mac with 24 GB of memory or a graphics card with 8 GB.",
+   "description": "A smaller version of Kandinsky ImageSR 2.0 (2 billion parameters instead of 4) that Kandinsky Lab released to run faster: it redraws a photo in one step, without a prompt, at the same size with more detail or enlarged 2× or 4×. It adds fine detail of its own, which is made up to fit the photo and not recovered from it, and it can change faces and lettering. In LocalSR's own test on a 16 GB AMD graphics card it was about 3 to 5 times as fast as the 4B model for results of 4 to 16 megapixels, with similar detail, but it invents more skin texture on faces. It works on the whole photo at once rather than in tiles, so the memory it needs grows with the result: about 6.5 GB of graphics memory for a small photo and about 10 GB for a 4096-pixel result. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video. Q8 weights, 2.4 GB with the VAE: it needs a Mac with 24 GB of memory, 8 GB on NVIDIA CUDA or about 10 GB of free graphics memory on AMD ROCm.",
    "scales": [
     1,
     2,
@@ -2091,7 +2091,7 @@
    "license_name": "Apache-2.0",
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
    "source_url": "https://github.com/OpenImagingLab/FlashVSR",
-   "description": "Experimental one-step diffusion video upscaling (Tiny pipeline) for Apple silicon (MLX), AMD ROCm on Linux and NVIDIA CUDA. Tiles large frames, so jobs can take hours. Needs 8 GB unified or 12 GB GPU memory. FlashVSR on 8 GB Apple silicon Macs needs 5 GB of free memory. It upscales 480p and 720p up to 2160p, but much more slowly than with 16 GB: two to three minutes per 2160p frame on an M1 Pro limited to 8 GB. SDR output only.",
+   "description": "Experimental one-step diffusion video upscaling (Tiny pipeline) for Apple silicon (MLX), supported AMD graphics cards with ROCm and NVIDIA CUDA. Tiles large frames, so jobs can take hours. Needs 8 GB unified or 12 GB GPU memory. FlashVSR on 8 GB Apple silicon Macs needs 5 GB of free memory. It upscales 480p and 720p up to 2160p, but much more slowly than with 16 GB: two to three minutes per 2160p frame on an M1 Pro limited to 8 GB. SDR output only.",
    "scales": [],
    "support_tier": "labs",
    "availability": "available",
@@ -2623,7 +2623,7 @@
    "source_url": "https://github.com/microsoft/Mage",
    "description": "Microsoft says its Mage models are “released for research purposes only and are not intended for product or service deployment”. LocalSR runs this model without Microsoft’s own content filter. LocalSR is not endorsed by Microsoft.",
    "support_tier": "labs",
-   "commercial_use_allowed": true,
+   "commercial_use_allowed": false,
    "attribution_required": true,
    "automated_download_allowed": true,
    "min_unified_memory_gb": 16,
