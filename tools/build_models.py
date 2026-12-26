@@ -53,10 +53,14 @@ def memory(entry):
 def rights(entry):
     if entry.get("license_name") == "PolyForm-Shield-1.0.0":
         return "Commercial use of your processed photos and videos allowed; competing apps, plugins and hosted services may not use or redistribute the weights."
+    if entry.get("license_name") == "FLUX Kommunity License v1.0":
+        return "Commercial use of outputs allowed only for qualifying users below US$5 million annual gross revenue (non-commercial weight redistribution; explicit licence acceptance required before download)."
     allowed = entry.get("commercial_use_allowed")
     if allowed is None:
         return "Unresolved. No claim about commercial use is made."
     if not allowed:
+        if entry.get("family") == "mage-flow-edit-turbo":
+            return "No commercial use (Microsoft states the Mage models are released for research purposes only)."
         return "No commercial use."
     return "Commercial use allowed, with credit to the author." if entry.get("attribution_required") else "Commercial use allowed."
 
@@ -214,8 +218,12 @@ def licences(catalog, notes):
             if unresolved
             else "Allowed for your outputs (not in competing apps or services)"
             if licence == "PolyForm-Shield-1.0.0"
+            else "Below US$5M annual revenue only (licence acceptance required)"
+            if licence == "FLUX Kommunity License v1.0"
             else "Allowed"
             if allowed
+            else "Not allowed (Microsoft research-only notice)"
+            if licence == "MIT" and any("mage-flow" in n for n in value["names"])
             else "Not allowed"
         )
         out.append(

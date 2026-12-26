@@ -1,5 +1,5 @@
 {
- "source": "LocalSR app, l/080-train at 86a862d8: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
+ "source": "LocalSR app, l/080-rc2 at 40031718: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
  "models": [
   {
    "model_id": "hat_s_x4",

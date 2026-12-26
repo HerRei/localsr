@@ -7,7 +7,7 @@
 - **Licences:**
   - Desktop app (`0.7.0+`): GNU AGPL v3.0 only (`AGPL-3.0-only`) with a GPLv3 §7 runtime exception for NVIDIA CUDA/cuDNN/TensorRT, AMD ROCm, Intel XPU/OpenVINO, and Microsoft DirectML/VC++ libraries (`https://localsr.com/terms/`)
   - Mobile app (`iOS` & `Android`) and Adobe Lightroom Classic / Photoshop plugins: MIT Licence
-  - Model weights: Each model keeps its author's licence (CC BY 4.0, MIT, Apache-2.0, BSD-3-Clause, or PolyForm Shield 1.0.0 for LocalSR Faces, Photo Check v2, and Live ×2). Every model LocalSR downloads automatically permits commercial use of the user's processed photos and videos.
+  - Model weights: Each model keeps its author's licence (CC BY 4.0, MIT, Apache-2.0, BSD-3-Clause, FLUX Kommunity License v1.0, or PolyForm Shield 1.0.0 for LocalSR Faces, Photo Check v2, and Live ×2). Most models LocalSR downloads permit commercial use of the user's processed photos and videos (subject to each model's attribution terms). Two optional prompt-edit models are exceptions: Mage-Flow-Edit-Turbo (Labs) is marked non-commercial due to Microsoft's research-only README notice, and FLUX.3 Image Klein (FLUX Kommunity License v1.0) restricts commercial output use to qualifying users under US$5M annual gross revenue and requires licence acceptance before download.
 - **Source repositories:**
   - Desktop & mobile app: https://github.com/HerRei/local-upscale
   - Open CC0-trained PULSE models (`Photo S`, `Photo M`, `Anime S`, `Illustration S`): https://github.com/HerRei/localsr-models
@@ -20,7 +20,7 @@
 
 ## Core Capabilities (Desktop `v0.8.0-beta`)
 
-- **Photo upscaling (1×, 2×, 3×, 4×, or exact pixel/print cm/inch dimensions at custom PPI — 51 listed models across 67 shipped catalogue entries):**
+- **Photo upscaling (1×, 2×, 3×, 4×, or exact pixel/print cm/inch dimensions at custom PPI — 52 listed models across 69 shipped catalogue entries):**
   - Classical CNN & Transformer upscalers: `LocalSR Photo S` (Quick preset, 2.5 MB, 188 ms/MP on Apple M1 Pro Neural Engine), `RealPLKSR ×4 NomosWebPhoto` (Best preset, 29.7 MB, runs on Apple Neural Engine in `0.8.0`), `LocalSR Photo M` (8.1 MB, 485 ms/MP on M1 Pro Neural Engine), `SPAN ×4 NomosUni`, `Real-ESRGAN ×4` and `×2`, `SwinIR ×4 Real`, `HAT-S ×4`, `HAT-L ×4 ImageNet`, `DAT2 ×4 BHI Real`, `DAT2 ×4 RealWebPhoto v4`.
   - Illustration & anime upscalers: `Real-ESRGAN ×4 Anime`, `ESRGAN ×4 HFA2k` (Illustration Best), `LocalSR Anime S`, `LocalSR Illustration S`, `RealPLKSR ×4 HFA2k` (Labs).
   - Generative photo upscalers & 1-step restoration (Labs): `Kandinsky ImageSR 2.0` (4B Q8/BF16/INT8 and 2B `Flash` Q8, 1×/2×/4× with Faithful, Balanced, Creative stops), `VOSR 2.0`, `Recover` (`SeedVR2-3B Q4` 1-step damaged-photo restoration).
@@ -30,7 +30,7 @@
   - Inpainting & cutouts: `Dust & scratches` (automatic mark finder + manual brush), `Remove objects` (patch copy or `MI-GAN` + `PP-OCRv4` corner date-stamp detection), `Remove background` (`BiRefNet` transparent PNG/TIFF/WebP).
   - Post-upscale Finish steps: `Faces` (`LocalSR Faces` aligned 512 px NAFNet without FFHQ weights), `Text` (`PP-OCRv4` keeps small lettering from being rewritten), `Dehalo`, `Natural sharpen`, `Film grain`.
 - **Offline prompt editing & Expand (outpainting):**
-  - Edit photos locally with written instructions, painted masks (inpainting), batch queues, and up to 3 reference images using `FLUX.2 klein 4B` (Q4_0 / Q8_0, 4 steps; runs on 8 GB+ Macs, 4 GB+ GPUs, or 16 GB+ x86-64 CPU), `Qwen Image Edit 2511` (20B Q2_K to Q8_0, 4-step Lightning Quick or 40-step Best), `Kandinsky 5.0 I2I Lite` (INT8, Labs), or `Mage-Flow-Edit-Turbo` (CPU, Labs).
+  - Edit photos locally with written instructions, painted masks (inpainting), batch queues, and up to 3 reference images using `FLUX.2 klein 4B` (Q4_0 / Q8_0, 4 steps; runs on 8 GB+ Macs, 4 GB+ GPUs, or 16 GB+ x86-64 CPU), `Qwen Image Edit 2511` (20B Q2_K to Q8_0, 4-step Lightning Quick or 40-step Best), `Kandinsky 5.0 I2I Lite` (INT8, Labs), `FLUX.3 Image Klein` (16 steps, FLUX Kommunity License v1.0), or `Mage-Flow-Edit-Turbo` (CPU, Labs, research-only).
   - **Expand (`0.8.0`, Labs):** Extend a photo's canvas by up to 50% of its width or height on each side using `FLUX.2 klein 4B` and its 76 MB outpainting add-on (`fal`, Apache-2.0) while keeping all original interior pixels byte-identical. Requires an Apple, NVIDIA CUDA, or AMD GPU.
 - **Photographer, accessibility & automation workflows:**
   - Camera RAW input (`CR2`, `CR3`, `NEF`, `ARW`, `RAF`, `ORF`, `RW2`, `DNG`) with **16-bit Linear DNG** export (editable white balance and exposure), 8/16-bit PNG & deflated TIFF, JPEG, WebP, HEIC (macOS), and FITS astronomy auto-stretch.
