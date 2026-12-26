@@ -127,7 +127,8 @@ def single(entry, note):
     if files and files > 1:
         pinned = f"{files} files, each pinned by size and SHA-256"
     else:
-        pinned = f'{entry["size_bytes"]:,} bytes<code class="mm-hash">{entry["sha256"]}</code>'
+        fname = f'<code>{esc(entry["filename"])}</code> · ' if entry.get("filename") else ""
+        pinned = f'{fname}{entry["size_bytes"]:,} bytes<code class="mm-hash">{entry["sha256"]}</code>'
     download = size(entry["size_bytes"]) + (f" in {files} files" if files and files > 1 else "")
     if entry.get("automated_download_allowed") is False:
         download += ", not downloaded by LocalSR"
@@ -145,8 +146,8 @@ WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "e
 
 
 def family(entries, note):
-    addons = [e for e in entries if e.get("edit_kind") == "speed_addon"]
-    entries = [e for e in entries if e.get("edit_kind") != "speed_addon"]
+    addons = [e for e in entries if e.get("edit_kind") in ("speed_addon", "task_addon")]
+    entries = [e for e in entries if e.get("edit_kind") not in ("speed_addon", "task_addon")]
     first = entries[0]
     labels = note.get("size_labels", {})
 
@@ -173,7 +174,9 @@ def family(entries, note):
     elif first.get("default_steps"):
         rows.append(("Steps", f'{first["default_steps"]} per edit'))
     for add in addons:
-        rows.append((esc(note.get("addon_label", "Add-on")), f'{esc(note["addon_text"])}, {size(add["size_bytes"])}, {esc(add["license_name"])}'))
+        alabel = note.get("task_addon_label", "Expand add-on") if add.get("edit_kind") == "task_addon" else note.get("addon_label", "Add-on")
+        atext = note.get("task_addon_text") or add.get("description") or add["name"] if add.get("edit_kind") == "task_addon" else note["addon_text"]
+        rows.append((esc(alabel), f'{esc(atext)}, {size(add["size_bytes"])}, {esc(add["license_name"])}'))
     if note.get("runs"):
         rows.append(("Runs on", esc(note["runs"])))
     rows += [("Author", esc(note.get("author") or first["author"])), ("Source", source_link(first)), ("Licence", licence),
@@ -189,9 +192,11 @@ def licences(catalog, notes):
     """One row per licence and credit rule, with every model under it."""
     shipped = [m for m in catalog["models"] if m.get("availability") != "coming_soon"]
     by_id = {m["model_id"]: m for m in shipped}
+    single_ids = {n["id"] for g in notes["groups"] for n in g["models"] if "id" in n}
     by_family = {}
     for m in reversed(shipped):
-        by_family.setdefault(m.get("family"), m)
+        if m.get("edit_kind") not in ("speed_addon", "task_addon") and m["model_id"] not in single_ids:
+            by_family.setdefault(m.get("family"), m)
     rows = {}
     for group in notes["groups"]:
         if group.get("held"):
@@ -229,9 +234,10 @@ def build():
     notes = json.loads((DATA / "notes.json").read_text())
     shipped = [m for m in catalog["models"] if m.get("availability") != "coming_soon"]
     by_id = {m["model_id"]: m for m in shipped}
+    single_ids = {n["id"] for g in notes["groups"] for n in g["models"] if "id" in n}
     by_family = {}
     for m in shipped:
-        if m.get("family"):
+        if m.get("family") and m["model_id"] not in single_ids:
             by_family.setdefault(m["family"], []).append(m)
     used, groups = set(), []
     for group in notes["groups"]:

@@ -1,0 +1,72 @@
+# LocalSR
+
+> LocalSR is a free, open-source AI image and video upscaler, restorer, and prompt-based photo editor that runs 100% locally and offline on macOS, Windows, Linux, iPhone, and Android. No account, no subscriptions, no credits, no watermarks, and zero media uploads.
+
+- **Developer:** Hermes Reisner (BSc Computer Science student, University of Basel, Switzerland) — https://hermesreisner.com/
+- **Price:** $0 (completely free; no paid tier, no trial, no in-app purchases, no ads)
+- **Licences:**
+  - Desktop app (`0.7.0+`): GNU AGPL v3.0 only (`AGPL-3.0-only`) with a GPLv3 §7 runtime exception for NVIDIA CUDA/cuDNN/TensorRT, AMD ROCm, Intel XPU/OpenVINO, and Microsoft DirectML/VC++ libraries (`https://localsr.com/terms/`)
+  - Mobile app (`iOS` & `Android`) and Adobe Lightroom Classic / Photoshop plugins: MIT Licence
+  - Model weights: Each model keeps its author's licence (CC BY 4.0, MIT, Apache-2.0, BSD-3-Clause, or PolyForm Shield 1.0.0 for LocalSR Faces, Photo Check v2, and Live ×2). Every model LocalSR downloads automatically permits commercial use of the user's processed photos and videos.
+- **Source repositories:**
+  - Desktop & mobile app: https://github.com/HerRei/local-upscale
+  - Open CC0-trained PULSE models (`Photo S`, `Photo M`, `Anime S`, `Illustration S`): https://github.com/HerRei/localsr-models
+  - App-bespoke models (`LocalSR Faces`, `Photo Check v2`, `Live ×2`): https://github.com/HerRei/localsr-app-models
+- **Installers & package managers:**
+  - Direct downloads & offline GPU bundles: https://localsr.com/download/
+  - macOS Homebrew: `brew install --cask localsr`
+  - iPhone App Store: https://apps.apple.com/app/id6837801876
+  - Android APK: https://localsr.com/phone/
+
+## Core Capabilities (Desktop `v0.8.0-beta`)
+
+- **Photo upscaling (1×, 2×, 3×, 4×, or exact pixel/print cm/inch dimensions at custom PPI — 51 listed models across 67 shipped catalogue entries):**
+  - Classical CNN & Transformer upscalers: `LocalSR Photo S` (Quick preset, 2.5 MB, 188 ms/MP on Apple M1 Pro Neural Engine), `RealPLKSR ×4 NomosWebPhoto` (Best preset, 29.7 MB, runs on Apple Neural Engine in `0.8.0`), `LocalSR Photo M` (8.1 MB, 485 ms/MP on M1 Pro Neural Engine), `SPAN ×4 NomosUni`, `Real-ESRGAN ×4` and `×2`, `SwinIR ×4 Real`, `HAT-S ×4`, `HAT-L ×4 ImageNet`, `DAT2 ×4 BHI Real`, `DAT2 ×4 RealWebPhoto v4`.
+  - Illustration & anime upscalers: `Real-ESRGAN ×4 Anime`, `ESRGAN ×4 HFA2k` (Illustration Best), `LocalSR Anime S`, `LocalSR Illustration S`, `RealPLKSR ×4 HFA2k` (Labs).
+  - Generative photo upscalers & 1-step restoration (Labs): `Kandinsky ImageSR 2.0` (4B Q8/BF16/INT8 and 2B `Flash` Q8, 1×/2×/4× with Faithful, Balanced, Creative stops), `VOSR 2.0`, `Recover` (`SeedVR2-3B Q4` 1-step damaged-photo restoration).
+  - Custom checkpoints: Load any local `.safetensors`, `.pth`, `.pt`, or `.ckpt` checkpoint supported by Spandrel 0.4.2 (ESRGAN, SPAN, RealPLKSR, SwinIR, HAT, DAT, SCUNet, NAFNet), plus NERVE and HEART.
+- **Photo restoration, repair & finishing:**
+  - Pre-upscale fixes: `Noise` (`RealPLKSR Denoise`, `SCUNet Color`, `NAFNet SIDD Width64`), `RAW denoise` (`TreeNet` Bayer & Fujifilm X-Trans before demosaicing, Labs), `Blur` (`NAFNet GoPro Deblur`, `NAFNet REDS Deblur`), `JPEG artifacts` (`FBCNN Color`), `Colour` (`DDColor` B&W colorization), `Low light` (`HVI-CIDNet`, Labs), `Reflections` (`WindowSeat` glass-reflection removal, Labs).
+  - Inpainting & cutouts: `Dust & scratches` (automatic mark finder + manual brush), `Remove objects` (patch copy or `MI-GAN` + `PP-OCRv4` corner date-stamp detection), `Remove background` (`BiRefNet` transparent PNG/TIFF/WebP).
+  - Post-upscale Finish steps: `Faces` (`LocalSR Faces` aligned 512 px NAFNet without FFHQ weights), `Text` (`PP-OCRv4` keeps small lettering from being rewritten), `Dehalo`, `Natural sharpen`, `Film grain`.
+- **Offline prompt editing & Expand (outpainting):**
+  - Edit photos locally with written instructions, painted masks (inpainting), batch queues, and up to 3 reference images using `FLUX.2 klein 4B` (Q4_0 / Q8_0, 4 steps; runs on 8 GB+ Macs, 4 GB+ GPUs, or 16 GB+ x86-64 CPU), `Qwen Image Edit 2511` (20B Q2_K to Q8_0, 4-step Lightning Quick or 40-step Best), `Kandinsky 5.0 I2I Lite` (INT8, Labs), or `Mage-Flow-Edit-Turbo` (CPU, Labs).
+  - **Expand (`0.8.0`, Labs):** Extend a photo's canvas by up to 50% of its width or height on each side using `FLUX.2 klein 4B` and its 76 MB outpainting add-on (`fal`, Apache-2.0) while keeping all original interior pixels byte-identical. Requires an Apple, NVIDIA CUDA, or AMD GPU.
+- **Photographer, accessibility & automation workflows:**
+  - Camera RAW input (`CR2`, `CR3`, `NEF`, `ARW`, `RAF`, `ORF`, `RW2`, `DNG`) with **16-bit Linear DNG** export (editable white balance and exposure), 8/16-bit PNG & deflated TIFF, JPEG, WebP, HEIC (macOS), and FITS astronomy auto-stretch.
+  - Native **Adobe Lightroom Classic** and **Adobe Photoshop** plugins (macOS & Windows, MIT-licensed).
+  - Background queue (`0.8.0`): keep editing settings, adding jobs, painting masks, and assigning per-file settings while jobs run. Interface languages: English, German (`de`), and Simplified Chinese (`zh-CN`), plus Atkinson Hyperlegible font, Black theme, and 150% text scale. Full headless CLI (`localsr process`, `localsr watch`, `localsr benchmark --json`) and macOS Finder Quick Action.
+- **Video upscaling, restoration & lossless audio:**
+  - Frame-by-frame upscaling with any photo model, temporal `De-flicker` (camera-motion compensated in `0.8.0`), `Stabilise`, `Deinterlace` & `Film` (3:2 inverse telecine), `DDColor` B&W video colorization, `RIFE 4.26` frame interpolation (2×, 4×, 60/120 fps, and 2×/4× slow motion), 10-bit SDR, HDR10 (PQ) / HLG, and Apple ProRes 422 HQ.
+  - **Live ×2 (`0.8.0`, Apple Silicon Labs):** Streams videos up to `1280 × 720` to `2×` on the Apple Neural Engine at ~20 fps (M1 Pro) with hardware HEVC/H.264 export and audio preserved.
+  - Multi-frame diffusion video models (Labs): `FlashVSR v1.1` (Apple MLX, CUDA, ROCm), `FlashVSR+ Turbo` and `Base` (CUDA, ROCm), `SeedVR2-3B` and `SeedVR2-7B`, `Kandinsky VSR 2.0`.
+  - **Lossless embedded-audio passthrough (`0.8.0`):** Copies compatible audio tracks (`AAC`, `MP3`, `ALAC`, `AC-3`, `E-AC-3`, `PCM`) unchanged without re-encoding, or cleans speech noise offline with `DeepFilterNet3` / `DPDFNet`.
+
+## Hardware & OS Requirements
+
+- **macOS:** Apple Silicon (M1 or newer), macOS 14+ (signed & notarized DMG, uses Apple Neural Engine via Core ML, Metal/MPS, and MLX; 1.9-3.0× lower energy per frame on Neural Engine vs GPU). Legacy Intel Mac x86-64 CPU build available in Labs.
+- **Windows:** Windows 10 or 11 (x86-64; Windows on ARM runs via x86-64 CPU emulation). Engines: NVIDIA CUDA 13.2 (GTX 16 / RTX 20 to RTX 50, driver 580+, plus optional TensorRT pack), DirectML (any DirectX 12 GPU: AMD, Intel, older NVIDIA GTX 10), AMD ROCm 10.2 (Windows 11 Labs: RX 6800/6900/7000/9000), Intel Arc / Core Ultra XPU (Windows 11 Labs), Intel AI Boost NPU (OpenVINO), and CPU fallback.
+- **Linux:** x86-64, glibc 2.35+ (Ubuntu 22.04+, Debian 12+; `.AppImage` and `.deb`). Engines: NVIDIA CUDA 13.2, NVIDIA CUDA 12.6 Legacy Labs (Pascal/Volta GTX 10, P100, V100, Titan V), AMD ROCm 7.2 (RX 7000/9000, Ryzen AI Max, Radeon PRO, RX 6000 override, plus Radeon VII `gfx906`), Intel Arc / Core Ultra XPU (Labs), Intel OpenVINO GPU & AI Boost NPU, and CPU fallback.
+- **Mobile (`LocalSR Mobile`):** iPhone (`iOS 27+`, App Store) and Android (`Android 10+`, 35 MB APK with zero internet permissions). Upscales 12 MP photos to 48 MP on-device (1.8 s on iPhone 17 Pro, 6.6 s on iPhone 11 Pro), batches up to 20 photos.
+
+## Canonical Pages
+
+- [Overview & Examples](https://localsr.com/): Desktop & mobile overview, interactive photographer RAW comparisons, rescue cases, and FAQ.
+- [Download LocalSR](https://localsr.com/download/): macOS, Windows, and Linux installers, portable `.zip` builds, offline GPU editions, and `SHA256SUMS`.
+- [AI Models & Interactive Finder](https://localsr.com/models/): 5-question model/scale calculator, Neural Engine energy benchmarks, full model catalogue, SHA-256 hashes, and commercial-use licence matrix.
+- [Which Upscaler for What (79-Task Benchmark)](https://localsr.com/guide/upscalers/): Measured comparison of 11 classical upscalers vs Kandinsky ImageSR 2.0 across 79 photo tasks plus hardware time estimator.
+- [Choose a Model by Damage](https://localsr.com/models/which/): Controlled DISTS and PSNR benchmarks on blur, sensor noise, lettering, recompressed JPEGs, and clean photos.
+- [LocalSR Photo S & Photo M](https://localsr.com/models/localsr/): Training methodology (100% CC0 dataset), 99-photo hold-out benchmark, and CC BY 4.0 weights.
+- [LocalSR vs Upscayl Comparison](https://localsr.com/compare/): Side-by-side DISTS evaluation against Upscayl 2.15 and feature comparison against desktop alternatives.
+- [System Requirements & GPU Compatibility](https://localsr.com/compatibility/): Supported GPUs, VRAM/RAM tables per model, Apple Neural Engine, CUDA, ROCm, DirectML, OpenVINO, XPU, and Linux/Windows driver fixes.
+- [User Guide](https://localsr.com/guide/): Installation, first upscale, batch processing, recipes, RAW-to-DNG, macOS Finder action, and headless CLI.
+- [Offline Prompt Editing & Expand Guide](https://localsr.com/guide/edit/): Local prompt editing, Expand outpainting, painted masks, reference images, and memory profiles for FLUX.2 klein, Qwen Image Edit, and Kandinsky 5.0.
+- [Video Upscaling Guide](https://localsr.com/guide/video/): Codecs, Live ×2 on Apple Silicon, lossless audio passthrough, Windows Media Foundation / FFmpeg, FlashVSR+, SeedVR2, RIFE frame interpolation, de-flicker, and HDR.
+- [LocalSR Mobile (iPhone & Android)](https://localsr.com/phone/): On-device 4× mobile photo upscaler with zero network access.
+- [Interactive Browser Showcase](https://localsr.com/showcase/): 12 recorded desktop runs playable in the browser.
+- [Help & Troubleshooting](https://localsr.com/help/): GPU engine setup, custom `.safetensors`/`.pth` checkpoints, and known beta limits.
+- [Privacy Policy](https://localsr.com/privacy/): Complete table of every optional network request (zero media uploads, no cookies, no website analytics).
+- [Terms & Licence](https://localsr.com/terms/): GNU AGPL 3.0 desktop licence, MIT mobile/plugin licences, and commercial-use rules for model outputs.
+- [Release Notes](https://localsr.com/release-notes/): Full version-by-version changelog through `v0.8.0-beta`.
+- [Press Kit](https://localsr.com/press/): Fact sheet, copy-ready descriptions, screenshots, and developer contact (`me@hermesreisner.com`).
+- [About the Example Photos](https://localsr.com/about-the-image/): Provenance, photographer credits, input dimensions, models, and hardware timings for every example on the site.

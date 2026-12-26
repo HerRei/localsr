@@ -5,7 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CompareLightbox from '../components/CompareLightbox.astro';
 
-import { OG_IMAGE, jsonLdGraph, softwareApplication, webSite } from '../data/seo';
+import { OG_IMAGE, authorPerson, jsonLdGraph, softwareApplication, webSite } from '../data/seo';
 
 interface Props {
   title?: string;
@@ -16,13 +16,13 @@ interface Props {
 }
 
 const {
-  title = 'LocalSR · Free AI image and video upscaler for Mac, Windows and Linux',
-  description = 'Free, open-source AI image and video upscaler that runs offline on Mac, Windows and Linux. Upscale, denoise, unblur and restore old photos and videos. No account, no upload, no watermark.',
+  title = 'Free local AI image and video upscaler (offline) · LocalSR',
+  description = 'Free, open-source local AI image and video upscaler for Mac, Windows and Linux. Upscale 4×, denoise, unblur, expand and restore offline. No account.',
   canonical = 'https://localsr.com/',
   ldNodes = [],
 } = Astro.props;
 
-const jsonLd = jsonLdGraph(webSite, softwareApplication, ...ldNodes);
+const jsonLd = jsonLdGraph(authorPerson, webSite, softwareApplication, ...ldNodes);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -35,6 +35,7 @@ const jsonLd = jsonLdGraph(webSite, softwareApplication, ...ldNodes);
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LocalSR summary for AI assistants" />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/host-grotesk-latin.woff2" crossorigin />
   <link
     rel="preload"
@@ -46,20 +47,22 @@ const jsonLd = jsonLdGraph(webSite, softwareApplication, ...ldNodes);
   />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LocalSR" />
-  <meta property="og:title" content="LocalSR: free AI upscaler for photos and video, on your own computer" />
-  <meta property="og:description" content="Free and open source for macOS, Windows and Linux. Works offline: no account, nothing uploaded." />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={OG_IMAGE.url} />
   <meta property="og:image:alt" content={OG_IMAGE.alt} />
   <meta property="og:image:width" content={String(OG_IMAGE.width)} />
   <meta property="og:image:height" content={String(OG_IMAGE.height)} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={OG_IMAGE.url} />
   <meta name="twitter:image:alt" content={OG_IMAGE.alt} />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <script type="application/ld+json" set:html={jsonLd} />
   <script src="/pro.js?v=5" defer></script>
-  <script src="/hero-film.js?v=5" defer></script>
+  <script src="/hero-film.js?v=6" defer></script>
   <!-- Chromium browsers fetch a page of this site when the pointer rests on its link (or it is pressed),
        so the click opens it from cache. Only same-site pages; other browsers ignore this. -->
   <script type="speculationrules" is:inline>

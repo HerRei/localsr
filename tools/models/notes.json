@@ -14,7 +14,7 @@
      ],
      "for": "The first choice for photos, and what the Quick preset uses. A compact network trained only on public-domain (CC0) photos.",
      "not": "Photos only: not trained for illustration, anime or pixel art. On soft, noisy camera photos Real-ESRGAN restores more.",
-     "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.",
+     "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. Runs on the Intel AI Boost NPU too (from 0.8.0).",
      "speed": "188 ms per input megapixel on an M1 Pro’s Neural Engine.",
      "more": [
       "localsr/",
@@ -26,11 +26,10 @@
      "id": "realplksr_nomoswebphoto_x4",
      "slug": "best",
      "tags": [
-      "Best",
-      "Labs"
+      "Best"
      ],
      "for": "What the Best preset uses for photos. Trained on real-world JPEG damage; it brings out more detail than Quick and takes longer.",
-     "runs": "Mac: Apple GPU, through Core ML.",
+     "runs": "Mac: Neural Engine (from 0.8.0) or Apple GPU, through Core ML.",
      "sum": "More photo detail than Quick, and slower"
     },
     {
@@ -39,7 +38,7 @@
      "tags": [],
      "for": "Detailed photos and soft camera shots. Trained on CC0 photos with an added lens-blur regime. Quick picks it on graphics cards with 6 GB or more, and Best picks it on the CPU; on Macs and smaller cards, choose it in the library.",
      "not": "Photos only: not trained for illustration, anime or pixel art.",
-     "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. With an Intel NPU selected it runs on the CPU.",
+     "runs": "Mac: Neural Engine, every operation. Windows and Linux: graphics card or CPU. Runs on the Intel AI Boost NPU too (from 0.8.0).",
      "speed": "485 ms per input megapixel on an M1 Pro’s Neural Engine.",
      "more": [
       "localsr/",
@@ -130,12 +129,42 @@
      "for": "Redraws a photo in one step, without a prompt: at the same size with more detail, or enlarged 2× or 4×. Creativity has three stops: Faithful, Balanced (the start) and Creative. It is listed under Generative · Labs in the Model library.",
      "not": "It adds fine detail of its own (hairs, skin, fabric), made up to fit the photo and not recovered from it. At 4× it redraws faces at every stop, so they are not the real people, and at Creative they look older. At Creative, damaged lettering can turn into other letters (in one test \"903-A\" became \"9035A\"); the Text step keeps the photo's own lettering. Quick and Best never choose it. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video.",
      "speed": "On a 16 GB M1 Pro (Q8): about 1 minute for a 1 MP photo at the same size, 3 minutes at 2× and 13 minutes at 4×. Much slower than the other upscalers.",
-     "runs": "Mac: Apple GPU (16 GB of memory for Q8, 24 GB for BF16). NVIDIA and AMD graphics cards (10 GB for Q8, 16 GB for BF16). Not the CPU.",
+     "runs": "Mac: Apple GPU (16 GB of memory for Q8, 24 GB for BF16; 8 GB Macs get a low-memory plan for Q8 in 0.8.0). NVIDIA and AMD graphics cards (4 GB for Q8, 16 GB for BF16; INT8 is for 16 GB AMD cards on Linux). Not the CPU.",
      "licence_note": "The transformer is MIT; the VAE, from FLUX.1-schnell, is Apache-2.0.",
      "size_labels": {
       "kandinsky_imagesr_2_q8": "Q8",
+      "kandinsky_imagesr_2_int8": "INT8 (AMD)",
       "kandinsky_imagesr_2_bf16": "BF16"
      }
+    },
+    {
+     "id": "kandinsky_imagesr_2_flash_q8",
+     "slug": "kandinsky-imagesr-flash",
+     "tags": [
+      "Labs"
+     ],
+     "task": "Upscale or enhance",
+     "scale": "Same size, 2× or 4×",
+     "author_short": "Kandinsky Lab",
+     "sum": "Faster 2B one-step diffusion for whole photos",
+     "for": "A smaller 2-billion-parameter version of Kandinsky ImageSR 2.0 that redraws the whole photo in one step without tiles: at the same size with more detail, or enlarged 2× or 4×. Turn on Fast generative upscaling (Flash) in Settings › Labs to list it.",
+     "not": "It adds fine detail of its own (more skin texture on faces than the 4B model) and can change faces and lettering. Because it runs on the whole photo at once rather than in tiles, memory grows with the result size: about 6.5 GB of graphics memory for a small photo and about 10 GB for a 4096-pixel result. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video.",
+     "speed": "About 3 to 5 times as fast as the 4B model for 4 to 16 MP results on a 16 GB AMD RX 9060 XT.",
+     "runs": "Mac: Apple GPU (24 GB of memory or more). NVIDIA and AMD graphics cards (8 GB or more)."
+    },
+    {
+     "id": "vosr_2",
+     "slug": "vosr-2",
+     "tags": [
+      "Labs"
+     ],
+     "task": "Upscale",
+     "scale": "2× or 4×",
+     "author_short": "Rongyuan Wu et al.",
+     "sum": "Generative upscaling that keeps faces and text closer",
+     "for": "Generative photo upscaling (2× or 4×) that keeps faces and text closer to the original than the other generative models.",
+     "not": "It can soften smooth skies, invent lettering on maps and dense diagrams, and keep sensor noise. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video.",
+     "runs": "Mac: Apple GPU (16 GB of memory; 8 GB Macs get a low-memory plan in 0.8.0). NVIDIA and AMD graphics cards (4 GB or more, with 8 GB of free RAM on small cards)."
     }
    ]
   },
@@ -222,6 +251,28 @@
      "not": "On some scanned documents its output turns unstable. LocalSR detects that and does not write the result. With DirectML on Windows its results can differ from the CPU’s.",
      "runs": "Mac: Apple GPU. Runs on the Intel NPU too.",
      "sum": "Strongest camera-noise removal, large download"
+    },
+    {
+     "id": "rawdenoise_treenet",
+     "slug": "treenet",
+     "tags": [
+      "Labs"
+     ],
+     "task": "RAW denoise",
+     "for": "Cleans the sensor data of a Bayer camera RAW file before the photo is developed, keeping more shadow and fine detail than denoising the developed picture. Used by RAW denoise (Labs); trained on RawNIND (CC BY-SA 4.0).",
+     "runs": "Mac: Core ML. Windows and Linux: graphics card or CPU.",
+     "sum": "Camera RAW sensor denoise before development"
+    },
+    {
+     "id": "rawdenoise_treenet_xtrans",
+     "slug": "treenet-xtrans",
+     "tags": [
+      "Labs"
+     ],
+     "task": "RAW denoise",
+     "for": "Cleans the sensor data of Fujifilm X-Trans camera RAW files before development. RAW denoise (Labs) uses it automatically in place of the Bayer model; trained on RawNIND (CC BY-SA 4.0).",
+     "runs": "Mac: Core ML. Windows and Linux: graphics card or CPU.",
+     "sum": "Fujifilm X-Trans RAW sensor denoise"
     }
    ]
   },
@@ -339,6 +390,21 @@
       "windowseat_q3": "Medium (Q3)",
       "windowseat_q2": "Small (Q2)"
      }
+    },
+    {
+     "id": "seedvr2_recover_3b_q4",
+     "slug": "seedvr2-recover",
+     "tags": [
+      "Labs"
+     ],
+     "task": "Recover damaged photo",
+     "scale": "Same size, 2× or 4×",
+     "author_short": "ByteDance Seed · cmeka",
+     "sum": "Restores scratched, faded and blurred scans in one step",
+     "for": "Restores damaged photos in one diffusion step: scratches, fading, blur and noise of old prints and scans, at the same size or enlarged 2× or 4×. Turn on Recover in Settings › Labs to list it. It shares its download with the SeedVR2-3B Light (Q4) video model, so if that model is installed there is nothing more to download.",
+     "not": "It draws fine detail of its own, so faces and small lettering can change. Not on the CPU, DirectML, Intel or OpenVINO devices.",
+     "speed": "About 50 seconds per megapixel on a 16 GB M1 Pro (about 1 minute for 1 MP, 3 minutes for 4 MP); for a 2 MP result once loaded, about 20 seconds on a Tesla T4 and 43 seconds on a Radeon VII.",
+     "runs": "Mac: Apple GPU (16 GB of memory or more). NVIDIA and AMD graphics cards (6 GB or more)."
     }
    ]
   },
@@ -348,6 +414,19 @@
    "sub": "Ordinary video runs frame by frame with the photo models. These work on the clip itself.",
    "models": [
     {
+     "id": "localsr_live_x2_v1",
+     "slug": "localsr-live-x2",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "2×",
+     "sum": "Fast 2× video upscaling on Apple Silicon (up to 720p)",
+     "for": "Upscales videos up to 1280 × 720 to twice their size on the Neural Engine of Apple silicon Macs in one streamed pass, with hardware HEVC or H.264 encoding and the source audio kept. A compact 78,000-parameter PULSE network distilled from LocalSR Photo M on REDS (Nah et al., CC BY 4.0) and public-domain NTIA and NASA video; it sharpens edges and removes compression blocks without drawing new detail. Turn on Live ×2 in Settings › Labs to list it.",
+     "not": "Apple silicon Macs and clips up to 1280 × 720 only.",
+     "speed": "About 20 frames a second on an M1 Pro, hardware encoding included.",
+     "runs": "Mac: Neural Engine (Apple silicon, 8 GB or more)."
+    },
+    {
      "id": "flashvsr_v11",
      "slug": "flashvsr",
      "tags": [
@@ -356,8 +435,46 @@
      "scale": "4×",
      "for": "Video upscaling that looks at several frames at once, so detail stays steadier in motion.",
      "not": "Large frames are tiled, so a job can take hours. SDR output only.",
-     "runs": "Apple silicon (MLX) and AMD graphics on Linux (ROCm). A CUDA engine for NVIDIA is available. Not on DirectML, OpenVINO or the CPU.",
+     "runs": "Apple silicon (MLX; 8 GB Macs get a low-memory plan in 0.8.0), NVIDIA (CUDA) and AMD graphics on Linux (ROCm). Not on DirectML, OpenVINO or the CPU.",
      "sum": "Video upscaling over several frames at once"
+    },
+    {
+     "id": "flashvsr_plus_turbo",
+     "slug": "flashvsr-plus-turbo",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "4×",
+     "author_short": "Ruchang Yao et al.",
+     "for": "One-step diffusion video upscaling that invents fine detail. Turbo uses local attention in most layers, so large frames run faster than with Base.",
+     "not": "Tiles large frames, so jobs can take hours. SDR output only. Not available on a Mac, DirectML, OpenVINO or the CPU.",
+     "runs": "NVIDIA (CUDA) and AMD (ROCm) graphics cards with 12 GB or more.",
+     "sum": "Faster one-step diffusion video upscaling (NVIDIA and AMD)"
+    },
+    {
+     "id": "flashvsr_plus_base",
+     "slug": "flashvsr-plus-base",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "4×",
+     "author_short": "Ruchang Yao et al.",
+     "for": "One-step diffusion video upscaling that invents fine detail, with global attention in every layer.",
+     "not": "Tiles large frames, so jobs can take hours. SDR output only. Not available on a Mac, DirectML, OpenVINO or the CPU.",
+     "runs": "NVIDIA (CUDA) and AMD (ROCm) graphics cards with 12 GB or more.",
+     "sum": "One-step diffusion video upscaling with global attention"
+    },
+    {
+     "id": "kandinsky_vsr_2_q8",
+     "slug": "kandinsky-vsr-2",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "2× or 4×",
+     "for": "Two-step diffusion video upscaling by Kandinsky Lab. Supports 2× and 2.25× on Apple Metal, NVIDIA CUDA and AMD ROCm, with native 4× on CUDA and ROCm; other sizes use a final resize.",
+     "not": "SDR output only. Not on DirectML, OpenVINO or the CPU.",
+     "runs": "Mac: Apple GPU (16 GB of memory or more). NVIDIA graphics cards with 8 GB or more, and AMD (ROCm) graphics cards with 16 GB or more.",
+     "sum": "Two-step diffusion video upscaling"
     },
     {
      "family": "seedvr2_3b",
@@ -449,8 +566,10 @@
       "Experimental"
      ],
      "scale": "Same size",
-     "for": "The default edit bundle for a 16 GB Mac. Four steps per edit.",
-     "sum": "The default edit bundle for a 16 GB Mac"
+     "for": "The default edit bundle for a 16 GB Mac, and the model Expand (Labs) uses with its 76 MB outpainting add-on to fill new space beyond a photo’s edges while keeping the original pixels untouched. Four steps per edit; from 0.8.0 it also has a low-memory plan for 8 GB Macs and a 512 px CPU Change mode on Windows and Linux PCs with 16 GB or more of RAM.",
+     "sum": "The default edit bundle for a 16 GB Mac, plus Expand",
+     "task_addon_label": "Expand add-on",
+     "task_addon_text": "FLUX.2 klein 4B outpainting LoRA by fal"
     },
     {
      "family": "qwen-image-edit-2511",
@@ -476,13 +595,27 @@
      "slug": "mage-flow",
      "name": "Mage-Flow-Edit-Turbo",
      "tags": [
-      "Experimental"
+      "Labs"
      ],
      "scale": "Same size",
      "for": "A fast edit model, four steps per edit. Optional: LocalSR never picks it by itself.",
      "runs_extra": "It runs on the CPU on every computer, because its GPU output was wrong on an AMD card. It uses system memory instead of graphics memory, so an edit takes longer; on a Mac about 1.5 minutes at 512 pixels.",
      "sum": "A fast edit model, optional",
      "licence_note": "Its text encoder is Apache-2.0."
+    },
+    {
+     "family": "kandinsky-5-i2i-lite",
+     "slug": "kandinsky-5-i2i",
+     "name": "Kandinsky 5.0 I2I Lite",
+     "tags": [
+      "Labs"
+     ],
+     "scale": "Same size",
+     "author_short": "Kandinsky Lab",
+     "for": "Prompt-based image editing in 28 steps (20 fast steps) with INT8 weights, live GPU memory planning and 32-row VAE decode bands.",
+     "runs": "Mac: Apple GPU (24 GB of memory or more). NVIDIA and AMD graphics cards with 16 GB or more.",
+     "sum": "28-step INT8 prompt editor for 24 GB Macs and 16 GB GPUs",
+     "licence_note": "The transformer (Kandinsky Lab) and CLIP ViT-L/14 (OpenAI) are MIT; Qwen2.5-VL-7B (Qwen) and the FLUX.1-schnell VAE (Black Forest Labs) are Apache-2.0."
     }
    ]
   },
@@ -520,7 +653,7 @@
      "task": "Find text",
      "scale": "–",
      "sum": "Finds lines of text for the Text step",
-     "for": "A small CPU detector that finds the lines of text in a photo for the Text step in Finish (Labs). After the main model, that step puts the photo's own lettering back, enlarged by plain resampling. Downloaded on first use.",
+     "for": "A small CPU detector that finds the lines of text in a photo for the Text step in Finish. After the main model, that step puts the photo's own lettering back, enlarged by plain resampling. Downloaded on first use.",
      "not": "The Text step stays off at Same size and for a resize-only target.",
      "runs": "The CPU."
     },
@@ -541,8 +674,6 @@
  ],
  "not_listed": [
   "flux3_image_klein_q4_k_m",
-  "flux3_image_klein_q8_0",
-  "rawdenoise_treenet",
-  "rawdenoise_treenet_xtrans"
+  "flux3_image_klein_q8_0"
  ]
 }

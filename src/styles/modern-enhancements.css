@@ -978,11 +978,6 @@ img.document-image,
   box-shadow: 0 0 14px rgba(255, 255, 255, 0.55), 0 0 2px rgba(0, 0, 0, 0.65);
 }
 
-/* 10-chapter hero rail */
-.film-rail {
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-}
-
 /* Master Photography Studio surface (Alabaster/White in Light Mode, Darkroom Obsidian in Dark Mode) */
 .studio-sec {
   background: var(--bg-tint);
@@ -2647,9 +2642,6 @@ img.document-image,
   }
   .ms-subbar {
     top: 52px;
-  }
-  .film-rail {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

@@ -14,15 +14,23 @@ export const OG_IMAGE = {
 
 const version = String(releaseData.version).replace(/^v/, '');
 
+export const authorPerson = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/#author`,
+  name: 'Hermes Reisner',
+  url: 'https://hermesreisner.com/',
+  sameAs: ['https://github.com/HerRei'],
+};
+
 export const softwareApplication = {
   '@type': 'SoftwareApplication',
   '@id': `${SITE_URL}/#app`,
   name: 'LocalSR',
   description:
-    'Free, open-source AI image and video upscaler that runs offline on your own computer: upscaling, noise and blur removal, JPEG repair, colour for black-and-white photos and editing with a text prompt.',
+    'Free, open-source AI image and video upscaler that runs 100% offline on macOS, Windows and Linux: 2x-4x photo and 4K video upscaling, noise and motion-blur removal, B&W colourisation, RAW to 16-bit Linear DNG, Lightroom and Photoshop plugins, prompt editing and Expand outpainting.',
   applicationCategory: 'MultimediaApplication',
-  applicationSubCategory: 'Image and video upscaler',
-  operatingSystem: 'macOS 14 or later, Windows 10 or 11, Linux',
+  applicationSubCategory: 'AI image and video upscaler',
+  operatingSystem: 'macOS 14 or later, Windows 10 or 11 (64-bit), Linux (64-bit, glibc 2.35+)',
   softwareVersion: version,
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -31,9 +39,22 @@ export const softwareApplication = {
   url: `${SITE_URL}/`,
   downloadUrl: `${SITE_URL}/download/`,
   releaseNotes: `${SITE_URL}/release-notes/`,
+  softwareRequirements: `${SITE_URL}/compatibility/`,
   image: OG_IMAGE.url,
-  sameAs: ['https://github.com/HerRei/local-upscale'],
-  author: { '@type': 'Person', name: 'Hermes Reisner', url: 'https://hermesreisner.com/' },
+  screenshot: `${SITE_URL}/assets/pro/app-070-dark.webp`,
+  featureList: [
+    'Offline 2x, 3x and 4x AI photo and video upscaling',
+    'Apple Silicon Neural Engine, NVIDIA CUDA, AMD ROCm, Intel Arc XPU and DirectML acceleration',
+    'Camera noise removal, motion deblurring, JPEG artifact repair, face restoration and B&W colourisation',
+    'Camera RAW input with 16-bit Linear DNG export and Lightroom Classic & Photoshop plugins',
+    'Local text-prompt photo editing and Expand edge outpainting',
+    'Video frame interpolation (RIFE), Live 2x on Apple Silicon, deinterlacing, stabilisation and lossless audio passthrough',
+  ],
+  sameAs: [
+    'https://github.com/HerRei/local-upscale',
+    'https://github.com/HerRei/localsr-models',
+  ],
+  author: { '@id': `${SITE_URL}/#author` },
 };
 
 export const webSite = {
@@ -41,6 +62,7 @@ export const webSite = {
   '@id': `${SITE_URL}/#website`,
   name: 'LocalSR',
   url: `${SITE_URL}/`,
+  publisher: { '@id': `${SITE_URL}/#author` },
 };
 
 export interface FaqItem {
@@ -52,6 +74,7 @@ export interface FaqItem {
 const plain = (s: string) =>
   s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
+// Note: Google retired FAQ rich results in May 2026; retained as accurate Schema.org entity markup for visible FAQs.
 export function faqPage(items: FaqItem[], pageUrl: string) {
   return {
     '@type': 'FAQPage',
@@ -61,6 +84,56 @@ export function faqPage(items: FaqItem[], pageUrl: string) {
       name: q.question,
       acceptedAnswer: { '@type': 'Answer', text: plain(q.answerHtml) },
     })),
+  };
+}
+
+const BREADCRUMB_LABELS: Record<string, string> = {
+  '/about-the-image/': 'About the examples',
+  '/compare/': 'LocalSR vs Upscayl',
+  '/compatibility/': 'System requirements',
+  '/download/': 'Download',
+  '/guide/': 'User guide',
+  '/guide/edit/': 'Edit & Expand',
+  '/guide/upscalers/': 'Which upscaler for what',
+  '/guide/video/': 'Video',
+  '/help/': 'Help',
+  '/models/': 'Models',
+  '/models/localsr/': 'Photo S & Photo M',
+  '/models/which/': 'Choose a model',
+  '/phone/': 'Mobile app',
+  '/press/': 'Press',
+  '/privacy/': 'Privacy',
+  '/release-notes/': 'Release notes',
+  '/showcase/': 'Showcase',
+  '/terms/': 'Terms and licence',
+};
+
+/** Generates a Google-supported BreadcrumbList JSON-LD node for any canonical subpage. */
+export function breadcrumbForCanonical(canonicalUrl: string): object | null {
+  if (!canonicalUrl.startsWith(SITE_URL)) return null;
+  const path = canonicalUrl.slice(SITE_URL.length) || '/';
+  if (path === '/' || path.startsWith('/whats-new/')) return null;
+
+  const segments = path.split('/').filter(Boolean);
+  const items: Array<{ '@type': 'ListItem'; position: number; name: string; item: string }> = [
+    { '@type': 'ListItem', position: 1, name: 'LocalSR', item: `${SITE_URL}/` },
+  ];
+
+  let acc = '/';
+  segments.forEach((seg, idx) => {
+    acc += `${seg}/`;
+    items.push({
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: BREADCRUMB_LABELS[acc] ?? seg,
+      item: `${SITE_URL}${acc}`,
+    });
+  });
+
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: items,
   };
 }
 
@@ -75,12 +148,23 @@ export const mobileApplication = {
   '@id': `${SITE_URL}/phone/#app`,
   name: 'LocalSR Mobile',
   description:
-    'Free AI photo upscaler for iPhone and Android that works offline: it upscales photos on the phone itself, with no account and no network access.',
+    'Free offline AI photo upscaler for iPhone and Android: enlarges photos 4x (up to 48 MP from 12 MP) directly on the phone with zero network requests and no account.',
   applicationCategory: 'PhotographyApplication',
   operatingSystem: 'iOS 27 or later, Android 10 or later',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  license: 'https://opensource.org/license/mit',
   url: `${SITE_URL}/phone/`,
-  sameAs: ['https://apps.apple.com/app/id6837801876'],
-  author: { '@type': 'Person', name: 'Hermes Reisner', url: 'https://hermesreisner.com/' },
+  downloadUrl: 'https://apps.apple.com/app/id6837801876',
+  screenshot: `${SITE_URL}/assets/phone/02_compare.webp`,
+  featureList: [
+    'On-device 2x and 4x AI photo upscaling up to 48 MP',
+    'Batch queue of up to 20 photos at once',
+    'Zero network requests and no internet permission on Android',
+  ],
+  sameAs: [
+    'https://apps.apple.com/app/id6837801876',
+    'https://github.com/HerRei/local-upscale/tree/main/mobile',
+  ],
+  author: { '@id': `${SITE_URL}/#author` },
 };

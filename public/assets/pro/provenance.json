@@ -2660,6 +2660,22 @@
    "task": "Upscale ×4 + Restore faces",
    "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth, CC BY 4.0) + LocalSR Faces (faces_a_nafnet32_s1.safetensors, Apache-2.0, strength 0.70)",
    "run": "LocalSR-070-rc face pipeline on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS fp32), 1.40 s, 2026-12-04; saved as WebP quality 92 without sharpening or colour grade."
+  },
+  {
+   "file": "film/lenk-expand.webp",
+   "role": "result",
+   "sha256": "89c3af6b649918e130ee41bc0b1a8ee955bce6d00767999425ebc1fe6ee353e4",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "A ridge above Lenk, expanded outward on both sides",
+   "photo": "Hermes Reisner",
+   "source": "film/lenk.webp (a ridge above Lenk, photographed by Hermes Reisner on 2023-07-07), middle 800 × 833 crop (x 400 to 1200)",
+   "derived": "800 × 833 middle crop of film/lenk.webp expanded 400 pixels on the left and 400 pixels on the right (+50 % per side, two passes) to 1600 × 833; original interior pixels (x 400 to 1200) byte-identical to the input in the PNG output, saved as WebP quality 88 with all EXIF/XMP metadata stripped (interior MAD vs film/lenk.webp 1.18 of 255).",
+   "task": "Expand (+400 px left, +400 px right)",
+   "model": "FLUX.2 klein 4B Q4_0 (Black Forest Labs / leejet, Apache-2.0) + FLUX.2 klein 4B Expand outpainting LoRA (fal, Apache-2.0, rev b11770ac) + LocalSR Photo S (4xLocalSRPhoto_PULSE-64x8.safetensors, CC BY 4.0) for enlarging the generated border",
+   "run": "LocalSR l/080-rc2 at e49e5904 (image_edit.run_edit_job, seed 42, 4 steps, 1024 px exact edit size) on a Linux PC with an AMD Radeon VII (Vulkan + ROCm), 56.67 s across two passes, 2026-12-26"
   }
  ]
 }

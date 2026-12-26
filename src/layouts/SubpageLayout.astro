@@ -14,7 +14,7 @@ import helpCss from '../styles/pages-help.css?inline';
 import modelsCss from '../styles/pages-models.css?inline';
 import upscalersCss from '../styles/pages-upscalers.css?inline';
 import findCss from '../styles/pages-find.css?inline';
-import { OG_IMAGE } from '../data/seo';
+import { OG_IMAGE, breadcrumbForCanonical, jsonLdGraph } from '../data/seo';
 
 export type CssBundleKey = 'docs' | 'product' | 'get' | 'guide' | 'help' | 'models' | 'upscalers' | 'find';
 
@@ -54,6 +54,8 @@ const {
 } = Astro.props;
 
 const extraCssText = css.map((k) => CSS_MAP[k]).join('\n');
+const breadcrumbNode = breadcrumbForCanonical(canonical);
+const allJsonLd = breadcrumbNode ? [jsonLdGraph(breadcrumbNode), ...jsonLd] : jsonLd;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -66,6 +68,7 @@ const extraCssText = css.map((k) => CSS_MAP[k]).join('\n');
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LocalSR summary for AI assistants" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LocalSR" />
   <meta property="og:title" content={title} />
@@ -76,13 +79,15 @@ const extraCssText = css.map((k) => CSS_MAP[k]).join('\n');
   <meta property="og:image:width" content={String(OG_IMAGE.width)} />
   <meta property="og:image:height" content={String(OG_IMAGE.height)} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={OG_IMAGE.url} />
   <meta name="twitter:image:alt" content={OG_IMAGE.alt} />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/host-grotesk-latin.woff2" crossorigin />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   {extraCssText && <style is:inline set:html={extraCssText} />}
   {extraHead && <Fragment set:html={extraHead} />}
-  {jsonLd.map((ld) => <script type="application/ld+json" set:html={ld} />)}
+  {allJsonLd.map((ld) => <script type="application/ld+json" set:html={ld} />)}
   <script is:inline>
   (function(){
     var q = new URLSearchParams(location.search).get('theme');

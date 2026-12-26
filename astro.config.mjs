@@ -12,7 +12,7 @@ export default defineConfig({
         !page.endsWith('/support/') &&
         !page.endsWith('/models/guide/') &&
         !page.endsWith('/guide/upscalers/find/') &&
-        !page.endsWith('/whats-new/'),
+        !page.includes('/whats-new/'),
     }),
   ],
   // Inline every page's compiled CSS directly into HTML so first paint skips

@@ -201,7 +201,7 @@
   }
   function empty(st) {
     still(st);
-    st.cam.style.transform = ''; st.A.style.visibility = '';
+    st.cam.style.transform = ''; st.cam.style.background = ''; st.A.style.visibility = '';
     for (const v of [st.V, st.W]) { v.classList.remove('on'); v.style.clipPath = ''; v.style.transition = ''; }
     hide(st.B); hide(st.C);
   }
@@ -290,6 +290,28 @@
     hide(C); await sleep(380);
     say('Four times the size with Best');
     await reveal(B, 'r', 900); await sleep(1900);
+  }
+
+  // 1. Expand (0.8.0, Labs): an 800 x 833 middle crop of the ridge above Lenk, expanded 400 pixels on the left and 400
+  // on the right by FLUX.2 klein 4B and its Expand add-on, with Photo S enlarging the new sides and the original pixels
+  // untouched.
+  const EXPAND_ORIG = [0.25, 0, 0.5, 1];
+  async function expand() {
+    focus = [0.5, 0.5]; push = [1, 1];
+    if (!await pictures([[B, 'lenk-expand.webp']])) return;
+    place(); A.style.visibility = 'hidden'; cam.style.background = '#000';
+    const l = Math.max(4, pct(EXPAND_ORIG)[0]);
+    const start = Math.min(0.92, Math.max(0.2, 1 - (2 * l) / 100));
+    B.style.clipPath = INSET.c(start);
+    say('A ridge above Lenk, as photographed');
+    await enter();
+    lensPct([l, 0, 100 - 2 * l, 100], true);
+    await sleep(800);
+    say('LocalSR fills in both sides. The original pixels stay untouched.');
+    await reveal(B, 'c', 1200, start, 1);
+    await sleep(680);
+    lens.classList.add('out');
+    await sleep(1600);
   }
 
   // 1. Colour: a trail-camera fox. Inside the lens the noise goes, then the colour comes; the lens opens and the clip runs on.
@@ -410,6 +432,7 @@
 
   const CHAPTERS = [
     { run: best, title: 'Best, now standard', ms: 8400, files: ['tokyo-small.webp', 'tokyo.webp', 'lenk-small.webp', 'lenk.webp'] },
+    { run: expand, title: 'Expand a photo', ms: 4800, files: ['lenk-expand.webp'] },
     { run: fox, title: 'Add colour', ms: 6240, files: ['fox-camera.webp', 'fox-denoised.webp', 'fox-colour.webp', 'fox-walk.mp4'] },
     { run: upscale, title: 'Enlarge four times', ms: 3970, files: ['butterfly-small.webp', 'butterfly.webp'] },
     { run: faces, title: 'Restore faces', ms: 9900, files: ['faces-small.mp4', 'faces.mp4'] },
@@ -419,7 +442,7 @@
     { run: edit, title: 'Edit with a prompt', ms: 4940, files: ['edit-before.webp', 'edit-after.webp'] },
     { run: night, title: 'Remove noise', ms: 3560, files: ['night-before.webp', 'night-after.webp'] },
     { run: video, title: 'Upscale video', ms: 4300, files: ['street-small.mp4', 'street.mp4'] },
-  ].slice(0, rail.length || 10);
+  ].slice(0, rail.length || 11);
 
   function mark(i) {
     index = i; clock = 0; length = CHAPTERS[i].ms;

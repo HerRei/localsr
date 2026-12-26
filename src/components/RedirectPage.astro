@@ -5,6 +5,7 @@ interface Props {
   label: string;
 }
 const { title, target, label } = Astro.props;
+const canonicalTarget = target.split('#')[0] || '/';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -12,8 +13,9 @@ const { title, target, label } = Astro.props;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
+  <script is:inline define:vars={{ target }}>location.replace(target);</script>
   <meta http-equiv="refresh" content={`0; url=${target}`} />
-  <link rel="canonical" href={`https://localsr.com${target}`} />
+  <link rel="canonical" href={`https://localsr.com${canonicalTarget}`} />
   <title>{title}</title>
 </head>
 <body style="font-family: system-ui, sans-serif; padding: 2rem;">
