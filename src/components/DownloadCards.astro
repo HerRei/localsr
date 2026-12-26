@@ -35,6 +35,19 @@ const platforms = getHomePlatforms();
           <span class="sr" aria-live="polite" data-copy-status></span>
         </div>
       )}
+      {p.secondaryAction && (
+        <div class="platform-more platform-secondary">
+          <p>{p.secondaryAction.caption}</p>
+          <a
+            class="btn btn-secondary download-link"
+            data-download={p.secondaryAction.downloadId}
+            href={p.secondaryAction.href}
+            aria-label={p.secondaryAction.aria}
+          >
+            {p.secondaryAction.label}
+          </a>
+        </div>
+      )}
       {p.notes.length > 0 && (
         <ul class="platform-more">
           {p.notes.map((n) => (

@@ -96,24 +96,53 @@ export interface PlatformSummary {
   primaryLabel: string;
   primaryAria: string;
   sizeLabel: string;
+  secondaryAction?: {
+    caption: string;
+    label: string;
+    aria: string;
+    href: string;
+    downloadId: string;
+  };
   notes: Array<{ text?: string; href?: string; linkLabel?: string; suffix?: string }>;
 }
 
 export function getHomePlatforms(): PlatformSummary[] {
   // Ids as release.json has them: the standard builds in platforms, other editions in archives.
-  const plats = [
+  const allEntries = [
     ...(RELEASE.platforms as Array<Record<string, any>>),
     ...(((RELEASE as Record<string, any>).archives ?? []) as Array<Record<string, any>>),
-  ].filter((p) => p.available !== false);
+  ];
+  const plats = allEntries.filter((p) => p.available !== false);
   const byId = (id: string) => plats.find((p) => p.id === id);
   // No size is shown when release.json has none, rather than a remembered one.
   const sized = (p: Record<string, any> | undefined) => (p?.size_bytes ? ` · ${formatMB(p.size_bytes)}` : '');
   const sizedAria = (p: Record<string, any> | undefined) => (p?.size_bytes ? `, ${formatMB(p.size_bytes)}` : '');
 
   const mac = byId('macos');
+  const macIntelAvail = byId('macos-intel');
+  const macIntelDefined = allEntries.find((p) => p.id === 'macos-intel');
   const win = byId('windows');
   const linApp = byId('linux');
   const linDeb = byId('linux-deb');
+
+  const intelLabel = `Download Intel .dmg (Labs)${sized(macIntelAvail)}`;
+  const macSecondary = macIntelAvail
+    ? {
+        caption: 'Intel Mac, macOS 14+ (CPU legacy build)',
+        label: intelLabel,
+        aria: `${intelLabel} for Intel Mac, LocalSR ${macIntelAvail.version || RELEASE.version}`,
+        href: macIntelAvail.download_url,
+        downloadId: 'macos-intel',
+      }
+    : macIntelDefined
+      ? {
+          caption: 'Intel Mac, macOS 14+ (CPU legacy build, in 0.8.0)',
+          label: 'Download Intel .dmg (Labs)',
+          aria: 'Download Intel .dmg (Labs) for Intel Mac, coming in LocalSR 0.8.0',
+          href: '/download/#in-080',
+          downloadId: 'macos-intel',
+        }
+      : undefined;
 
   return [
     {
@@ -125,9 +154,8 @@ export function getHomePlatforms(): PlatformSummary[] {
       primaryLabel: `Download .dmg${sized(mac)}`,
       primaryAria: `Download LocalSR ${RELEASE.version} for macOS${sizedAria(mac)}`,
       sizeLabel: mac?.size_bytes ? formatMB(mac.size_bytes) : '',
-      notes: byId('macos-intel')
-        ? [{ href: '/download/#macos', linkLabel: 'Intel Mac (legacy build)', suffix: ' · Labs' }]
-        : [],
+      secondaryAction: macSecondary,
+      notes: [],
     },
     {
       os: 'windows',

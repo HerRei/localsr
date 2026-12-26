@@ -39,16 +39,31 @@ def check_legacy(item):
         raise SystemExit(f'{item["id"]}: available but download_url, size_bytes or sha256 is empty')
 
 
-def legacy_row(item, release):
-    # Row under the macOS button. download_url is only read when the build is available.
+def legacy_block(item, release, *, direct):
+    # Secondary Intel Mac download button at the bottom of the macOS card.
     check_legacy(item)
-    label = html.escape(item.get("label") or "Intel Mac (legacy build)")
     if item.get("available"):
         version = html.escape(item.get("version") or release["version"])
         url = html.escape(item["download_url"], quote=True)
-        return (f'<li><a href="{url}">{label}</a> · {version} · {megabytes(item["size_bytes"])} '
-                f'<span class="k-tag">Labs</span></li>')
-    return f'<li>{label} · {html.escape(release["version"])} is in preparation</li>'
+        size = item.get("size_bytes")
+        btn_label = f"Download Intel .dmg (Labs){sep_size(size)}"
+        aria = html.escape(f"{btn_label} for Intel Mac, LocalSR {version}", quote=True)
+        return (
+            '              <div class="platform-more platform-secondary">'
+            "<p>Intel Mac, macOS 14+ (CPU legacy build)</p>"
+            f'<a class="btn btn-secondary download-link" data-download="macos-intel" href="{url}" '
+            f'aria-label="{aria}">{btn_label}</a>'
+            "</div>"
+        )
+    fallback_href = "#in-080" if direct else "download/#in-080"
+    return (
+        '              <div class="platform-more platform-secondary">'
+        "<p>Intel Mac, macOS 14+ (CPU legacy build, in 0.8.0)</p>"
+        f'<a class="btn btn-secondary download-link" data-download="macos-intel" href="{fallback_href}" '
+        'aria-label="Download Intel .dmg (Labs) for Intel Mac, coming in LocalSR 0.8.0">'
+        "Download Intel .dmg (Labs)</a>"
+        "</div>"
+    )
 
 
 def find_legacy(release):
@@ -151,10 +166,15 @@ def render_rows(release, *, direct):
             if pending is not None:
                 more.append(f'<li>{html.escape(pending.get("version", release["version"]))} is in preparation</li>')
             legacy = entry.get("legacy")
-            if legacy is not None:
-                more.append(legacy_row(legacy, release))
-            if more:
+            if more and legacy is not None:
+                lines.append('              <div class="platform-foot">')
+                lines.append(f'                <ul class="platform-more">{"".join(more)}</ul>')
+                lines.append(legacy_block(legacy, release, direct=direct))
+                lines.append('              </div>')
+            elif more:
                 lines.append(f'              <ul class="platform-more">{"".join(more)}</ul>')
+            elif legacy is not None:
+                lines.append(legacy_block(legacy, release, direct=direct))
         else:
             lines.append(f'              <p>{values.get("status", "Not yet available")}</p>')
         lines.append('            </article>')

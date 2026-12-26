@@ -20,6 +20,9 @@
 .dl-yours{ vertical-align:0; }
 .dl-cards .platform .btn{ min-height:48px; }
 .dl-cards .platform .platform-more{ font-size:14px; color:var(--secondary); }
+.dl-cards .platform .platform-more p{ font-family:var(--sans); font-size:inherit; line-height:inherit; color:inherit; }
+.dl-cards .platform .platform-secondary{ margin-top:auto; align-self:end; width:100%; }
+.dl-cards .platform .platform-secondary .btn{ min-height:44px; padding:0 18px; font-size:14.5px; margin-top:2px; }
 .dl-install{ margin-top:var(--k-gap); grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px 32px; }
 .dl-install .k-fact p + p{ margin-top:2px; }
 
