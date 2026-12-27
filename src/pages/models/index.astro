@@ -41,12 +41,13 @@ const TASK_CARDS = [
     picks: [
       { tag: 'Quick', solid: true, text: 'LocalSR Photo S (2.5 MB)' },
       { tag: 'Best', solid: true, text: 'RealPLKSR ×4 NomosWebPhoto' },
+      { tag: 'Library', solid: false, text: 'WinkyUpscaler V2 Fast & Detailed' },
     ],
-    note: 'Quick runs on a Mac’s Neural Engine in a fifth of a second per megapixel. Best extracts finer texture at higher cost.',
+    note: 'Quick runs on a Mac’s Neural Engine in a fifth of a second per megapixel. Best and WinkyUpscaler V2 extract finer texture and small lettering.',
     links: [
       { label: 'Photo S', href: '#m-photo-s' },
       { label: 'NomosWebPhoto', href: '#m-best' },
-      { label: 'Clean photo tests', href: '/models/which/#clean' },
+      { label: 'WinkyUpscaler V2', href: '#m-winky-v2-fast' },
     ],
   },
   {
@@ -167,6 +168,7 @@ const TASK_CARDS = [
     note: 'Photo M handles glowing night highlights and reflections cleanly; choose DAT2 BHI Real for tiny signage and masonry.',
     links: [
       { label: 'Photo M', href: '#m-photo-m' },
+      { label: 'WinkyUpscaler V2 Detailed', href: '#m-winky-v2-detailed' },
       { label: 'DAT2 BHI Real', href: '#m-dat2-bhi' },
     ],
   },
@@ -229,7 +231,7 @@ const FILTER_PILLS = [
 ---
 <SubpageLayout
   title={`${totalShipped} offline AI upscaling and restoration models · LocalSR`}
-  description={`Compare ${totalShipped} local AI models for photo and video upscaling, denoising, deblurring and faces (RealPLKSR, HAT, Real-ESRGAN, SCUNet, NAFNet, Kandinsky).`}
+  description={`Compare ${totalShipped} local AI models for photo and video upscaling, denoising, deblurring and faces (RealPLKSR, WinkyUpscaler V2, HAT, Real-ESRGAN, SCUNet, NAFNet, Kandinsky).`}
   canonical="https://localsr.com/models/"
   css={['product', 'models', 'find']}
   scripts={['/models/models.js']}

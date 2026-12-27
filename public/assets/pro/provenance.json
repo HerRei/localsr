@@ -98,7 +98,7 @@
     833
    ],
    "subject": "A fox at night",
-   "photo": "Hermes Reisner",
+   "photo": "Yvonne Reisner",
    "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
    "derived": "The frame as recorded: camera bars cropped off, resized for the page, WebP The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
   },
@@ -111,7 +111,7 @@
     833
    ],
    "subject": "A fox at night",
-   "photo": "Hermes Reisner",
+   "photo": "Yvonne Reisner",
    "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
    "derived": "camera bars cropped off, resized for the page, WebP Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
    "task": "Remove noise",
@@ -156,7 +156,7 @@
     833
    ],
    "subject": "A fox at night",
-   "photo": "Hermes Reisner",
+   "photo": "Yvonne Reisner",
    "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, frame 1",
    "derived": "Frame 1 of the clip result (film/fox-walk.mp4), the key frame DDColor coloured, reduced to 1600 × 833, WebP 85. The colours are invented by DDColor. In this shot the grade lowers the exposure and strengthens the colour more than elsewhere (×1.9). Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
    "task": "Remove noise, colourise",
@@ -172,7 +172,7 @@
     832
    ],
    "subject": "A fox at night, walking on",
-   "photo": "Hermes Reisner",
+   "photo": "Yvonne Reisner",
    "source": "Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59, infrared video 1920 × 1080, the first 3.7 s (111 frames)",
    "derived": "Every frame denoised by LocalSR, then coloured by LocalSR’s video colour: DDColor on a key frame every 12 frames, the colour held through the shot and carried between key frames along the motion. Reduced to 1600 × 832, H.264 CRF 21. The colours are invented by DDColor. In this shot the grade lowers the exposure and strengthens the colour more than elsewhere (×1.9). Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
    "task": "Remove noise, colourise (video)",
@@ -190,12 +190,12 @@
    "subject": "A swallowtail on zinnias",
    "photo": "Hermes Reisner",
    "source": "Hermes Reisner, a swallowtail on zinnias, Zhangjiajie, 2025-08-25 (hermesreisner.com wall photo 163_zhangjiajie_a-swallowtail-on-zinnias_2025-08-25.jpg, 1920 × 2560 copy)",
-   "derived": "A 1920 × 1000 band of the photo reduced to 480 × 250 (area filter), which is the model input. The model read it before the film’s shared colour grade; the page shows it with that grade, using the numbers of its result."
+   "derived": "A 1920 × 1000 band of the photo reduced to 480 × 250 (area filter) with the film’s shared colour grade, which is the input shown on the page and enlarged 4× by WinkyUpscaler V2 Detailed."
   },
   {
    "file": "film/butterfly.webp",
    "role": "result",
-   "sha256": "7fbe78dc08e3de2187c9ed1ab3b1a1d0a62b08309274168d491050247f8a7e82",
+   "sha256": "075702087a8a50a73b53e670ad2428580c2e686adab64f1011bb806500762d4d",
    "pixels": [
     1600,
     833
@@ -203,10 +203,10 @@
    "subject": "A swallowtail on zinnias",
    "photo": "Hermes Reisner",
    "source": "Hermes Reisner, a swallowtail on zinnias, Zhangjiajie, 2025-08-25 (hermesreisner.com wall photo 163_zhangjiajie_a-swallowtail-on-zinnias_2025-08-25.jpg, 1920 × 2560 copy)",
-   "derived": "The 1920 × 1000 result reduced to 1600 × 833, WebP 85. Then the film’s shared colour grade (contrast curve, cool shadows and warm lights, colour strength brought to a common level, soft vignette; hero-loop-070/film-v3/look.py), with the same numbers for an input and its result. No retouching.",
+   "derived": "The 480 × 250 graded film input enlarged 4× to 1920 × 1000 by WinkyUpscaler V2 Detailed and reduced to 1600 × 833 (Lanczos, WebP 86). No retouching.",
    "task": "Upscale ×4",
-   "model": "LocalSR Photo M (4xLocalSRPhoto_PULSE-96x12), Hermes Reisner, CC BY 4.0",
-   "run": "LocalSR rc/0.7.0 at ff917a66: the processing code of the app called from a script (AutomationRunner.process, model id localsr_best_x4_v1), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-11-28"
+   "model": "WinkyUpscaler V2 Detailed (WinkyUpscaler2-Detailed_x4.safetensors), Luca Castelli, Apache-2.0",
+   "run": "LocalSR v0.8.1-beta at 90cc1120: WinkyNetArch Spandrel loader (model id winky_v2_detailed_x4), MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 2026-12-27"
   },
   {
    "file": "film/pub-blurred.webp",
@@ -2676,6 +2676,157 @@
    "task": "Expand (+400 px left, +400 px right)",
    "model": "FLUX.2 klein 4B Q4_0 (Black Forest Labs / leejet, Apache-2.0) + FLUX.2 klein 4B Expand outpainting LoRA (fal, Apache-2.0, rev b11770ac) + LocalSR Photo S (4xLocalSRPhoto_PULSE-64x8.safetensors, CC BY 4.0) for enlarging the generated border",
    "run": "LocalSR l/080-rc2 at e49e5904 (image_edit.run_edit_job, seed 42, 4 steps, 1024 px exact edit size) on a Linux PC with an AMD Radeon VII (Vulkan + ROCm), 56.67 s across two passes, 2026-12-26"
+  },
+  {
+   "file": "film/seville-small.webp",
+   "role": "input",
+   "sha256": "1ed26c87f05d6f185f66f873471d2b9dff7796ab27497cfc855eab955d15b995",
+   "pixels": [
+    480,
+    250
+   ],
+   "subject": "Plaza de España, Seville",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Plaza de España, Seville, 2023-03-02 (hermesreisner.com wall photo 41_seville_plaza-de-espana_2023-03-02.jpg, 3024 × 4032 graded copy)",
+   "derived": "A 3024 × 1574 band (y = 811..2385) reduced to 480 × 250 (Lanczos, WebP 92), which is the input shown on the page and enlarged 4× by RealPLKSR ×4 NomosWebPhoto."
+  },
+  {
+   "file": "film/seville.webp",
+   "role": "result",
+   "sha256": "9c2363fb4dc2a6a102c0808c69a17ca809e816af282129f0681444a57482bbae",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "Plaza de España, Seville",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, Plaza de España, Seville, 2023-03-02 (hermesreisner.com wall photo 41_seville_plaza-de-espana_2023-03-02.jpg, 3024 × 4032 graded copy)",
+   "derived": "The 480 × 250 film input enlarged 4× to 1920 × 1000 by RealPLKSR ×4 NomosWebPhoto and reduced to 1600 × 833 (Lanczos, WebP 86). No retouching.",
+   "task": "Upscale ×4",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth), Philip Hofmann, CC BY 4.0",
+   "run": "LocalSR v0.8.1-beta at 90cc1120: Spandrel ModelLoader on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 0.67 s, 2026-12-27"
+  },
+  {
+   "file": "film/danxia-small.webp",
+   "role": "input",
+   "sha256": "8aaba89467eb8ce63afa59f7077ba5b0e251d33c35b64ba4fe480e4a90822926",
+   "pixels": [
+    480,
+    250
+   ],
+   "subject": "The Danxia hills at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Danxia hills at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 168_zhangye_the-danxia-at-sunset_2025-08-30.jpg, 3024 × 4032 graded copy)",
+   "derived": "A 3024 × 1574 band (y = 1278..2852) reduced to 480 × 250 (Lanczos, WebP 92), which is the input shown on the page and enlarged 4× by RealPLKSR ×4 NomosWebPhoto."
+  },
+  {
+   "file": "film/danxia.webp",
+   "role": "result",
+   "sha256": "348d8fca1f47c1689cb2bf128ae76492a6289c2ae3b8e91dc24aed47754aeb9b",
+   "pixels": [
+    1600,
+    833
+   ],
+   "subject": "The Danxia hills at sunset, Zhangye",
+   "photo": "Hermes Reisner",
+   "source": "Hermes Reisner, The Danxia hills at sunset, Zhangye, 2025-08-30 (hermesreisner.com wall photo 168_zhangye_the-danxia-at-sunset_2025-08-30.jpg, 3024 × 4032 graded copy)",
+   "derived": "The 480 × 250 film input enlarged 4× to 1920 × 1000 by RealPLKSR ×4 NomosWebPhoto and reduced to 1600 × 833 (Lanczos, WebP 86). No retouching.",
+   "task": "Upscale ×4",
+   "model": "RealPLKSR ×4 NomosWebPhoto (4xNomosWebPhoto_RealPLKSR.pth), Philip Hofmann, CC BY 4.0",
+   "run": "LocalSR v0.8.1-beta at 90cc1120: Spandrel ModelLoader on MacBook Pro M1 Pro 16 GB, Apple GPU (MPS), 0.68 s, 2026-12-27"
+  },
+  {
+   "file": "film/fox-walk-60.mp4",
+   "role": "result",
+   "sha256": "4ed37de3f08676293d04378df9afe5787fb6bdb8882e2a7341120960706c0282",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "A fox at night, walking on (hero-film stream)",
+   "photo": "Yvonne Reisner",
+   "source": "film/fox-walk.mp4 (Fuchs_Entenweiher_V-10-2021 (4).mp4, RECONYX UltraFire XP9 trail camera, 2021-10-22 19:22:59)",
+   "derived": "Exact 2× midpoint Practical-RIFE 4.26 (t = 0.5) from film/fox-walk.mp4 (29.97 → 59.94 fps, 221 frames) encoded as a zero-B-frame single-stream H.264 MP4 (CRF 21, GOP 60, faststart) for smooth 60/120 Hz hardware playback.",
+   "task": "Remove noise, colourise, 2× frame interpolation (video)",
+   "model": "SCUNet Color (Apache-2.0); DDColor-L (Apache-2.0); Practical-RIFE 4.26 (MIT)",
+   "run": "SCUNet + DDColor video colour output from film/fox-walk.mp4 interpolated 2× with LocalSR RifeSynthesizer (MLX Metal, MacBook Pro M1 Pro), 2026-12-27"
+  },
+  {
+   "file": "film/faces-wipe.mp4",
+   "role": "result",
+   "sha256": "d7959a4aa9076ab8077e83e5ee8dbe8c33c47844297599fe883dc502485c24e8",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "Synthetic portrait clip before/after wipe (hero-film stream)",
+   "photo": "Synthetic test scene (Google Flow / Veo)",
+   "source": "film/faces-small.mp4 and film/faces.mp4",
+   "derived": "Pre-composited single-stream 60 fps before/after wipe (midpoint Practical-RIFE 4.26 2×→2× resampled to 60 fps, 2.60 s sub-pixel anti-aliased wipe edge, zero-B-frame H.264 CRF 22, GOP 60, faststart) so the browser decodes one 60 fps stream.",
+   "task": "Upscale ×4 + LocalSR Faces",
+   "model": "RealPLKSR ×4 NomosWebPhoto (CC BY 4.0); LocalSR Faces (faces_a_nafnet32_r2, PolyForm Shield 1.0.0); Practical-RIFE 4.26 (MIT)",
+   "run": "Composited from film/faces-small.mp4 and film/faces.mp4 (LocalSR 0.7.0 candidate output on MacBook Pro M1 Pro) into a single 60 fps zero-B-frame H.264 stream, 2026-12-27"
+  },
+  {
+   "file": "film/anime-wipe.mp4",
+   "role": "result",
+   "sha256": "d81f5b3cb586c81d7a277b695b85747c72f9248461838220fb661d687105b4bb",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "Hero (Blender Studio, 2018) before/after wipe (hero-film stream)",
+   "photo": "Blender Foundation | studio.blender.org (CC BY 4.0)",
+   "source": "film/anime-small.mp4 and film/anime.mp4",
+   "derived": "Pre-composited single-stream 59.94 fps before/after wipe (uninterpolated 2D drawings with a 59.94 fps 2.25 s sub-pixel anti-aliased wipe edge, zero-B-frame H.264 CRF 21, GOP 60, faststart).",
+   "task": "Upscale ×4 (video)",
+   "model": "Real-ESRGAN ×4 Anime (Xintao Wang et al., BSD-3-Clause)",
+   "run": "Composited from film/anime-small.mp4 and film/anime.mp4 (LocalSR 0.7.0 development build output on MacBook Pro M1 Pro) into a single 59.94 fps zero-B-frame H.264 stream, 2026-12-27"
+  },
+  {
+   "file": "film/street-wipe.mp4",
+   "role": "result",
+   "sha256": "f305903e1130ccf2d1bcd5c5da48e9a705deb85a960a77d097bc038dcf32eeb7",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "Seoul street at dusk before/after wipe (hero-film stream)",
+   "photo": "Hermes Reisner",
+   "source": "film/street-small.mp4 and film/street.mp4",
+   "derived": "Pre-composited single-stream 59.94 fps before/after wipe (exact 2× midpoint Practical-RIFE 4.26 t = 0.5 with a 2.15 s sub-pixel anti-aliased wipe edge, zero-B-frame H.264 CRF 22, GOP 60, faststart).",
+   "task": "Upscale ×4 (video)",
+   "model": "RealPLKSR ×4 NomosWebPhoto (Philip Hofmann, CC BY 4.0); Practical-RIFE 4.26 (MIT)",
+   "run": "Composited from film/street-small.mp4 and film/street.mp4 (LocalSR 0.7.0 development build output on MacBook Pro M1 Pro) into a single 59.94 fps zero-B-frame H.264 stream, 2026-12-27"
+  },
+  {
+   "file": "film/faces-small.mp4",
+   "role": "input",
+   "sha256": "4fdf394d23ff9c4f1f96efe20cc1f3b2b50841912602f899cb3556e3b9160f78",
+   "pixels": [
+    400,
+    208
+   ],
+   "subject": "Synthetic portrait clip input",
+   "photo": "Synthetic test scene (Google Flow / Veo)",
+   "source": "First 9.9 s (238 frames, 24 fps) of a synthetic portrait test clip generated with Google Flow (Veo)",
+   "derived": "Cropped to the film’s aspect ratio, scaled to 400 × 208, and graded with the film’s shared colour grade (H.264 MP4)."
+  },
+  {
+   "file": "film/faces.mp4",
+   "role": "result",
+   "sha256": "a5cdea826af66155dc71298f22f53f08732bc0327c368748d011ada1c3e1fae0",
+   "pixels": [
+    1600,
+    832
+   ],
+   "subject": "Synthetic portrait clip enlarged 4× with LocalSR Faces",
+   "photo": "Synthetic test scene (Google Flow / Veo)",
+   "source": "film/faces-small.mp4 (400 × 208, 238 frames, 24 fps)",
+   "derived": "Enlarged 4× to 1600 × 832 frame by frame with RealPLKSR ×4 NomosWebPhoto, LocalSR Faces (strength 0.85) and LocalSR’s deflicker pass, with the film’s shared colour grade.",
+   "task": "Upscale ×4 + LocalSR Faces (video)",
+   "model": "RealPLKSR ×4 NomosWebPhoto (CC BY 4.0); LocalSR Faces (faces_a_nafnet32_r2, PolyForm Shield 1.0.0)",
+   "run": "LocalSR 0.7.0 candidate on MacBook Pro M1 Pro 16 GB, 6 min 30 s for 238 frames"
   }
  ]
 }

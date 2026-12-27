@@ -27,7 +27,7 @@ const HOME_FAQ: FaqItem[] = [
   {
     question: "Which AI models does it use, and how fast is it?",
     answerHtml:
-      "Quick runs LocalSR Photo S (188 ms per input megapixel on an Apple M1 Pro Neural Engine), and Best runs RealPLKSR ×4 NomosWebPhoto (also on the Neural Engine from 0.8.0). The library adds HAT-L, Real-ESRGAN, SCUNet, NAFNet, DDColor, Kandinsky ImageSR 2.0, SeedVR2, FlashVSR+, Live ×2 (~20 fps 720p video on M1 Pro), and FLUX.2 klein 4B for prompt edits and Expand. <a href=\"/guide/upscalers/\">Which upscaler for what</a> has a speed calculator.",
+      "Quick runs LocalSR Photo S (188 ms per input megapixel on an Apple M1 Pro Neural Engine), and Best runs RealPLKSR ×4 NomosWebPhoto (also on the Neural Engine from 0.8.0). The library adds WinkyUpscaler V2, HAT-L, Real-ESRGAN, SCUNet, NAFNet, DDColor, Kandinsky ImageSR 2.0, SeedVR2, FlashVSR+, Live ×2 (~20 fps 720p video on M1 Pro), and FLUX.2 klein 4B for prompt edits and Expand. <a href=\"/guide/upscalers/\">Which upscaler for what</a> has a speed calculator.",
   },
   {
     question: "Will it run on my older laptop or graphics card?",
@@ -315,7 +315,7 @@ const RESCUE_CASES: RescueCase[] = [
         before: '/assets/pro/film/fox-camera.webp',
         beforeLabel: 'Before · Noisy IR frame',
         afterLabel: 'After · Denoised & coloured',
-        meta: 'RECONYX UltraFire XP9 infrared clip · SCUNet Color + DDColor video colour propagation on M1 Pro',
+        meta: 'Yvonne Reisner’s RECONYX UltraFire XP9 infrared clip · SCUNet Color + DDColor video colour propagation on M1 Pro',
         alt: 'Red fox on an infrared trail camera denoised with SCUNet and colourised with DDColor',
       },
     ],
@@ -457,13 +457,12 @@ const RESCUE_CASES: RescueCase[] = [
   <!-- Original LocalSR Hero Film -->
   <section id="overview" class="hero film-hero">
     <div class="film" data-film>
-      <div class="film-stage" role="img" aria-label="A short silent film of LocalSR results, one part for each thing it does: two of the developer’s photos, Tokyo at night and a ridge above Lenk, enlarged four times with the Best preset, the same ridge photo expanded outward on both sides with its original pixels untouched, colour for a trail-camera fox, a small photo enlarged four times, a low-resolution face clip enlarged and restored, an animated clip enlarged, a blurred photo repaired, an old scan restored, a photo edited with a prompt, a night photo without its noise, and a video clip enlarged.">
+      <div class="film-stage" role="img" aria-label="A short silent film of LocalSR results, one part for each thing it does: two of the developer’s photos, Plaza de España in Seville and the Danxia hills in Zhangye at sunset, enlarged four times with the Best preset, a ridge photo above Lenk expanded outward on both sides with its original pixels untouched, colour for a trail-camera fox photographed by Yvonne Reisner, a small photo enlarged four times with WinkyUpscaler V2 Detailed by Luca Castelli, a low-resolution face clip enlarged and restored, an animated clip enlarged, a blurred photo repaired, an old scan restored, a photo edited with a prompt, a night photo without its noise, and a video clip enlarged.">
         <div class="film-cam">
-          <img class="film-l film-a" src="/assets/pro/film/tokyo-small.webp" width="480" height="250" alt="" fetchpriority="high" decoding="async" />
-          <img class="film-l film-b" src="/assets/pro/film/lenk-small.webp" width="480" height="250" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
-          <img class="film-l film-c" src="/assets/pro/film/tokyo.webp" width="1600" height="833" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
-          <video class="film-l film-v" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <video class="film-l film-w" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <img class="film-l film-a" src="/assets/pro/film/seville-small.webp?v=10" width="480" height="250" alt="" fetchpriority="high" decoding="async" />
+          <img class="film-l film-b" width="1600" height="833" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
+          <img class="film-l film-c" src="/assets/pro/film/seville.webp?v=10" width="1600" height="833" alt="" fetchpriority="low" decoding="async" style="clip-path: inset(0 100% 0 0)" />
+          <video class="film-l film-v" width="1600" height="832" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
           <span class="film-edge"></span><span class="film-edge film-edge2"></span><span class="film-hedge"></span>
           <span class="film-lens out"></span>
         </div>
@@ -477,7 +476,7 @@ const RESCUE_CASES: RescueCase[] = [
             <p class="film-title" aria-hidden="true">Best, now standard</p>
             <div class="film-side">
               <button type="button" class="film-pause" aria-label="Pause the film" hidden><span></span></button>
-              <p class="film-cap num">Tokyo at night: a small copy, enlarged four times with Best.</p>
+              <p class="film-cap num">Plaza de España, Seville: a small copy, enlarged four times with Best.</p>
             </div>
           </div>
           <div class="film-promise">

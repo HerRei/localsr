@@ -62,6 +62,8 @@ def rights(entry):
         if entry.get("family") == "mage-flow-edit-turbo":
             return "No commercial use (Microsoft states the Mage models are released for research purposes only)."
         return "No commercial use."
+    if entry.get("license_name") in ("Apache-2.0", "MIT AND Apache-2.0", "BSD-3-Clause"):
+        return "Commercial use allowed; retain copyright and licence notices when redistributing the weights."
     return "Commercial use allowed, with credit to the author." if entry.get("attribution_required") else "Commercial use allowed."
 
 
@@ -136,7 +138,7 @@ def single(entry, note):
     download = size(entry["size_bytes"]) + (f" in {files} files" if files and files > 1 else "")
     if entry.get("automated_download_allowed") is False:
         download += ", not downloaded by LocalSR"
-    licence = f"{licence_link(entry)}<small>{rights(entry)}</small>"
+    licence = f"{licence_link(entry)}<small>{rights(entry)}{' ' + esc(note['licence_note']) if note.get('licence_note') else ''}</small>"
     rows = [("Task", esc(task_of(entry, note))), ("Scale", esc(scale_of(entry, note))), ("Download", download),
             ("Memory", esc(note.get("memory") or memory(entry))), ("Runs on", esc(note.get("runs", ""))),
             ("Author", esc(entry["author"])), ("Source", "" if note.get("no_source") else source_link(entry)), ("Licence", licence),
@@ -226,10 +228,19 @@ def licences(catalog, notes):
             if licence == "MIT" and any("mage-flow" in n for n in value["names"])
             else "Not allowed"
         )
+        credit_label = (
+            "–"
+            if unresolved
+            else "Notices on weight redistribution (not on outputs)"
+            if licence in ("Apache-2.0", "MIT AND Apache-2.0", "BSD-3-Clause", "PolyForm-Shield-1.0.0") and credit
+            else "Required"
+            if credit
+            else "Not required"
+        )
         out.append(
             f'<tr><th scope="row">{esc(licence)}</th><td data-label="Models">{", ".join(value["names"])}</td>'
             f'<td data-label="Commercial use">{comm}</td>'
-            f'<td data-label="Credit to the author">{"–" if unresolved else "Required" if credit else "Not required"}</td></tr>')
+            f'<td data-label="Credit to the author">{credit_label}</td></tr>')
     return "\n          ".join(out)
 
 
@@ -301,13 +312,22 @@ def main():
     groups, licence_rows, count = build()
     new = (HEADER + "export const MODEL_GROUPS: ModelGroupData[] = " + json.dumps(groups, ensure_ascii=False, indent=2) + ";\n\n"
            + "export const LICENCE_ROWS_HTML: string = " + json.dumps(licence_rows, ensure_ascii=False) + ";\n")
+    public_models = SITE / "public/models"
     if "--check" in sys.argv[1:]:
         if not TARGET.exists() or TARGET.read_text() != new:
             sys.exit("src/data/modelsLibrary.ts is not up to date: run python3 tools/build_models.py")
-        print(f"Model library and licence table match the catalogue ({count} catalogue entries)")
+        for name in ("catalog.json", "notes.json"):
+            src_txt = (DATA / name).read_text()
+            pub_path = public_models / name
+            if not pub_path.exists() or pub_path.read_text() != src_txt:
+                sys.exit(f"public/models/{name} is not up to date: run python3 tools/build_models.py")
+        print(f"Model library, public JSON, and licence table match the catalogue ({count} catalogue entries)")
         return
     TARGET.write_text(new)
-    print(f"Model library and licence table written: {count} catalogue entries")
+    public_models.mkdir(parents=True, exist_ok=True)
+    for name in ("catalog.json", "notes.json"):
+        (public_models / name).write_text((DATA / name).read_text())
+    print(f"Model library, public JSON, and licence table written: {count} catalogue entries")
 
 
 if __name__ == "__main__":

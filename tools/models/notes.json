@@ -47,6 +47,26 @@
      "sum": "Detailed photos and soft camera shots"
     },
     {
+     "id": "winky_v2_fast_x4",
+     "slug": "winky-v2-fast",
+     "tags": [],
+     "author_short": "Luca Castelli",
+     "for": "A compact 4× photo upscaler (WinkyNet, 1.62M parameters) trained from scratch on PD12M CC0 and public-domain photographs and SIL OFL 1.1 rendered lettering, pairing a full-resolution detail branch with a half-resolution gated depthwise trunk for portraits, everyday photos and small lettering. Choose it in the library; no preset picks it.",
+     "runs": "Mac: Apple GPU or CPU (PyTorch). Windows and Linux: NVIDIA CUDA, AMD ROCm, Intel XPU/OpenVINO GPU or CPU, plus DirectML on Windows (PyTorch and ONNX Runtime).",
+     "licence_note": "Attribution appreciated by the author (WinkyUpscaler 2 by Luca Castelli / getwinky.me), not required on processed photos.",
+     "sum": "Fast everyday photos, portraits and small text"
+    },
+    {
+     "id": "winky_v2_detailed_x4",
+     "slug": "winky-v2-detailed",
+     "tags": [],
+     "author_short": "Luca Castelli",
+     "for": "The larger 4× WinkyNet photo upscaler (10.21M parameters, 20 blocks) trained on PD12M CC0 and public-domain photographs and SIL OFL 1.1 rendered lettering with blur and compression degradations. Brings out finer texture and cleaner lettering than WinkyUpscaler V2 Fast, at higher compute cost. Choose it in the library; no preset picks it.",
+     "runs": "Mac: Apple GPU or CPU (PyTorch). Windows and Linux: NVIDIA CUDA, AMD ROCm, Intel XPU/OpenVINO GPU or CPU, plus DirectML on Windows (PyTorch and ONNX Runtime).",
+     "licence_note": "Attribution appreciated by the author (WinkyUpscaler 2 by Luca Castelli / getwinky.me), not required on processed photos.",
+     "sum": "Detailed photos, portraits and readable lettering"
+    },
+    {
      "id": "span_photo_x4",
      "slug": "span",
      "tags": [],
@@ -147,7 +167,7 @@
      "scale": "Same size, 2× or 4×",
      "author_short": "Kandinsky Lab",
      "sum": "Faster 2B one-step diffusion for whole photos",
-     "for": "A smaller 2-billion-parameter version of Kandinsky ImageSR 2.0 that redraws the whole photo in one step without tiles: at the same size with more detail, or enlarged 2× or 4×. Turn on Fast generative upscaling (Flash) in Settings › Labs to list it.",
+     "for": "A smaller 2-billion-parameter version of Kandinsky ImageSR 2.0 that redraws the whole photo in one step without tiles: at the same size with more detail, or enlarged 2× or 4×. Enabled by default in Settings › Labs (from 0.8.1).",
      "not": "It adds fine detail of its own (more skin texture on faces than the 4B model) and can change faces and lettering. Because it runs on the whole photo at once rather than in tiles, memory grows with the result size: about 6.5 GB of graphics memory for a small photo and about 10 GB for a 4096-pixel result. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video.",
      "speed": "About 3 to 5 times as fast as the 4B model for 4 to 16 MP results on a 16 GB AMD RX 9060 XT.",
      "runs": "Mac: Apple GPU (24 GB of memory or more). NVIDIA CUDA graphics cards (8 GB or more) and AMD ROCm graphics cards (about 10 GB of free graphics memory)."
@@ -401,7 +421,7 @@
      "scale": "Same size, 2× or 4×",
      "author_short": "ByteDance Seed · cmeka",
      "sum": "Restores scratched, faded and blurred scans in one step",
-     "for": "Restores damaged photos in one diffusion step: scratches, fading, blur and noise of old prints and scans, at the same size or enlarged 2× or 4×. Turn on Recover in Settings › Labs to list it. It shares its download with the SeedVR2-3B Light (Q4) video model, so if that model is installed there is nothing more to download.",
+     "for": "Restores damaged photos in one diffusion step: scratches, fading, blur and noise of old prints and scans, at the same size or enlarged 2× or 4×. Enabled by default in Settings › Labs (from 0.8.1). It shares its download with the SeedVR2-3B Light (Q4) video model, so if that model is installed there is nothing more to download.",
      "not": "It draws fine detail of its own, so faces and small lettering can change. Not on the CPU, DirectML, Intel or OpenVINO devices.",
      "speed": "About 50 seconds per megapixel on a 16 GB M1 Pro (about 1 minute for 1 MP, 3 minutes for 4 MP); for a 2 MP result once loaded, about 20 seconds on a Tesla T4 and 43 seconds on a Radeon VII.",
      "runs": "Mac: Apple GPU (16 GB of memory or more). NVIDIA and AMD graphics cards (6 GB or more)."
@@ -421,7 +441,7 @@
      ],
      "scale": "2×",
      "sum": "Fast 2× video upscaling on Apple Silicon (up to 720p)",
-     "for": "Upscales videos up to 1280 × 720 to twice their size on the Neural Engine of Apple silicon Macs in one streamed pass, with hardware HEVC or H.264 encoding and the source audio kept. A compact 78,000-parameter PULSE network distilled from LocalSR Photo M on REDS (Nah et al., CC BY 4.0) and public-domain NTIA and NASA video; it sharpens edges and removes compression blocks without drawing new detail. Turn on Live ×2 in Settings › Labs to list it.",
+     "for": "Upscales videos up to 1280 × 720 to twice their size on the Neural Engine of Apple silicon Macs in one streamed pass, with hardware HEVC or H.264 encoding and the source audio kept. A compact 78,000-parameter PULSE network distilled from LocalSR Photo M on REDS (Nah et al., CC BY 4.0) and public-domain NTIA and NASA video; it sharpens edges and removes compression blocks without drawing new detail. Enabled by default in Settings › Labs (from 0.8.1).",
      "not": "Apple silicon Macs and clips up to 1280 × 720 only.",
      "speed": "About 20 frames a second on an M1 Pro, hardware encoding included.",
      "runs": "Mac: Neural Engine (Apple silicon, 8 GB or more)."

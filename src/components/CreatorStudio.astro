@@ -396,18 +396,28 @@ const activeCopy = COPY_BY_MODE[mode];
       }
     };
 
+    const eagerPlate = (plateId: string | undefined) => {
+      if (!plateId) return;
+      const panel = studioRoot.querySelector<HTMLElement>(`[data-plate-panel="${plateId}"]`);
+      if (!panel) return;
+      for (const img of panel.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) {
+        img.loading = 'eager';
+      }
+    };
+
+    let studioNear = !('IntersectionObserver' in window);
     if ('IntersectionObserver' in window) {
       const section = studioRoot.closest('section') ?? studioRoot;
       const preloader = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
             preloader.disconnect();
-            for (const img of studioRoot.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) {
-              img.loading = 'eager';
-            }
+            studioNear = true;
+            eagerPlate(studioRoot.dataset.activePlate);
+            eagerPlate(autoplayQueue[0]);
           }
         },
-        { rootMargin: '900px 0px' }
+        { rootMargin: '200px 0px' }
       );
       preloader.observe(section);
     }
@@ -436,6 +446,7 @@ const activeCopy = COPY_BY_MODE[mode];
         if (panel.dataset.platePanel === plateId) panel.removeAttribute('hidden');
         else panel.setAttribute('hidden', 'until-found');
       }
+      if (studioNear) eagerPlate(plateId);
 
       if (focusPlate) targetTab.focus();
     };
@@ -599,6 +610,14 @@ const activeCopy = COPY_BY_MODE[mode];
       if (!bar) return;
       void bar.offsetWidth; // restart the animation from empty
       bar.classList.add('is-running');
+      if (studioNear) {
+        if (autoplayQueue.length === 0) {
+          autoplayQueue = shuffle(
+            plateTabs.map((t) => t.dataset.selectPlate || '').filter((id) => id && id !== studioRoot.dataset.activePlate)
+          );
+        }
+        eagerPlate(autoplayQueue[0]);
+      }
     };
     const keepRowVisible = () => {
       const row = creatorRows.find((r) => r.dataset.selectCreator === studioRoot.dataset.activeCreator);

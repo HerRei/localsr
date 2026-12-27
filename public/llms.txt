@@ -18,10 +18,10 @@
   - iPhone App Store: https://apps.apple.com/app/id6837801876
   - Android APK: https://localsr.com/phone/
 
-## Core Capabilities (Desktop `v0.8.0-beta`)
+## Core Capabilities (Desktop `v0.8.1-beta`)
 
-- **Photo upscaling (1×, 2×, 3×, 4×, or exact pixel/print cm/inch dimensions at custom PPI — 52 listed models across 69 shipped catalogue entries):**
-  - Classical CNN & Transformer upscalers: `LocalSR Photo S` (Quick preset, 2.5 MB, 188 ms/MP on Apple M1 Pro Neural Engine), `RealPLKSR ×4 NomosWebPhoto` (Best preset, 29.7 MB, runs on Apple Neural Engine in `0.8.0`), `LocalSR Photo M` (8.1 MB, 485 ms/MP on M1 Pro Neural Engine), `SPAN ×4 NomosUni`, `Real-ESRGAN ×4` and `×2`, `SwinIR ×4 Real`, `HAT-S ×4`, `HAT-L ×4 ImageNet`, `DAT2 ×4 BHI Real`, `DAT2 ×4 RealWebPhoto v4`.
+- **Photo upscaling (1×, 2×, 3×, 4×, or exact pixel/print cm/inch dimensions at custom PPI — 54 listed models across 71 shipped catalogue entries):**
+  - Classical CNN & Transformer upscalers: `LocalSR Photo S` (Quick preset, 2.5 MB, 188 ms/MP on Apple M1 Pro Neural Engine), `RealPLKSR ×4 NomosWebPhoto` (Best preset, 29.7 MB, runs on Apple Neural Engine), `LocalSR Photo M` (8.1 MB, 485 ms/MP on M1 Pro Neural Engine), `WinkyUpscaler V2 Fast` (6.5 MB, Apache-2.0) and `WinkyUpscaler V2 Detailed` (40.9 MB, Apache-2.0), `SPAN ×4 NomosUni`, `Real-ESRGAN ×4` and `×2`, `SwinIR ×4 Real`, `HAT-S ×4`, `HAT-L ×4 ImageNet`, `DAT2 ×4 BHI Real`, `DAT2 ×4 RealWebPhoto v4`.
   - Illustration & anime upscalers: `Real-ESRGAN ×4 Anime`, `ESRGAN ×4 HFA2k` (Illustration Best), `LocalSR Anime S`, `LocalSR Illustration S`, `RealPLKSR ×4 HFA2k` (Labs).
   - Generative photo upscalers & 1-step restoration (Labs): `Kandinsky ImageSR 2.0` (4B Q8/BF16/INT8 and 2B `Flash` Q8, 1×/2×/4× with Faithful, Balanced, Creative stops), `VOSR 2.0`, `Recover` (`SeedVR2-3B Q4` 1-step damaged-photo restoration).
   - Custom checkpoints: Load any local `.safetensors`, `.pth`, `.pt`, or `.ckpt` checkpoint supported by Spandrel 0.4.2 (ESRGAN, SPAN, RealPLKSR, SwinIR, HAT, DAT, SCUNet, NAFNet), plus NERVE and HEART.
@@ -30,17 +30,17 @@
   - Inpainting & cutouts: `Dust & scratches` (automatic mark finder + manual brush), `Remove objects` (patch copy or `MI-GAN` + `PP-OCRv4` corner date-stamp detection), `Remove background` (`BiRefNet` transparent PNG/TIFF/WebP).
   - Post-upscale Finish steps: `Faces` (`LocalSR Faces` aligned 512 px NAFNet without FFHQ weights), `Text` (`PP-OCRv4` keeps small lettering from being rewritten), `Dehalo`, `Natural sharpen`, `Film grain`.
 - **Offline prompt editing & Expand (outpainting):**
-  - Edit photos locally with written instructions, painted masks (inpainting), batch queues, and up to 3 reference images using `FLUX.2 klein 4B` (Q4_0 / Q8_0, 4 steps; runs on 8 GB+ Macs, 4 GB+ GPUs, or 16 GB+ x86-64 CPU), `Qwen Image Edit 2511` (20B Q2_K to Q8_0, 4-step Lightning Quick or 40-step Best), `Kandinsky 5.0 I2I Lite` (INT8, Labs), `FLUX.3 Image Klein` (16 steps, FLUX Kommunity License v1.0), or `Mage-Flow-Edit-Turbo` (CPU, Labs, research-only).
-  - **Expand (`0.8.0`, Labs):** Extend a photo's canvas by up to 50% of its width or height on each side using `FLUX.2 klein 4B` and its 76 MB outpainting add-on (`fal`, Apache-2.0) while keeping all original interior pixels byte-identical. Requires an Apple, NVIDIA CUDA, or AMD GPU.
+  - Edit photos locally with written instructions, painted masks (inpainting), up to 6 user `.safetensors` LoRA adapters (`0.00` to `2.00` strength), batch queues, and up to 3 reference images using `FLUX.2 klein 4B` (Q4_0 / Q8_0, 4 steps; runs on 8 GB+ Macs, 4 GB+ GPUs, or 16 GB+ x86-64 CPU), `Qwen Image Edit 2511` (20B Q2_K to Q8_0, 4-step Lightning Quick or 40-step Best), `Kandinsky 5.0 I2I Lite` (INT8, Labs), `FLUX.3 Image Klein` (16 steps, FLUX Kommunity License v1.0), `Mage-Flow-Edit-Turbo` (CPU, Labs, research-only), or custom local GGUF models including `MOSS-Image`.
+  - **Expand (Labs, enabled by default in `0.8.1`):** Extend a photo's canvas by up to 50% of its width or height on each side using `FLUX.2 klein 4B` and its 76 MB outpainting add-on (`fal`, Apache-2.0) while keeping all original interior pixels byte-identical. Requires an Apple, NVIDIA CUDA, or AMD GPU.
 - **Photographer, accessibility & automation workflows:**
   - Camera RAW input (`CR2`, `CR3`, `NEF`, `ARW`, `RAF`, `ORF`, `RW2`, `DNG`) with **16-bit Linear DNG** export (editable white balance and exposure), 8/16-bit PNG & deflated TIFF, JPEG, WebP, HEIC (macOS), and FITS astronomy auto-stretch.
   - Native **Adobe Lightroom Classic** and **Adobe Photoshop** plugins (macOS & Windows, MIT-licensed).
-  - Background queue (`0.8.0`): keep editing settings, adding jobs, painting masks, and assigning per-file settings while jobs run. Interface languages: English, German (`de`), and Simplified Chinese (`zh-CN`), plus Atkinson Hyperlegible font, Black theme, and 150% text scale. Full headless CLI (`localsr process`, `localsr watch`, `localsr benchmark --json`) and macOS Finder Quick Action.
+  - Background queue (`0.8.0+`): keep editing settings, adding jobs, painting masks, and assigning per-file settings while jobs run. Interface languages: English, German (`de`), Japanese (`ja`), and Simplified Chinese (`zh-CN`), with automatic first-launch system language detection, Atkinson Hyperlegible font, Black theme, and 150% text scale. Full headless CLI (`localsr process`, `localsr watch`, `localsr benchmark --json`) and macOS Finder Quick Action.
 - **Video upscaling, restoration & lossless audio:**
   - Frame-by-frame upscaling with any photo model, temporal `De-flicker` (camera-motion compensated in `0.8.0`), `Stabilise`, `Deinterlace` & `Film` (3:2 inverse telecine), `DDColor` B&W video colorization, `RIFE 4.26` frame interpolation (2×, 4×, 60/120 fps, and 2×/4× slow motion), 10-bit SDR, HDR10 (PQ) / HLG, and Apple ProRes 422 HQ.
-  - **Live ×2 (`0.8.0`, Apple Silicon Labs):** Streams videos up to `1280 × 720` to `2×` on the Apple Neural Engine at ~20 fps (M1 Pro) with hardware HEVC/H.264 export and audio preserved.
+  - **Live ×2 (Apple Silicon Labs, enabled by default in `0.8.1`):** Streams videos up to `1280 × 720` to `2×` on the Apple Neural Engine at ~20 fps (M1 Pro) with hardware HEVC/H.264 export and audio preserved.
   - Multi-frame diffusion video models (Labs): `FlashVSR v1.1` (Apple MLX, CUDA, ROCm), `FlashVSR+ Turbo` and `Base` (CUDA, ROCm), `SeedVR2-3B` and `SeedVR2-7B`, `Kandinsky VSR 2.0`.
-  - **Lossless embedded-audio passthrough (`0.8.0`):** Copies compatible audio tracks (`AAC`, `MP3`, `ALAC`, `AC-3`, `E-AC-3`, `PCM`) unchanged without re-encoding, or cleans speech noise offline with `DeepFilterNet3` / `DPDFNet`.
+  - **Lossless embedded-audio & subtitle passthrough (`0.8.0` / `0.8.1`):** Copies compatible audio tracks (`AAC`, `FLAC`, `Opus`, `MP3`, `ALAC`, `AC-3`, `E-AC-3`, `PCM`, including `5.1` and `7.1` surround) and remuxes text and bitmap subtitle streams across MP4, MOV, MKV and WebM without re-encoding, or cleans speech noise offline with `DeepFilterNet3` / `DPDFNet`.
 
 ## Hardware & OS Requirements
 
@@ -67,6 +67,6 @@
 - [Help & Troubleshooting](https://localsr.com/help/): GPU engine setup, custom `.safetensors`/`.pth` checkpoints, and known beta limits.
 - [Privacy Policy](https://localsr.com/privacy/): Complete table of every optional network request (zero media uploads, no cookies, no website analytics).
 - [Terms & Licence](https://localsr.com/terms/): GNU AGPL 3.0 desktop licence, MIT mobile/plugin licences, and commercial-use rules for model outputs.
-- [Release Notes](https://localsr.com/release-notes/): Full version-by-version changelog through `v0.8.0-beta`.
+- [Release Notes](https://localsr.com/release-notes/): Full version-by-version changelog through `v0.8.1-beta`.
 - [Press Kit](https://localsr.com/press/): Fact sheet, copy-ready descriptions, screenshots, and developer contact (`me@hermesreisner.com`).
 - [About the Example Photos](https://localsr.com/about-the-image/): Provenance, photographer credits, input dimensions, models, and hardware timings for every example on the site.
