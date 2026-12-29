@@ -185,6 +185,28 @@
      "for": "Generative photo upscaling (2× or 4×) that keeps faces and text closer to the original than the other generative models.",
      "not": "It can soften smooth skies, invent lettering on maps and dense diagrams, and keep sensor noise. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video.",
      "runs": "Mac: Apple GPU (16 GB of memory; 8 GB Macs get a low-memory plan in 0.8.0). NVIDIA and AMD graphics cards (4 GB or more, with 8 GB of free RAM on small cards)."
+    },
+    {
+     "family": "steppe_2_1",
+     "slug": "steppe-2-1-recursive",
+     "name": "Steppe 2.1 Recursive",
+     "tags": [
+      "Labs"
+     ],
+     "task": "Upscale",
+     "scale": "2× or 4×",
+     "scale_short": "2–4×",
+     "author_short": "TensorForger",
+     "sum": "One-step latent upscaling for photos and transparent cut-outs",
+     "for": "One-step recursive latent upscalers (20M, 100M and 500M) paired with the shared 364 MB AyVAE-2D encoder and teacher decoder. Encodes RGB photos and transparent RGBA cut-outs once, doubles the latent grid in one step (2×) or chains two recursive passes (4×), and decodes color and straight opacity edges together. Listed under Generative · Labs in the Model library.",
+     "not": "It generates fine detail in the latent space, so small faces, lettering and repeated patterns can change. Quick and Best never choose it automatically. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video.",
+     "runs": "Mac: Apple GPU (8 GB of memory for 20M and 100M, 16 GB for 500M). NVIDIA CUDA and AMD ROCm graphics cards (4 GB or more; offloading when graphics memory is tight also needs at least 4 GB of free RAM).",
+     "licence_note": "Steppe-AyVAE-2D and AyVAE-2D are MIT (TensorForger); AyVAE-2D was initialized from KVAE-2D-3.0 (Kandinsky Lab, MIT).",
+     "size_labels": {
+      "steppe_2_1_recursive_20m": "20M",
+      "steppe_2_1_recursive_100m": "100M",
+      "steppe_2_1_recursive_500m": "500M"
+     }
     }
    ]
   },

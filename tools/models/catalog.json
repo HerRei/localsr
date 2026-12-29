@@ -1,5 +1,5 @@
 {
- "source": "LocalSR app, HEAD at 90cc1120: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
+ "source": "LocalSR app, w/082 at b027293c: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
  "models": [
   {
    "model_id": "hat_s_x4",
@@ -791,7 +791,7 @@
    "author": "WinkyUpscaler 2 by Luca Castelli / getwinky.me",
    "license_name": "Apache-2.0",
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-   "source_url": "https://github.com/zyromay/WinkyUpscaler-2",
+   "source_url": "https://github.com/zyromay/Winky",
    "description": "Compact ×4 photo upscaler (WinkyNet, 1.62M parameters) trained on PD12M CC0 and public-domain photos and OFL-rendered lettering.",
    "role": "Everyday photos, portraits, and small text",
    "stage": "upscale",
@@ -826,7 +826,7 @@
    "author": "WinkyUpscaler 2 by Luca Castelli / getwinky.me",
    "license_name": "Apache-2.0",
    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-   "source_url": "https://github.com/zyromay/WinkyUpscaler-2",
+   "source_url": "https://github.com/zyromay/Winky",
    "description": "×4 photo upscaler (WinkyNet, 10.21M parameters) trained on PD12M CC0 and public-domain photos and OFL-rendered lettering, with blur and compression degradations.",
    "role": "Detailed photos, portraits, and readable text",
    "stage": "upscale",
@@ -1959,6 +1959,141 @@
    "kind": "image",
    "files": 2,
    "size_bytes": 2496669038
+  },
+  {
+   "model_id": "steppe_2_1_recursive_20m",
+   "name": "Steppe 2.1 Recursive 20M — Labs",
+   "architecture": "",
+   "author": "TensorForger",
+   "license_name": "MIT",
+   "license_url": "https://opensource.org/license/mit",
+   "licenses": [
+    {
+     "holder": "TensorForger",
+     "license_name": "MIT",
+     "part": "transformer",
+     "url": "https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/e6ff1f3b1e3082cc58ebe798a9974a465b137fc0/README.md"
+    },
+    {
+     "holder": "TensorForger · Kandinsky Lab (KVAE-2D-3.0)",
+     "license_name": "MIT",
+     "part": "vae",
+     "url": "https://huggingface.co/TensorForger/AyVAE-2D/blob/7e98b5c01cb1a531032fcfabab90b5a4e44740fd/README.md"
+    }
+   ],
+   "source_url": "https://huggingface.co/TensorForger/Steppe-AyVAE-2D",
+   "description": "Enlarges a photo or transparent PNG 2× in one latent step with AyVAE-2D, or 4× by running the 2× pass twice. Opacity edges are upscaled together with the colour instead of stretched separately. Like the other generative models, it invents fine texture of its own, so small faces and fine lettering can change. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video. 20M weights, 404 MB with the shared 364 MB AyVAE-2D codec: it runs on Macs with 8 GB of memory and on graphics cards with 4 GB (when graphics memory is tight, offloading also needs at least 4 GB of free RAM).",
+   "scales": [
+    2,
+    4
+   ],
+   "peak_vram_bytes": 1932735283,
+   "peak_memory_bytes": 2362232012,
+   "support_tier": "labs",
+   "availability": "available",
+   "commercial_use_allowed": true,
+   "attribution_required": false,
+   "automated_download_allowed": true,
+   "quality_tier": 4,
+   "speed_tier": 0,
+   "min_unified_memory_gb": 8,
+   "min_vram_gb": 4,
+   "family": "steppe_2_1",
+   "variant": "Small",
+   "gpu_only": true,
+   "kind": "image",
+   "files": 2,
+   "size_bytes": 404473412
+  },
+  {
+   "model_id": "steppe_2_1_recursive_100m",
+   "name": "Steppe 2.1 Recursive 100M — Labs",
+   "architecture": "",
+   "author": "TensorForger",
+   "license_name": "MIT",
+   "license_url": "https://opensource.org/license/mit",
+   "licenses": [
+    {
+     "holder": "TensorForger",
+     "license_name": "MIT",
+     "part": "transformer",
+     "url": "https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/e6ff1f3b1e3082cc58ebe798a9974a465b137fc0/README.md"
+    },
+    {
+     "holder": "TensorForger · Kandinsky Lab (KVAE-2D-3.0)",
+     "license_name": "MIT",
+     "part": "vae",
+     "url": "https://huggingface.co/TensorForger/AyVAE-2D/blob/7e98b5c01cb1a531032fcfabab90b5a4e44740fd/README.md"
+    }
+   ],
+   "source_url": "https://huggingface.co/TensorForger/Steppe-AyVAE-2D",
+   "description": "Enlarges a photo or transparent PNG 2× in one latent step with AyVAE-2D, or 4× by running the 2× pass twice. Opacity edges are upscaled together with the colour instead of stretched separately. The 100M model keeps cleaner edges and texture than 20M while still running quickly. Like the other generative models, it invents fine texture of its own, so small faces and fine lettering can change. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video. 100M weights, 569 MB with the shared 364 MB AyVAE-2D codec: it runs on Macs with 8 GB of memory and on graphics cards with 4 GB (when graphics memory is tight, offloading also needs at least 4 GB of free RAM).",
+   "scales": [
+    2,
+    4
+   ],
+   "peak_vram_bytes": 2254857830,
+   "peak_memory_bytes": 2684354560,
+   "support_tier": "labs",
+   "availability": "available",
+   "commercial_use_allowed": true,
+   "attribution_required": false,
+   "automated_download_allowed": true,
+   "quality_tier": 4,
+   "speed_tier": 0,
+   "min_unified_memory_gb": 8,
+   "min_vram_gb": 4,
+   "family": "steppe_2_1",
+   "variant": "Medium",
+   "gpu_only": true,
+   "kind": "image",
+   "files": 2,
+   "size_bytes": 569034620
+  },
+  {
+   "model_id": "steppe_2_1_recursive_500m",
+   "name": "Steppe 2.1 Recursive 500M — Labs",
+   "architecture": "",
+   "author": "TensorForger",
+   "license_name": "MIT",
+   "license_url": "https://opensource.org/license/mit",
+   "licenses": [
+    {
+     "holder": "TensorForger",
+     "license_name": "MIT",
+     "part": "transformer",
+     "url": "https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/e6ff1f3b1e3082cc58ebe798a9974a465b137fc0/README.md"
+    },
+    {
+     "holder": "TensorForger · Kandinsky Lab (KVAE-2D-3.0)",
+     "license_name": "MIT",
+     "part": "vae",
+     "url": "https://huggingface.co/TensorForger/AyVAE-2D/blob/7e98b5c01cb1a531032fcfabab90b5a4e44740fd/README.md"
+    }
+   ],
+   "source_url": "https://huggingface.co/TensorForger/Steppe-AyVAE-2D",
+   "description": "Enlarges a photo or transparent PNG 2× in one latent step with AyVAE-2D, or 4× by running the 2× pass twice. Opacity edges are upscaled together with the colour instead of stretched separately. The 500M model is the largest Recursive 2.1 checkpoint and reconstructs finer detail than 20M and 100M. Like the other generative models, it invents fine texture of its own, so small faces and fine lettering can change. Not on the CPU, DirectML, Intel or OpenVINO devices, and not for video. 500M weights, 1.37 GB with the shared 364 MB AyVAE-2D codec: it needs a Mac with 16 GB of memory or a graphics card with 4 GB (when graphics memory is tight, offloading also needs at least 4 GB of free RAM).",
+   "scales": [
+    2,
+    4
+   ],
+   "peak_vram_bytes": 3435973836,
+   "peak_memory_bytes": 3972844748,
+   "support_tier": "labs",
+   "availability": "available",
+   "commercial_use_allowed": true,
+   "attribution_required": false,
+   "automated_download_allowed": true,
+   "quality_tier": 4,
+   "speed_tier": 0,
+   "min_unified_memory_gb": 16,
+   "min_vram_gb": 4,
+   "family": "steppe_2_1",
+   "variant": "Large",
+   "gpu_only": true,
+   "kind": "image",
+   "files": 2,
+   "size_bytes": 1369328860
   },
   {
    "model_id": "face_landmarker_bundle",
