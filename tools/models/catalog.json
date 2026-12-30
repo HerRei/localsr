@@ -1,5 +1,5 @@
 {
- "source": "LocalSR app, w/082 at b027293c: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
+ "source": "LocalSR app, release/v0.8.3-beta at 4207e091: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
  "models": [
   {
    "model_id": "hat_s_x4",
