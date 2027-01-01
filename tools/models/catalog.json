@@ -1,5 +1,5 @@
 {
- "source": "LocalSR app, release/v0.8.3-beta at 4207e091: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
+ "source": "LocalSR app, w/084-win-file-assoc at 7a206079: model-catalog.json (revision 867e7c0a) and edit_catalog.json",
  "models": [
   {
    "model_id": "hat_s_x4",
